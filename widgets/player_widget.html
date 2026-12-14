@@ -1,0 +1,2673 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Music Player Widget</title>
+    <!-- Animated Rotating Delta Favicon -->
+    <link
+      rel="icon"
+      id="dynamicFavicon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpolygon points='16,5.33 26.67,24 5.33,24' fill='none' stroke='%2300ffff' stroke-width='2.5'/%3E%3C/svg%3E"
+    />
+    <script src="shared/smart-favicon.js"></script>
+
+    <!-- React and Babel -->
+    <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
+
+    <style>
+      :root {
+        /* SmΔrt SPA Base Colors */
+        --spa-primary: #6d9eeb;
+        --spa-secondary: #8bb0f0;
+        --spa-accent: #5a87d6;
+        --spa-bg-dark: #151620;
+        --spa-bg-card: #1a1d2e;
+        --spa-bg-header: linear-gradient(135deg, #2d3a5a, #1a2332);
+        --spa-bg-section: #2d3a5a;
+        --spa-text: #e0e0e0;
+        --spa-text-muted: #888;
+        --spa-border: #333;
+        --spa-radius: 8px;
+        --spa-radius-sm: 4px;
+        --spa-radius-lg: 12px;
+        --delta-cyan: #00ffff;
+
+        /* Legacy aliases */
+        --primary-color: var(--spa-primary);
+        --secondary-color: var(--spa-secondary);
+        --accent-color: var(--spa-accent);
+        --glass-bg: rgba(45, 58, 90, 0.5);
+        --glass-border: var(--spa-border);
+        --text-primary: var(--spa-text);
+        --text-secondary: var(--spa-text-muted);
+        --bg-primary: var(--spa-bg-card);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(109, 158, 235, 0.3) transparent;
+      }
+
+      *::-webkit-scrollbar {
+        width: 4px;
+      }
+
+      *::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      *::-webkit-scrollbar-thumb {
+        background: var(--spa-primary);
+        border-radius: var(--spa-radius-sm);
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #151620, #0f1419);
+        margin: 0;
+        padding: 2px;
+        min-height: 100vh;
+        color: var(--spa-text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .player-widget {
+        width: 460px;
+        height: 630px;
+        background: var(--spa-bg-card);
+        backdrop-filter: blur(25px);
+        border-radius: var(--spa-radius-lg);
+        border: 1px solid var(--spa-border);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        position: relative;
+        max-height: 100vh;
+      }
+
+      .widget-header {
+        padding: 12px 16px;
+        background: var(--spa-bg-header);
+        border-bottom: 1px solid var(--spa-border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-shrink: 0;
+      }
+
+      .widget-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .widget-title i {
+        color: var(--delta-cyan);
+      }
+
+      .load-btn {
+        background: rgba(109, 158, 235, 0.2);
+        border: 1px solid var(--spa-primary);
+        color: var(--spa-primary);
+        padding: 6px 10px;
+        border-radius: var(--spa-radius);
+        cursor: pointer;
+        font-size: 0.75rem;
+        font-weight: 600;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+      }
+
+      .load-btn:hover {
+        background: rgba(109, 158, 235, 0.3);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(109, 158, 235, 0.3);
+      }
+
+      .player-section {
+        flex: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        min-height: 0;
+        z-index: 1;
+        background: #000;
+        overflow: hidden;
+      }
+
+      .playlist-section {
+        flex: 1;
+        border-top: 1px solid var(--spa-border);
+        background: var(--spa-bg-dark);
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+
+      .playlist-header {
+        padding: 8px 12px;
+        background: var(--spa-bg-section);
+        border-bottom: 1px solid var(--spa-border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-shrink: 0;
+      }
+
+      .playlist-title {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+      }
+
+      .playlist-count {
+        font-size: 0.65rem;
+        color: var(--spa-text-muted);
+        background: rgba(109, 158, 235, 0.2);
+        padding: 1px 6px;
+        border-radius: var(--spa-radius-sm);
+      }
+
+      .playlist-controls {
+        display: flex;
+        gap: 4px;
+      }
+
+      .playlist-control {
+        background: rgba(109, 158, 235, 0.1);
+        border: none;
+        color: var(--spa-text-muted);
+        cursor: pointer;
+        padding: 3px;
+        border-radius: var(--spa-radius-sm);
+        transition: all 0.2s ease;
+        font-size: 0.6rem;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .playlist-control:hover {
+        background: rgba(109, 158, 235, 0.3);
+        color: var(--spa-primary);
+        transform: scale(1.1);
+      }
+
+      .playlist-items {
+        flex: 1;
+        overflow-y: auto;
+        min-height: 0;
+      }
+
+      .playlist-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border-bottom: 1px solid rgba(51, 51, 51, 0.5);
+      }
+
+      .playlist-item:hover {
+        background: rgba(109, 158, 235, 0.1);
+      }
+
+      .playlist-item.current {
+        background: rgba(109, 158, 235, 0.15);
+        border-left: 3px solid var(--spa-primary);
+      }
+
+      .track-thumb {
+        width: 26px;
+        height: 26px;
+        border-radius: var(--spa-radius-sm);
+        background: var(--spa-bg-section);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        overflow: hidden;
+      }
+
+      .track-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .track-thumb i {
+        color: var(--primary-color);
+        font-size: 0.7rem;
+        opacity: 0.8;
+      }
+
+      .track-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .track-name {
+        font-size: 0.7rem;
+        font-weight: 500;
+        color: var(--text-primary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-height: 1.2;
+        opacity: 0.9;
+      }
+
+      .track-meta {
+        font-size: 0.6rem;
+        color: var(--text-secondary);
+        line-height: 1.1;
+        opacity: 0.7;
+      }
+
+      .track-duration {
+        font-size: 0.6rem;
+        color: var(--text-secondary);
+        font-family: monospace;
+        flex-shrink: 0;
+        opacity: 0.7;
+      }
+
+      .empty-playlist {
+        padding: 20px;
+        text-align: center;
+        color: var(--text-secondary);
+        font-size: 0.8rem;
+      }
+
+      .empty-playlist i {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        opacity: 0.5;
+      }
+
+      .file-input {
+        display: none;
+      }
+
+      .player-container {
+        width: 100%;
+        height: 100%;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      /* Enhanced viewer block styles for compact display */
+      .viewer-block {
+        width: 100%;
+        height: 100%;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .music-player-container {
+        width: 100%;
+        height: 100%;
+        background: #000;
+        border-radius: var(--spa-radius);
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .music-player-controls {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 8px;
+        background: rgba(21, 22, 32, 0.9);
+        backdrop-filter: blur(10px);
+        border-radius: 0 0 var(--spa-radius) var(--spa-radius);
+      }
+
+      .subtitle-select {
+        height: 28px;
+        padding: 0 6px;
+        border: 1px solid var(--spa-primary);
+        border-radius: var(--spa-radius-sm);
+        background: var(--spa-bg-card);
+        color: var(--spa-text);
+        cursor: pointer;
+        font-size: 0.72rem;
+      }
+
+      .subtitle-select:focus-visible {
+        outline: 2px solid var(--delta-cyan);
+        outline-offset: 1px;
+      }
+
+      .play-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: var(--spa-primary);
+        border: none;
+        color: #151620;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+      }
+
+      .play-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 3px 10px rgba(109, 158, 235, 0.5);
+        background: var(--spa-secondary);
+      }
+
+      .progress-section {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .time-display {
+        color: var(--spa-text-muted);
+        font-size: 0.7rem;
+        font-weight: 600;
+        min-width: 32px;
+        text-align: center;
+        font-family: "Monaco", "Consolas", monospace;
+      }
+
+      .progress-container {
+        flex: 1;
+        cursor: pointer;
+        padding: 3px 0;
+      }
+
+      .progress-track {
+        height: 3px;
+        background: rgba(109, 158, 235, 0.2);
+        border-radius: var(--spa-radius-sm);
+        position: relative;
+        overflow: visible;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: var(--spa-primary);
+        border-radius: var(--spa-radius-sm);
+        transition: width 0.1s ease;
+        position: relative;
+      }
+
+      /* Volume control styles */
+      .volume-control {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+
+      .volume-icon {
+        color: var(--spa-text-muted);
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        width: 16px;
+        text-align: center;
+      }
+
+      .volume-icon:hover {
+        color: var(--spa-primary);
+      }
+
+      .volume-slider {
+        width: 60px;
+        height: 3px;
+        background: rgba(109, 158, 235, 0.2);
+        border-radius: var(--spa-radius-sm);
+        outline: none;
+        cursor: pointer;
+        -webkit-appearance: none;
+        appearance: none;
+        flex-shrink: 0;
+        transition: all 0.2s ease;
+      }
+
+      .volume-slider:hover {
+        background: rgba(109, 158, 235, 0.3);
+      }
+
+      .volume-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 12px;
+        height: 12px;
+        background: var(--spa-primary);
+        border-radius: 50%;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        transition: all 0.2s ease;
+      }
+
+      .volume-slider::-webkit-slider-thumb:hover {
+        background: var(--spa-secondary);
+        transform: scale(1.1);
+      }
+
+      .volume-slider::-moz-range-thumb {
+        width: 12px;
+        height: 12px;
+        background: var(--spa-primary);
+        border-radius: 50%;
+        cursor: pointer;
+        border: none;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+        transition: all 0.2s ease;
+      }
+
+      .volume-slider::-moz-range-thumb:hover {
+        background: var(--spa-secondary);
+        transform: scale(1.1);
+      }
+
+      .no-playlist-msg {
+        padding: 40px 20px;
+        text-align: center;
+        color: var(--spa-text-muted);
+      }
+
+      .no-playlist-msg i {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        color: var(--spa-primary);
+        opacity: 0.5;
+      }
+
+      .no-playlist-msg h3 {
+        color: #ffffff;
+        margin-bottom: 10px;
+        font-size: 1.1rem;
+      }
+
+      .no-playlist-msg p {
+        font-size: 0.9rem;
+        line-height: 1.4;
+      }
+
+      .error-message {
+        padding: 10px 15px;
+        background: rgba(248, 113, 113, 0.1);
+        border: 1px solid rgba(248, 113, 113, 0.3);
+        border-radius: var(--spa-radius);
+        color: var(--spa-text);
+        font-size: 0.8rem;
+        margin: 10px 20px;
+      }
+
+      .loading-indicator {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 15px;
+        background: rgba(109, 158, 235, 0.1);
+        border: 1px solid rgba(109, 158, 235, 0.3);
+        border-radius: var(--spa-radius);
+        color: var(--spa-text);
+        font-size: 0.8rem;
+        margin: 10px 20px;
+      }
+
+      .loading-spinner {
+        width: 16px;
+        height: 16px;
+        border: 2px solid var(--spa-border);
+        border-top: 2px solid var(--spa-primary);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 480px) {
+        .player-widget {
+          width: 90vw;
+          height: 70vh;
+          max-width: 400px;
+          max-height: 90vh;
+        }
+      }
+
+      @media (max-height: 600px) {
+        .player-widget {
+          height: 85vh;
+          max-height: 85vh;
+        }
+      }
+
+      /* YouTube URL input styles */
+      .yt-url-popup {
+        position: absolute;
+        top: 50px;
+        right: 10px;
+        background: var(--spa-bg-card);
+        border: 1px solid var(--spa-border);
+        border-radius: var(--spa-radius);
+        padding: 12px;
+        z-index: 100;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(20px);
+        width: 280px;
+      }
+
+      .yt-url-popup-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .yt-url-popup-title {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .yt-url-popup-close {
+        background: rgba(248, 113, 113, 0.1);
+        border: none;
+        color: #f87171;
+        cursor: pointer;
+        padding: 4px 6px;
+        font-size: 0.8rem;
+        border-radius: var(--spa-radius-sm);
+        transition: all 0.2s ease;
+      }
+
+      .yt-url-popup-close:hover {
+        background: rgba(248, 113, 113, 0.2);
+        transform: scale(1.1);
+      }
+
+      .yt-url-input {
+        width: 100%;
+        padding: 8px 12px;
+        background: var(--spa-bg-dark);
+        border: 1px solid var(--spa-border);
+        border-radius: var(--spa-radius);
+        color: var(--spa-text);
+        font-size: 0.8rem;
+        outline: none;
+        transition: all 0.2s ease;
+      }
+
+      .yt-url-input:focus {
+        border-color: var(--spa-primary);
+        box-shadow: 0 0 8px rgba(109, 158, 235, 0.3);
+      }
+
+      .yt-url-input::placeholder {
+        color: var(--spa-text-muted);
+      }
+
+      .yt-url-submit {
+        width: 100%;
+        margin-top: 10px;
+        padding: 8px 12px;
+        background: linear-gradient(135deg, #ff0000, #cc0000);
+        border: none;
+        border-radius: var(--spa-radius);
+        color: white;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      .yt-url-submit:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(255, 0, 0, 0.4);
+      }
+
+      .yt-url-submit:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      /* Remove track button */
+      .track-remove {
+        background: none;
+        border: none;
+        color: var(--spa-text-muted);
+        cursor: pointer;
+        padding: 4px;
+        font-size: 0.65rem;
+        opacity: 0;
+        transition: all 0.2s ease;
+        margin-left: 4px;
+        width: 18px;
+        height: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+
+      .playlist-item:hover .track-remove {
+        opacity: 0.7;
+      }
+
+      .track-remove:hover {
+        opacity: 1 !important;
+        color: #f87171;
+        background: rgba(248, 113, 113, 0.2);
+      }
+
+      /* Track move buttons */
+      .track-actions {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        margin-left: 4px;
+        flex-shrink: 0;
+      }
+
+      .track-move {
+        background: none;
+        border: none;
+        color: var(--spa-text-muted);
+        cursor: pointer;
+        padding: 2px;
+        font-size: 0.55rem;
+        opacity: 0;
+        transition: all 0.2s ease;
+        width: 16px;
+        height: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: var(--spa-radius-sm);
+        flex-shrink: 0;
+      }
+
+      .playlist-item:hover .track-move {
+        opacity: 0.6;
+      }
+
+      .track-move:hover {
+        opacity: 1 !important;
+        color: var(--spa-primary);
+        background: rgba(109, 158, 235, 0.2);
+      }
+
+      .track-move:disabled {
+        opacity: 0.2 !important;
+        cursor: not-allowed;
+      }
+
+      /* Cache indicator */
+      .cache-indicator {
+        font-size: 0.6rem;
+        color: #4ade80;
+        margin-left: 4px;
+      }
+
+      /* ── Animated SVG icon system ── */
+      @keyframes ico-spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes ico-pulse {
+        0%,
+        100% {
+          opacity: 0.85;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.12);
+        }
+      }
+      .ico-playing {
+        animation: ico-pulse 1.4s ease-in-out infinite;
+      }
+      .ico-hover-spin:hover {
+        animation: ico-spin 0.5s ease;
+      }
+      .ico-hover-glow:hover svg {
+        filter: drop-shadow(0 0 3px var(--delta-cyan));
+      }
+      .save-btn {
+        background: none;
+        border: 1px solid rgba(109, 158, 235, 0.3);
+        color: var(--spa-text-muted);
+        cursor: pointer;
+        width: 22px;
+        height: 22px;
+        border-radius: 4px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        flex-shrink: 0;
+      }
+      .save-btn:hover {
+        border-color: var(--delta-cyan);
+        color: var(--delta-cyan);
+      }
+      .save-btn:disabled {
+        opacity: 0.3;
+        cursor: default;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="playerWidget"></div>
+
+    <script type="text/babel">
+      const { useState, useEffect, useRef } = React;
+
+      /* ── SVG Icon dictionary ── */
+      const IC = {
+        play: "M8 5v14l11-7z",
+        pause: "M6 19h4V5H6v14zm8-14v14h4V5h-4z",
+        prev: "M6 6h2v12H6zm3.5 6 8.5 6V6z",
+        next: "M6 18l8.5-6L6 6v12zM16 6h2v12h-2z",
+        shuf: "M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z",
+        volH: "M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z",
+        volL: "M18.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM5 9v6h4l5 5V4L9 9H5z",
+        volM: "M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z",
+        note: "M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z",
+        fold: "M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z",
+        list: "M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z",
+        cuUp: "M7.41 15.41 12 10.83l4.59 4.58L18 14l-6-6-6 6z",
+        cuDn: "M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z",
+        x: "M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z",
+        reload:
+          "M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z",
+        fwd: "M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z",
+        ext: "M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z",
+        save: "M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z",
+        video:
+          "M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z",
+        warn: "M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z",
+        yt: "M21.58 7.19c-.23-.86-.9-1.54-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.82.42c-.86.23-1.53.91-1.76 1.77C2 8.76 2 12 2 12s0 3.24.42 4.81c.23.86.9 1.54 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.82-.42c.86-.23 1.53-.91 1.76-1.77C22 15.24 22 12 22 12s0-3.24-.42-4.81zM10 15V9l5.2 3-5.2 3z",
+        plus: "M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z",
+      };
+      const Ico = ({
+        k,
+        size = 14,
+        style,
+        className,
+        onClick,
+        title,
+        spin,
+      }) => (
+        <svg
+          width={size}
+          height={size}
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          aria-hidden="true"
+          style={{
+            display: "inline-block",
+            verticalAlign: "middle",
+            flexShrink: 0,
+            ...(spin ? { animation: "ico-spin 1s linear infinite" } : {}),
+            ...style,
+          }}
+          className={className}
+          onClick={onClick}
+        >
+          {title && <title>{title}</title>}
+          <path d={IC[k]} />
+        </svg>
+      );
+
+      // Enhanced CompactMusicPlayer with volume control and audio visualization
+      const CompactMusicPlayer = ({ file, onTrackEnd, onSave }) => {
+        const [isPlaying, setIsPlaying] = useState(false);
+        const [progress, setProgress] = useState(0);
+        const [duration, setDuration] = useState(0);
+        const [currentTime, setCurrentTime] = useState(0);
+        const [volume, setVolume] = useState(0.8);
+        const [hasAudio, setHasAudio] = useState(false);
+        const [isLoading, setIsLoading] = useState(false);
+        const [error, setError] = useState(null);
+        const [mediaType, setMediaType] = useState("audio");
+        const [youtubeKey, setYoutubeKey] = useState(0); // Key to force iframe reload
+        const [youtubeLoaded, setYoutubeLoaded] = useState(false);
+        const [subtitleLanguage, setSubtitleLanguage] = useState("en");
+        const youtubeLoadedRef = useRef(false); // Ref to check in closures
+        const audioRef = useRef(null);
+        const videoRef = useRef(null);
+        const youtubeRef = useRef(null);
+        const canvasRef = useRef(null);
+        const animationRef = useRef(null);
+        const currentMediaRef = useRef(null);
+        const audioContextRef = useRef(null);
+        const analyserRef = useRef(null);
+        const dataArrayRef = useRef(null);
+        const retryCountRef = useRef(0);
+        const maxRetries = 3;
+
+        const notifyPortalPlaybackStarted = () => {
+          window.parent.postMessage(
+            { type: "smart-player", action: "playback-started" },
+            "*",
+          );
+        };
+
+        const getYouTubeEmbedUrl = () => {
+          const url = new URL(file.url);
+          url.searchParams.delete("cc_load_policy");
+          url.searchParams.delete("cc_lang_pref");
+
+          if (subtitleLanguage !== "off") {
+            url.searchParams.set("cc_load_policy", "1");
+            url.searchParams.set("cc_lang_pref", subtitleLanguage);
+          }
+
+          return url.toString();
+        };
+
+        // Enhanced cleanup function - stops ALL media immediately
+        const cleanupMediaElements = () => {
+          [audioRef.current, videoRef.current].forEach((element) => {
+            if (element) {
+              element.pause();
+              element.currentTime = 0;
+              // Don't clear src yet - will be replaced by new file
+            }
+          });
+          console.log("🛑 All media stopped");
+        };
+
+        // YouTube auto-retry effect
+        useEffect(() => {
+          if (file?.type !== "youtube") {
+            setYoutubeLoaded(false);
+            youtubeLoadedRef.current = false;
+            return;
+          }
+
+          // Reset for new YouTube video
+          setYoutubeLoaded(false);
+          youtubeLoadedRef.current = false;
+          retryCountRef.current = 0;
+
+          // Auto-retry mechanism for YouTube
+          // Retry at 3s, 7s, 11s if not loaded
+          const retryTimes = [3000, 7000, 11000];
+          const timeouts = retryTimes.map((delay, i) =>
+            setTimeout(() => {
+              // Skip if already loaded
+              if (youtubeLoadedRef.current) return;
+
+              retryCountRef.current++;
+              console.log(
+                `🔄 YouTube auto-retry ${retryCountRef.current}/${maxRetries}...`,
+              );
+              setYoutubeKey((prev) => prev + 1); // Force iframe reload
+            }, delay),
+          );
+
+          return () => {
+            timeouts.forEach((t) => clearTimeout(t));
+          };
+        }, [file?.url, file?.type]);
+
+        useEffect(() => {
+          if (!file?.url) {
+            setError("No file URL provided");
+            setHasAudio(false);
+            setIsPlaying(false);
+            return;
+          }
+
+          // YouTube videos are handled by iframe, skip media element setup
+          if (file.type === "youtube") {
+            setMediaType("video");
+            setIsLoading(false);
+            setHasAudio(false); // YouTube controls its own playback
+            setError(null);
+            return;
+          }
+
+          // Only reset states if this is a different file
+          const isNewFile =
+            !currentMediaRef.current ||
+            currentMediaRef.current.src !== file.url;
+
+          if (isNewFile) {
+            // IMMEDIATELY stop all media - no delay!
+            cleanupMediaElements();
+
+            // Reset retry counter for new file
+            retryCountRef.current = 0;
+
+            // Then reset states
+            setIsLoading(true);
+            setError(null);
+            setHasAudio(false);
+            setIsPlaying(false);
+            setProgress(0);
+            setCurrentTime(0);
+            setDuration(0);
+          }
+
+          // Small delay only for setting up new media (not for cleanup)
+          const setupMedia = setTimeout(
+            () => {
+              // Enhanced media type detection including more video and audio formats
+              const fileUrl = file.url.toLowerCase();
+              const isVideo =
+                file.type === "video" ||
+                fileUrl.match(
+                  /\.(mp4|webm|ogg|ogv|avi|mov|mkv|flv|wmv|m4v|3gp|ts|m2ts)$/i,
+                );
+              const isAudio =
+                file.type === "audio" ||
+                fileUrl.match(/\.(mp3|wav|ogg|flac|aac|m4a|wma|mpga|opus)$/i) ||
+                fileUrl.includes(".mpga");
+
+              const detectedType = isVideo ? "video" : "audio";
+              setMediaType(detectedType);
+              console.log(
+                `📹 Detected media type: ${detectedType} for ${file.title}`,
+              );
+              console.log(
+                `   Using element: ${detectedType}Ref, exists: ${detectedType === "video" ? !!videoRef.current : !!audioRef.current}`,
+              );
+
+              // Get the appropriate media element
+              const mediaElement =
+                detectedType === "video" ? videoRef.current : audioRef.current;
+
+              if (!mediaElement) {
+                setError("Media element not available");
+                setIsLoading(false);
+                return;
+              }
+
+              // Only set source if it's a new file
+              if (isNewFile || mediaElement.src !== file.url) {
+                currentMediaRef.current = mediaElement;
+
+                try {
+                  mediaElement.src = file.url;
+                  mediaElement.volume = volume; // Set initial volume
+                  mediaElement.preload = "metadata";
+
+                  // Video-specific settings
+                  if (detectedType === "video") {
+                    mediaElement.controls = false; // We handle controls manually
+                    mediaElement.playsInline = true; // Better mobile support
+                    mediaElement.muted = false; // Ensure not muted initially
+                    mediaElement.setAttribute("playsinline", ""); // iOS compatibility
+                    mediaElement.style.display = "block";
+                    mediaElement.style.width = "100%";
+                    mediaElement.style.height = "100%";
+                  }
+
+                  mediaElement.load();
+                } catch (loadError) {
+                  console.error("Error setting media source:", loadError);
+                  setError(`Failed to load media: ${loadError.message}`);
+                  setIsLoading(false);
+                  return;
+                }
+              }
+
+              const updateProgress = () => {
+                if (mediaElement.duration && !isNaN(mediaElement.duration)) {
+                  setProgress(
+                    (mediaElement.currentTime / mediaElement.duration) * 100,
+                  );
+                  setCurrentTime(mediaElement.currentTime);
+                }
+              };
+
+              const handleLoadStart = () => {
+                setIsLoading(true);
+                setError(null);
+              };
+
+              const handleLoadedMetadata = () => {
+                if (mediaElement.duration && !isNaN(mediaElement.duration)) {
+                  setDuration(mediaElement.duration);
+                  setHasAudio(true);
+                  setIsLoading(false);
+                  setError(null);
+
+                  console.log(`✅ ${detectedType} metadata loaded:`, {
+                    duration: mediaElement.duration,
+                    readyState: mediaElement.readyState,
+                    videoWidth: mediaElement.videoWidth,
+                    videoHeight: mediaElement.videoHeight,
+                    src: file.url.substring(0, 50) + "...",
+                  });
+
+                  // Enhanced auto-play with video-specific handling
+                  setTimeout(
+                    () => {
+                      if (mediaElement === currentMediaRef.current) {
+                        const playPromise = mediaElement.play();
+                        if (playPromise !== undefined) {
+                          playPromise
+                            .then(() => {
+                              setIsPlaying(true);
+                              console.log(
+                                `✅ ${detectedType} autoplay successful`,
+                              );
+                            })
+                            .catch((error) => {
+                              console.log(
+                                `⚠️ ${detectedType} auto-play prevented:`,
+                                error.message,
+                              );
+                              // For videos, this is more common due to autoplay policies
+                              if (detectedType === "video") {
+                                console.log(
+                                  "💡 Video autoplay blocked - click Play button to start",
+                                );
+                                setError(
+                                  "Click Play to start video (browser autoplay policy)",
+                                );
+                              }
+                            });
+                        }
+                      }
+                    },
+                    detectedType === "video" ? 200 : 100,
+                  ); // Longer delay for videos
+                }
+              };
+
+              const handleCanPlay = () => {
+                if (mediaElement === currentMediaRef.current) {
+                  setHasAudio(true);
+                  setIsLoading(false);
+                  setError(null);
+                  retryCountRef.current = 0; // Reset retry count on success
+                }
+              };
+
+              const handleCanPlayThrough = () => {
+                if (mediaElement === currentMediaRef.current) {
+                  setIsLoading(false);
+                  setError(null);
+                  retryCountRef.current = 0; // Reset retry count on success
+                }
+              };
+
+              const handlePlay = () => {
+                if (mediaElement === currentMediaRef.current) {
+                  setIsPlaying(true);
+                  setError(null);
+                  notifyPortalPlaybackStarted();
+                  console.log(`${detectedType} playback started`);
+                }
+              };
+
+              const handlePause = () => {
+                if (mediaElement === currentMediaRef.current) {
+                  setIsPlaying(false);
+                  console.log(`${detectedType} playback paused`);
+                }
+              };
+
+              const handleEnded = () => {
+                if (mediaElement === currentMediaRef.current) {
+                  setIsPlaying(false);
+                  setProgress(0);
+                  setCurrentTime(0);
+                  console.log(`${detectedType} playback ended`);
+                  // Ensure track advancement happens
+                  if (onTrackEnd) {
+                    setTimeout(() => onTrackEnd(), 100);
+                  }
+                }
+              };
+
+              const handleError = (e) => {
+                if (mediaElement === currentMediaRef.current) {
+                  setIsLoading(false);
+                  setHasAudio(false);
+                  setIsPlaying(false);
+
+                  let errorMsg = `Failed to load ${detectedType}`;
+                  let errorDetails = "";
+
+                  if (e.target.error) {
+                    switch (e.target.error.code) {
+                      case e.target.error.MEDIA_ERR_ABORTED:
+                        errorMsg = `${detectedType} loading aborted`;
+                        errorDetails = "Playback was interrupted";
+                        break;
+                      case e.target.error.MEDIA_ERR_NETWORK:
+                        errorMsg = `Network error loading ${detectedType}`;
+                        errorDetails = "Check your internet connection";
+                        break;
+                      case e.target.error.MEDIA_ERR_DECODE:
+                        errorMsg = `${detectedType} decode error`;
+                        errorDetails =
+                          "File format or codec not supported by browser";
+                        break;
+                      case e.target.error.MEDIA_ERR_SRC_NOT_SUPPORTED:
+                        errorMsg = `${detectedType} format not supported`;
+                        errorDetails =
+                          "Try MP4/WebM for video, MP3/OGG for audio";
+                        break;
+                      default:
+                        errorMsg = `Unknown ${detectedType} error`;
+                        errorDetails =
+                          e.target.error.message || "Unknown issue";
+                    }
+                  }
+
+                  // Special handling for local assets that might be missing
+                  if (file.url.startsWith("/assets/")) {
+                    errorMsg += " - Local asset file may be missing";
+                  }
+
+                  // Add CORS hint if external URL
+                  if (
+                    file.url.startsWith("http") &&
+                    !file.url.includes(window.location.hostname)
+                  ) {
+                    errorDetails += " (may be CORS issue)";
+                  }
+
+                  const fullError = errorDetails
+                    ? `${errorMsg}: ${errorDetails}`
+                    : errorMsg;
+
+                  // Auto-retry logic for network errors
+                  const isRetryableError =
+                    e.target.error &&
+                    (e.target.error.code === e.target.error.MEDIA_ERR_NETWORK ||
+                      e.target.error.code === e.target.error.MEDIA_ERR_ABORTED);
+
+                  if (isRetryableError && retryCountRef.current < maxRetries) {
+                    retryCountRef.current++;
+                    const retryDelay = retryCountRef.current * 1000; // 1s, 2s, 3s
+                    console.log(
+                      `🔄 Auto-retry ${retryCountRef.current}/${maxRetries} in ${retryDelay}ms...`,
+                    );
+                    setError(
+                      `${fullError} - Retrying (${retryCountRef.current}/${maxRetries})...`,
+                    );
+
+                    setTimeout(() => {
+                      if (mediaElement === currentMediaRef.current) {
+                        setError(null);
+                        setIsLoading(true);
+                        mediaElement.load();
+                      }
+                    }, retryDelay);
+                  } else {
+                    setError(fullError);
+                    console.error(`❌ ${detectedType} error:`, fullError, e);
+                    console.error(`   File URL: ${file.url}`);
+                    console.error(`   Error code: ${e.target.error?.code}`);
+                  }
+                }
+              };
+
+              const handleStalled = () => {
+                if (mediaElement === currentMediaRef.current) {
+                  // Auto-retry on stall
+                  if (retryCountRef.current < maxRetries) {
+                    retryCountRef.current++;
+                    const retryDelay = retryCountRef.current * 1500;
+                    console.log(
+                      `🔄 Stalled - auto-retry ${retryCountRef.current}/${maxRetries} in ${retryDelay}ms...`,
+                    );
+                    setError(
+                      `${detectedType} loading stalled - Retrying (${retryCountRef.current}/${maxRetries})...`,
+                    );
+
+                    setTimeout(() => {
+                      if (mediaElement === currentMediaRef.current) {
+                        setError(null);
+                        setIsLoading(true);
+                        mediaElement.load();
+                      }
+                    }, retryDelay);
+                  } else {
+                    setError(
+                      `${detectedType} loading stalled - check network connection`,
+                    );
+                    setIsLoading(false);
+                  }
+                }
+              };
+
+              const handleWaiting = () => {
+                if (mediaElement === currentMediaRef.current) {
+                  setIsLoading(true);
+                }
+              };
+
+              // Only add event listeners if it's a new file
+              if (isNewFile) {
+                mediaElement.addEventListener("loadstart", handleLoadStart);
+                mediaElement.addEventListener(
+                  "loadedmetadata",
+                  handleLoadedMetadata,
+                );
+                mediaElement.addEventListener("canplay", handleCanPlay);
+                mediaElement.addEventListener(
+                  "canplaythrough",
+                  handleCanPlayThrough,
+                );
+                mediaElement.addEventListener("play", handlePlay);
+                mediaElement.addEventListener("pause", handlePause);
+                mediaElement.addEventListener("ended", handleEnded);
+                mediaElement.addEventListener("error", handleError);
+                mediaElement.addEventListener("stalled", handleStalled);
+                mediaElement.addEventListener("waiting", handleWaiting);
+                mediaElement.addEventListener("timeupdate", updateProgress);
+              }
+            },
+            isNewFile ? 50 : 0,
+          );
+
+          return () => {
+            // Always cleanup on unmount or when effect re-runs
+            clearTimeout(setupMedia);
+            cleanupMediaElements();
+            console.log("🧹 Cleanup executed");
+          };
+        }, [file?.url, onTrackEnd]);
+
+        // Update volume when it changes
+        useEffect(() => {
+          if (currentMediaRef.current) {
+            currentMediaRef.current.volume = volume;
+          }
+        }, [volume]);
+
+        const togglePlay = () => {
+          const mediaElement = currentMediaRef.current;
+          if (!mediaElement || !hasAudio || isLoading) return;
+
+          if (isPlaying) {
+            mediaElement.pause();
+          } else {
+            // Setup audio analyzer on user gesture (required for AudioContext)
+            if (mediaType === "audio" && !mediaElement._audioSource) {
+              setupAudioAnalyzer(mediaElement);
+            }
+            // Resume AudioContext if suspended
+            if (audioContextRef.current?.state === "suspended") {
+              audioContextRef.current.resume();
+            }
+
+            const playPromise = mediaElement.play();
+            if (playPromise !== undefined) {
+              playPromise
+                .then(() => {
+                  console.log(`${mediaType} playback started successfully`);
+                })
+                .catch((error) => {
+                  console.error(`${mediaType} playback failed:`, error);
+                  setError(`Playback failed: ${error.message}`);
+                  setIsPlaying(false);
+
+                  // For videos, provide specific guidance
+                  if (mediaType === "video") {
+                    console.log(
+                      "Video playback failed - this may be due to browser autoplay policies or codec issues",
+                    );
+                  }
+                });
+            }
+          }
+        };
+
+        const handleVolumeChange = (e) => {
+          const newVolume = parseFloat(e.target.value);
+          setVolume(newVolume);
+        };
+
+        const toggleMute = () => {
+          if (volume > 0) {
+            setVolume(0);
+          } else {
+            setVolume(0.8);
+          }
+        };
+
+        const getVolumeIcon = () => {
+          if (volume === 0) return "volM";
+          if (volume < 0.5) return "volL";
+          return "volH";
+        };
+
+        const formatTime = (time) => {
+          if (!time || isNaN(time)) return "0:00";
+          const minutes = Math.floor(time / 60);
+          const seconds = Math.floor(time % 60);
+          return `${minutes}:${seconds.toString().padStart(2, "0")}`;
+        };
+
+        const handleProgressClick = (e) => {
+          const mediaElement = currentMediaRef.current;
+          if (!mediaElement || !duration || isLoading) return;
+
+          const rect = e.currentTarget.getBoundingClientRect();
+          const clickX = e.clientX - rect.left;
+          const newTime = (clickX / rect.width) * duration;
+          mediaElement.currentTime = newTime;
+        };
+
+        // Setup audio analyzer for visualizer
+        const setupAudioAnalyzer = (mediaElement) => {
+          try {
+            // Skip if already connected to prevent InvalidStateError
+            if (mediaElement._audioSource) {
+              analyserRef.current = mediaElement._analyser;
+              dataArrayRef.current = mediaElement._dataArray;
+              return true;
+            }
+
+            if (!audioContextRef.current) {
+              audioContextRef.current = new (
+                window.AudioContext || window.webkitAudioContext
+              )();
+            }
+
+            const audioContext = audioContextRef.current;
+
+            // Create and connect nodes
+            const source = audioContext.createMediaElementSource(mediaElement);
+            const analyser = audioContext.createAnalyser();
+            analyser.fftSize = 256;
+            analyser.smoothingTimeConstant = 0.85;
+            analyser.minDecibels = -80;
+            analyser.maxDecibels = -20;
+
+            source.connect(analyser);
+            analyser.connect(audioContext.destination);
+
+            // Store on element to prevent reconnection attempts
+            mediaElement._audioSource = source;
+            mediaElement._analyser = analyser;
+            mediaElement._dataArray = new Uint8Array(
+              analyser.frequencyBinCount,
+            );
+
+            analyserRef.current = analyser;
+            dataArrayRef.current = mediaElement._dataArray;
+
+            return true;
+          } catch (error) {
+            console.log("Audio analyzer setup failed:", error.message);
+            // Return false but don't break audio playback
+            return false;
+          }
+        };
+
+        // Enhanced visualizer with audio reactivity
+        useEffect(() => {
+          if (mediaType === "video" || file?.type === "youtube") return;
+
+          const canvas = canvasRef.current;
+          const mediaElement = audioRef.current;
+          if (!canvas) return;
+
+          const ctx = canvas.getContext("2d");
+          canvas.width = canvas.offsetWidth * 2;
+          canvas.height = canvas.offsetHeight * 2;
+          ctx.scale(2, 2);
+
+          const animate = () => {
+            if (!canvas || mediaType === "video") return;
+
+            const width = canvas.width / 2;
+            const height = canvas.height / 2;
+            ctx.clearRect(0, 0, width, height);
+
+            const centerX = width / 2;
+            const centerY = height / 2;
+            const time = Date.now() * 0.002;
+
+            // Get audio data if available (check refs at render time, not setup time)
+            let audioLevel = 0;
+            let bassLevel = 0;
+            let midLevel = 0;
+            let highLevel = 0;
+            let frequencyData = [];
+
+            const hasAnalyzer = !!(analyserRef.current && dataArrayRef.current);
+
+            if (hasAnalyzer && isPlaying) {
+              analyserRef.current.getByteFrequencyData(dataArrayRef.current);
+              const data = dataArrayRef.current;
+
+              // Calculate levels from different frequency ranges
+              const bassEnd = Math.floor(data.length * 0.1);
+              const midEnd = Math.floor(data.length * 0.5);
+
+              for (let i = 0; i < data.length; i++) {
+                if (i < bassEnd) bassLevel += data[i];
+                else if (i < midEnd) midLevel += data[i];
+                else highLevel += data[i];
+              }
+
+              // Normalize levels (smooth response)
+              bassLevel = bassLevel / bassEnd / 255;
+              midLevel = midLevel / (midEnd - bassEnd) / 255;
+              highLevel = highLevel / (data.length - midEnd) / 255;
+              audioLevel = (bassLevel + midLevel + highLevel) / 3;
+              frequencyData = Array.from(data);
+            } else if (isPlaying) {
+              // Fallback animation when no analyzer
+              audioLevel = 0.3 + Math.sin(time * 3) * 0.2;
+              bassLevel = 0.4 + Math.sin(time * 2) * 0.3;
+              midLevel = 0.3 + Math.sin(time * 4) * 0.2;
+              highLevel = 0.2 + Math.sin(time * 6) * 0.15;
+            }
+
+            // Dynamic background gradient based on audio
+            const bgGradient = ctx.createRadialGradient(
+              centerX,
+              centerY,
+              0,
+              centerX,
+              centerY,
+              Math.max(width, height) / 2,
+            );
+            const bgIntensity = 0.05 + bassLevel * 0.15;
+            bgGradient.addColorStop(0, `rgba(109, 158, 235, ${bgIntensity})`);
+            bgGradient.addColorStop(
+              0.5,
+              `rgba(0, 255, 255, ${bgIntensity * 0.5})`,
+            );
+            bgGradient.addColorStop(1, `rgba(21, 22, 32, 0.3)`);
+            ctx.fillStyle = bgGradient;
+            ctx.fillRect(0, 0, width, height);
+
+            // Frequency bars in circular pattern
+            if (isPlaying && frequencyData.length > 0) {
+              const bars = 32;
+              const barWidth = 3;
+              const maxBarHeight = 45;
+
+              for (let i = 0; i < bars; i++) {
+                const dataIndex = Math.floor((i * frequencyData.length) / bars);
+                const value = frequencyData[dataIndex] / 255;
+                const barHeight = value * maxBarHeight;
+
+                const angle = (i / bars) * Math.PI * 2 - Math.PI / 2;
+                const innerRadius = 45 + bassLevel * 8;
+                const outerRadius = innerRadius + barHeight;
+
+                const x1 = centerX + Math.cos(angle) * innerRadius;
+                const y1 = centerY + Math.sin(angle) * innerRadius;
+                const x2 = centerX + Math.cos(angle) * outerRadius;
+                const y2 = centerY + Math.sin(angle) * outerRadius;
+
+                const hue = 200 + (i / bars) * 60 + time * 20;
+                const saturation = 70 + value * 30;
+                const lightness = 50 + value * 20;
+
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.strokeStyle = `hsla(${hue}, ${saturation}%, ${lightness}%, ${0.6 + value * 0.4})`;
+                ctx.lineWidth = barWidth;
+                ctx.lineCap = "round";
+                ctx.stroke();
+              }
+            }
+
+            // Pulsing rings based on frequency bands
+            const rings = [
+              { radius: 35, level: bassLevel, color: "#6d9eeb", width: 2.5 },
+              { radius: 52, level: midLevel, color: "#00ffff", width: 2 },
+              { radius: 68, level: highLevel, color: "#8bb0f0", width: 1.5 },
+            ];
+
+            rings.forEach((ring, i) => {
+              const pulseAmount = isPlaying
+                ? ring.level * 12
+                : Math.sin(time + i) * 3;
+              const radius = ring.radius + pulseAmount;
+              const alpha = isPlaying ? 0.3 + ring.level * 0.4 : 0.2;
+
+              ctx.beginPath();
+              ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+              ctx.strokeStyle = ring.color;
+              ctx.lineWidth = ring.width + (isPlaying ? ring.level * 2 : 0);
+              ctx.globalAlpha = alpha;
+              ctx.stroke();
+
+              // Glow effect when playing
+              if (isPlaying && ring.level > 0.35) {
+                ctx.shadowColor = ring.color;
+                ctx.shadowBlur = ring.level * 15;
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+              }
+            });
+
+            ctx.globalAlpha = 1;
+
+            // Center icon with pulse
+            const iconScale =
+              1 + (isPlaying ? bassLevel * 0.2 : Math.sin(time * 2) * 0.05);
+            const iconHue =
+              200 +
+              (isPlaying ? time * 30 + audioLevel * 60 : Math.sin(time) * 30);
+
+            ctx.save();
+            ctx.translate(centerX, centerY);
+            ctx.scale(iconScale, iconScale);
+
+            // Glowing center circle
+            const centerGradient = ctx.createRadialGradient(0, 0, 0, 0, 0, 20);
+            centerGradient.addColorStop(
+              0,
+              `hsla(${iconHue}, 80%, 60%, ${0.8 + audioLevel * 0.2})`,
+            );
+            centerGradient.addColorStop(0.5, `hsla(${iconHue}, 70%, 50%, 0.4)`);
+            centerGradient.addColorStop(1, "transparent");
+            ctx.fillStyle = centerGradient;
+            ctx.beginPath();
+            ctx.arc(0, 0, 20, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Music icon
+            ctx.fillStyle = "#ffffff";
+            ctx.font = `bold ${18}px "Font Awesome 6 Free", serif`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(isPlaying ? "♫" : "♪", 0, 0);
+
+            ctx.restore();
+
+            // Particle effects when playing
+            if (isPlaying && audioLevel > 0.3) {
+              const particleCount = Math.floor(audioLevel * 6);
+              for (let i = 0; i < particleCount; i++) {
+                const angle =
+                  (time * 2 + i * ((Math.PI * 2) / particleCount)) %
+                  (Math.PI * 2);
+                const distance = 80 + Math.sin(time * 3 + i) * 20;
+                const x = centerX + Math.cos(angle) * distance;
+                const y = centerY + Math.sin(angle) * distance;
+                const size = 2 + audioLevel * 3;
+
+                ctx.beginPath();
+                ctx.arc(x, y, size, 0, Math.PI * 2);
+                ctx.fillStyle = `hsla(${180 + i * 20}, 80%, 60%, ${0.3 + audioLevel * 0.4})`;
+                ctx.fill();
+              }
+            }
+
+            animationRef.current = requestAnimationFrame(animate);
+          };
+
+          animate();
+
+          return () => {
+            if (animationRef.current) {
+              cancelAnimationFrame(animationRef.current);
+            }
+          };
+        }, [isPlaying, mediaType, hasAudio, file?.type]);
+
+        if (!file) {
+          return (
+            <div className="no-playlist-msg">
+              <Ico
+                k="note"
+                size={48}
+                style={{ opacity: 0.5, marginBottom: 12 }}
+              />
+              <h3>No Track Selected</h3>
+              <p>Load a playlist to start playing music</p>
+            </div>
+          );
+        }
+
+        if (error) {
+          return (
+            <div className="no-playlist-msg">
+              <Ico
+                k="warn"
+                size={48}
+                style={{ color: "#ff4757", marginBottom: 12 }}
+              />
+              <h3>Playback Error</h3>
+              <div className="error-message">{error}</div>
+              <p style={{ marginTop: "1rem" }}>
+                <strong>File:</strong>{" "}
+                {file.title || file.filename || "Unknown Track"}
+              </p>
+              <p
+                style={{
+                  fontSize: "0.8rem",
+                  marginTop: "0.5rem",
+                  opacity: 0.8,
+                }}
+              >
+                <strong>URL:</strong> {file.url}
+              </p>
+              <button
+                style={{
+                  marginTop: "1rem",
+                  padding: "8px 16px",
+                  background: "var(--primary-color)",
+                  color: "#000",
+                  border: "none",
+                  borderRadius: "8px",
+                  cursor: "pointer",
+                }}
+                onClick={() => {
+                  setError(null);
+                  setIsLoading(true);
+                }}
+              >
+                <Ico k="reload" size={14} /> Retry
+              </button>
+            </div>
+          );
+        }
+
+        return (
+          <div className="music-player-container">
+            {file.thumbnail_url && mediaType === "audio" && (
+              <div
+                className="music-thumbnail-overlay"
+                style={{
+                  backgroundImage: `url(${file.thumbnail_url})`,
+                  position: "absolute",
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                  opacity: 0.3,
+                  zIndex: 1,
+                }}
+              />
+            )}
+
+            {/* YouTube iframe - show for YouTube videos */}
+            {file.type === "youtube" && (
+              <iframe
+                key={youtubeKey}
+                ref={youtubeRef}
+                src={getYouTubeEmbedUrl()}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  border: "none",
+                  borderRadius: "10px 10px 0 0",
+                }}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                onLoad={() => {
+                  console.log("✅ YouTube iframe loaded");
+                  notifyPortalPlaybackStarted();
+                  setYoutubeLoaded(true);
+                  youtubeLoadedRef.current = true;
+                  retryCountRef.current = 0;
+                }}
+              />
+            )}
+
+            {/* Video element - always present but hidden when not in use */}
+            <video
+              ref={videoRef}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "contain",
+                background: "#000",
+                display:
+                  mediaType === "video" && file.type !== "youtube"
+                    ? "block"
+                    : "none",
+                borderRadius: "10px 10px 0 0",
+              }}
+              controls={false}
+              preload="metadata"
+              playsInline={true}
+              webkit-playsinline="true"
+              x5-playsinline="true"
+              muted={false}
+            />
+
+            {/* Canvas for audio visualization - only show for audio */}
+            {mediaType === "audio" && file.type !== "youtube" && (
+              <canvas
+                ref={canvasRef}
+                style={{
+                  position: "absolute",
+                  top: 0,
+                  left: 0,
+                  width: "100%",
+                  height: "100%",
+                  zIndex: 2,
+                  pointerEvents: "none",
+                }}
+              />
+            )}
+
+            {isLoading && file.type !== "youtube" && (
+              <div
+                className="loading-indicator"
+                style={{
+                  position: "absolute",
+                  top: "50%",
+                  left: "50%",
+                  transform: "translate(-50%, -50%)",
+                  zIndex: 10,
+                }}
+              >
+                <div className="loading-spinner"></div>
+                Loading media...
+              </div>
+            )}
+
+            {/* YouTube control bar with Retry and Next buttons */}
+            {file.type === "youtube" && (
+              <div
+                className="music-player-controls"
+                style={{ justifyContent: "center", gap: "12px" }}
+              >
+                <select
+                  className="subtitle-select"
+                  value={subtitleLanguage}
+                  onChange={(event) => {
+                    setSubtitleLanguage(event.target.value);
+                    setYoutubeKey((prev) => prev + 1);
+                  }}
+                  title="YouTube subtitles"
+                  aria-label="YouTube subtitle language"
+                >
+                  <option value="off">CC Off</option>
+                  <option value="en">CC EN</option>
+                  <option value="fr">CC FR</option>
+                  <option value="uk">CC UK</option>
+                  <option value="ru">CC RU</option>
+                </select>
+                <button
+                  className="play-btn"
+                  onClick={() => {
+                    console.log("🔄 Manual YouTube retry...");
+                    setYoutubeKey((prev) => prev + 1);
+                  }}
+                  title="Retry loading YouTube video"
+                  style={{ padding: "8px 16px", fontSize: "0.85rem" }}
+                >
+                  <Ico k="reload" size={14} spin />
+                  <span style={{ marginLeft: "6px" }}>Retry</span>
+                </button>
+                <button
+                  className="play-btn"
+                  onClick={() => {
+                    console.log("⏭️ Skip to next track...");
+                    if (onTrackEnd) onTrackEnd();
+                  }}
+                  title="Skip to next track"
+                  style={{ padding: "8px 16px", fontSize: "0.85rem" }}
+                >
+                  <Ico k="fwd" size={14} />
+                  <span style={{ marginLeft: "6px" }}>Next</span>
+                </button>
+              </div>
+            )}
+
+            {/* Hide controls for YouTube - it has its own */}
+            {file.type !== "youtube" && (
+              <div className="music-player-controls">
+                <button
+                  className="play-btn"
+                  onClick={togglePlay}
+                  disabled={!hasAudio || isLoading}
+                  style={{
+                    opacity: hasAudio && !isLoading ? 0.9 : 0.5,
+                    cursor: hasAudio && !isLoading ? "pointer" : "not-allowed",
+                  }}
+                >
+                  {isLoading ? (
+                    <div
+                      className="loading-spinner"
+                      style={{ width: "12px", height: "12px" }}
+                    ></div>
+                  ) : (
+                    <Ico
+                      k={isPlaying ? "pause" : "play"}
+                      size={14}
+                      className={isPlaying ? "ico-playing" : ""}
+                    />
+                  )}
+                </button>
+
+                <div className="progress-section">
+                  <span className="time-display">
+                    {formatTime(currentTime)}
+                  </span>
+                  <div
+                    className="progress-container"
+                    onClick={handleProgressClick}
+                    style={{
+                      flex: 1,
+                      height: "3px",
+                      background: "rgba(255, 255, 255, 0.15)",
+                      borderRadius: "2px",
+                      cursor: hasAudio ? "pointer" : "not-allowed",
+                      position: "relative",
+                      margin: "0 4px",
+                    }}
+                  >
+                    <div
+                      className="progress-track"
+                      style={{
+                        height: "100%",
+                        background:
+                          "linear-gradient(90deg, var(--primary-color), var(--secondary-color))",
+                        borderRadius: "2px",
+                        width: `${progress}%`,
+                        transition: "width 0.1s ease",
+                        opacity: 0.9,
+                      }}
+                    />
+                  </div>
+                  <span className="time-display">{formatTime(duration)}</span>
+                </div>
+
+                <div className="volume-control">
+                  <Ico
+                    k={getVolumeIcon()}
+                    size={14}
+                    style={{
+                      cursor: "pointer",
+                      color: "var(--spa-text-muted)",
+                      flexShrink: 0,
+                    }}
+                    onClick={toggleMute}
+                    title={volume === 0 ? "Unmute" : "Mute"}
+                  />
+                  <input
+                    type="range"
+                    min="0"
+                    max="1"
+                    step="0.1"
+                    value={volume}
+                    onChange={handleVolumeChange}
+                    className="volume-slider"
+                    title={`Volume: ${Math.round(volume * 100)}%`}
+                  />
+                  <button
+                    className="save-btn ico-hover-glow"
+                    onClick={onSave}
+                    disabled={!onSave}
+                    title="Save playlist as JSON"
+                  >
+                    <Ico k="save" size={12} />
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* Hidden audio element for audio files */}
+            <audio
+              ref={audioRef}
+              style={{ display: "none" }}
+              preload="metadata"
+            />
+          </div>
+        );
+      };
+
+      // Main Player Widget Component with improved track handling
+      const PlayerWidget = () => {
+        const [playlist, setPlaylist] = useState(null);
+        const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
+        const [savedPlaylists, setSavedPlaylists] = useState([]);
+        const [showYtUrlInput, setShowYtUrlInput] = useState(false);
+        const [ytUrl, setYtUrl] = useState("");
+        const fileInputRef = useRef(null);
+        const CACHE_KEY = "smart_player_playlist_cache_v2";
+
+        // Save playlist to localStorage cache
+        const savePlaylistToCache = (playlistData) => {
+          try {
+            if (playlistData) {
+              localStorage.setItem(CACHE_KEY, JSON.stringify(playlistData));
+              console.log("💾 Playlist saved to cache");
+            }
+          } catch (error) {
+            console.error("Error saving playlist to cache:", error);
+          }
+        };
+
+        // Load playlist from localStorage cache
+        const loadPlaylistFromCache = () => {
+          try {
+            const cached = localStorage.getItem(CACHE_KEY);
+            if (cached) {
+              const cachedPlaylist = JSON.parse(cached);
+              if (
+                cachedPlaylist &&
+                cachedPlaylist.files &&
+                cachedPlaylist.files.length > 0
+              ) {
+                console.log("📂 Loaded playlist from cache");
+                return cachedPlaylist;
+              }
+            }
+          } catch (error) {
+            console.error("Error loading playlist from cache:", error);
+          }
+          return null;
+        };
+
+        // Remove track from playlist
+        const removeTrack = (e, index) => {
+          e.stopPropagation(); // Prevent triggering playTrack
+          if (!playlist) return;
+
+          const updatedFiles = playlist.files.filter((_, i) => i !== index);
+
+          // Revoke blob URL if it's a local file
+          const track = playlist.files[index];
+          if (track.url && track.url.startsWith("blob:")) {
+            URL.revokeObjectURL(track.url);
+          }
+
+          const updatedPlaylist = {
+            ...playlist,
+            files: updatedFiles,
+          };
+
+          // Adjust currentTrackIndex if needed
+          if (updatedFiles.length === 0) {
+            setPlaylist(null);
+            setCurrentTrackIndex(0);
+            localStorage.removeItem(CACHE_KEY);
+          } else {
+            setPlaylist(updatedPlaylist);
+            if (index < currentTrackIndex) {
+              setCurrentTrackIndex(currentTrackIndex - 1);
+            } else if (
+              index === currentTrackIndex &&
+              currentTrackIndex >= updatedFiles.length
+            ) {
+              setCurrentTrackIndex(updatedFiles.length - 1);
+            }
+            savePlaylistToCache(updatedPlaylist);
+          }
+        };
+
+        // Move track up or down in playlist
+        const moveTrack = (e, index, direction) => {
+          e.stopPropagation();
+          if (!playlist) return;
+
+          const newIndex = index + direction;
+          if (newIndex < 0 || newIndex >= playlist.files.length) return;
+
+          const updatedFiles = [...playlist.files];
+          // Swap items
+          [updatedFiles[index], updatedFiles[newIndex]] = [
+            updatedFiles[newIndex],
+            updatedFiles[index],
+          ];
+
+          const updatedPlaylist = { ...playlist, files: updatedFiles };
+          setPlaylist(updatedPlaylist);
+
+          // Update currentTrackIndex if needed
+          if (currentTrackIndex === index) {
+            setCurrentTrackIndex(newIndex);
+          } else if (currentTrackIndex === newIndex) {
+            setCurrentTrackIndex(index);
+          }
+
+          savePlaylistToCache(updatedPlaylist);
+        };
+
+        // Handle local file upload (audio/video files)
+        const handleMediaFiles = (files) => {
+          const newTracks = files.map((file) => {
+            const isVideo = file.type.startsWith("video/");
+            const isAudio = file.type.startsWith("audio/");
+            const blobUrl = URL.createObjectURL(file);
+
+            return {
+              id: Date.now().toString() + Math.random(),
+              title: file.name.replace(/\.[^/.]+$/, ""), // Remove extension
+              url: blobUrl,
+              type: isVideo ? "video" : isAudio ? "audio" : "unknown",
+              isLocal: true,
+              originalName: file.name,
+              file_size: file.size,
+              thumbnail_url: null,
+              created_at: new Date().toISOString(),
+            };
+          });
+
+          // Add to playlist or create new playlist
+          let updatedPlaylist;
+          if (playlist) {
+            updatedPlaylist = {
+              ...playlist,
+              files: [...playlist.files, ...newTracks],
+            };
+          } else {
+            updatedPlaylist = {
+              name: "My Playlist",
+              files: newTracks,
+            };
+          }
+
+          setPlaylist(updatedPlaylist);
+          setCurrentTrackIndex(updatedPlaylist.files.length - newTracks.length);
+          savePlaylistToCache(updatedPlaylist);
+        };
+
+        useEffect(() => {
+          loadSavedPlaylists();
+          // Always load fresh from JSON (user additions saved via savePlaylistToCache)
+          loadDefaultPlaylist();
+        }, []);
+
+        // Auto-save playlist changes to cache
+        useEffect(() => {
+          if (playlist) {
+            // Filter out blob URLs for caching (they won't persist across sessions)
+            const cacheablePlaylist = {
+              ...playlist,
+              files: playlist.files.filter(
+                (f) => !f.isLocal || !f.url.startsWith("blob:"),
+              ),
+            };
+            // Only save if there are cacheable files
+            if (cacheablePlaylist.files.length > 0) {
+              savePlaylistToCache(cacheablePlaylist);
+            }
+          }
+        }, [playlist]);
+
+        const loadDefaultPlaylist = async () => {
+          try {
+            const response = await fetch("./widget_playlist.json");
+            if (response.ok) {
+              const playlistData = await response.json();
+              const normalizedPlaylist = normalizePlaylistFormat(playlistData);
+              if (
+                normalizedPlaylist &&
+                normalizedPlaylist.name &&
+                Array.isArray(normalizedPlaylist.files)
+              ) {
+                setPlaylist(normalizedPlaylist);
+                setCurrentTrackIndex(0);
+              }
+            }
+          } catch (error) {
+            console.error("Error loading default playlist:", error);
+          }
+        };
+
+        // Normalize playlist format to handle both websim db and local formats
+        const normalizePlaylistFormat = (playlistData) => {
+          if (!playlistData || !playlistData.files) return null;
+
+          const normalizedFiles = playlistData.files.map((file) => {
+            // Handle websim db format (has 'url') and local format (has 'file_url')
+            const fileUrl = file.url || file.file_url;
+            const fileType = file.type || file.file_type;
+
+            // Handle mpga format - treat as audio
+            const normalizedType =
+              fileUrl && fileUrl.endsWith(".mpga") ? "audio" : fileType;
+
+            return {
+              id: file.id || Date.now().toString() + Math.random(),
+              title: file.title || file.filename || "Unknown Track",
+              url: fileUrl,
+              type: normalizedType,
+              thumbnail_url: file.thumbnail_url,
+              created_at: file.created_at || new Date().toISOString(),
+              file_size: file.file_size || file.size,
+              duration: file.duration,
+            };
+          });
+
+          return {
+            id: playlistData.id || Date.now().toString(),
+            name: playlistData.name || "Unnamed Playlist",
+            created:
+              playlistData.created ||
+              playlistData.created_at ||
+              new Date().toISOString(),
+            files: normalizedFiles,
+            description: playlistData.description || "",
+          };
+        };
+
+        const loadSavedPlaylists = () => {
+          try {
+            const saved = localStorage.getItem("websim_saved_playlists");
+            if (saved) {
+              const playlists = JSON.parse(saved);
+              setSavedPlaylists(Object.values(playlists));
+            }
+          } catch (error) {
+            console.error("Error loading saved playlists:", error);
+            setSavedPlaylists([]);
+          }
+        };
+
+        const loadPlaylistFromFile = (event) => {
+          const files = Array.from(event.target.files);
+          if (files.length === 0) return;
+
+          // Check if it's a JSON file (playlist) or media files
+          const jsonFiles = files.filter((f) => f.name.endsWith(".json"));
+          const mediaFiles = files.filter(
+            (f) => f.type.startsWith("audio/") || f.type.startsWith("video/"),
+          );
+
+          // Handle JSON playlist file
+          if (jsonFiles.length > 0) {
+            const file = jsonFiles[0];
+            const reader = new FileReader();
+            reader.onload = (e) => {
+              try {
+                const playlistData = JSON.parse(e.target.result);
+                const normalizedPlaylist =
+                  normalizePlaylistFormat(playlistData);
+
+                if (
+                  !normalizedPlaylist ||
+                  !normalizedPlaylist.name ||
+                  !Array.isArray(normalizedPlaylist.files)
+                ) {
+                  throw new Error("Invalid playlist format");
+                }
+
+                setPlaylist(normalizedPlaylist);
+                setCurrentTrackIndex(0);
+                savePlaylistToCache(normalizedPlaylist);
+              } catch (error) {
+                console.error("Error loading playlist file:", error);
+                alert(
+                  "Failed to load playlist: Invalid file format or missing required fields",
+                );
+              }
+            };
+            reader.readAsText(file);
+          }
+
+          // Handle media files (audio/video)
+          if (mediaFiles.length > 0) {
+            handleMediaFiles(mediaFiles);
+          }
+
+          event.target.value = "";
+        };
+
+        const loadSavedPlaylist = (savedPlaylist) => {
+          if (
+            !savedPlaylist ||
+            !savedPlaylist.files ||
+            savedPlaylist.files.length === 0
+          ) {
+            return;
+          }
+
+          const normalizedPlaylist = normalizePlaylistFormat(savedPlaylist);
+          setPlaylist(normalizedPlaylist);
+          setCurrentTrackIndex(0);
+        };
+
+        const currentTrack = playlist && playlist.files[currentTrackIndex];
+
+        const savePlaylistToJson = () => {
+          if (!playlist) return;
+          const exportable = {
+            ...playlist,
+            files: playlist.files
+              .filter((f) => !f.isLocal)
+              .map(({ file, ...rest }) => rest),
+          };
+          const json = JSON.stringify(exportable, null, 2);
+          const blob = new Blob([json], { type: "application/json" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = `${(playlist.name || "playlist").replace(/[^a-z0-9]/gi, "_")}.json`;
+          a.click();
+          URL.revokeObjectURL(a.href);
+        };
+
+        const nextTrack = () => {
+          if (playlist && playlist.files.length > 0) {
+            const nextIndex =
+              currentTrackIndex < playlist.files.length - 1
+                ? currentTrackIndex + 1
+                : 0;
+            setCurrentTrackIndex(nextIndex);
+          }
+        };
+
+        const handleTrackEnd = () => {
+          // Ensure continuation of playback through playlist
+          if (playlist && playlist.files.length > 0) {
+            nextTrack();
+          }
+        };
+
+        const prevTrack = () => {
+          if (playlist && playlist.files.length > 1) {
+            setCurrentTrackIndex((prev) =>
+              prev > 0 ? prev - 1 : playlist.files.length - 1,
+            );
+          }
+        };
+
+        const playTrack = (index) => {
+          if (playlist && playlist.files[index]) {
+            setCurrentTrackIndex(index);
+          }
+        };
+
+        const shufflePlaylist = () => {
+          if (!playlist || playlist.files.length < 2) return;
+
+          const shuffled = [...playlist.files];
+          for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+          }
+
+          setPlaylist({ ...playlist, files: shuffled });
+          setCurrentTrackIndex(0);
+        };
+
+        // Extract YouTube video ID from various URL formats
+        const extractYouTubeVideoId = (url) => {
+          const patterns = [
+            /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
+            /youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/,
+          ];
+          for (const pattern of patterns) {
+            const match = url.match(pattern);
+            if (match) return match[1];
+          }
+          return null;
+        };
+
+        // Handle YouTube URL submission
+        const handleYtUrlSubmit = () => {
+          if (!ytUrl.trim()) return;
+
+          const videoId = extractYouTubeVideoId(ytUrl);
+          if (!videoId) {
+            alert("Invalid YouTube URL. Please paste a valid YouTube link.");
+            return;
+          }
+
+          // Create a new track for the YouTube video
+          const ytTrack = {
+            id: Date.now().toString() + Math.random(),
+            title: `YouTube Video (${videoId})`,
+            url: `https://www.youtube.com/embed/${videoId}?autoplay=1`,
+            type: "youtube",
+            videoId: videoId,
+            originalUrl: ytUrl, // Keep original URL for reference
+            thumbnail_url: `https://img.youtube.com/vi/${videoId}/mqdefault.jpg`,
+            created_at: new Date().toISOString(),
+          };
+
+          // Add to playlist or create new playlist
+          let updatedPlaylist;
+          if (playlist) {
+            updatedPlaylist = {
+              ...playlist,
+              files: [...playlist.files, ytTrack],
+            };
+            setCurrentTrackIndex(updatedPlaylist.files.length - 1);
+          } else {
+            updatedPlaylist = {
+              name: "YouTube Playlist",
+              files: [ytTrack],
+            };
+            setCurrentTrackIndex(0);
+          }
+
+          setPlaylist(updatedPlaylist);
+          savePlaylistToCache(updatedPlaylist); // Save to cache immediately
+
+          setYtUrl("");
+          setShowYtUrlInput(false);
+        };
+
+        return (
+          <div className="player-widget">
+            <div className="widget-header">
+              <div className="widget-title">
+                <Ico
+                  k="note"
+                  size={14}
+                  style={{ color: "var(--delta-cyan)" }}
+                />
+                Smart Player
+              </div>
+              <button
+                className="load-btn"
+                onClick={() => fileInputRef.current?.click()}
+              >
+                <Ico k="fold" size={13} />
+                Load
+              </button>
+              <button
+                className="load-btn"
+                onClick={() => setShowYtUrlInput(!showYtUrlInput)}
+                style={{
+                  marginLeft: "8px",
+                  background: showYtUrlInput
+                    ? "linear-gradient(135deg, #ff0000, #cc0000)"
+                    : "linear-gradient(135deg, #ff0000, #cc0000)",
+                }}
+                title="Add YouTube URL"
+              >
+                <Ico k="yt" size={13} />
+                YT URL
+              </button>
+              <button
+                className="load-btn"
+                onClick={() =>
+                  window.open("https://sm-deltaw2-art.on.websim.com/", "_blank")
+                }
+                style={{ marginLeft: "8px" }}
+                title="Open SmΔrt Website"
+              >
+                <Ico k="ext" size={13} />
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".json,audio/*,video/*"
+                multiple
+                onChange={loadPlaylistFromFile}
+                className="file-input"
+              />
+
+              {/* YouTube URL Input Popup */}
+              {showYtUrlInput && (
+                <div className="yt-url-popup">
+                  <div className="yt-url-popup-header">
+                    <div className="yt-url-popup-title">
+                      <Ico k="yt" size={14} style={{ color: "#ff0000" }} />
+                      Add YouTube Video
+                    </div>
+                    <button
+                      className="yt-url-popup-close"
+                      onClick={() => setShowYtUrlInput(false)}
+                    >
+                      <Ico k="x" size={12} />
+                    </button>
+                  </div>
+                  <input
+                    type="text"
+                    className="yt-url-input"
+                    placeholder="Paste YouTube URL here..."
+                    value={ytUrl}
+                    onChange={(e) => setYtUrl(e.target.value)}
+                    onKeyDown={(e) => e.key === "Enter" && handleYtUrlSubmit()}
+                    autoFocus
+                  />
+                  <button
+                    className="yt-url-submit"
+                    onClick={handleYtUrlSubmit}
+                    disabled={!ytUrl.trim()}
+                  >
+                    <Ico k="plus" size={13} />
+                    Add to Playlist
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <div className="player-section">
+              <CompactMusicPlayer
+                file={currentTrack}
+                onTrackEnd={handleTrackEnd}
+                onSave={savePlaylistToJson}
+              />
+            </div>
+
+            <div className="playlist-section">
+              <div className="playlist-header">
+                <div className="playlist-title">
+                  <Ico k="list" size={12} />
+                  {playlist ? playlist.name : "No Playlist"}
+                </div>
+                {playlist && (
+                  <div className="playlist-count">
+                    {playlist.files.length} tracks
+                  </div>
+                )}
+                <div className="playlist-controls">
+                  <button
+                    className="playlist-control"
+                    onClick={prevTrack}
+                    disabled={!playlist}
+                    title="Previous"
+                  >
+                    <Ico k="prev" size={11} />
+                  </button>
+                  <button
+                    className="playlist-control"
+                    onClick={nextTrack}
+                    disabled={!playlist}
+                    title="Next"
+                  >
+                    <Ico k="next" size={11} />
+                  </button>
+                  <button
+                    className="playlist-control"
+                    onClick={shufflePlaylist}
+                    disabled={!playlist}
+                    title="Shuffle"
+                  >
+                    <Ico k="shuf" size={11} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="playlist-items">
+                {!playlist ? (
+                  <div className="empty-playlist">
+                    <Ico
+                      k="note"
+                      size={32}
+                      style={{ opacity: 0.5, marginBottom: 10 }}
+                    />
+                    <div>No playlist loaded</div>
+                    <div
+                      style={{
+                        fontSize: "0.7rem",
+                        opacity: 0.7,
+                        marginTop: "0.5rem",
+                      }}
+                    >
+                      Load a playlist JSON file to start
+                    </div>
+
+                    {savedPlaylists.length > 0 && (
+                      <div style={{ marginTop: "1rem" }}>
+                        <div
+                          style={{ fontSize: "0.8rem", marginBottom: "0.5rem" }}
+                        >
+                          Saved Playlists:
+                        </div>
+                        {savedPlaylists.map((savedPlaylist, index) => (
+                          <div
+                            key={index}
+                            style={{
+                              background: "rgba(109, 158, 235, 0.1)",
+                              padding: "0.5rem",
+                              margin: "0.25rem 0",
+                              borderRadius: "8px",
+                              cursor: "pointer",
+                              fontSize: "0.7rem",
+                              transition: "all 0.2s ease",
+                            }}
+                            onClick={() => loadSavedPlaylist(savedPlaylist)}
+                            onMouseEnter={(e) => {
+                              e.target.style.background =
+                                "rgba(109, 158, 235, 0.2)";
+                            }}
+                            onMouseLeave={(e) => {
+                              e.target.style.background =
+                                "rgba(109, 158, 235, 0.1)";
+                            }}
+                          >
+                            <div style={{ fontWeight: "600" }}>
+                              {savedPlaylist.name}
+                            </div>
+                            <div style={{ opacity: 0.7 }}>
+                              {savedPlaylist.files.length} tracks
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  playlist.files.map((track, index) => (
+                    <div
+                      key={index}
+                      className={`playlist-item ${index === currentTrackIndex ? "current" : ""}`}
+                      onClick={() => playTrack(index)}
+                    >
+                      <div className="track-thumb">
+                        {track.thumbnail_url ? (
+                          <img src={track.thumbnail_url} alt={track.title} />
+                        ) : (
+                          <Ico
+                            k={track.type === "video" ? "video" : "note"}
+                            size={12}
+                          />
+                        )}
+                      </div>
+                      <div className="track-info">
+                        <div className="track-name">
+                          {track.title || track.filename || "Unknown Track"}
+                          {track.isLocal && (
+                            <span
+                              className="cache-indicator"
+                              title="Local file"
+                            >
+                              📁
+                            </span>
+                          )}
+                        </div>
+                        <div className="track-meta">
+                          {track.type === "youtube"
+                            ? "🎬 YouTube"
+                            : track.type || "Unknown type"}
+                        </div>
+                      </div>
+                      <div className="track-duration">{index + 1}</div>
+                      <div className="track-actions">
+                        <button
+                          className="track-move"
+                          onClick={(e) => moveTrack(e, index, -1)}
+                          disabled={index === 0}
+                          title="Move up"
+                        >
+                          <Ico k="cuUp" size={10} />
+                        </button>
+                        <button
+                          className="track-move"
+                          onClick={(e) => moveTrack(e, index, 1)}
+                          disabled={index === playlist.files.length - 1}
+                          title="Move down"
+                        >
+                          <Ico k="cuDn" size={10} />
+                        </button>
+                      </div>
+                      <button
+                        className="track-remove"
+                        onClick={(e) => removeTrack(e, index)}
+                        title="Remove from playlist"
+                      >
+                        <Ico k="x" size={10} />
+                      </button>
+                    </div>
+                  ))
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      };
+
+      // Render the widget
+      ReactDOM.createRoot(document.getElementById("playerWidget")).render(
+        <PlayerWidget />,
+      );
+    </script>
+  </body>
+</html>

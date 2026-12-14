@@ -1,0 +1,63 @@
+:root {
+    --brand-primary: #00d8ff;
+    --brand-primary-dark: #008aa6;
+    --brand-accent: #7c5dff;
+    --brand-surface: #080a1a;
+    --brand-surface-alt: #12152c;
+    --brand-muted: rgba(255, 255, 255, 0.65);
+    --brand-font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --brand-font-mono: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+}
+
+body.brand-theme {
+    font-family: var(--brand-font-sans);
+    color: white;
+    background: radial-gradient(circle at top, rgba(0, 216, 255, 0.2), transparent 70%),
+        linear-gradient(160deg, var(--brand-surface), var(--brand-surface-alt));
+}
+
+.brand-glass {
+    background: rgba(12, 15, 32, 0.7);
+    border: 1px solid rgba(0, 216, 255, 0.3);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(18px);
+}
+
+.brand-btn {
+    border-radius: 999px;
+    border: none;
+    padding: 0.6rem 1.4rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #05070f;
+    background: linear-gradient(135deg, var(--brand-primary), var(--brand-accent));
+    box-shadow: 0 15px 30px rgba(0, 216, 255, 0.3);
+    transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.brand-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 35px rgba(0, 216, 255, 0.5);
+}
+
+code,
+pre,
+.brand-code {
+    font-family: var(--brand-font-mono);
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #c8f7ff;
+    padding: 0.8rem 1rem;
+    border: 1px solid rgba(124, 93, 255, 0.4);
+}
+
+.brand-stack {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.brand-stack > * {
+    flex: 1;
+}

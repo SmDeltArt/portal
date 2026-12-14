@@ -1,0 +1,26 @@
+{
+  "name": "00-collections-portal",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "SmΔrt Collections Portal — Central hub & application manager for SmΔrt Collection ecosystem with 3D interactive navigation",
+  "scripts": {
+    "dev": "npx http-server -p 8080 -o",
+    "start": "npx http-server -p 8080",
+    "test": "node --test tests/wheel-thumbs.test.mjs",
+    "lint": "echo 'No lint configured' && exit 0"
+  },
+  "keywords": [
+    "portal",
+    "3d-navigation",
+    "three.js",
+    "gsap",
+    "smart-collection",
+    "application-launcher"
+  ],
+  "devDependencies": {},
+  "dependencies": {},
+  "engines": {
+    "node": "24.x"
+  }
+}

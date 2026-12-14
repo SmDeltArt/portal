@@ -1,0 +1,576 @@
+<html lang="en" translate="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="google" content="notranslate" />
+    <meta http-equiv="Content-Language" content="en" />
+    <title>SmΔrt Collection | smdeltart.com</title>
+    <meta
+      name="description"
+      content="Interactive 3D hub for smart apps, AI widgets, and creative tools — built with Three.js and browser-native tech. The SmΔrt Coding collection."
+    />
+    <meta
+      name="keywords"
+      content="smdeltart, SmDeltArt, smart collection, 3D portal, smart widgets, AI tools, Three.js, smart coding, interactive hub, BenDes"
+    />
+    <meta name="author" content="BenDes | SmΔrt Coding" />
+    <meta name="creator" content="BenDes | SmΔrt Coding" />
+    <meta name="publisher" content="smdeltart.com" />
+    <meta name="application-name" content="SmΔrt Collection" />
+    <meta name="apple-mobile-web-app-title" content="SmΔrt Collection" />
+    <meta
+      name="robots"
+      content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+    />
+    <meta
+      name="googlebot"
+      content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+    />
+    <link rel="canonical" href="https://smdeltart.com/" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="smdeltart.com" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://smdeltart.com/" />
+    <meta property="og:title" content="SmΔrt Collection | smdeltart.com" />
+    <meta
+      property="og:description"
+      content="Interactive 3D hub for smart apps, AI widgets, and creative tools — built with Three.js and browser-native tech. The SmΔrt Coding collection."
+    />
+    <meta
+      property="og:image"
+      content="https://portal.smdeltart.com/assets/smdeltart-logo.png"
+    />
+    <meta
+      property="og:image:secure_url"
+      content="https://portal.smdeltart.com/assets/smdeltart-logo.png"
+    />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="SmΔrt Collection — smdeltart.com" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SmΔrt Collection | smdeltart.com" />
+    <meta
+      name="twitter:description"
+      content="Interactive 3D hub for smart apps, AI widgets, and creative tools — built with Three.js and browser-native tech. The SmΔrt Coding collection."
+    />
+    <meta
+      name="twitter:image"
+      content="https://portal.smdeltart.com/assets/smdeltart-logo.png"
+    />
+    <meta name="twitter:image:alt" content="SmΔrt Collection — smdeltart.com" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://smdeltart.com/#organization",
+            "name": "SmΔrt Collection",
+            "alternateName": "SmDeltArt",
+            "url": "https://smdeltart.com/",
+            "logo": "https://portal.smdeltart.com/assets/smdeltart-logo.png",
+            "sameAs": [
+              "https://github.com/SmDeltArt",
+              "https://widgets.smdeltart.com"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://smdeltart.com/#website",
+            "name": "SmΔrt Collection",
+            "alternateName": "smdeltart.com",
+            "url": "https://smdeltart.com/",
+            "publisher": { "@id": "https://smdeltart.com/#organization" },
+            "inLanguage": ["en", "fr"]
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://smdeltart.com/#app",
+            "name": "SmΔrt Collection Portal",
+            "url": "https://smdeltart.com/",
+            "applicationCategory": "DesignApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires a modern browser with WebGL support.",
+            "description": "Interactive 3D hub for smart apps, AI widgets, and creative tools — built with Three.js and browser-native tech.",
+            "image": "https://portal.smdeltart.com/assets/smdeltart-logo.png",
+            "isAccessibleForFree": true,
+            "publisher": { "@id": "https://smdeltart.com/#organization" },
+            "inLanguage": ["en", "fr"]
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "@id": "https://smdeltart.com/#source",
+            "name": "SmΔrt Collection source code",
+            "codeRepository": "https://github.com/SmDeltArt/collection-portal",
+            "programmingLanguage": ["JavaScript", "HTML", "CSS"],
+            "isPartOf": { "@id": "https://smdeltart.com/#app" }
+          }
+        ]
+      }
+    </script>
+    <link
+      rel="icon"
+      id="favicon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpolygon points='16,5.33 26.67,24 5.33,24' fill='none' stroke='%2300ffff' stroke-width='2.5'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./src/theme/smart.animations.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <!-- Animated Loading System - Synced Favicon + Logo + Subtitle -->
+    <script>
+      (function () {
+        const colors = {
+          hex: ["#00ffff", "#1dff00", "#fcf20a"],
+          urlEncoded: ["%2300ffff", "%231dff00", "%23fcf20a"],
+        };
+        const subtitles = [
+          "Self-made Δ it real time",
+          "Self-made Collection it real time",
+          "Self-made SmDeltArt.com it real time",
+        ];
+
+        // Shadow color lookup for each brand color
+        const shadowColorMap = {
+          "#00ffff": ["#006666", "#008888", "#00aaaa", "#00ffff"],
+          "#1dff00": ["#0a6600", "#0d8800", "#10aa00", "#1dff00"],
+          "#fcf20a": ["#666205", "#887f06", "#aa9f08", "#fcf20a"],
+        };
+
+        let rotation = 0;
+        let colorIndex = 0;
+        let thirdCount = 0;
+        let stopAt = 4 + Math.floor(Math.random() * 3);
+        let isPaused = false;
+        let isStopped = false;
+        let intervalId = null;
+
+        // Cached DOM elements (set on DOMContentLoaded)
+        let elFavicon,
+          elTitleSm,
+          elTitleRt,
+          elSubtitle,
+          elDeltaLogo,
+          elColorGroups;
+        let elLogoAColorGroups = []; // Logo-A color groups (from object tag)
+
+        // Triangle centroid for favicon rotation
+        const cx = 16,
+          cy = 17.78;
+
+        function createFaviconSVG(rot, color) {
+          return `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpolygon points='16,5.33 26.67,24 5.33,24' fill='none' stroke='${color}' stroke-width='2.5' transform='rotate(${rot} ${cx} ${cy})'/%3E%3C/svg%3E`;
+        }
+
+        function updateAllElements() {
+          // Capture current state immediately
+          const currentColorIndex = colorIndex;
+          const currentRotation = rotation;
+          const currentThirdCount = thirdCount;
+
+          const color = colors.hex[currentColorIndex];
+          const colorUrl = colors.urlEncoded[currentColorIndex];
+          const sColors = shadowColorMap[color];
+          const textShadow = `1px 1px 0px ${sColors[0]}, 2px 2px 0px ${sColors[1]}, 3px 3px 0px ${sColors[2]}, 0 0 20px ${sColors[3]}, 0 0 40px ${color}80`;
+
+          // Update ALL elements with same color - perfect sync
+          if (elTitleSm) elTitleSm.style.textShadow = textShadow;
+          if (elTitleRt) elTitleRt.style.textShadow = textShadow;
+          if (elSubtitle) {
+            elSubtitle.textContent = subtitles[currentThirdCount % 3];
+            elSubtitle.style.color = color;
+            elSubtitle.style.textShadow = `0 0 15px ${color}, 0 2px 4px rgba(0,0,0,0.8)`;
+          }
+          if (elDeltaLogo && !isStopped) {
+            elDeltaLogo.style.transform = `rotate(${currentRotation}deg)`;
+            if (elColorGroups[0])
+              elColorGroups[0].style.opacity =
+                currentColorIndex === 0 ? "1" : "0";
+            if (elColorGroups[1])
+              elColorGroups[1].style.opacity =
+                currentColorIndex === 1 ? "1" : "0";
+            if (elColorGroups[2])
+              elColorGroups[2].style.opacity =
+                currentColorIndex === 2 ? "1" : "0";
+          }
+          // Sync logo-a color groups (same timing as logo-b) - NO ROTATION, only color switch
+          // Use display:inline/none instead of opacity (SVG groups use display)
+          if (elLogoAColorGroups && elLogoAColorGroups.length && !isStopped) {
+            if (elLogoAColorGroups[0])
+              elLogoAColorGroups[0].style.display =
+                currentColorIndex === 0 ? "inline" : "none";
+            if (elLogoAColorGroups[1])
+              elLogoAColorGroups[1].style.display =
+                currentColorIndex === 1 ? "inline" : "none";
+            if (elLogoAColorGroups[2])
+              elLogoAColorGroups[2].style.display =
+                currentColorIndex === 2 ? "inline" : "none";
+          }
+          if (elFavicon)
+            elFavicon.href = createFaviconSVG(currentRotation, colorUrl);
+        }
+
+        function animate() {
+          if (isStopped) return;
+          if (isPaused) {
+            updateAllElements();
+            return;
+          }
+
+          // Rotate 10 degrees each frame
+          rotation = (rotation + 10) % 360;
+
+          // Change color at each 120° position (120°, 240°, 0°)
+          // 3 color changes per full 360° rotation
+          if (rotation % 120 === 0) {
+            thirdCount++;
+            colorIndex = (colorIndex + 1) % 3;
+          }
+
+          // Update all elements
+          updateAllElements();
+
+          // Check if we hit a 120° position
+          if (rotation % 120 === 0) {
+            // Check if we should stop and load page
+            if (thirdCount >= stopAt) {
+              // Brief pause to complete the visual, then stop
+              isPaused = true;
+              setTimeout(function () {
+                isStopped = true;
+                clearInterval(intervalId);
+
+                // Delay logo color change by 200ms for perfect sync at stop
+                setTimeout(function () {
+                  updateAllElements();
+                }, 200);
+
+                // Now trigger page load after small delay
+                setTimeout(function () {
+                  window.dispatchEvent(
+                    new CustomEvent("loadingAnimationComplete"),
+                  );
+                }, 700); // 500 + 200ms for the logo delay
+              }, 400); // Wait 400ms to let final position settle
+            } else {
+              // Brief pause at each 120° - delay logo color by +200ms
+              isPaused = true;
+              updateAllElements(); // Update text immediately
+              setTimeout(function () {
+                isPaused = false;
+              }, 300);
+            }
+          }
+        }
+
+        // Start when DOM ready
+        document.addEventListener("DOMContentLoaded", function () {
+          // Cache all DOM elements for faster updates
+          elFavicon = document.getElementById("favicon");
+          elTitleSm = document.getElementById("loading-title-sm");
+          elTitleRt = document.getElementById("loading-title-rt");
+          elSubtitle = document.getElementById("loading-subtitle");
+          elDeltaLogo = document.getElementById("logo-b-object");
+
+          // Cache color group elements from the external logo-b SVG.
+          if (elDeltaLogo) {
+            function initLogoBColorGroups() {
+              const svgDoc = elDeltaLogo.contentDocument;
+              if (!svgDoc) return false;
+
+              const blueG = svgDoc.getElementById("rotating-6");
+              const greenG = svgDoc.getElementById("rotating-2");
+              const yellowG = svgDoc.getElementById("rotating");
+              if (!blueG || !greenG || !yellowG) return false;
+
+              elColorGroups = [blueG, greenG, yellowG];
+              blueG.style.opacity = "1";
+              greenG.style.opacity = "0";
+              yellowG.style.opacity = "0";
+              elColorGroups.forEach((group) => {
+                group.style.transition = "none";
+              });
+              return true;
+            }
+
+            elDeltaLogo.style.animation = "none";
+            elDeltaLogo.style.transition = "none";
+            if (!initLogoBColorGroups()) {
+              elDeltaLogo.addEventListener("load", initLogoBColorGroups);
+              setTimeout(initLogoBColorGroups, 500);
+            }
+          } else {
+            elColorGroups = [];
+            console.warn("Delta logo not found");
+          }
+
+          // Setup logo-a (object tag) - wait for it to load
+          const logoAObject = document.getElementById("logo-a-object");
+          if (logoAObject) {
+            function initLogoAColorGroups() {
+              try {
+                const svgDoc = logoAObject.contentDocument;
+                if (svgDoc) {
+                  const blueG = svgDoc.getElementById("fix_body-8-8");
+                  const greenG = svgDoc.getElementById("fix_body-4");
+                  const yellowG = svgDoc.getElementById("fix_body-8");
+
+                  if (blueG && greenG && yellowG) {
+                    elLogoAColorGroups = [blueG, greenG, yellowG];
+
+                    // Force initial state - blue visible, others hidden (use display for SVG groups)
+                    blueG.style.display = "inline";
+                    greenG.style.display = "none";
+                    yellowG.style.display = "none";
+
+                    // Remove any CSS transitions
+                    elLogoAColorGroups.forEach((g) => {
+                      if (g) g.style.transition = "none";
+                    });
+
+                    return true;
+                  }
+                }
+              } catch (e) {
+                console.warn("Could not access logo-a SVG DOM:", e);
+              }
+              return false;
+            }
+
+            // Try immediately (in case already loaded)
+            if (!initLogoAColorGroups()) {
+              // If not ready, wait for load event
+              logoAObject.addEventListener("load", initLogoAColorGroups);
+              // Also try after a short delay as fallback
+              setTimeout(initLogoAColorGroups, 500);
+            }
+          }
+
+          intervalId = setInterval(animate, 80);
+        });
+
+        // Expose for external access
+        window.SmartLoadingState = function () {
+          return { rotation, colorIndex, thirdCount, stopAt, isStopped };
+        };
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Add cursor glow element -->
+    <div class="cursor-glow"></div>
+
+    <!-- TEST V3.2 The Syncro Backup Test -->
+    <div id="loading-overlay" class="loading-overlay">
+      <div class="loading-logo-container">
+        <!-- Title: Sm + [logos] + rt -->
+        <div class="loading-title-row">
+          <span id="loading-title-sm" class="loading-title-text">Sm</span>
+          <div class="loading-logos-wrapper">
+            <object
+              type="image/svg+xml"
+              data="./assets/_a_cad-ai-logo-part.svg"
+              class="loading-logo loading-logo-a"
+              id="logo-a-object"
+            ></object>
+            <object
+              type="image/svg+xml"
+              data="./assets/_b_smart-logo-part2.svg"
+              class="loading-logo loading-logo-b"
+              id="logo-b-object"
+            >
+            <!-- Inline SVG fallback with 3 color groups for JS-controlled animation -->
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="512"
+              height="512"
+              viewBox="0 0 512 512"
+            >
+              <!-- Blue Delta Group - Cyan #00ffff -->
+              <g id="blue">
+                <path
+                  fill="#00ffff"
+                  stroke="#cecece"
+                  stroke-width="5"
+                  d="M 352.807,171.743 C 340.8,157.478 320.732,143.471 301.769,136.119 l -5.115,-1.983 -19.889,-35.248 C 265.826,79.501 256.499,63.64 256.039,63.64 c -0.46,0 -9.826,15.865 -20.813,35.256 l -19.977,35.256 -5.094,1.975 c -16.697,6.473 -32.776,17.01 -45.18,29.609 -1.871,1.9 -3.401,3.288 -3.401,3.084 0,-0.433 94.71,-165.407 95.368,-166.12 0.244,-0.265 22.984,38.661 50.533,86.501 27.549,47.84 49.964,87.107 49.812,87.259 -0.152,0.152 -2.168,-1.97 -4.48,-4.717 z"
+                />
+                <path
+                  fill="#00ffff"
+                  stroke="#cecece"
+                  stroke-width="5"
+                  d="m 277.479,382.402 c 19.335,-3.089 40.427,-12.235 56.219,-24.378 l 4.894,-3.763 h 41.598 c 22.879,0 41.598,-0.146 41.598,-0.323 0,-0.178 -9.066,-16.115 -20.146,-35.417 l -20.146,-35.093 1.074,-6.479 c 3.328,-20.069 1.535,-42.318 -4.978,-61.782 -1.377,-4.115 -2.413,-7.573 -2.303,-7.684 0.111,-0.111 22.877,39.313 50.592,87.607 l 50.391,87.808 -4.085,0.165 c -2.247,0.091 -48.67,0.25 -103.164,0.354 -95.417,0.181 -98.801,0.144 -91.546,-1.015 z"
+                />
+                <path
+                  fill="#00ffff"
+                  stroke="#cecece"
+                  stroke-width="5"
+                  d="m 38.034,382.838 c 0.394,-0.685 22.197,-38.614 48.45,-84.287 26.254,-45.673 47.775,-83.001 47.825,-82.951 0.05,0.05 -0.353,1.539 -0.895,3.308 -3.72,12.131 -5.393,23.636 -5.393,37.092 0,9.396 0.639,16.35 2.244,24.425 l 0.606,3.05 -19.46,34.325 c -10.703,18.879 -19.596,34.582 -19.762,34.897 -0.166,0.315 -0.232,0.793 -0.146,1.063 0.154,0.485 0.639,0.491 41.24,0.491 h 41.085 l 1.086,0.911 c 1.961,1.645 6.785,5.219 9.586,7.103 16.998,11.431 37.368,18.887 57.625,21.09 2.745,0.299 -1.945,0.343 -38.521,0.368 -22.905,0.015 -69.69,0.103 -103.966,0.194 l -62.32,0.167 z"
+                />
+              </g>
+              <!-- Green Delta Group - Lime #1dff00 -->
+              <g id="green" style="opacity: 0">
+                <path
+                  fill="#1dff00"
+                  stroke="#cecece"
+                  stroke-width="5"
+                  d="M 352.807,171.743 C 340.8,157.478 320.732,143.471 301.769,136.119 l -5.115,-1.983 -19.889,-35.248 C 265.826,79.501 256.499,63.64 256.039,63.64 c -0.46,0 -9.826,15.865 -20.813,35.256 l -19.977,35.256 -5.094,1.975 c -16.697,6.473 -32.776,17.01 -45.18,29.609 -1.871,1.9 -3.401,3.288 -3.401,3.084 0,-0.433 94.71,-165.407 95.368,-166.12 0.244,-0.265 22.984,38.661 50.533,86.501 27.549,47.84 49.964,87.107 49.812,87.259 -0.152,0.152 -2.168,-1.97 -4.48,-4.717 z"
+                />
+                <path
+                  fill="#1dff00"
+                  stroke="#cecece"
+                  stroke-width="5"
+                  d="m 277.479,382.402 c 19.335,-3.089 40.427,-12.235 56.219,-24.378 l 4.894,-3.763 h 41.598 c 22.879,0 41.598,-0.146 41.598,-0.323 0,-0.178 -9.066,-16.115 -20.146,-35.417 l -20.146,-35.093 1.074,-6.479 c 3.328,-20.069 1.535,-42.318 -4.978,-61.782 -1.377,-4.115 -2.413,-7.573 -2.303,-7.684 0.111,-0.111 22.877,39.313 50.592,87.607 l 50.391,87.808 -4.085,0.165 c -2.247,0.091 -48.67,0.25 -103.164,0.354 -95.417,0.181 -98.801,0.144 -91.546,-1.015 z"
+                />
+                <path
+                  fill="#1dff00"
+                  stroke="#cecece"
+                  stroke-width="5"
+                  d="m 38.034,382.838 c 0.394,-0.685 22.197,-38.614 48.45,-84.287 26.254,-45.673 47.775,-83.001 47.825,-82.951 0.05,0.05 -0.353,1.539 -0.895,3.308 -3.72,12.131 -5.393,23.636 -5.393,37.092 0,9.396 0.639,16.35 2.244,24.425 l 0.606,3.05 -19.46,34.325 c -10.703,18.879 -19.596,34.582 -19.762,34.897 -0.166,0.315 -0.232,0.793 -0.146,1.063 0.154,0.485 0.639,0.491 41.24,0.491 h 41.085 l 1.086,0.911 c 1.961,1.645 6.785,5.219 9.586,7.103 16.998,11.431 37.368,18.887 57.625,21.09 2.745,0.299 -1.945,0.343 -38.521,0.368 -22.905,0.015 -69.69,0.103 -103.966,0.194 l -62.32,0.167 z"
+                />
+              </g>
+              <!-- Yellow Delta Group - Yellow #fcf20a -->
+              <g id="yellow" style="opacity: 0">
+                <path
+                  fill="#fcf20a"
+                  stroke="#cecece"
+                  stroke-width="5"
+                  d="M 352.807,171.743 C 340.8,157.478 320.732,143.471 301.769,136.119 l -5.115,-1.983 -19.889,-35.248 C 265.826,79.501 256.499,63.64 256.039,63.64 c -0.46,0 -9.826,15.865 -20.813,35.256 l -19.977,35.256 -5.094,1.975 c -16.697,6.473 -32.776,17.01 -45.18,29.609 -1.871,1.9 -3.401,3.288 -3.401,3.084 0,-0.433 94.71,-165.407 95.368,-166.12 0.244,-0.265 22.984,38.661 50.533,86.501 27.549,47.84 49.964,87.107 49.812,87.259 -0.152,0.152 -2.168,-1.97 -4.48,-4.717 z"
+                />
+                <path
+                  fill="#fcf20a"
+                  stroke="#cecece"
+                  stroke-width="5"
+                  d="m 277.479,382.402 c 19.335,-3.089 40.427,-12.235 56.219,-24.378 l 4.894,-3.763 h 41.598 c 22.879,0 41.598,-0.146 41.598,-0.323 0,-0.178 -9.066,-16.115 -20.146,-35.417 l -20.146,-35.093 1.074,-6.479 c 3.328,-20.069 1.535,-42.318 -4.978,-61.782 -1.377,-4.115 -2.413,-7.573 -2.303,-7.684 0.111,-0.111 22.877,39.313 50.592,87.607 l 50.391,87.808 -4.085,0.165 c -2.247,0.091 -48.67,0.25 -103.164,0.354 -95.417,0.181 -98.801,0.144 -91.546,-1.015 z"
+                />
+                <path
+                  fill="#fcf20a"
+                  stroke="#cecece"
+                  stroke-width="5"
+                  d="m 38.034,382.838 c 0.394,-0.685 22.197,-38.614 48.45,-84.287 26.254,-45.673 47.775,-83.001 47.825,-82.951 0.05,0.05 -0.353,1.539 -0.895,3.308 -3.72,12.131 -5.393,23.636 -5.393,37.092 0,9.396 0.639,16.35 2.244,24.425 l 0.606,3.05 -19.46,34.325 c -10.703,18.879 -19.596,34.582 -19.762,34.897 -0.166,0.315 -0.232,0.793 -0.146,1.063 0.154,0.485 0.639,0.491 41.24,0.491 h 41.085 l 1.086,0.911 c 1.961,1.645 6.785,5.219 9.586,7.103 16.998,11.431 37.368,18.887 57.625,21.09 2.745,0.299 -1.945,0.343 -38.521,0.368 -22.905,0.015 -69.69,0.103 -103.966,0.194 l -62.32,0.167 z"
+                />
+              </g>
+            </svg>
+            </object>
+          </div>
+          <span id="loading-title-rt" class="loading-title-text">rt</span>
+        </div>
+      </div>
+      <div id="loading-subtitle" class="loading-subtitle">
+        Self-made Δ it real time
+      </div>
+
+      <!-- Welcome Message (appears during loading) -->
+      <div id="welcome-text-loading" class="welcome-text-loading">
+        <span>Welcome to the Portal</span>
+      </div>
+
+      <!-- Bottom Arrow Indicator (during loading) -->
+      <div id="bottom-arrow-loading" class="bottom-arrow-loading">
+        <div class="arrow-container">
+          <span class="arrow-double">⟪</span>
+          <span class="arrow-logo">Δ</span>
+          <span class="arrow-double">⟫</span>
+        </div>
+        <div class="arrow-hint">loading portal...</div>
+      </div>
+    </div>
+
+    <div id="canvas-container">
+      <canvas id="canvas"></canvas>
+    </div>
+
+    <!-- Header text/logo overlay for GLB -->
+    <div
+      id="glb-header-overlay"
+      class="glb-overlay glb-header"
+      style="display: none"
+    >
+      <div
+        class="glb-logo-text"
+        id="glb-logo-text"
+        style="cursor: pointer"
+        title="Click to see active app"
+      >
+        SmArt Collection Portal
+      </div>
+      <div class="glb-subtitle" id="glb-subtitle">Interactive 3D Portal</div>
+    </div>
+
+    <!-- Footer text overlay for GLB -->
+    <div
+      id="glb-footer-overlay"
+      class="glb-overlay glb-footer"
+      style="display: none"
+    >
+      <div class="glb-instruction">Click any wheel to explore collections</div>
+      <div class="glb-controls">
+        Use arrows or WASD to navigate • Mouse to interact
+      </div>
+    </div>
+
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modal-title" class="modal-title"></h3>
+          <button class="close-btn" id="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div id="modal-content-area"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="slim-modal" class="slim-modal">
+      <button id="slim-unextend" class="slim-unextend" style="display: none">
+        ⛶
+      </button>
+      <button id="slim-close" class="slim-close">×</button>
+      <iframe src="" title=""></iframe>
+    </div>
+
+    <div id="fullscreen-app-container" class="fullscreen-app-container">
+      <div class="fullscreen-app-content">
+        <div class="fullscreen-app-header">
+          <div class="fullscreen-app-icon" id="fullscreen-app-icon">
+            <!-- Icon and number will be set dynamically -->
+          </div>
+          <div class="fullscreen-app-controls">
+            <button
+              class="fullscreen-app-btn back-btn"
+              id="fullscreen-back-btn"
+              title="Back to Menu"
+            >
+              ↩️
+            </button>
+            <button
+              class="fullscreen-app-btn close-btn"
+              id="fullscreen-close-btn"
+              title="Close"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+        <div class="fullscreen-app-iframe-container">
+          <iframe id="fullscreen-app-iframe" title="Application"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://esm.sh/three@0.160.0",
+          "three/addons/": "https://esm.sh/three@0.160.0/examples/jsm/",
+          "gsap": "https://esm.sh/gsap@3.12.2"
+        }
+      }
+    </script>
+
+    <!-- SmΔrt Popup Library -->
+    <script src="./lib/smart-popup-library.js"></script>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

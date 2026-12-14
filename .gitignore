@@ -1,0 +1,40 @@
+# SmΔrt Collection Portal - Git Ignore
+# =====================================
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+.next/
+.vercel/
+out/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Local configuration and development artifacts
+config/*.decrypted.json
+config/config-crypto.cjs
+/AGENTS.local.md
+/assets/architecture_report.json
+/media/
+
+# IDE & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Backup files
+*.backup
+*.bak

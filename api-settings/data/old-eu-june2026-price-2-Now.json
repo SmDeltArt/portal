@@ -1,0 +1,50 @@
+{
+  "currency": "USD",
+  "comparisonMethod": {
+    "textUsageMix": { "input": 0.8, "output": 0.2 },
+    "legacyNormalization": "Legacy per-1K token prices are multiplied by 1,000 to obtain a per-million rate.",
+    "currentNormalization": "Current text prices use an 80% input and 20% output blended rate per million tokens.",
+    "limitations": "Free tiers, variable model pricing, and unlike billing units do not produce a finite ratio. Quality scores are editorial estimates, not live benchmarks. Taxes and fees are excluded."
+  },
+  "beforeJune2026": {
+    "label": "Before June 2026",
+    "budgetUsd": 6.36,
+    "providers": [
+      { "key": "openai", "provider": "OpenAI", "model": "GPT-4o", "billing": "tokens", "pricePerThousand": 0.0025, "normalizedPerMillion": 2.5, "qualityPercent": 98, "notes": "Best overall" },
+      { "key": "groq", "provider": "Groq", "model": "Llama-3.3-70B", "billing": "free", "qualityPercent": 86, "notes": "Fastest" },
+      { "key": "google", "provider": "Google", "model": "Gemini 2.0 Flash", "billing": "tokens", "pricePerThousand": 0.0001, "normalizedPerMillion": 0.1, "qualityPercent": 90, "notes": "Fast and capable" },
+      { "key": "deepseek", "provider": "DeepSeek", "model": "DeepSeek-V3", "billing": "tokens", "pricePerThousand": 0.00014, "normalizedPerMillion": 0.14, "qualityPercent": 92, "notes": "Best value coding" },
+      { "key": "anthropic", "provider": "Anthropic", "model": "Claude 3.5 Sonnet", "billing": "tokens", "pricePerThousand": 0.003, "normalizedPerMillion": 3, "qualityPercent": 96, "notes": "Best for analysis" },
+      { "key": "sambanova", "provider": "SambaNova", "model": "Llama-3.3-70B", "billing": "free", "qualityPercent": 84, "notes": "Free tier; fast" },
+      { "key": "runway", "provider": "Runway", "model": "Gen-3 Alpha", "billing": "seconds", "pricePerSecond": 0.05, "qualityPercent": 100, "notes": "$0.05 per generated video second" },
+      { "key": "luma", "provider": "Luma", "model": "Dream Machine", "billing": "seconds", "pricePerSecond": 0.032, "qualityPercent": 90, "notes": "$0.032 per generated video second" },
+      { "key": "replicate", "provider": "Replicate", "model": "Multi-model", "billing": "variable", "qualityPercent": 80, "notes": "Free tier and model-specific video pricing" }
+    ]
+  },
+  "afterJune2026": {
+    "label": "Current snapshot",
+    "checked": "2026-07-29",
+    "providers": [
+      { "key": "openai", "provider": "OpenAI", "model": "GPT-5.6 Sol", "billing": "tokens", "inputPerMillion": 5, "outputPerMillion": 30, "blendedPerMillion": 10 },
+      { "key": "groq", "provider": "Groq", "model": "GPT-OSS 120B", "billing": "tokens", "inputPerMillion": 0.15, "outputPerMillion": 0.6, "blendedPerMillion": 0.24 },
+      { "key": "google", "provider": "Google", "model": "Gemini 3.6 Flash", "billing": "tokens", "inputPerMillion": 1.5, "outputPerMillion": 7.5, "blendedPerMillion": 2.7 },
+      { "key": "deepseek", "provider": "DeepSeek", "model": "DeepSeek V4 Pro", "billing": "tokens", "inputPerMillion": 0.435, "outputPerMillion": 0.87, "blendedPerMillion": 0.522 },
+      { "key": "anthropic", "provider": "Anthropic", "model": "Claude Opus 4.8", "billing": "tokens", "inputPerMillion": 5, "outputPerMillion": 25, "blendedPerMillion": 9 },
+      { "key": "sambanova", "provider": "SambaNova", "model": "GPT-OSS 120B", "billing": "tiered" },
+      { "key": "runway", "provider": "Runway", "model": "Gen-4 Turbo", "billing": "seconds", "pricePerSecond": 0.05 },
+      { "key": "luma", "provider": "Luma", "model": "Ray 3.2", "billing": "variable" },
+      { "key": "replicate", "provider": "Replicate", "model": "Multi-model", "billing": "variable" }
+    ]
+  },
+  "priceShift": [
+    { "key": "openai", "legacyPerMillion": 2.5, "currentBlendedPerMillion": 10, "ratio": 4, "percentChange": 300 },
+    { "key": "google", "legacyPerMillion": 0.1, "currentBlendedPerMillion": 2.7, "ratio": 27, "percentChange": 2600 },
+    { "key": "deepseek", "legacyPerMillion": 0.14, "currentBlendedPerMillion": 0.522, "ratio": 3.7286, "percentChange": 272.86 },
+    { "key": "anthropic", "legacyPerMillion": 3, "currentBlendedPerMillion": 9, "ratio": 3, "percentChange": 200 },
+    { "key": "groq", "ratio": null, "reason": "Legacy listing was free; current paid token pricing has no finite multiplier from zero." },
+    { "key": "sambanova", "ratio": null, "reason": "Both snapshots include free or variable tiers without one comparable paid rate." },
+    { "key": "runway", "legacyPerSecond": 0.05, "currentPerSecond": 0.05, "ratio": 1, "percentChange": 0 },
+    { "key": "luma", "ratio": null, "reason": "Current pricing is model-specific, so the former per-second rate cannot be normalized reliably." },
+    { "key": "replicate", "ratio": null, "reason": "Both snapshots are model-specific and do not provide a common billing unit." }
+  ]
+}

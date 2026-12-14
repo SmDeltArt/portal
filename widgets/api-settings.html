@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="refresh" content="0;url=/api-settings/">
+  <title>Limited API Settings</title>
+  <script>
+    const target = new URL("/api-settings/", location.origin);
+    target.search = location.search;
+    target.hash = location.hash;
+    location.replace(target);
+  </script>
+</head>
+<body>
+  <p><a href="/api-settings/">Open limited API Settings</a></p>
+</body>
+</html>

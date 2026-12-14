@@ -1,0 +1,44 @@
+{
+  "brandName": "SmΔrt Collection",
+  "slogan": "Self-made × it real time",
+  "primaryUrl": "https://smdeltart.com",
+  "portalUrl": "https://portal.smdeltart.com",
+  "supportEmail": "contact@smdeltart.com",
+  "codeFormatting": {
+    "language": "JavaScript/TypeScript first",
+    "indent": "4 spaces (soft tabs)",
+    "quotes": "double for JSON & TS, single for JS/TSX strings except HTML attributes",
+    "cssStrategy": "use CSS variables declared in smart-brand.css, avoid hard-coded colors",
+    "componentStyle": "Prefer functional components and hooks, no legacy classes"
+  },
+  "assets": {
+    "logos": {
+      "primary": "assets/cad-ai-logo.svg",
+      "secondary": "assets/smdeltart-logo.svg"
+    },
+    "favicons": {
+      "static": "assets/favicon-animated.svg",
+      "animated": "assets/favicon-animated.svg"
+    },
+    "fonts": {
+      "sans": "\"Inter\", \"Segoe UI\", sans-serif",
+      "mono": "\"JetBrains Mono\", \"Fira Code\", monospace"
+    }
+  },
+  "uiTokens": {
+    "primary": "#00d8ff",
+    "primaryDark": "#008aa6",
+    "accent": "#7c5dff",
+    "surface": "#080a1a",
+    "surfaceAlt": "#12152c",
+    "success": "#16d88e",
+    "warning": "#ffb347",
+    "danger": "#ff4d6d"
+  },
+  "usageNotes": [
+    "Always include smart-brand.css before component-specific styles.",
+    "Link to the canonical brand page (primaryUrl) inside headers or footers.",
+    "When generating README or docs, mention the slogan at least once.",
+    "Favicon/SVG assets live under assets/ and can be inlined for SPAs."
+  ]
+}
