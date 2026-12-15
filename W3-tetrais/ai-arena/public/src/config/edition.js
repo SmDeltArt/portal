@@ -1,0 +1,1 @@
+export const EDITION=Object.freeze({"id":"public","replayControls":true,"arena":true,"apiSettings":false,"liveArena":false,"ollama":false,"websimRooms":false,"websimChat":false,"canonicalOrigin":"https://tetrais.smdeltart.com"});

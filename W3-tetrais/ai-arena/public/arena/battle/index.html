@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TETRΔIS 3D — PANIS &amp; LUDI ARENA</title>
+  <!-- edition-social:start -->
+  <link rel="canonical" href="https://tetrais.smdeltart.com/arena/battle/">
+  <meta name="description" content="Race to 1,000 on shared seeded boards. Practice offline, validate replays and watch Panis &amp; ludi.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TetrAIs · CAD-DELTΔI">
+  <meta property="og:url" content="https://tetrais.smdeltart.com/arena/battle/">
+  <meta property="og:title" content="TetrAIs Arena · CAD-DELTΔI">
+  <meta property="og:description" content="Race to 1,000 on shared seeded boards. Practice offline, validate replays and watch Panis &amp; ludi.">
+  <meta property="og:image" content="https://tetrais.smdeltart.com/assets/social/png/smai-tetrais-ai-og-fixed-1200x630-en-v001.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TetrAIs 3D puzzle game and AI Arena by CAD-DELTΔI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TetrAIs Arena · CAD-DELTΔI">
+  <meta name="twitter:description" content="Race to 1,000 on shared seeded boards. Practice offline, validate replays and watch Panis &amp; ludi.">
+  <meta name="twitter:image" content="https://tetrais.smdeltart.com/assets/social/png/smai-tetrais-ai-og-fixed-1200x630-en-v001.png">
+  <meta name="twitter:image:alt" content="TetrAIs 3D puzzle game and AI Arena by CAD-DELTΔI">
+  <!-- edition-social:end -->
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon/favicon.svg">
+  <link rel="stylesheet" href="battle.css">
+  <link rel="stylesheet" href="../../src/ui/arena-recording.css">
+  <link rel="stylesheet" href="../../src/ui/competition.css">
+  <link rel="stylesheet" href="../../src/tetrais-controls.css">
+  <link rel="stylesheet" href="../../src/settings-help.css">
+  <link rel="stylesheet" href="../../src/ui/arena-desk.css?v=archive1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="../settings/edition.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script type="module" src="battle.js?v=replay-board1"></script>
+</head>
+<body>
+<main>
+<header><img class="arena-brand" src="../../assets/branding/tetrais-brand-title-arena-mini.svg" alt="TetrAIs Arena" width="125" height="32"><h1 id="heading">PANIS &amp; LUDI ARENA</h1><p id="modeDescription">RACE TO 1,000 · Local, unranked competition</p><a id="matchArchiveLink" href="../replays/archive/index.html">Match Archive</a></header>
+<nav class="arena-toolbar" aria-label="Arena modes"><label>Mode<select id="mode"><option value="practice">PRACTICE</option><option value="replay">REPLAY</option></select></label><label id="practiceChoice">Practice matchup<select id="practiceStrategy"><option value="competition">Balanced vs Stack-safe</option><option value="mirror">Mirror Test · identical deterministic strategy</option></select></label><label id="liveChoice" hidden>Live match<select id="liveKind"><option value="battle">AI × AI</option><option value="pilot">Selected hosted Pilot</option></select></label><button id="fullscreen" type="button">Fullscreen</button></nav>
+<div class="arena-toolbar" aria-label="Match controls"><button id="start" type="button">Start practice</button><button id="pauseMatch" type="button" disabled>Pause match</button><button id="resumeMatch" type="button" disabled>Resume match</button><button id="restartMatch" type="button">Restart match</button><button id="stop" type="button" disabled>Stop</button><button id="playReplay" type="button" disabled>Play / resume</button><button id="pauseReplay" type="button" disabled>Pause</button><button id="restartReplay" type="button" disabled>Restart replay</button><label class="file-button">Import replay<input id="importReplay" type="file" accept=".json,application/json"></label><button id="export" type="button" disabled>Export replay</button><button id="exportMatchReport" type="button" disabled title="Export match + report" aria-label="Export match + report">↓＋</button><label>Playback speed<select id="replayPace"><option value="1000">Normal</option><option value="250">Fast</option><option value="2000">Slow</option></select></label></div>
+<details class="arena-toolbar"><summary>Presentation preferences</summary><label><input id="presentationEffects" type="checkbox" checked> Visual effects</label><label>Commentary<select id="presentationCommentary"><option value="off">Off</option><option value="captions">Local event captions</option></select></label><p>Pause holds moves and new decisions. Requests in flight and wall time limits continue. Audio Settings owns voice and soundtrack.</p></details>
+<p id="status" role="status" aria-live="polite">OFFLINE · Ready for practice. No model execution requested.</p><p id="configSummary" class="hint"></p>
+<section class="replay-timeline" aria-label="Replay timeline"><label>Round<input id="replayRound" type="range" min="0" max="0" value="0" disabled></label><output id="replayPosition">0</output><p id="replayStatus" role="status">Import a replay to validate it locally.</p></section>
+<section class="boards" aria-label="Live battle boards">
+      <article class="player a"><div class="identity"><span class="badge">A</span><div><h2 id="nameA">AI A</h2><p id="identityA">gpt-5-mini</p></div><strong id="scoreA">0</strong></div><label>Progress to 1,000 <progress id="progressA" max="1000" value="0">0</progress></label><p id="statusA" class="player-status">Waiting for Start</p><div id="boardA" class="board" aria-label="OpenAI 3D board"></div><details class="player-stats"><summary>Advanced stats</summary><dl><div><dt>Pieces</dt><dd id="piecesA">0</dd></div><div><dt>Lines</dt><dd id="linesA">0</dd></div><div><dt>Last decision</dt><dd id="latencyA">—</dd></div><div><dt>Reported tokens</dt><dd id="tokensA">0</dd></div></dl></details></article>
+      <article class="player b"><div class="identity"><span class="badge">B</span><div><h2 id="nameB">AI B</h2><p id="identityB">kimi-k3</p></div><strong id="scoreB">0</strong></div><label>Progress to 1,000 <progress id="progressB" max="1000" value="0">0</progress></label><p id="statusB" class="player-status">Waiting for Start</p><div id="boardB" class="board" aria-label="Kimi 3D board"></div><details class="player-stats"><summary>Advanced stats</summary><dl><div><dt>Pieces</dt><dd id="piecesB">0</dd></div><div><dt>Lines</dt><dd id="linesB">0</dd></div><div><dt>Last decision</dt><dd id="latencyB">—</dd></div><div><dt>Reported tokens</dt><dd id="tokensB">0</dd></div></dl></details></article>
+    </section>
+<section id="humanControls" hidden aria-label="Human board controls"><p>Human board A: arrow keys move X/Z, Q/E rotate Z, W/S rotate X, A/D rotate Y, Space hard drops. Both sides use 50 ms per accepted action and up to 20 actions per placement; the last action must drop. Waiting adds no gravity. Both placements complete before the next round.</p><div class="actions"><button type="button" data-move="left">← X</button><button type="button" data-move="right">X →</button><button type="button" data-move="back">−Z</button><button type="button" data-move="front">+Z</button><button type="button" data-move="rotate">Rotate Z</button><button type="button" data-move="drop">Hard drop</button></div></section>
+
+<details class="moves" id="advancedResults"><summary>Advanced results and engine events</summary><ol id="raceEvents" aria-label="Stream event cues"></ol><h2>Accepted actions</h2><ol id="moves" aria-label="Validated move log"></ol></details>
+<footer>Local consistency is not server verification. Provider waiting and playback speed never change simulation time or the recorded outcome. No commentary services are connected.</footer>
+</main></body></html>

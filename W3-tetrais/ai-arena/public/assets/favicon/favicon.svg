@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><defs><clipPath id="mf-corner-o2f00ryueen" clipPathUnits="userSpaceOnUse"><rect width="64" height="64" rx="12.8"/></clipPath></defs><g clip-path="url(#mf-corner-o2f00ryueen)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:mf="https://smdeltart.com/ns/media-forge#" viewBox="0 0 192 192" width="64" height="64" style="background: none !important; width: 64px !important; height: 64px !important;" x="0" y="0" preserveAspectRatio="xMidYMid meet"><metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="https://tetrais.cad-deltai.com/"><dc:title xmlns:dc="http://purl.org/dc/elements/1.1/">Tetrais Build</dc:title><dc:description xmlns:dc="http://purl.org/dc/elements/1.1/">TetrAIs brand V9 for:  AI vs AI, 1 vs AI, 1 vs 1, Campain (+AI) &amp; Direct gameplay</dc:description><dc:language xmlns:dc="http://purl.org/dc/elements/1.1/">en</dc:language><dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Benoît Descy (BenDes)</dc:creator><dc:rights xmlns:dc="http://purl.org/dc/elements/1.1/">© 2026 Benoît Descy. All rights reserved.</dc:rights><dcterms:license xmlns:dcterms="http://purl.org/dc/terms/">https://tetrais.caddeltai.com/licence</dcterms:license><dc:identifier xmlns:dc="http://purl.org/dc/elements/1.1/">cu-smai-tetrais-ai</dc:identifier><mf:assetRole xmlns:mf="https://smdeltart.com/ns/media-forge#">logo</mf:assetRole><mf:variant xmlns:mf="https://smdeltart.com/ns/media-forge#">animated</mf:variant><mf:version xmlns:mf="https://smdeltart.com/ns/media-forge#">001</mf:version><dcterms:created xmlns:dcterms="http://purl.org/dc/terms/">2026-11-06T11:17:21.597Z</dcterms:created><mf:generator xmlns:mf="https://smdeltart.com/ns/media-forge#">MF-Branding</mf:generator><dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">https://caddeltai.com/</dc:creator><dcterms:isReferencedBy xmlns:dcterms="http://purl.org/dc/terms/">https://tetrais.cad-deltai.com/</dcterms:isReferencedBy><dc:subject xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Bag><rdf:li>tetrais</rdf:li></rdf:Bag></dc:subject></rdf:Description></rdf:RDF></metadata><desc>TetrAIs brand V9 for:  AI vs AI, 1 vs AI, 1 vs 1, Campain (+AI) &amp; Direct gameplay</desc><title>Tetrais Build</title><defs><clipPath id="mf-corner-fv11ilvbaaa" clipPathUnits="userSpaceOnUse"><rect width="192" height="192" rx="38.4"/></clipPath></defs><g clip-path="url(#mf-corner-fv11ilvbaaa)"><rect x="0" y="0" width="192" height="192" data-mf-color-bg="true" fill-opacity="1" fill="rgb(9,15,39)" style="fill: rgb(9, 15, 39) !important; display: none !important;" data-workflow-background="true"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:cc="http://creativecommons.org/ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:svg="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="180.48" height="180.48" role="img" aria-label="3D tetromino pieces forming a stepped delta, then a right-overlapping letter T" version="1.1" id="svg87" sodipodi:docname="tetrais-logo-build-animated.svg" inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)" style="background: none !important; width: 180.48px !important; height: 180.48px !important;" x="13.440000000000005" y="1.9200000000000053" preserveAspectRatio="xMidYMid meet"><rect x="0" y="0" width="512" height="512" data-mf-color-bg="true" fill-opacity="1" fill="rgb(9,15,39)" style="fill: rgb(9, 15, 39) !important; display: none !important;"/>
+  <sodipodi:namedview id="namedview87" pagecolor="#8d8d8d" bordercolor="#000000" borderopacity="0.25" inkscape:showpageshadow="2" inkscape:pageopacity="0.0" inkscape:pagecheckerboard="true" inkscape:deskcolor="#d1d1d1" inkscape:zoom="0.8203125" inkscape:cx="256.60952" inkscape:cy="120.68571" inkscape:window-width="933" inkscape:window-height="600" inkscape:window-x="55" inkscape:window-y="14" inkscape:window-maximized="0" inkscape:current-layer="svg87"/>
+  <title id="title1">TetrAIs 3D — animated tetromino-built T Delta logo</title>
+  <defs id="defs6">
+    <radialGradient id="background-haze" cx=".53" cy=".43" r=".68">
+      <stop stop-color="#101A3D" id="stop1"/>
+      <stop offset=".68" stop-color="#04081A" id="stop2"/>
+      <stop offset="1" stop-color="#020410" id="stop3"/>
+    </radialGradient>
+    <radialGradient id="floor-glow">
+      <stop stop-color="#11E7FE" stop-opacity=".19" id="stop4"/>
+      <stop offset=".68" stop-color="#6037FF" stop-opacity=".045" id="stop5"/>
+      <stop offset="1" stop-color="#0B0C1D" stop-opacity="0" id="stop6"/>
+    </radialGradient>
+    <filter id="neon" x="-0.061538462" y="-0.8" width="1.1230769" height="2.6">
+      <feGaussianBlur stdDeviation="10" id="feGaussianBlur6"/>
+    </filter>
+  </defs>
+  
+  <ellipse cx="258" cy="381" rx="211" ry="100" fill="url(#floor-glow)" id="ellipse6"/>
+  <path d="M54 431 L255 468 L455 426" stroke="#03C9E6" stroke-opacity=".13" stroke-width="2" fill="none" id="path7"/>
+  <g opacity=".6" id="g7">
+    <ellipse cx="255" cy="428" rx="195" ry="15" fill="#0FD8FC" filter="url(#neon)" id="ellipse7" style="opacity: 1 !important;">
+      
+    </ellipse>
+  </g>
+  <g id="assembled-mark" stroke-linecap="round" stroke-linejoin="round">
+    <g id="delta-left" data-tetromino="true" style="transform: matrix(1, 0, 0, 1, 0, 0) !important; opacity: 1 !important;">
+      <g class="cube" data-cube="delta-0-2" id="g12">
+        <path d="M57.00,318.00 l12,-11 h68 l-12,11 Z" fill="#6ED1FF" stroke="#D7FFFF" stroke-width="1.65" stroke-opacity=".88" stroke-linejoin="round" id="path8"/>
+        <path d="M125.00,318.00 l12,-11 v68 l-12,11 Z" fill="#1173AE" stroke="#B7F9FF" stroke-opacity=".83" stroke-width="1.45" stroke-linejoin="round" id="path9"/>
+        <rect x="57.00" y="318.00" width="68" height="68" fill="#11B4FF" stroke="#E3FFFF" stroke-opacity=".79" stroke-width="1.6" id="rect9"/>
+        <path d="M60.00,321.00 h62" stroke="#6ED1FF" stroke-opacity=".77" stroke-width="2.0" id="path10"/>
+        <path d="M60.00,321.00 v62" stroke="#6ED1FF" stroke-opacity=".27" stroke-width="1.5" id="path11"/>
+        <path d="M122.00,322.00 v61" stroke="#1173AE" stroke-opacity=".24" stroke-width="2" id="path12"/>
+      </g>
+      <g class="cube" data-cube="delta-0-3" id="g17">
+        <path d="M57.00,386.00 l12,-11 h68 l-12,11 Z" fill="#63CEFF" stroke="#D7FFFF" stroke-width="1.65" stroke-opacity=".88" stroke-linejoin="round" id="path13"/>
+        <path d="M125.00,386.00 l12,-11 v68 l-12,11 Z" fill="#0670AE" stroke="#B7F9FF" stroke-opacity=".83" stroke-width="1.45" stroke-linejoin="round" id="path14"/>
+        <rect x="57.00" y="386.00" width="68" height="68" fill="#00AFFF" stroke="#E3FFFF" stroke-opacity=".79" stroke-width="1.6" id="rect14"/>
+        <path d="M60.00,389.00 h62" stroke="#63CEFF" stroke-opacity=".77" stroke-width="2.0" id="path15"/>
+        <path d="M60.00,389.00 v62" stroke="#63CEFF" stroke-opacity=".27" stroke-width="1.5" id="path16"/>
+        <path d="M122.00,390.00 v61" stroke="#0670AE" stroke-opacity=".24" stroke-width="2" id="path17"/>
+      </g>
+      <g class="cube" data-cube="delta-1-3" id="g22">
+        <path d="M125.00,386.00 l12,-11 h68 l-12,11 Z" fill="#63CEFF" stroke="#D7FFFF" stroke-width="1.65" stroke-opacity=".88" stroke-linejoin="round" id="path18"/>
+        <path d="M193.00,386.00 l12,-11 v68 l-12,11 Z" fill="#0670AE" stroke="#B7F9FF" stroke-opacity=".83" stroke-width="1.45" stroke-linejoin="round" id="path19"/>
+        <rect x="125.00" y="386.00" width="68" height="68" fill="#00AFFF" stroke="#E3FFFF" stroke-opacity=".79" stroke-width="1.6" id="rect19"/>
+        <path d="M128.00,389.00 h62" stroke="#63CEFF" stroke-opacity=".77" stroke-width="2.0" id="path20"/>
+        <path d="M128.00,389.00 v62" stroke="#63CEFF" stroke-opacity=".27" stroke-width="1.5" id="path21"/>
+        <path d="M190.00,390.00 v61" stroke="#0670AE" stroke-opacity=".24" stroke-width="2" id="path22"/>
+      </g>
+      <g class="cube" data-cube="delta-2-3" id="g27">
+        <path d="M193.00,386.00 l12,-11 h68 l-12,11 Z" fill="#63CEFF" stroke="#D7FFFF" stroke-width="1.65" stroke-opacity=".88" stroke-linejoin="round" id="path23"/>
+        <path d="M261.00,386.00 l12,-11 v68 l-12,11 Z" fill="#0670AE" stroke="#B7F9FF" stroke-opacity=".83" stroke-width="1.45" stroke-linejoin="round" id="path24"/>
+        <rect x="193.00" y="386.00" width="68" height="68" fill="#00AFFF" stroke="#E3FFFF" stroke-opacity=".79" stroke-width="1.6" id="rect24"/>
+        <path d="M196.00,389.00 h62" stroke="#63CEFF" stroke-opacity=".77" stroke-width="2.0" id="path25"/>
+        <path d="M196.00,389.00 v62" stroke="#63CEFF" stroke-opacity=".27" stroke-width="1.5" id="path26"/>
+        <path d="M258.00,390.00 v61" stroke="#0670AE" stroke-opacity=".24" stroke-width="2" id="path27"/>
+      </g>
+      
+      
+    </g>
+    <g id="delta-base" data-tetromino="true" style="transform: matrix(1, 0, 0, 1, 0, 0) !important; opacity: 1 !important;">
+      <g class="cube" data-cube="delta-3-2" id="g32">
+        <path d="M261.00,318.00 l12,-11 h68 l-12,11 Z" fill="#D68EFF" stroke="#D7FFFF" stroke-width="1.65" stroke-opacity=".88" stroke-linejoin="round" id="path28"/>
+        <path d="M329.00,318.00 l12,-11 v68 l-12,11 Z" fill="#7731AE" stroke="#B7F9FF" stroke-opacity=".83" stroke-width="1.45" stroke-linejoin="round" id="path29"/>
+        <rect x="261.00" y="318.00" width="68" height="68" fill="#BC46FF" stroke="#E3FFFF" stroke-opacity=".79" stroke-width="1.6" id="rect29"/>
+        <path d="M264.00,321.00 h62" stroke="#D68EFF" stroke-opacity=".77" stroke-width="2.0" id="path30"/>
+        <path d="M264.00,321.00 v62" stroke="#D68EFF" stroke-opacity=".27" stroke-width="1.5" id="path31"/>
+        <path d="M326.00,322.00 v61" stroke="#7731AE" stroke-opacity=".24" stroke-width="2" id="path32"/>
+      </g>
+      <g class="cube" data-cube="delta-4-2" id="g37">
+        <path d="M329.00,318.00 l12,-11 h68 l-12,11 Z" fill="#D68EFF" stroke="#D7FFFF" stroke-width="1.65" stroke-opacity=".88" stroke-linejoin="round" id="path33"/>
+        <path d="M397.00,318.00 l12,-11 v68 l-12,11 Z" fill="#7731AE" stroke="#B7F9FF" stroke-opacity=".83" stroke-width="1.45" stroke-linejoin="round" id="path34"/>
+        <rect x="329.00" y="318.00" width="68" height="68" fill="#BC46FF" stroke="#E3FFFF" stroke-opacity=".79" stroke-width="1.6" id="rect34"/>
+        <path d="M332.00,321.00 h62" stroke="#D68EFF" stroke-opacity=".77" stroke-width="2.0" id="path35"/>
+        <path d="M332.00,321.00 v62" stroke="#D68EFF" stroke-opacity=".27" stroke-width="1.5" id="path36"/>
+        <path d="M394.00,322.00 v61" stroke="#7731AE" stroke-opacity=".24" stroke-width="2" id="path37"/>
+      </g>
+      <g class="cube" data-cube="delta-3-3" id="g42">
+        <path d="M261.00,386.00 l12,-11 h68 l-12,11 Z" fill="#D386FF" stroke="#D7FFFF" stroke-width="1.65" stroke-opacity=".88" stroke-linejoin="round" id="path38"/>
+        <path d="M329.00,386.00 l12,-11 v68 l-12,11 Z" fill="#7429AE" stroke="#B7F9FF" stroke-opacity=".83" stroke-width="1.45" stroke-linejoin="round" id="path39"/>
+        <rect x="261.00" y="386.00" width="68" height="68" fill="#B739FF" stroke="#E3FFFF" stroke-opacity=".79" stroke-width="1.6" id="rect39"/>
+        <path d="M264.00,389.00 h62" stroke="#D386FF" stroke-opacity=".77" stroke-width="2.0" id="path40"/>
+        <path d="M264.00,389.00 v62" stroke="#D386FF" stroke-opacity=".27" stroke-width="1.5" id="path41"/>
+        <path d="M326.00,390.00 v61" stroke="#7429AE" stroke-opacity=".24" stroke-width="2" id="path42"/>
+      </g>
+      <g class="cube" data-cube="delta-4-3" id="g47">
+        <path d="M329.00,386.00 l12,-11 h68 l-12,11 Z" fill="#D386FF" stroke="#D7FFFF" stroke-width="1.65" stroke-opacity=".88" stroke-linejoin="round" id="path43"/>
+        <path d="M397.00,386.00 l12,-11 v68 l-12,11 Z" fill="#7429AE" stroke="#B7F9FF" stroke-opacity=".83" stroke-width="1.45" stroke-linejoin="round" id="path44"/>
+        <rect x="329.00" y="386.00" width="68" height="68" fill="#B739FF" stroke="#E3FFFF" stroke-opacity=".79" stroke-width="1.6" id="rect44"/>
+        <path d="M332.00,389.00 h62" stroke="#D386FF" stroke-opacity=".77" stroke-width="2.0" id="path45"/>
+        <path d="M332.00,389.00 v62" stroke="#D386FF" stroke-opacity=".27" stroke-width="1.5" id="path46"/>
+        <path d="M394.00,390.00 v61" stroke="#7429AE" stroke-opacity=".24" stroke-width="2" id="path47"/>
+      </g>
+      
+      
+    </g>
+    <g id="delta-top" data-tetromino="true" style="transform: matrix(1, 0, 0, 1, 0, 0) !important; opacity: 1 !important;">
+      <g class="cube" data-cube="delta-2-0" id="g52">
+        <path d="M193.00,182.00 l12,-11 h68 l-12,11 Z" fill="#82F6F7" stroke="#D7FFFF" stroke-width="1.65" stroke-opacity=".88" stroke-linejoin="round" id="path48"/>
+        <path d="M261.00,182.00 l12,-11 v68 l-12,11 Z" fill="#2497A6" stroke="#B7F9FF" stroke-opacity=".83" stroke-width="1.45" stroke-linejoin="round" id="path49"/>
+        <rect x="193.00" y="182.00" width="68" height="68" fill="#32F0F2" stroke="#E3FFFF" stroke-opacity=".79" stroke-width="1.6" id="rect49"/>
+        <path d="M196.00,185.00 h62" stroke="#82F6F7" stroke-opacity=".77" stroke-width="2.0" id="path50"/>
+        <path d="M196.00,185.00 v62" stroke="#82F6F7" stroke-opacity=".27" stroke-width="1.5" id="path51"/>
+        <path d="M258.00,186.00 v61" stroke="#2497A6" stroke-opacity=".24" stroke-width="2" id="path52"/>
+      </g>
+      <g class="cube" data-cube="delta-1-1" id="g57">
+        <path d="M125.00,250.00 l12,-11 h68 l-12,11 Z" fill="#78F5F6" stroke="#D7FFFF" stroke-width="1.65" stroke-opacity=".88" stroke-linejoin="round" id="path53"/>
+        <path d="M193.00,250.00 l12,-11 v68 l-12,11 Z" fill="#1A96A5" stroke="#B7F9FF" stroke-opacity=".83" stroke-width="1.45" stroke-linejoin="round" id="path54"/>
+        <rect x="125.00" y="250.00" width="68" height="68" fill="#21EEF1" stroke="#E3FFFF" stroke-opacity=".79" stroke-width="1.6" id="rect54"/>
+        <path d="M128.00,253.00 h62" stroke="#78F5F6" stroke-opacity=".77" stroke-width="2.0" id="path55"/>
+        <path d="M128.00,253.00 v62" stroke="#78F5F6" stroke-opacity=".27" stroke-width="1.5" id="path56"/>
+        <path d="M190.00,254.00 v61" stroke="#1A96A5" stroke-opacity=".24" stroke-width="2" id="path57"/>
+      </g>
+      <g class="cube" data-cube="delta-2-1" id="g62">
+        <path d="M193.00,250.00 l12,-11 h68 l-12,11 Z" fill="#78F5F6" stroke="#D7FFFF" stroke-width="1.65" stroke-opacity=".88" stroke-linejoin="round" id="path58"/>
+        <path d="M261.00,250.00 l12,-11 v68 l-12,11 Z" fill="#1A96A5" stroke="#B7F9FF" stroke-opacity=".83" stroke-width="1.45" stroke-linejoin="round" id="path59"/>
+        <rect x="193.00" y="250.00" width="68" height="68" fill="#21EEF1" stroke="#E3FFFF" stroke-opacity=".79" stroke-width="1.6" id="rect59"/>
+        <path d="M196.00,253.00 h62" stroke="#78F5F6" stroke-opacity=".77" stroke-width="2.0" id="path60"/>
+        <path d="M196.00,253.00 v62" stroke="#78F5F6" stroke-opacity=".27" stroke-width="1.5" id="path61"/>
+        <path d="M258.00,254.00 v61" stroke="#1A96A5" stroke-opacity=".24" stroke-width="2" id="path62"/>
+      </g>
+      <g class="cube" data-cube="delta-3-1" id="g67">
+        <path d="M261.00,250.00 l12,-11 h68 l-12,11 Z" fill="#78F5F6" stroke="#D7FFFF" stroke-width="1.65" stroke-opacity=".88" stroke-linejoin="round" id="path63"/>
+        <path d="M329.00,250.00 l12,-11 v68 l-12,11 Z" fill="#1A96A5" stroke="#B7F9FF" stroke-opacity=".83" stroke-width="1.45" stroke-linejoin="round" id="path64"/>
+        <rect x="261.00" y="250.00" width="68" height="68" fill="#21EEF1" stroke="#E3FFFF" stroke-opacity=".79" stroke-width="1.6" id="rect64"/>
+        <path d="M264.00,253.00 h62" stroke="#78F5F6" stroke-opacity=".77" stroke-width="2.0" id="path65"/>
+        <path d="M264.00,253.00 v62" stroke="#78F5F6" stroke-opacity=".27" stroke-width="1.5" id="path66"/>
+        <path d="M326.00,254.00 v61" stroke="#1A96A5" stroke-opacity=".24" stroke-width="2" id="path67"/>
+      </g>
+      
+      
+    </g>
+    <g id="t-top" data-tetromino="true" style="transform: matrix(1, 0, 0, 1, 0, 0) !important; opacity: 1 !important;">
+      <g class="cube" data-cube="t-0-0" id="g72">
+        <path d="M173.00,69.00 l12,-11 h68 l-12,11 Z" fill="#D1FF73" stroke="#D7FFFF" stroke-width="1.65" stroke-opacity=".88" stroke-linejoin="round" id="path68"/>
+        <path d="M241.00,69.00 l12,-11 v68 l-12,11 Z" fill="#72A024" stroke="#B7F9FF" stroke-opacity=".83" stroke-width="1.45" stroke-linejoin="round" id="path69"/>
+        <rect x="173.00" y="69.00" width="68" height="68" fill="#B3FF19" stroke="#E3FFFF" stroke-opacity=".79" stroke-width="1.6" id="rect69"/>
+        <path d="M176.00,72.00 h62" stroke="#D1FF73" stroke-opacity=".77" stroke-width="2.0" id="path70"/>
+        <path d="M176.00,72.00 v62" stroke="#D1FF73" stroke-opacity=".27" stroke-width="1.5" id="path71"/>
+        <path d="M238.00,73.00 v61" stroke="#72A024" stroke-opacity=".24" stroke-width="2" id="path72"/>
+      </g>
+      <g class="cube" data-cube="t-1-0" id="g77">
+        <path d="M241.00,69.00 l12,-11 h68 l-12,11 Z" fill="#D6FD77" stroke="#D7FFFF" stroke-width="1.65" stroke-opacity=".88" stroke-linejoin="round" id="path73"/>
+        <path d="M309.00,69.00 l12,-11 v68 l-12,11 Z" fill="#779E28" stroke="#B7F9FF" stroke-opacity=".83" stroke-width="1.45" stroke-linejoin="round" id="path74"/>
+        <rect x="241.00" y="69.00" width="68" height="68" fill="#BCFC20" stroke="#E3FFFF" stroke-opacity=".79" stroke-width="1.6" id="rect74"/>
+        <path d="M244.00,72.00 h62" stroke="#D6FD77" stroke-opacity=".77" stroke-width="2.0" id="path75"/>
+        <path d="M244.00,72.00 v62" stroke="#D6FD77" stroke-opacity=".27" stroke-width="1.5" id="path76"/>
+        <path d="M306.00,73.00 v61" stroke="#779E28" stroke-opacity=".24" stroke-width="2" id="path77"/>
+      </g>
+      <g class="cube" data-cube="t-2-0" id="g82">
+        <path d="M309.00,69.00 l12,-11 h68 l-12,11 Z" fill="#D1FF73" stroke="#D7FFFF" stroke-width="1.65" stroke-opacity=".88" stroke-linejoin="round" id="path78"/>
+        <path d="M377.00,69.00 l12,-11 v68 l-12,11 Z" fill="#72A024" stroke="#B7F9FF" stroke-opacity=".83" stroke-width="1.45" stroke-linejoin="round" id="path79"/>
+        <rect x="309.00" y="69.00" width="68" height="68" fill="#B3FF19" stroke="#E3FFFF" stroke-opacity=".79" stroke-width="1.6" id="rect79"/>
+        <path d="M312.00,72.00 h62" stroke="#D1FF73" stroke-opacity=".77" stroke-width="2.0" id="path80"/>
+        <path d="M312.00,72.00 v62" stroke="#D1FF73" stroke-opacity=".27" stroke-width="1.5" id="path81"/>
+        <path d="M374.00,73.00 v61" stroke="#72A024" stroke-opacity=".24" stroke-width="2" id="path82"/>
+      </g>
+      <g class="cube" data-cube="t-1-1" id="g87">
+        <path d="M241.00,137.00 l12,-11 h68 l-12,11 Z" fill="#D1FF73" stroke="#D7FFFF" stroke-width="1.65" stroke-opacity=".88" stroke-linejoin="round" id="path83"/>
+        <path d="M309.00,137.00 l12,-11 v68 l-12,11 Z" fill="#72A024" stroke="#B7F9FF" stroke-opacity=".83" stroke-width="1.45" stroke-linejoin="round" id="path84"/>
+        <rect x="241.00" y="137.00" width="68" height="68" fill="#B3FF19" stroke="#E3FFFF" stroke-opacity=".79" stroke-width="1.6" id="rect84"/>
+        <path d="M244.00,140.00 h62" stroke="#D1FF73" stroke-opacity=".77" stroke-width="2.0" id="path85"/>
+        <path d="M244.00,140.00 v62" stroke="#D1FF73" stroke-opacity=".27" stroke-width="1.5" id="path86"/>
+        <path d="M306.00,141.00 v61" stroke="#72A024" stroke-opacity=".24" stroke-width="2" id="path87"/>
+      </g>
+      
+      
+    </g>
+  </g>
+  <metadata id="metadata87">
+    <rdf:RDF>
+      <cc:Work rdf:about="">
+        <dc:title>TetrAIs 3D — animated tetromino-built T Delta logo</dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+</svg></g><style>*{animation:none!important;transition:none!important}</style></svg></g></svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="TetrAIs equilateral Delta rotating by 120 degrees">
+  <title>TetrAIs Δ — 120° rotations around the triangle centroid</title>
+  <style>
+    @keyframes deltaStep {
+      0%,25% { transform:rotate(0deg) }
+      33.333%,58.333% { transform:rotate(120deg) }
+      66.666%,91.666% { transform:rotate(240deg) }
+      100% { transform:rotate(360deg) }
+    }
+    @keyframes deltaTint {
+      0%,32% { stroke:#22dfff }
+      33.333%,65% { stroke:#a7ff24 }
+      66.666%,99% { stroke:#c951f5 }
+      100% { stroke:#22dfff }
+    }
+    #triangle { transform-origin:128px 128px; animation:deltaStep 4.8s ease-in-out infinite; }
+    #triangle polygon { animation:deltaTint 4.8s steps(1,end) infinite; }
+    @media(prefers-reduced-motion:reduce){#triangle,#triangle polygon{animation:none}}
+  </style>
+  <g id="triangle">
+    <!-- The three points average to 128,128; the centroid is (128,128). -->
+    <polygon points="128,51.62 194.15,166.19 61.85,166.19" fill="#22dfff" fill-opacity=".08" stroke="#22dfff" stroke-width="6" stroke-linejoin="round"/>
+  </g>
+</svg>

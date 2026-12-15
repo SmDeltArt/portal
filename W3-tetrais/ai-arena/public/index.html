@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html data-edition="public" lang="en" data-ui-state="initializing">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TetrAIs 3D</title>
+  <!-- edition-social:start -->
+  <link rel="canonical" href="https://tetrais.smdeltart.com/">
+  <meta name="description" content="Explore a new dimension of puzzle play with TetrAIs 3D and the local AI Arena.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TetrAIs · CAD-DELTΔI">
+  <meta property="og:url" content="https://tetrais.smdeltart.com/">
+  <meta property="og:title" content="TetrAIs 3D · CAD-DELTΔI">
+  <meta property="og:description" content="Explore a new dimension of puzzle play with TetrAIs 3D and the local AI Arena.">
+  <meta property="og:image" content="https://tetrais.smdeltart.com/assets/social/png/smai-tetrais-ai-og-fixed-1200x630-en-v001.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TetrAIs 3D puzzle game and AI Arena by CAD-DELTΔI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TetrAIs 3D · CAD-DELTΔI">
+  <meta name="twitter:description" content="Explore a new dimension of puzzle play with TetrAIs 3D and the local AI Arena.">
+  <meta name="twitter:image" content="https://tetrais.smdeltart.com/assets/social/png/smai-tetrais-ai-og-fixed-1200x630-en-v001.png">
+  <meta name="twitter:image:alt" content="TetrAIs 3D puzzle game and AI Arena by CAD-DELTΔI">
+  <!-- edition-social:end -->
+  <link rel="preload" as="image" href="./assets/banner/webp/smai-tetrais-ai-banner-animated-512x512-en-v001.webp" media="(min-aspect-ratio: 4/5) and (max-aspect-ratio: 5/4)" fetchpriority="high">
+  <link rel="preload" as="image" href="./assets/social/webp/smai-tetrais-ai-social-vertical-animated-1080x1920-ai-v001.webp" media="(aspect-ratio < 4/5)" fetchpriority="high">
+  <link rel="preload" as="image" href="./assets/social/png/smai-tetrais-ai-og-fixed-1200x630-en-v001.png" media="(aspect-ratio > 5/4)" fetchpriority="high">
+  <link rel="stylesheet" href="./src/ui/startup.css">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicon/apple-touch-icon-180.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#07172b">
+  <link rel="stylesheet" href="./src/multiplayer.css">
+  <link rel="stylesheet" href="./src/settings-help.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="stylesheet" href="./src/tetrais-legacy.css">
+  <link rel="stylesheet" href="./src/tetrais-ui-v9.css">
+  <link rel="stylesheet" href="./src/ai/chat.css">
+  <link rel="stylesheet" href="./src/ai/pilot.css">
+  <link rel="stylesheet" href="./src/tetrais-controls.css">
+  <link rel="stylesheet" href="./src/campaign.css">
+  <link rel="stylesheet" href="./src/hud.css">
+  <link rel="stylesheet" href="./src/ui/score.css">
+  <link rel="stylesheet" href="./src/ui/arena-launch.css">
+  <link rel="stylesheet" href="./src/audio/fx-settings.css">
+  <link rel="stylesheet" href="./src/ui/api-settings-panel.css">
+  <link rel="stylesheet" href="./src/ui/arena-panel.css">
+  <link rel="stylesheet" href="./src/ui/competition.css">
+<link rel="stylesheet" href="./src/ui/arena-recording.css">
+<link rel="stylesheet" href="./src/ui/panis-commentator.css">
+</head>
+<body>
+  <picture id="startup-splash" aria-hidden="true">
+    <source media="(min-aspect-ratio: 4/5) and (max-aspect-ratio: 5/4)" type="image/webp" srcset="./assets/banner/webp/smai-tetrais-ai-banner-animated-512x512-en-v001.webp" width="512" height="512">
+    <source media="(aspect-ratio > 5/4)" srcset="./assets/social/png/smai-tetrais-ai-og-fixed-1200x630-en-v001.png" width="1200" height="630">
+    <img src="./assets/social/webp/smai-tetrais-ai-social-vertical-animated-1080x1920-ai-v001.webp" width="1080" height="1920" alt="" loading="eager" fetchpriority="high" draggable="false">
+  </picture>
+  <div class="container">
+    <div class="game-column">
+      <section id="arenaStage" hidden aria-label="Arena presentation">
+        <iframe id="arenaFrame" title="PANIS &amp; LUDI ARENA boards" sandbox="allow-scripts allow-same-origin" referrerpolicy="same-origin"></iframe>
+        <button id="arenaControlsToggle" type="button" aria-label="Open Arena Control" title="Open Arena Control"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
+      </section>
+      <div id="multiplayer-info"></div>
+       <button id="rotate-control" class="rotate-control">
+         <svg width="48" height="48" viewBox="0 0 72 72" xmlns="">
+  <defs>
+    <linearGradient id="svgGradientGrid" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="magenta">
+        <animate attributeName="stop-color" values="magenta; cyan; yellow; lime; red; magenta" dur="4s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="red">
+        <animate attributeName="stop-color" values="red; magenta; cyan; yellow; lime; red" dur="4s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#svgGradientGrid)" stroke-width="3.6" stroke-linejoin="round">
+    <path d="M37.43 5.24 54.71 11.57v40.05L37.43 37.49z"/>
+    <path d="M18.69 10.33v36.6l18.74-9.44V5.24z"/>
+    <path d="M18.69 46.93 33.65 66.19l21.06-14.56-17.28-14.13z"/>
+    <path d="M18.69 10.33 33.65 19.2l21.06-7.62-17.28-6.33z"/>
+    <path d="M33.65 19.2v46.99l21.06-14.56V11.57z"/>
+    <path d="M18.69 10.33 33.65 19.2v46.99L18.69 46.93z"/>
+  </g>
+  <g fill="none" stroke="url(#svgGradientGrid)" stroke-width="3.7" stroke-linecap="round">
+    <path d="m62.24 51.48-4.13 9.87"/>
+    <path d="m62.4 67.62-4.19-6.42"/>
+    <path d="M58.7 47.15c8.56.25 17.16 1.33-.09 13.85"/>
+    <path d="m13.13 63.15 4.13-9.87"/>
+    <path d="m12.97 47.02 4.19 6.42"/>
+    <path d="M16.66 67.48C8.11 67.24-.5 66.16 16.75 53.63"/>
+  </g>
+  </svg>
+      </button>
+     <button id="zoom-control" class="zoom-control">
+   <svg width="48" height="48" viewBox="0 0 72 72">
+    <defs>
+      <linearGradient id="zoomGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="magenta">
+          <animate attributeName="stop-color" values="magenta; cyan; yellow; lime; red; magenta" dur="4s" repeatCount="indefinite" />
+        </stop>
+        <stop offset="100%" stop-color="red">
+          <animate attributeName="stop-color" values="red; magenta; cyan; yellow; lime; red" dur="4s" repeatCount="indefinite" />
+        </stop>
+      </linearGradient>
+    </defs>
+    <g fill="none" stroke="url(#zoomGradient)" stroke-width="3.6" stroke-linejoin="round">
+      <path d="M37.8 5.5 55.1 11.8v40L37.8 37.7z" />
+      <path d="M19.1 10.6v36.6l18.7-9.4V5.5z" />
+      <path d="M19.1 47.2 34 66.4l21.1-14.5-17.3-14.1z" />
+      <path d="M19.1 10.6 34 19.5l21.1-7.7-17.3-6.3z" />
+      <path d="M34 19.5v46.9l21.1-14.5v-40z" />
+      <path d="M19.1 10.6 34 19.5v46.9L19.1 47.2z" />
+    </g>
+    <g fill="none" stroke="url(#zoomGradient)" stroke-width="3.6" stroke-linecap="round">
+      <path d="M13.9 51.4 13.6 69.6" />
+      <path d="m21.4 57-16 7.8" />
+      <path d="M65.5 54.8 51.2 66.2" />
+    </g>
+  </svg>
+</button>
+      <header id="game-hud" aria-label="Game status">
+        <img class="brand-title" src="./assets/branding/tetrais-brand-title-mini.svg" alt="TetrAIs 3D" draggable="false">
+       <div id="next-piece-preview" class="next-piece-preview">
+         <h3>Next</h3>
+         <div class="ui-element" id="next-piece-container"></div>
+       </div>
+      <div id="statusBar">
+        <div  id="statusLeft">
+          <div  id="pieceCounterBar">
+            <div  id="pieceCounterFill"></div>
+            <div  id="pieceCounterText">100</div>
+          </div>
+          <div  id="gridProgressBar">
+            <div id="gridProgressFill"></div>
+            <div id="gridProgressText">0%</div>
+          </div>
+        </div>
+        <div id="statusCenter">
+          <div id="scoreboard" class="ui-element">0</div>
+        </div>
+        <div  id="statusRight">
+          <div  id="gameSpeedBar">
+            <div id="gameSpeedFill"></div>
+            <div id="gameSpeedText">600</div>
+          </div>
+          <div  id="highScoreBar">
+            <div id="highScoreFill"></div>
+            <div  id="highScoreText">0/0</div>
+          </div>
+        </div>
+      </div>
+        <div id="campaign-stage-indicator" class="campaign-stage-indicator" hidden></div>
+      </header>
+      <div class="game-controls">
+      <div class="floatable-container" id="rotate-buttons-float">
+      <div class="float-drag-handle" data-drag-handle aria-label="Drag rotation controls" title="Drag controls">&#8942;</div>
+      <button id="rotateXButton" class="game-rotate-btn game-rotate-x">
+      <svg height="30" width="30" viewBox="0 0 24 24">
+      <defs>
+        <linearGradient id="svgGradientX" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="magenta">
+            <animate attributeName="stop-color" values="magenta; cyan; yellow; lime; red; magenta" dur="4s" repeatCount="indefinite"/>
+          </stop>
+          <stop offset="100%" stop-color="red">
+            <animate attributeName="stop-color" values="red; magenta; cyan; yellow; lime; red" dur="4s" repeatCount="indefinite"/>
+          </stop>
+        </linearGradient>
+       </defs>
+       <path d="M21 12L14 5v4c-7 1-10 6-11 11 2.5-3.5 6-5.1 11-5.1v4.1z" fill="url(#svgGradientX)"/>
+     </svg>
+    </button>
+
+    <button id="rotateYButton" class="game-rotate-btn game-rotate-y">
+      <svg height="30" width="30" viewBox="0 0 24 24">
+        <defs>
+          <linearGradient id="svgGradientY" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="magenta">
+              <animate attributeName="stop-color" values="magenta; cyan; yellow; lime; red; magenta" dur="4s" repeatCount="indefinite"/>
+            </stop>
+            <stop offset="100%" stop-color="red">
+              <animate attributeName="stop-color" values="red; magenta; cyan; yellow; lime; red" dur="4s" repeatCount="indefinite"/>
+            </stop>
+          </linearGradient>
+        </defs>
+        <path d="M21 12L14 5v4c-7 1-10 6-11 11 2.5-3.5 6-5.1 11-5.1v4.1z" fill="url(#svgGradientY)"/>
+      </svg>
+    </button>
+    <button id="rotateZButton" class="game-rotate-btn game-rotate-z">
+      <svg height="30" width="30" viewBox="0 0 24 24">
+        <defs>
+          <linearGradient id="svgGradientZ" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="magenta">
+              <animate attributeName="stop-color" values="magenta; cyan; yellow; lime; red; magenta" dur="4s" repeatCount="indefinite"/>
+            </stop>
+            <stop offset="100%" stop-color="red">
+              <animate attributeName="stop-color" values="red; magenta; cyan; yellow; lime; red" dur="4s" repeatCount="indefinite"/>
+            </stop>
+          </linearGradient>
+        </defs>
+        <path d="M21 12L14 5v4c-7 1-10 6-11 11 2.5-3.5 6-5.1 11-5.1v4.1z" fill="url(#svgGradientZ)"/>
+      </svg>
+    </button>
+
+    <button id="DropPieceButton" class="game-rotate-btn"><i class="fa-solid fa-angles-down"></i></button>
+    <button id="settingsButton" class="game-rotate-btn" type="button" aria-label="Open settings" title="Open settings"><i class="fa-solid fa-cog"></i></button>
+    <button class="pauseButton pause-button game-rotate-btn" type="button" aria-label="Pause or resume" title="Pause or resume">&#10073;&#10073;</button>
+    </div>
+     </div>
+      <div id="game-over">
+        <div class="game-over-message">Game Over</div>
+        <br>
+        <button id="restartButton" class="settings-action-button">
+          <i class="fa-solid fa-redo"></i>
+        </button>
+      </div>
+      <div id="game-paused">
+       <div class="game-paused-message">Game Paused</div>
+       </div>
+      <canvas>
+       </canvas>
+      <div id="mobile-control-container" class="floatable-container"><div class="float-drag-handle" data-drag-handle aria-label="Drag movement controls" title="Drag controls">&#8942;</div></div>
+      <div id="message-box"></div>
+      <div id="unlock-message"></div>
+      <div id="score-point-message" class="text-grad"></div>
+      <div id="welcome-screen">
+        <button id="closeWelcomeButton" type="button" aria-label="Close mode selection" title="Close mode selection" hidden>Close</button>
+        <h2 class="welcome-brand">
+          <img class="welcome-emblem" src="./assets/branding/tetrais-logo-build-transparent-animated-512.webp" width="64" height="64" alt="" draggable="false">
+          <img class="brand-title" src="./assets/branding/tetrais-brand-title-mini.svg" alt="TetrAIs 3D" draggable="false">
+        </h2>
+        <p class="welcome-subtitle">Campaign · Depths 1–10</p>
+        <label for="playerNameInput" class="visually-hidden">Player Name</label>
+        <div class="welcome-avatar-row"><input type="text" id="playerNameInput" name="playerName" placeholder="Your Name" maxlength="20" autocomplete="off" autofocus><select id="playerAvatarChoice" aria-label="Player avatar" title="Player avatar"><option value="tetrais">Δ</option><option value="pilot">◈</option><option value="star">★</option><option value="moon">☾</option></select></div>
+        <div class="welcome-direct-row">
+          <button id="directStartBtn" class="welcome-btn direct-btn" type="button"><i class="fa-solid fa-play" aria-hidden="true"></i> Direct Start</button>
+          <label class="depth-picker" for="welcomeGridDepth">
+            <span>Depth <output id="welcomeGridDepthValue">10</output></span>
+            <input type="range" id="welcomeGridDepth" min="1" max="10" step="1" value="10">
+          </label>
+          <span data-help-for="welcomeGridDepth"></span>
+        </div>
+        <div class="welcome-buttons">
+          <button id="aiRoomBtn" class="welcome-btn direct-btn" type="button">Player vs AI</button>
+          <button id="humanRoomBtn" class="welcome-btn direct-btn human-room-entry" hidden type="button">1×1 Room</button>
+          <button id="campaignModeBtn" class="welcome-btn campaign-btn" type="button">Campaign</button>
+          <button id="campaignAIBtn" class="welcome-btn campaign-btn" type="button">Campaign + AI</button>
+          <button id="aiArenaModeBtn" class="welcome-btn direct-btn" type="button" aria-haspopup="dialog">AI ARENA</button>
+        </div>
+        <div class="campaign-save-actions" role="group" aria-label="Local Campaign progress">
+          <span class="campaign-save-group"><button type="button" id="saveCampaignButton">Save Campaign</button><span data-help-for="saveCampaignButton"></span></span>
+          <button type="button" id="loadCampaignButton">Load Campaign</button>
+          <button type="button" id="resetCampaignButton">Reset Campaign</button>
+        </div>
+        <p id="campaignSaveStatus" role="status"></p>
+        <p class="campaign-local-note">Browser saves only. Cloud sync is disabled.</p>
+      </div>
+    </div>
+    <div class="table-column">
+      <div class="control-section floatable-container">
+        <div class="float-drag-handle" data-drag-handle aria-label="Drag movement controls" title="Drag controls">&#8942;</div>
+        <table id="controlTable">
+          <tbody>
+            <tr>
+              <td>
+                 <button id="moveUpLeftButton" class="control-table-btn">
+                  <i class="fa-solid fa-arrow-left rotate-45"></i>
+                </button>
+              </td>
+              <td>
+                <button id="moveUpButton" class="control-table-btn">
+                 <i class="fa-solid fa-arrow-up"></i>
+                </button>
+              </td>
+              <td>
+                <button id="moveUpRightButton" class="control-table-btn">
+                  <i class="fa-solid fa-arrow-up rotate-45"></i>
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <button id="moveLeftButton" class="button-lightcoral control-table-btn">
+                  <i class="fa-solid fa-arrow-left"></i>
+                </button>
+              </td>
+              <td>
+                <button id="moveWButton" class="control-table-btn">
+                  <i class="fa-solid fa-chevron-down"></i>
+                </button>
+              </td>
+              <td>
+                <button id="moveRightButton" class="button-red control-table-btn">
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <button id="moveDownLeftButton" class="button-lightgray control-table-btn">
+                  <i class="fa-solid fa-arrow-down rotate-45"></i>
+                </button>
+              </td>
+              <td>
+                <button id="moveDownButton" class="button-blue control-table-btn">
+                  <i class="fa-solid fa-arrow-down"></i>
+                </button>
+              </td>
+              <td>
+                 <button id="moveDownRightButton" class="button-lightgray control-table-btn">
+                  <i class="fa-solid fa-arrow-right rotate-45"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <section id="music-settings-container" class="settings-box" aria-label="Game settings panel">
+        <div class="settings-brand">
+          <button id="arenaPanelButton" class="settings-action-button" type="button" aria-label="Toggle 3D / Arena" title="Switch 3D / Arena" data-panel-view="arena" aria-pressed="false" aria-controls="tutorial-arena"><span class="sr-only">3D / Arena</span></button>
+        </div>
+        <div id="controlGrid" role="toolbar" aria-label="Settings and game actions">
+          <button id="campaignPanelButton" class="settings-action-button" type="button" aria-label="Start" title="Start" ><i class="fa-solid fa-play" aria-hidden="true"></i></button>
+          <button id="settingsTableButton" class="settings-action-button" type="button" aria-label="Settings" title="Settings" data-panel-view="settings" aria-pressed="true" aria-controls="tutorial-music"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
+
+          <button id="scorePanelButton" class="settings-action-button" type="button" aria-label="Score" title="Score" data-panel-view="score" aria-pressed="false" aria-controls="tutorial-scoreRules"><i class="fa-solid fa-trophy" aria-hidden="true"></i></button>
+
+
+          <button class="pauseButton settings-action-button game-toolbar-only" type="button" aria-label="Pause or resume" title="Pause or resume"><i class="fa-solid fa-pause" aria-hidden="true"></i></button>
+          <button id="settingsRestartButton" class="settings-action-button game-toolbar-only" type="button" aria-label="Restart" title="Restart" ><i class="fa-solid fa-redo" aria-hidden="true"></i></button>
+          <button id="tutorialRestartButton" class="settings-action-button game-toolbar-only" type="button" aria-label="Restart" title="Restart" ><i class="fa-solid fa-redo" aria-hidden="true"></i></button>
+          <button id="toolbarArenaReplay" class="settings-action-button arena-toolbar-only arena-score-step" type="button" aria-label="Previous score" title="Previous score"><i class="fa-solid fa-angle-left" aria-hidden="true"></i></button><button id="toolbarArenaNext" class="settings-action-button arena-toolbar-only arena-score-step" type="button" aria-label="Next score" title="Next score"><i class="fa-solid fa-angle-right" aria-hidden="true"></i></button><button id="toolbarArenaPause" class="settings-action-button arena-toolbar-only" type="button" aria-label="Play Arena" title="Play Arena"><i class="fa-solid fa-play" aria-hidden="true"></i></button>
+          <button id="arenaMusicMode" class="settings-action-button arena-toolbar-only" type="button" aria-label="Arena music paused" title="Arena music paused"><i class="fa-solid fa-music" aria-hidden="true"></i></button>
+          <button id="controlPanelToggle" class="settings-action-button" type="button" aria-label="Controls" title="Controls" data-panel-view="controls" aria-pressed="false" aria-controls="tutorial-controls"><i class="fa-solid fa-gamepad" aria-hidden="true"></i></button>
+          <div class="settings-header-actions">
+            
+            <button id="closeTutorialButton" class="settings-action-button" type="button" aria-label="Close settings" title="Close Panel"><i class="fa-solid fa-door-open" aria-hidden="true"></i></button>
+          </div>
+        </div>
+        <div id="desktopSettingsContent">
+        <div id="tutorial-music" class="tutorial-tab-content active" w-tid="204">
+          <section id="musicSettings" data-settings-category="audio" class="audio-card" aria-label="Music">
+            <div class="music-playback-controls">
+              <span id="musicPlaylistLabel">Music</span>
+              <span data-help-for="musicTrack"></span>
+              <button id="tutorialMusicButton" type="button" aria-label="Play music" aria-pressed="false" disabled><i class="fa-solid fa-play" aria-hidden="true"></i></button>
+              <button id="musicNextButton" type="button" aria-label="Next selected track" title="Next selected track" disabled><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button>
+            </div>
+            <label class="arena-track-choice">Current track<select id="arenaMusicTrack" aria-label="Current track" disabled></select></label>
+            <div id="musicTrack" role="group" aria-labelledby="musicPlaylistLabel"></div>
+            <p id="musicStatus" role="status" aria-live="polite">Music paused</p>
+            <p id="musicError" role="status" aria-live="polite"></p>
+            <div class="audio-field">
+              <label for="volumeControl">Volume</label>
+              <span data-help-for="volumeControl"></span>
+              <input type="range" id="volumeControl" min="0" max="1" step="0.01" value="0.2">
+            </div>
+          </section>
+          <section id="fxSoundSettings" data-settings-category="audio" class="audio-card" aria-label="Sound effects">
+            <div class="fx-setting-row">
+              <label for="fxSoundButton">Pulse mute</label>
+              <button id="fxSoundButton" type="button" aria-label="Mute pulse"><i class="fa-solid fa-volume-up" aria-hidden="true"></i></button>
+            </div>
+            <div class="audio-field">
+              <label for="fxVolumeControl">Pulse volume</label>
+              <span data-help-for="fxVolumeControl"></span>
+              <input type="range" id="fxVolumeControl" min="0" max="1" step="0.01" value="0.4">
+            </div>
+            <div class="fx-setting-row"><label for="fxPulseEnabled">FX Pulse On/Off</label><input id="fxPulseEnabled" type="checkbox" checked></div>
+            <div class="fx-setting-row"><label for="fxPulseStyle">Pulse Style</label><select id="fxPulseStyle" aria-label="Pulse Style"></select></div>
+            <div class="fx-setting-row"><label for="gameFXEnabled">Game FX</label><input id="gameFXEnabled" class="fx-switch" type="checkbox" role="switch" checked></div>
+            <div class="fx-setting-row"><label for="gameFXVolume">Game FX volume</label><input id="gameFXVolume" type="range" min="0" max="1" step="0.01" value="0.4"></div>
+          </section>
+          <div id="difficultySettings" data-settings-category="game" class="tutorial-content settings-category-card" w-tid="157">
+            <h4 w-tid="158">Difficulty <span data-help-for="difficultySettings"></span></h4>
+            <label class="difficulty-option" w-tid="159">
+              <input type="radio" name="difficulty" value="1" checked w-tid="160"> Easy
+            </label>
+            <label class="difficulty-option" w-tid="161">
+              <input type="radio" name="difficulty" value="1.5" w-tid="162"> Medium
+            </label>
+            <label class="difficulty-option" w-tid="163">
+              <input type="radio" name="difficulty" value="2" w-tid="164"> Hard
+            </label>
+            <p id="difficultyInfo">Changes drop speed and scoring. Pulse tempo follows drop speed, not Music.</p>
+          </div>
+          <div id="gridSettings" data-settings-category="game" class="tutorial-content settings-category-card">
+            <div class="settings-field-row">
+              <label for="gridDepthControl">Grid Depth</label>
+              <span data-help-for="gridDepthControl"></span>
+              <input type="range" id="gridDepthControl" min="1" max="10" value="10" step="1">
+              <output id="gridDepthValue">10</output>
+            </div>
+     <div class="settings-controls">
+  <label for="touchThreshold">Touch Threshold</label>
+  <span data-help-for="touchThreshold"></span>
+  <input type="range" id="touchThreshold" min="5" max="60" value="8">
+  <span id="touchThresholdValue">8</span>
+</div>
+
+<div class="settings-controls">
+  <label for="dragSpeed">Move Sensitivity</label>
+  <span data-help-for="dragSpeed"></span>
+  <input type="range" id="dragSpeed" min="0.02" max="0.3" step="0.01" value="0.18">
+  <span id="dragSpeedValue">0.18</span>
+    </div>
+<div class="settings-controls">
+  <label for="cameraSensitivity">Camera Sensitivity</label>
+  <input id="cameraSensitivity" type="range" min="0.5" max="2" step="0.05" value="1">
+  <output id="cameraSensitivityValue">1.00×</output>
+</div>
+     <div id="gridDepthStatus"></div>
+        </div>
+          <div id="dropSettings" data-settings-category="controls" class="settings-category-card" w-tid="153">
+            <label for="autoDropOnRelease" w-tid="155">
+              <input type="checkbox" id="autoDropOnRelease" w-tid="156">
+              Drop piece on release
+            </label>
+          </div>
+          <div id="autoZoomSettings" data-settings-category="display" class="tutorial-content settings-category-card" w-tid="143">
+            <label for="autoZoomToggle" w-tid="145">
+              <input type="checkbox" id="autoZoomToggle" checked w-tid="146">
+              Enable Auto Zoom
+            </label>
+          </div>
+          <section id="gameCameraControls" data-settings-category="display" class="settings-category-card" aria-label="Gameplay camera controls"></section>
+          <div id="moveControlsSettings" data-settings-category="controls" class="tutorial-content settings-category-card" >
+            <label>
+              <input type="checkbox" id="moveControlsToggle" checked>
+              Controls on Touch screens
+            </label>
+            <label>
+              <input type="checkbox" id="reverseMobileControlsToggle">
+              Swap mobile sides (left-handed)
+            </label>
+            <label>
+              <input type="checkbox" id="moveWDragToggle" checked>
+              Center button in drag
+            </label>
+            <label>
+              <input type="checkbox" id="rotateDragToggle" checked>
+              Rotation drag (X,Y,Z)
+            </label>
+            <div class="settings-controls">
+              <label for="mouseRotationMode">Mouse Rotation Mode</label>
+              <select id="mouseRotationMode"><option value="direct">Direct Click Gestures</option><option value="legacy">Legacy Rotation Mode</option></select>
+            </div>
+            <div class="settings-controls">
+              <label for="mouseGestureInterval">Gesture interval</label>
+              <input type="range" id="mouseGestureInterval" min="180" max="400" step="10" value="250">
+              <span><output id="mouseGestureIntervalValue">250</output> ms</span>
+            </div>
+            <div class="settings-controls">
+              <label for="rotationSpeedControl">Rotation Speed:</label>
+              <input type="range" id="rotationSpeedControl" min="50" max="300" value="150">
+              <span><span id="rotationSpeedValue">150</span>ms</span>
+            </div>
+            <div class="settings-controls">
+              <label for="moveSpeedControl">Move Speed:</label>
+              <input type="range" id="moveSpeedControl" min="25" max="200" value="75">
+              <span><span id="moveSpeedValue">75</span>ms</span>
+            </div>
+            <label>
+              <input type="checkbox" id="moveAccelerationToggle">
+              Move acceleration
+            </label>
+            <div style="margin-top: 15px;">
+              <button id="resetControlsButton" type="button" class="welcome-btn direct-btn">
+                <i class="fa-solid fa-rotate-left"></i> Reset Control Settings
+              </button>
+            </div>
+          </div>
+          <section id="pilotSettings" data-settings-category="controls" class="settings-category-card">
+            <div class="settings-controls">
+              <label for="pilotReleaseHeight">Pilot action start: 1/3 of available height</label>
+              <select id="pilotReleaseHeight">
+                <option value="0.25">1/4 of available height</option>
+                <option value="0.3333333333333333" selected>1/3 of available height</option>
+                <option value="0.5">1/2 of available height</option>
+                <option value="0.6666666666666666">2/3 of available height</option>
+                <option value="0.75">3/4 of available height</option>
+              </select>
+              <span data-help-for="pilotReleaseHeight"></span>
+            </div>
+          </section>
+          <div id="performanceSettings" data-settings-category="display" class="tutorial-content settings-category-card">
+            <h4>⚡ Performance <span data-help-for="performancePreset"></span></h4>
+            <div class="performance-controls">
+              <label class="visually-hidden" for="performancePreset">Rendering quality</label>
+              <select id="performancePreset">
+                <option value="auto">🔄 Auto</option>
+                <option value="low">🔋 Low</option>
+                <option value="medium">⚡ Medium</option>
+                <option value="high">🚀 High</option>
+              </select>
+              <button id="applyPerformanceBtn" type="button">Apply</button>
+            </div>
+            <div id="performanceInfo" style="margin-top: 5px; font-size: 11px; color: #0ff;"></div>
+          </div>
+          <section id="settingsChatPanel" data-settings-category="display" class="settings-category-card settings-chat-panel" aria-label="Saved match chat">
+            <header class="settings-chat-heading">
+              <strong>Chat history</strong>
+              <button id="settingsChatReset" type="button" title="Clear selected chat history">Clear</button>
+            </header>
+            <div class="settings-chat-modes" role="group" aria-label="Chat history mode">
+              <button type="button" data-chat-view="match" aria-pressed="true">1v1</button>
+              <button type="button" data-chat-view="ai" aria-pressed="false">1vAI</button>
+            </div>
+            <div id="settingsChatMessages" class="settings-chat-messages" aria-live="polite"></div>
+          </section>
+        </div>
+        
+        <section id="tutorial-arena" class="tutorial-tab-content arena-control-panel" hidden>
+          <h2>ARENA CONTROL</h2>
+          <div class="arena-compact-toolbar"><button id="arenaContextPlay" type="button">Play</button><button id="arenaContextRestart" type="button">Restart</button></div>
+          <div class="arena-view-actions"><button id="arenaRecordingView" type="button" aria-pressed="false">Recording View</button><button id="arenaRecordingFullscreen" type="button">Fullscreen</button></div>
+          <details class="arena-settings-group" open><summary>Match</summary>
+          <p class="arena-hint">Local, unranked · Equal seeded boards</p>
+          <div class="arena-fields">
+            <label>Mode<select id="arenaMode"><option value="practice">Practice · no API calls</option><option disabled value="live">Live · configured models</option><option value="replay">Replay · no API calls</option></select></label>
+            <label id="arenaStrategyField">Practice matchup<select id="arenaStrategy"><option value="competition">Balanced vs Stack-safe</option><option value="mirror">Mirror Test</option></select></label>
+            <label id="arenaLiveField" hidden>Live match<select id="arenaLiveKind"><option value="battle">AI × AI</option><option value="pilot">Selected Pilot</option></select></label>
+          </div><p id="arenaMatchSummary"></p><details class="arena-advanced"><summary>Advanced Match Settings</summary><div class="arena-fields">
+            <label>Format<select id="arenaFormat"><option value="race-1000">Race to target</option><option value="fixed-placement">Fixed placement</option></select></label>
+            <label>Target score<input id="arenaTarget" type="number" min="100" max="100000" step="100" value="1000"></label>
+            <label>Difficulty<select id="arenaDifficulty"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
+            <label>Board depth<input id="arenaDepth" type="number" min="1" max="10" value="4"></label>
+            <label>Placement cap<input id="arenaPieces" type="number" min="1" max="500" value="200"></label>
+            <label>Seed<input id="arenaSeed" maxlength="60" pattern="[A-Za-z0-9_\-]{1,60}" value="A0-261026-01"></label>
+          </div>
+          <details class="arena-operator-notes"><summary>Connection and execution limits</summary><p>Live uses saved API Settings and its one-match consent, time limits and request/token caps. Practice and replay use no providers. Pause holds decisions and moves; requests already dispatched may finish. Match time limits continue while paused. Restart creates a new match; live requires fresh consent in API Settings. Race clock: 50 ms per accepted action; both placements finish before the next round. Provider waits add no gravity. Human gameplay is available through Player vs AI.</p></details></details>
+          <div class="arena-actions"><button id="arenaStart" type="button" disabled title="Start" aria-label="Start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button><button id="arenaMatchPause" type="button" disabled title="Pause match" aria-label="Pause match"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button><button id="arenaMatchResume" type="button" disabled title="Resume match" aria-label="Resume match"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button><button id="arenaMatchRestart" type="button" disabled title="Restart match" aria-label="Restart match"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 4v7h7"/></svg></button><button id="arenaStop" type="button" disabled title="Stop" aria-label="Stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg></button><button id="arenaConfigure" type="button" title="API Settings" aria-label="API Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l1 4 4 1v6l-4 1-1 4H9l-1-4-4-1V9l4-1z"/></svg></button></div>
+          <p id="arenaStatus" role="status" aria-live="polite">Open ARENA to load the presentation.</p>
+          </details><details class="arena-settings-group"><summary>Presentation and Camera</summary><fieldset class="arena-replay arena-presentation"><legend>Presentation</legend><label class="arena-toggle"><input type="checkbox" id="modelLightingToggle" checked> Model lighting</label><label class="arena-toggle"><input id="arenaEffects" type="checkbox" checked> Visual effects</label></fieldset>
+
+          <section id="arenaCameraControls" aria-label="Arena camera controls"></section>
+          </details><details class="arena-settings-group" open><summary>Replay</summary><fieldset class="arena-replay"><legend>Replay</legend>
+            <label>Playback<select id="arenaPlaybackMode"><option value="normal">Normal replay</option><option value="recording">Recording · wait for commentary</option></select></label><button id="arenaRecordingStart" type="button" disabled>Start replay with sound</button>
+            <label>Import local replay<input id="arenaImport" type="file" accept=".json,application/json"></label>
+            <div class="arena-actions"><button id="arenaPlay" type="button" disabled title="Play / resume" aria-label="Play / resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button><button id="arenaPause" type="button" disabled title="Pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button><button id="arenaRestart" type="button" disabled title="Restart replay" aria-label="Restart replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 4v7h7"/></svg></button><button id="arenaExport" type="button" disabled title="Export replay" aria-label="Export replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-4 4 4-4 4 4M5 14v7h14v-7"/></svg></button><button id="arenaExportMatchReport" type="button" disabled title="Export match + report" aria-label="Export match + report">↓＋</button></div>
+            <label>Speed<select id="arenaPace"><option value="1000">Normal</option><option value="250">Fast</option><option value="2000">Slow</option></select></label>
+            <label>Round<input id="arenaSeek" type="range" min="0" max="0" value="0" disabled></label><output id="arenaPosition">0 / 0</output>
+            <p id="arenaReplayStatus" role="status">Import or finish a match to review it locally.</p>
+          </fieldset>
+          </details><details class="arena-settings-group" open>
+            <summary>Commentary and Sound</summary>
+            <label>Commentary<select id="arenaCommentary"><option value="off">Off</option><option value="captions">Local event captions</option></select></label>
+            <div id="arenaCommentatorDesk"></div>
+            <p class="arena-hint">Music plays more quietly while the Cyborg speaks.</p>
+          </details>
+          <details class="arena-diagnostics"><summary>Match statistics</summary><pre id="arenaStats">No match yet.</pre></details><div id="arenaMusicSettings"></div><footer id="arenaDeveloperFooter"></footer>
+        </section>
+        <div id="tutorial-controls" class="tutorial-tab-content" w-tid="121" hidden>
+          <iframe id="controlsFrame" src="control/index.html" title="Interactive keyboard, mouse and touch controls" loading="eager" scrolling="no">
+            <p>Controls need a browser with iframe support. Keyboard, mouse and touch guides are available here.</p>
+          </iframe>
+        </div>
+
+        <div id="tutorial-scoreRules" class="tutorial-tab-content" w-tid="193" hidden>
+          <section id="scoreGraphPanel" class="score-graph-card" aria-label="Score session log"><header><h2>Score &amp; stream</h2><span data-help-for="scoreGraphPanel"></span></header><div class="score-log-options"><label>Metric<select id="scoreLogMetric"><option value="score">Score</option><option value="lines">Clear units</option><option value="pieces">Placements</option></select></label><button id="scoreLogMotion" type="button" aria-label="Toggle chart animation" aria-pressed="true" title="Toggle chart animation">◉</button></div><div id="scoreLogTotals"></div><svg id="scoreLogChart" viewBox="0 0 360 190" role="img" aria-label="Observed score history"></svg><label class="score-log-scrub">Inspect<input id="scoreLogScrub" type="range" min="0" max="0" value="0"></label><output id="scoreLogReadout">Waiting for session observations</output><p id="scoreLogOrigin">Session observations · local</p></section>
+          <details class="score-advanced"><summary>High scores</summary>
+       <div id="variableInfo" class="settings-section">
+
+        <div id="highScoreInfo" class="text-grad">
+          <p id="scoreCategory">Solo / local unverified</p>
+          <h4>High Scores (for Grid Depth <span id="currentGridDepthDisplay">10</span>)</h4>
+          <ul id="highScoreList" ></ul>
+         <div id="multiplayerStatus" class="text-grad"></div>
+       <div id="multiplayerHighScores" class="text-grad"></div>
+        </div>
+      </div>
+
+</details><details class="score-advanced"><summary>Rules &amp; scoring reference</summary>          <section class="rules-summary" aria-label="Scoring documentation">
+            <h2>How to Play &amp; Game Rules</h2>
+            <article class="score-rule-card">
+              <h3>Scoring System</h3>
+              <p>Each cleared line is worth 100 base points, at every grid depth. Clear 1 line for 100 points, 2 for 200, 3 for 300, or 4 together for 400.</p>
+              <p>Base score = 100 × simultaneous clear units. Difficulty (Easy 1×, Medium 1.5×, Hard 2×) and earned challenge bonuses (5×, 10×, or 15×) multiply that base score. Grid depth does not affect scoring.</p>
+              <p>Clear units count each layer and line once, plus two units for a perpendicular-clear event; the count is capped at 12. Full specification: <a href="src/game/rules.md" target="_blank" rel="noopener">Scoring rules</a>.</p>
+            </article>
+            <article class="score-rule-card">
+              <h3>Shape Unlocking</h3>
+              <p>Additional shapes unlock at 6,000, 16,000, 26,000, and 36,000 points.</p>
+            </article>
+            <article class="score-rule-card">
+              <h3>Bonus Challenges</h3>
+              <p>At depth 1, clear 1, 2, or 3 horizontal rows together. Versus competitors share the same objective and deadline. Complete the active line-clear challenge before time expires to earn its multiplier on that clear.</p>
+            </article>
+            <article class="score-rule-card">
+              <h3>Understanding Status Bars</h3>
+              <ul>
+                <li><strong>Pieces:</strong> 25 pieces per level.</li>
+                <li><strong>Progress:</strong> Current grid completion percentage.</li>
+                <li><strong>Speed:</strong> Starts at 600 and adjusts during play.</li>
+                <li><strong>High score:</strong> Current score compared with the best.</li>
+              </ul>
+            </article>
+          </section>
+</details><details class="score-advanced"><summary>Last local result &amp; export</summary>        <section id="localResultInfo" hidden aria-label="Local result">
+          <p id="localResultSummary" role="status"></p>
+          <button id="saveResultOnline" type="button" disabled aria-describedby="onlineSaveReason">Save Online</button>
+          <button id="exportLocalResult" type="button">Export Local JSON</button>
+          <p id="onlineSaveReason">Online saving unavailable. No authoritative result storage service is operational.</p>
+        </section></details>
+<details class="score-advanced"><summary>Credits</summary>          <section class="score-credits score-rule-card" aria-labelledby="scoreCreditsTitle">
+            <h3 id="scoreCreditsTitle">Greetings &amp; Credits</h3>
+            <p class="credits-period">2024&ndash;2026 &middot; Cross-prompting experiments</p>
+            <dl>
+              <dt>LLMs &amp; platforms</dt>
+              <dd><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a> &times; <a href="https://websim.com/" target="_blank" rel="noopener noreferrer">Websim</a></dd>
+              <dt>Model journey</dt>
+              <dd>o1 &rarr; 6 exploration, with new GPT and Websim models as available.</dd>
+              <dt>Testing</dt>
+              <dd>LLM and platform evolution, <em>de temps en temps.</em></dd>
+              <dt>Music &amp; FX</dt>
+              <dd><a href="https://elevenlabs.io/" target="_blank" rel="noopener noreferrer">ElevenLabs</a></dd>
+            </dl>
+            <p class="credits-signoff">Greetings to the builders, testers and curious players.</p>
+            <p class="credits-copyright">&copy; CAD-DELTAI</p>
+          </section></details>
+
+        </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <dialog id="aiArenaDialog" aria-labelledby="aiArenaTitle" aria-describedby="aiArenaMessage">
+    <section class="arena-launch-card">
+      <h2 id="aiArenaTitle">TETRAIS 3D — AI ARENA</h2>
+      <div id="aiArenaPlayers" aria-live="polite"></div>
+      <p id="aiArenaSelection"></p>
+      <p id="aiArenaMessage" role="status" aria-live="polite"></p>
+      <div class="arena-launch-actions">
+        <button id="aiArenaStart" type="button" disabled>START AI ARENA</button>
+        <button id="aiArenaConfigure" type="button">CONFIGURE AI</button>
+        <a href="arena/battle/index.html" target="_blank" rel="noopener">VISUAL 1×1 BATTLE</a>
+        <button id="aiArenaCancel" type="button">CANCEL</button>
+      </div>
+    </section>
+  </dialog>
+  <div id="tutorial-screen">
+    <div id="tutorial-content" role="dialog" aria-modal="true" aria-label="Game settings"></div>
+  </div>
+<audio id="backgroundMusic" preload="auto"></audio>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script type="module" src="src/ui/bootstrap.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+export const createPanisCommentator=()=>null;

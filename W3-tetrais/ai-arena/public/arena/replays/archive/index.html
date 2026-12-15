@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Match Archive | TetrAIs Arena</title>
+  <link rel="icon" href="../../../assets/favicon/favicon.svg">
+  <link rel="stylesheet" href="archive.css?v=archive2">
+  <script type="module" src="archive.js?v=archive2"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <a href="../../battle/index.html" class="back">← Arena</a>
+      <img src="../../../assets/branding/tetrais-brand-title-arena-mini.svg" alt="TetrAIs Arena" width="125" height="32">
+    </header>
+    <section class="intro" aria-labelledby="archive-title">
+      <div>
+        <h1 id="archive-title">Match Archive</h1>
+        <p>Browse high scores, bonus rewards, and playable Arena recordings.</p>
+      </div>
+      <details class="import-panel">
+        <summary>Import match</summary>
+        <form id="match-import">
+          <label>Match + report export <input name="file" type="file" accept=".json,application/json" required></label>
+          <label>Match title <input name="title" maxlength="100" placeholder="Optional"></label>
+          <label>Video link <input name="video" type="url" placeholder="https://…"></label>
+          <button type="submit">Save match</button>
+          <small>Imports are saved in this browser.</small>
+        </form>
+      </details>
+    </section>
+    <section aria-label="Match gallery">
+      <div class="filters">
+        <label>Sort by <select id="sort"><option value="score">High score</option><option value="reward">Best reward</option><option value="recent">Newest match</option></select></label>
+        <label>Match format <select id="format"><option value="">All formats</option></select></label>
+      </div>
+      <p id="status" role="status">Loading matches…</p>
+      <div id="gallery"></div>
+    </section>
+  </main>
+  <template id="match-card">
+    <article class="card">
+      <div class="preview"><canvas width="640" height="248" role="img"></canvas><span class="source"></span><span class="preview-reward" hidden></span></div>
+      <div class="card-body">
+        <div class="match-heading"><h3></h3><span class="date"></span></div>
+        <p class="players"></p>
+        <dl class="stats">
+          <div><dt>High score</dt><dd class="score"></dd></div>
+          <div><dt>Best reward</dt><dd class="reward"></dd></div>
+          <div><dt>Result</dt><dd class="result"></dd></div>
+        </dl>
+        <div class="card-actions"><a class="replay">▶ Replay</a><a class="video" target="_blank" rel="noopener noreferrer" hidden>Watch video ↗</a></div>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

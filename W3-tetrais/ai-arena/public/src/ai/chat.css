@@ -1,0 +1,20 @@
+.game-chat {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.game-chat[hidden] { display: none; }
+.game-chat .duel-chat-messages { min-height: 0; overscroll-behavior: contain; }
+.game-chat .duel-chat-form { flex: 0 0 auto; min-width: 0; }
+.game-chat .duel-chat-line[data-kind="assistant"] { color: #edc7ff; border-left: 2px solid #d56bff70; }
+.game-chat .duel-chat-line[data-kind="local"] { color: #cbffac; border-left: 2px solid #a7ff2470; }
+.game-chat .duel-chat-line[data-kind="activity"] { color: #92c8d1; font-size: 11px; }
+.game-chat { color: #e4f8ff; }
+.game-chat .duel-chat-line[data-kind="system"] { color: #c7e5ec; }
+.game-chat .duel-chat-line[data-kind="activity"] { color: #b8dbe3; }
+.game-chat input { color: #e4f8ff; }
+.game-chat input::placeholder { color: #c2dfec; opacity: 1; }
+.game-chat :focus-visible { outline: 2px solid #a7ff24; outline-offset: 1px; }

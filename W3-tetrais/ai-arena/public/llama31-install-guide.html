@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SmΔrt Local AI Guide</title>
+    <link rel="canonical" href="https://tetrais.smdeltart.com/llama31-install-guide.html" />
+    <script>
+      document.documentElement.classList.add(
+        window.self === window.top ? "detached-mode" : "in-iframe",
+      );
+    </script>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        display: block;
+        width: 100%;
+        max-width: 420px;
+        height: 100dvh;
+        margin: 0 auto;
+        padding: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        background: #1a1d2e;
+        color: #e0e0e0;
+        font: 14px/1.5 "Segoe UI", sans-serif;
+      }
+      .detached-mode body {
+        max-height: calc(100dvh - 20px);
+        margin-top: 10px;
+        padding: 10px;
+        border-radius: 6px;
+        box-shadow: 0 2px 5px #0006;
+      }
+      .in-iframe body { max-width: none; }
+      .in-iframe .back-btn { display: none; }
+      .container { padding: 40px 15px 15px; border-radius: 8px; background: #2a2d3e; }
+      h1 { margin: 0 0 8px; font-size: 1.45rem; }
+      h2 { margin: 0 0 8px; font-size: 1.1rem; }
+      h3 { margin: 0 0 5px; font-size: 1rem; }
+      p { margin: 8px 0; }
+      a { color: #a7c7ff; overflow-wrap: anywhere; }
+      button { font: inherit; cursor: pointer; }
+      button:focus-visible, a:focus-visible { outline: 2px solid #a7c7ff; outline-offset: 3px; }
+      .back-btn {
+        position: fixed; top: 8px; left: 8px; z-index: 100;
+        display: flex; align-items: center; justify-content: center;
+        width: 28px; height: 28px; border: 0; border-radius: 4px;
+        background: #6d9eeb33; color: #a7c7ff; text-decoration: none;
+      }
+      .step-card { margin: 10px 0; padding: 12px; border-left: 4px solid #6d9eeb; border-radius: 6px; background: #323548; }
+      .model-card { margin: 8px 0; padding: 10px; border-radius: 6px; background: #3a3d4e; }
+      .command-box { display: flex; align-items: center; gap: 8px; margin: 8px 0; padding: 8px; border: 1px solid #555; border-radius: 6px; background: #1a1d2e; }
+      .command-box code { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+      .copy-btn, .detect-btn { padding: 6px 10px; border: 0; border-radius: 4px; background: #6d9eeb; color: #111827; }
+      .copy-btn { flex: none; font-size: 12px; }
+      .detect-btn:disabled { opacity: .6; cursor: wait; }
+      .meta { color: #c4cbd9; font-size: 12px; overflow-wrap: anywhere; }
+      .badge { display: inline-block; margin: 2px 4px 2px 0; padding: 2px 6px; border-radius: 4px; background: #454b60; color: #fff; font-size: 11px; font-weight: 700; }
+      .badge-local, .badge-recommended, .badge-lightweight, .badge-installed { background: #245c46; color: #ddffec; }
+      .badge-cloud, .badge-demanding { background: #754d18; color: #fff1cd; }
+      .badge-unknown { background: #4a5065; color: #f0f3ff; }
+      .badge-not-advised { background: #793f46; color: #ffe5e5; }
+      .profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .profile-grid label { display: flex; flex-direction: column; font-size: 12px; }
+      .profile-grid input, .profile-grid select { width: 100%; min-width: 0; padding: 5px; border: 1px solid #6c7488; border-radius: 4px; background: #1a1d2e; color: #fff; font: inherit; }
+      .profile-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+      #statusText, #copyStatus { overflow-wrap: anywhere; }
+      #copyStatus { min-height: 1.4em; font-size: 12px; }
+      details { margin: 8px 0; }
+      summary { cursor: pointer; }
+      ul, ol { padding-left: 20px; }
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-thumb { border-radius: 4px; background: #6d9eeb; }
+    </style>
+  </head>
+  <body>
+    <a class="back-btn" href="index.html" aria-label="Back to TETRΔIS" title="Back to TETRΔIS">←</a>
+    <main class="container">
+      <h1>SmΔrt Local AI Guide</h1>
+      <p>Want to try a model on your own computer? Start with Ollama, then choose a model that fits your work and hardware.</p>
+
+      <section class="step-card">
+        <h2>1. Install Ollama</h2>
+        <p>Use the <a href="https://ollama.com/download" target="_blank" rel="noopener noreferrer">official Ollama download</a> for Windows, macOS or Linux. Follow its platform instructions.</p>
+        <p>On Windows and macOS, the Ollama application normally starts the service. Start it from the application menu if needed. No Administrator terminal or second <code>ollama serve</code> is normally required. On Linux, follow the <a href="https://docs.ollama.com/linux" target="_blank" rel="noopener noreferrer">official service instructions</a>.</p>
+      </section>
+
+      <section class="step-card">
+        <h2>2. Choose a model</h2>
+        <details>
+          <summary><strong>SmΔrt Hardware Advisor</strong></summary>
+          <p>Browser detection is optional and stays in this page. Browser memory is an approximate, privacy-rounded value, not installed RAM. Enter your own confirmed values below for recommendations.</p>
+          <button class="detect-btn" type="button" id="detectHardware">Detect browser information</button>
+          <div id="hardwareDetected" class="meta" aria-live="polite">Not checked.</div>
+          <div class="profile-grid">
+            <label>Device type
+              <select id="profileDevice"><option value="">Not confirmed</option><option>Laptop</option><option>Desktop</option><option>Workstation</option><option>Other</option></select>
+            </label>
+            <label>CPU model <input id="profileCpu" type="text" maxlength="160" placeholder="Not confirmed" /></label>
+            <label>System RAM (GiB) <input id="profileRam" type="number" min="1" max="4096" step="0.5" placeholder="Not confirmed" /></label>
+            <label>GPU model <input id="profileGpu" type="text" maxlength="160" placeholder="Not confirmed" /></label>
+            <label>Dedicated VRAM (GiB) <input id="profileVram" type="number" min="0" max="4096" step="0.5" placeholder="Not confirmed" /></label>
+            <label>Preferred usage
+              <select id="profileUsage"><option value="general">General AI</option><option value="coding">Coding</option><option value="reasoning">Reasoning</option><option value="tetrais">TETRΔIS</option></select>
+            </label>
+            <label>Priority
+              <select id="profilePriority"><option value="balanced">Balanced</option><option value="speed">Speed</option><option value="quality">Quality</option></select>
+            </label>
+          </div>
+          <div class="profile-actions">
+            <button class="copy-btn" type="button" id="saveProfile">Save on this browser</button>
+            <button class="copy-btn" type="button" id="resetProfile">Reset profile</button>
+          </div>
+          <p id="profileStatus" class="meta" role="status">Manual values are not saved unless you choose Save.</p>
+          <p class="meta">Recommendations use manually entered RAM, VRAM, usage and priority; device and CPU/GPU names are recorded for reference, not benchmarked. Memory guidance is a rough starting point, not a guarantee. OS overhead, other applications, context, model versions and offload change actual needs. TETRΔIS applies its own local-only rules and model compatibility checks; this guide does not override them.</p>
+          <details>
+            <summary>Windows hardware information</summary>
+            <p class="meta">Run these manually in PowerShell; nothing is executed by this page. GPU AdapterRAM can be inaccurate for modern GPUs; confirm dedicated VRAM with the manufacturer or system tools.</p>
+            <div class="command-box"><code id="windowsCpu">Get-CimInstance Win32_Processor | Select-Object Name,NumberOfLogicalProcessors</code><button class="copy-btn" type="button" data-copy-target="windowsCpu">Copy</button></div>
+            <div class="command-box"><code id="windowsRam">Get-CimInstance Win32_ComputerSystem | Select-Object TotalPhysicalMemory</code><button class="copy-btn" type="button" data-copy-target="windowsRam">Copy</button></div>
+            <div class="command-box"><code id="windowsGpu">Get-CimInstance Win32_VideoController | Select-Object Name,AdapterRAM</code><button class="copy-btn" type="button" data-copy-target="windowsGpu">Copy</button></div>
+          </details>
+        </details>
+        <p>These are starting points, not automatic downloads. Copy a command and run it yourself in a terminal. Check the linked model licence before use.</p>
+        <p class="meta">These catalogue entries describe local library tags; check detected execution separately for your installed instance. Sizes are approximate downloads reported by the Ollama library; tags and sizes may change. Disk download size is not the RAM or VRAM requirement. Memory use also depends on context length, quantization, runtime and GPU offload.</p>
+        <p id="catalogueStatus" class="meta" aria-live="polite"></p>
+        <button class="copy-btn" type="button" id="showAllModels" aria-pressed="false">Show all models</button>
+        <div id="recommendedModels"></div>
+        <p><a href="https://ollama.com/library" target="_blank" rel="noopener noreferrer">Browse the official model library</a></p>
+      </section>
+
+      <section class="step-card" aria-labelledby="detectTitle">
+        <h2 id="detectTitle">3. Detect installed models</h2>
+        <p>Detection contacts only <code>http://127.0.0.1:11434</code>. Nothing is detected until you press the button; no model is downloaded or run.</p>
+        <button class="detect-btn" type="button" id="testBtn">Detect Ollama &amp; models</button>
+        <p id="statusText" role="status" aria-live="polite">Ready to detect when you choose.</p>
+        <p>Ollama version: <span id="ollamaVersion">Not checked</span></p>
+        <div id="testResults"></div>
+        <details>
+          <summary>Loaded model memory</summary>
+          <p class="meta">This separate check reads Ollama's current allocations, not total system RAM or GPU capacity. It does not load or run a model.</p>
+          <button class="copy-btn" type="button" id="checkLoaded">Check loaded models</button>
+          <div id="loadedResults" class="meta" role="status">Not checked.</div>
+        </details>
+      </section>
+
+      <section class="step-card">
+        <h2>4. Connect your browser</h2>
+        <p>If detection is blocked, check that Ollama is running. An unreachable endpoint does not tell us whether Ollama is installed. A browser, firewall, origin policy or local-network permission may also block the request.</p>
+        <p>Allow the exact origin of <em>this guide</em> in <code>OLLAMA_ORIGINS</code>, including its scheme and port. If this guide is inside an iframe, use the guide iframe's origin, not automatically the parent app's origin. Restart Ollama after changing its environment. Allow browser local-network access if prompted.</p>
+        <div class="command-box"><code id="guideOrigin"></code><button class="copy-btn" type="button" data-copy-target="guideOrigin">Copy</button></div>
+        <p>On Windows, quit Ollama, edit your user environment variables, then start Ollama again. On macOS or Linux, use the <a href="https://docs.ollama.com/faq#how-do-i-configure-ollama-server" target="_blank" rel="noopener noreferrer">official environment instructions</a>. Add the origin to any existing allowed origins rather than unintentionally replacing them.</p>
+        <p>Keep Ollama bound to loopback (<code>127.0.0.1:11434</code>); do not expose it to your network. Only authorize origins you trust: an authorized page may send requests to your local service.</p>
+      </section>
+
+      <section class="step-card">
+        <h2>5. Use it in API Settings</h2>
+        <p>Return to API Settings, choose Ollama where supported, and select or enter the exact model identifier shown above. App-specific detection and support can differ; this guide does not change your settings.</p>
+        <p>Local execution can reduce data leaving your device, but it does not by itself guarantee privacy, security or regulatory compliance. Downloads use the network, cloud-backed models process requests remotely, and other apps or integrations may send data elsewhere. Check the model, application and provider policies before using sensitive information.</p>
+        <details>
+          <summary><strong>Local AI vs Cloud AI</strong></summary>
+          <p>A local model runs on your hardware; downloads still need a network connection. Ollama Cloud processes prompts remotely, even when your app connects through localhost. A cloud-backed model is not private offline execution.</p>
+          <p>Unknown means the available metadata does not establish where execution occurs. Review the <a href="https://ollama.com/privacy" target="_blank" rel="noopener noreferrer">Ollama privacy policy</a> and the policies of any connected app before sharing sensitive data.</p>
+        </details>
+      </section>
+      <p id="copyStatus" role="status" aria-live="polite"></p>
+    </main>
+
+    <script>
+      const OLLAMA_ORIGIN = "http://127.0.0.1:11434";
+      const REQUEST_TIMEOUT_MS = 5000;
+      const MAX_RESPONSE_BYTES = 2000000;
+      // Edit this catalogue to change suggestions; detection never installs them.
+      const RECOMMENDED_MODELS = [
+        { name: "Llama 3.2 1B", tag: "llama3.2:1b", group: "Lightweight", size: "1.3 GB", params: "1.24B", quant: "Q8_0", minRam: 4, ram: 8, vram: 2, use: "Lightweight text", usages: ["general"], execution: "LOCAL" },
+        { name: "Gemma 3 1B", tag: "gemma3:1b", group: "Lightweight", size: "806 MB", params: "1B", quant: "Q4_K_M", minRam: 4, ram: 8, vram: 2, use: "Lightweight text", usages: ["general"], execution: "LOCAL" },
+        { name: "Ministral 3 3B", tag: "ministral-3:3b", group: "Lightweight", size: "3.0 GB", params: "3.85B", quant: "Q4_K_M", minRam: 8, ram: 12, vram: 6, use: "General text and vision", usages: ["general"], execution: "LOCAL" },
+        { name: "Llama 3.1 8B", tag: "llama3.1:8b", group: "General-purpose", size: "4.9 GB", params: "8.03B", quant: "Q4_K_M", minRam: 8, ram: 16, vram: 8, use: "General text", usages: ["general"], execution: "LOCAL" },
+        { name: "Ministral 3 8B", tag: "ministral-3:8b", group: "General-purpose", size: "6.0 GB", params: "8.92B", quant: "Q4_K_M", minRam: 12, ram: 16, vram: 10, use: "General text and vision", usages: ["general"], execution: "LOCAL" },
+        { name: "Mistral 7B (legacy)", tag: "mistral:7b", group: "General-purpose", size: "4.4 GB", params: "7.25B", quant: "Q4_K_M", minRam: 8, ram: 16, vram: 8, use: "General text; legacy reference", usages: ["general"], execution: "LOCAL" },
+        { name: "Qwen2.5 Coder 3B", tag: "qwen2.5-coder:3b", group: "Coding", size: "1.9 GB", params: "3.09B", quant: "Q4_K_M", minRam: 6, ram: 8, vram: 4, use: "Coding, smaller starting point", usages: ["coding"], execution: "LOCAL" },
+        { name: "Qwen2.5 Coder 7B", tag: "qwen2.5-coder:7b", group: "Coding", size: "4.7 GB", params: "7.62B", quant: "Q4_K_M", minRam: 8, ram: 16, vram: 8, use: "Coding", usages: ["coding"], execution: "LOCAL" },
+        { name: "DeepSeek R1 8B", tag: "deepseek-r1:8b", group: "Advanced", size: "5.2 GB", params: "8.19B", quant: "Q4_K_M", minRam: 12, ram: 16, vram: 8, use: "Reasoning", usages: ["reasoning"], execution: "LOCAL" },
+        { name: "Ministral 3 14B", tag: "ministral-3:14b", group: "Advanced", size: "9.1 GB", params: "13.9B", quant: "Q4_K_M", minRam: 16, ram: 24, vram: 14, use: "General text and vision", usages: ["general"], execution: "LOCAL" },
+        { name: "Mistral Small 3.2 24B", tag: "mistral-small3.2:24b", group: "Advanced", size: "15 GB", params: "24B", quant: "Q4_K_M", minRam: 24, ram: 32, vram: 24, use: "Advanced general text and vision", usages: ["general", "coding"], execution: "LOCAL" },
+        { name: "GPT-OSS 20B", tag: "gpt-oss:20b", group: "Advanced", size: "14 GB", params: "20.9B", quant: "MXFP4", minRam: 24, ram: 32, vram: 24, use: "Reasoning and development", usages: ["reasoning", "coding"], execution: "LOCAL" },
+      ];
+      const PROFILE_KEY = "smdeltart-local-ai-hardware-profile-v1";
+      const PROFILE_FIELDS = ["profileDevice", "profileCpu", "profileRam", "profileGpu", "profileVram", "profileUsage", "profilePriority"];
+      const GROUPS = ["Lightweight", "General-purpose", "Coding", "Advanced"];
+      let installedModels = new Set();
+      let showAllModels = false;
+
+      const element = (tag, text, className) => {
+        const node = document.createElement(tag);
+        if (text !== undefined) node.textContent = text;
+        if (className) node.className = className;
+        return node;
+      };
+
+      function badge(label) {
+        return element("span", label, "badge badge-" + label.toLowerCase().replaceAll(" ", "-"));
+      }
+
+      function readProfile() {
+        const values = Object.fromEntries(PROFILE_FIELDS.map(id => [id, document.getElementById(id).value]));
+        const parseMemory = (value, min) => {
+          if (value === "") return null;
+          const number = Number(value);
+          return Number.isFinite(number) && number >= min && number <= 4096 ? number : null;
+        };
+        return {
+          values,
+          ram: parseMemory(values.profileRam, 1),
+          vram: parseMemory(values.profileVram, 0),
+          invalid: (values.profileRam !== "" && parseMemory(values.profileRam, 1) === null) ||
+            (values.profileVram !== "" && parseMemory(values.profileVram, 0) === null),
+        };
+      }
+
+      function compatibility(model, profile) {
+        if (profile.invalid || profile.ram === null) return "UNKNOWN";
+        if (profile.ram < model.minRam) return profile.vram !== null && profile.vram >= model.vram ? "DEMANDING" : "NOT ADVISED";
+        if (profile.ram < model.ram) return "DEMANDING";
+        return profile.values.profileUsage === "tetrais" ? "HARDWARE FIT" :
+          model.usages.includes(profile.values.profileUsage) ? "RECOMMENDED" : "HARDWARE FIT";
+      }
+
+      function recommendationScore(model, profile) {
+        const fit = compatibility(model, profile);
+        const fitScore = { "RECOMMENDED": 4, "HARDWARE FIT": 3, "UNKNOWN": 2, "DEMANDING": 1, "NOT ADVISED": 0 }[fit];
+        const match = model.usages.includes(profile.values.profileUsage) ? 20 : 0;
+        const priority = profile.values.profilePriority;
+        const sizeScore = priority === "speed" ? -model.ram : priority === "quality" ? model.ram : -Math.abs(model.ram - 12);
+        const gpuScore = profile.vram !== null && profile.vram >= model.vram ? 5 : 0;
+        return fitScore * 100 + match + sizeScore + gpuScore;
+      }
+
+      function renderCatalogue() {
+        const list = document.getElementById("recommendedModels");
+        const profile = readProfile();
+        const ranked = [...RECOMMENDED_MODELS].sort((a, b) => recommendationScore(b, profile) - recommendationScore(a, profile));
+        const visible = new Set((showAllModels ? ranked : ranked.slice(0, 4)).map(model => model.tag));
+        list.replaceChildren();
+        document.getElementById("catalogueStatus").textContent = profile.invalid
+          ? "Enter valid manual RAM and VRAM values before using hardware guidance."
+          : profile.ram === null
+            ? "Enter confirmed system RAM for indicative hardware guidance. Showing starting points."
+            : "Based on manually entered system RAM; available memory and actual performance may differ.";
+        for (const group of GROUPS) {
+          const models = ranked.filter(model => model.group === group && visible.has(model.tag));
+          if (!models.length) continue;
+          list.append(element("h3", group));
+          for (const model of models) {
+            const card = element("article", undefined, "model-card");
+            const heading = element("h3");
+            const link = element("a", model.name);
+            link.href = "https://ollama.com/library/" + encodeURIComponent(model.tag);
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            heading.append(link);
+            const command = element("div", undefined, "command-box");
+            const code = element("code", "ollama pull " + model.tag);
+            const copy = element("button", "Copy", "copy-btn");
+            copy.type = "button";
+            copy.addEventListener("click", () => copyText(code.textContent));
+            command.append(code, copy);
+            const badges = element("div");
+            const fit = compatibility(model, profile);
+            badges.append(badge(model.execution), badge(fit === "UNKNOWN" ? "RAM NOT CONFIRMED" : fit));
+            if (model.group === "Lightweight") badges.append(badge("LIGHTWEIGHT"));
+            if (installedModels.has(model.tag)) badges.append(badge("INSTALLED"));
+            card.append(heading, badges,
+              element("p", model.use + " · " + model.params + " parameters · " + model.quant + " · approx. " + model.size + " download", "meta"),
+              element("p", "Rough guidance: " + model.minRam + " GiB minimum / " + model.ram + " GiB suggested total system RAM; approx. " + model.vram + " GiB dedicated VRAM for full GPU offload.", "meta"));
+            if (profile.vram !== null && profile.vram < model.vram) {
+              card.append(element("p", "Confirmed VRAM is below the offload estimate; CPU or partial offload may be slower.", "meta"));
+            }
+            card.append(command);
+            list.append(card);
+          }
+        }
+      }
+
+      function detectHardware() {
+        const output = document.getElementById("hardwareDetected");
+        const platform = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || "";
+        let os = "Unavailable";
+        if (/windows|win32|win64/i.test(platform)) os = "Windows";
+        else if (/android/i.test(platform)) os = "Android";
+        else if (/iphone|ipad|ipod/i.test(platform)) os = "iOS";
+        else if (/mac/i.test(platform)) os = "macOS";
+        else if (/linux/i.test(platform)) os = "Linux";
+        const cores = Number.isFinite(navigator.hardwareConcurrency) && navigator.hardwareConcurrency > 0
+          ? String(navigator.hardwareConcurrency) : "Unavailable";
+        const memory = Number.isFinite(navigator.deviceMemory) && navigator.deviceMemory > 0
+          ? navigator.deviceMemory + " GiB (browser estimate, not installed RAM)" : "Unavailable";
+        let gpu = "Unavailable";
+        try {
+          const gl = document.createElement("canvas").getContext("webgl");
+          if (gl) {
+            const info = gl.getExtension("WEBGL_debug_renderer_info");
+            gpu = gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || "Unavailable";
+            gl.getExtension("WEBGL_lose_context")?.loseContext();
+          }
+        } catch (error) {
+          gpu = "Unavailable (browser blocked WebGL)";
+        }
+        output.replaceChildren(
+          element("p", "OS (browser-reported, estimated): " + os),
+          element("p", "Logical CPU cores (browser-reported): " + cores),
+          element("p", "System memory (estimated): " + memory),
+          element("p", "GPU renderer (browser-reported, may be masked): " + gpu),
+        );
+      }
+
+      function saveProfile() {
+        const profile = readProfile();
+        const status = document.getElementById("profileStatus");
+        if (profile.invalid) {
+          status.textContent = "Profile not saved: RAM must be 1–4096 GiB and VRAM 0–4096 GiB.";
+          return;
+        }
+        try {
+          localStorage.setItem(PROFILE_KEY, JSON.stringify(profile.values));
+          status.textContent = "Manual profile saved in this browser for this guide's origin.";
+        } catch (error) {
+          status.textContent = "Profile not saved: browser storage is unavailable or full.";
+        }
+      }
+
+      function loadProfile() {
+        const status = document.getElementById("profileStatus");
+        try {
+          const saved = localStorage.getItem(PROFILE_KEY);
+          if (!saved) return;
+          const values = JSON.parse(saved);
+          if (!values || typeof values !== "object" || Array.isArray(values) ||
+              PROFILE_FIELDS.some(id => typeof values[id] !== "string" || values[id].length > 160)) {
+            throw new Error("Invalid saved profile");
+          }
+          for (const id of PROFILE_FIELDS) document.getElementById(id).value = values[id];
+          if (readProfile().invalid ||
+              !["", "Laptop", "Desktop", "Workstation", "Other"].includes(document.getElementById("profileDevice").value) ||
+              !["general", "coding", "reasoning", "tetrais"].includes(document.getElementById("profileUsage").value) ||
+              !["balanced", "speed", "quality"].includes(document.getElementById("profilePriority").value)) {
+            throw new Error("Invalid saved profile");
+          }
+          status.textContent = "Loaded manually saved profile from this browser. Changes are not saved automatically.";
+        } catch (error) {
+          for (const id of PROFILE_FIELDS) document.getElementById(id).value = "";
+          document.getElementById("profileUsage").value = "general";
+          document.getElementById("profilePriority").value = "balanced";
+          status.textContent = "Saved profile could not be read. Reset it or enter values again.";
+        }
+      }
+
+      function resetProfile() {
+        for (const id of PROFILE_FIELDS) document.getElementById(id).value = "";
+        document.getElementById("profileUsage").value = "general";
+        document.getElementById("profilePriority").value = "balanced";
+        const status = document.getElementById("profileStatus");
+        try {
+          localStorage.removeItem(PROFILE_KEY);
+          status.textContent = "Manual profile cleared from this page and browser storage.";
+        } catch (error) {
+          status.textContent = "Fields cleared, but browser storage could not be reset.";
+        }
+        renderCatalogue();
+      }
+
+      async function copyText(text) {
+        const status = document.getElementById("copyStatus");
+        try {
+          if (!navigator.clipboard?.writeText) throw new Error("Clipboard access is unavailable.");
+          await navigator.clipboard.writeText(text);
+          status.textContent = "Copied.";
+        } catch (error) {
+          status.textContent = "Could not copy: " + error.message + " Select the text and copy it manually.";
+        }
+      }
+
+      async function ollamaRequest(path, body) {
+        const controller = new AbortController();
+        let timedOut = false;
+        const timer = setTimeout(() => {
+          timedOut = true;
+          controller.abort();
+        }, REQUEST_TIMEOUT_MS);
+        try {
+          const response = await fetch(OLLAMA_ORIGIN + path, {
+            method: body ? "POST" : "GET",
+            headers: body ? { "Content-Type": "application/json" } : {},
+            ...(body ? { body: JSON.stringify(body) } : {}),
+            signal: controller.signal,
+            credentials: "omit",
+            redirect: "error",
+            cache: "no-store",
+          });
+          if (!response.ok) throw new Error("Ollama returned HTTP " + response.status + ".");
+          if (!response.body) throw new Error("Ollama returned an empty response.");
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder();
+          let raw = "", size = 0;
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            size += value.byteLength;
+            if (size > MAX_RESPONSE_BYTES) {
+              controller.abort();
+              throw new Error("Ollama response is too large.");
+            }
+            raw += decoder.decode(value, { stream: true });
+          }
+          raw += decoder.decode();
+          if (timedOut) throw new Error("The request timed out.");
+          try { return JSON.parse(raw); }
+          catch { throw new Error("Ollama returned invalid JSON."); }
+        } catch (error) {
+          if (timedOut) throw new Error("The request timed out.");
+          if (error instanceof TypeError) throw new Error("The browser could not reach the local endpoint. Check Ollama, origin authorization and local-network permission.");
+          throw error;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      function modelExecution(model, show) {
+        const name = typeof model.name === "string" ? model.name : model.model;
+        if (model.remote_host || model.remote_model || show?.remote_host || show?.remote_model || /(?:[-:]cloud)(?::|$)/i.test(name || "")) return "CLOUD";
+        if (model.size > 0 && show?.details?.format === "gguf" && show.model_info && typeof show.model_info === "object" && !Array.isArray(show.model_info) && Object.keys(show.model_info).length) return "LOCAL";
+        return "UNKNOWN";
+      }
+
+      function setExecution(node, model, show, note = "") {
+        const execution = modelExecution(model, show);
+        node.className = "execution badge badge-" + execution.toLowerCase();
+        node.textContent = execution + note;
+      }
+
+      function formatSize(size) {
+        if (!Number.isFinite(size) || size < 0) return "Size unavailable";
+        if (size === 0) return "0 bytes on disk";
+        return (size / 1024 ** 3).toFixed(2) + " GiB on disk (" + size + " bytes)";
+      }
+
+      function renderModel(model) {
+        const card = element("article", undefined, "model-card");
+        const name = typeof model.name === "string" ? model.name : model.model;
+        card.append(element("h3", typeof name === "string" && name ? name : "Identifier unavailable"));
+        card.append(element("p", formatSize(model.size), "meta"));
+        const details = model.details && typeof model.details === "object" ? model.details : {};
+        const metadata = [
+          ["Format", details.format], ["Family", details.family],
+          ["Families", Array.isArray(details.families) ? details.families.join(", ") : null],
+          ["Parameters", details.parameter_size], ["Quantization", details.quantization_level],
+          ["Modified", model.modified_at], ["Digest", model.digest],
+          ["Model", model.model], ["Remote model", model.remote_model], ["Remote host", model.remote_host],
+          ["Parent model", details.parent_model],
+        ].filter(([, value]) => typeof value === "string" && value);
+        for (const [label, value] of metadata) card.append(element("p", label + ": " + value, "meta"));
+        const execution = element("p");
+        setExecution(execution, model);
+        card.append(execution);
+        return { card, execution, name };
+      }
+
+      async function testOllamaConnection() {
+        const button = document.getElementById("testBtn");
+        const status = document.getElementById("statusText");
+        const version = document.getElementById("ollamaVersion");
+        const results = document.getElementById("testResults");
+        button.disabled = true;
+        button.textContent = "Detecting…";
+        status.textContent = "Checking the local endpoint…";
+        version.textContent = "Checking…";
+        results.replaceChildren();
+        installedModels = new Set();
+        renderCatalogue();
+        const versionRequest = ollamaRequest("/api/version").then(
+          data => data && typeof data.version === "string" && data.version ? data.version : "Unavailable: invalid version response",
+          error => "Unavailable: " + error.message,
+        );
+        try {
+          const data = await ollamaRequest("/api/tags");
+          if (!Array.isArray(data.models) || data.models.some(model => !model || typeof model !== "object" || Array.isArray(model))) throw new Error("Ollama returned an invalid model list.");
+          installedModels = new Set(data.models.filter(model => modelExecution(model) !== "CLOUD").flatMap(model => [model.name, model.model]).filter(name => typeof name === "string"));
+          renderCatalogue();
+          const cards = data.models.map(renderModel);
+          for (const item of cards) results.append(item.card);
+          status.textContent = cards.length ? "Detected " + cards.length + " model(s). Checking execution metadata…" : "Ollama responded, but no models were returned.";
+          version.textContent = await versionRequest;
+          let next = 0;
+          async function inspectNext() {
+            while (next < cards.length) {
+              const index = next++;
+              const item = cards[index], model = data.models[index];
+              if (!item.name || typeof item.name !== "string" || item.name.length > 1024) {
+                setExecution(item.execution, model, null, " · model details unavailable");
+                continue;
+              }
+              try {
+                const show = await ollamaRequest("/api/show", { model: item.name });
+                if (!show || typeof show !== "object" || Array.isArray(show)) throw new Error("Invalid model details.");
+                setExecution(item.execution, model, show);
+                if (modelExecution(model, show) === "CLOUD") {
+                  installedModels.delete(model.name);
+                  installedModels.delete(model.model);
+                }
+                if (Array.isArray(show.capabilities) && show.capabilities.every(value => typeof value === "string")) {
+                  item.card.append(element("p", "Capabilities: " + show.capabilities.join(", "), "meta"));
+                }
+              } catch (error) {
+                setExecution(item.execution, model, null, " · details unavailable: " + error.message);
+              }
+            }
+          }
+          await Promise.all(Array.from({ length: Math.min(4, cards.length) }, inspectNext));
+          renderCatalogue();
+          if (cards.length) status.textContent = "Detected " + cards.length + " model(s). Local means local metadata was confirmed; execution can change.";
+        } catch (error) {
+          version.textContent = await versionRequest;
+          status.textContent = "Detection unavailable: " + error.message + " This does not establish whether Ollama is installed.";
+        } finally {
+          button.disabled = false;
+          button.textContent = "Refresh Ollama & models";
+        }
+      }
+
+      async function checkLoadedModels() {
+        const button = document.getElementById("checkLoaded");
+        const output = document.getElementById("loadedResults");
+        button.disabled = true;
+        output.textContent = "Checking loaded models…";
+        try {
+          const data = await ollamaRequest("/api/ps");
+          if (!data || !Array.isArray(data.models) || data.models.some(model => !model || typeof model !== "object" || Array.isArray(model))) {
+            throw new Error("Ollama returned an invalid loaded model list.");
+          }
+          output.replaceChildren();
+          if (!data.models.length) output.append(element("p", "No loaded models reported."));
+          for (const model of data.models) {
+            const name = typeof model.name === "string" ? model.name : typeof model.model === "string" ? model.model : "Identifier unavailable";
+            const allocation = value => Number.isFinite(value) && value >= 0
+              ? (value / 1024 ** 3).toFixed(2) + " GiB (" + value + " bytes)" : "Unavailable";
+            const row = element("p", name + " · model allocation: " + allocation(model.size) + " · VRAM allocation: " + allocation(model.size_vram) + " ");
+            row.append(badge(modelExecution(model)));
+            output.append(row);
+          }
+        } catch (error) {
+          output.textContent = "Loaded model information unavailable: " + error.message;
+        } finally {
+          button.disabled = false;
+        }
+      }
+
+      loadProfile();
+      renderCatalogue();
+      const origin = location.origin;
+      document.getElementById("guideOrigin").textContent =
+        origin && origin !== "null" ? "OLLAMA_ORIGINS=" + origin : "Open this guide over HTTP(S) to identify its origin.";
+      document.getElementById("testBtn").addEventListener("click", testOllamaConnection);
+      document.getElementById("detectHardware").addEventListener("click", detectHardware);
+      document.getElementById("saveProfile").addEventListener("click", saveProfile);
+      document.getElementById("resetProfile").addEventListener("click", resetProfile);
+      document.getElementById("checkLoaded").addEventListener("click", checkLoadedModels);
+      document.getElementById("showAllModels").addEventListener("click", (event) => {
+        showAllModels = !showAllModels;
+        event.currentTarget.textContent = showAllModels ? "Show fewer models" : "Show all models";
+        event.currentTarget.setAttribute("aria-pressed", String(showAllModels));
+        renderCatalogue();
+      });
+      for (const id of PROFILE_FIELDS) {
+        document.getElementById(id).addEventListener("input", () => {
+          document.getElementById("profileStatus").textContent = "Manual values changed; save them only if you wish.";
+          renderCatalogue();
+        });
+      }
+      document.querySelectorAll("[data-copy-target]").forEach(button => button.addEventListener("click", (event) => {
+        copyText(document.getElementById(event.currentTarget.dataset.copyTarget).textContent);
+      }));
+    </script>
+  </body>
+</html>

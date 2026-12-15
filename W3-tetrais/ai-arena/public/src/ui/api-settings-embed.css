@@ -1,0 +1,14 @@
+html.embed-mode,
+html.embed-mode body,
+html.embed-mode .main-container {
+  width: 100%;
+  max-width: none;
+  min-height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+html.embed-mode .main-container > .header,
+html.embed-mode .back-btn,
+html.embed-mode .close-btn { display: none !important; }

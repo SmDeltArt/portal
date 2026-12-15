@@ -232,7 +232,7 @@
     "title": "TetrAIs 3‑D",
     "short-title": "TetrAIs 3D",
     "widget-key": "tetrais-3d",
-    "widget-path": "/widgets/tetrais/ai-arena/",
+    "widget-path": "/W3-tetrais/ai-arena/public/arena/battle/index.html",
 
     "glb-object-3-9-btn-video9": "Wheel_3-9_bnt_video9",
     "display-btn-video9": "false",

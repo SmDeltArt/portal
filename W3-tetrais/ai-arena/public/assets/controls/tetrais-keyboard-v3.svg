@@ -1,0 +1,763 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="tetrais-keyboard" viewBox="0 0 1660 711" width="1660" height="711" role="img" aria-labelledby="art-title art-desc">
+<title id="art-title">TetrAIs 3D interactive AZERTY keyboard controls</title><desc id="art-desc">104 uniquely labelled physical key positions for AZERTY and QWERTY. Press arrow keys or Z/Q/D/W as printed on AZERTY. Rotate J/K/L. Individual SVG keys can be remapped via an external manager.</desc>
+<defs>
+  <linearGradient id="keyMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#394356"/><stop offset=".12" stop-color="#2b3343"/><stop offset="1" stop-color="#171d28"/></linearGradient>
+  <linearGradient id="shellMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2e3d4e"/><stop offset=".52" stop-color="#101824"/><stop offset="1" stop-color="#253043"/></linearGradient>
+  <linearGradient id="moveMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#234936"/><stop offset="1" stop-color="#132920"/></linearGradient>
+  <linearGradient id="rotateMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#493960"/><stop offset="1" stop-color="#262037"/></linearGradient>
+  <linearGradient id="dropMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55412b"/><stop offset="1" stop-color="#29241e"/></linearGradient>
+  <linearGradient id="utilityMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#265166"/><stop offset="1" stop-color="#152837"/></linearGradient>
+  <linearGradient id="panelMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1a2738" stop-opacity=".94"/><stop offset="1" stop-color="#101c2a" stop-opacity=".92"/></linearGradient>
+  <filter id="shadow" x="-25%" y="-25%" width="150%" height="170%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#01050a" flood-opacity=".42"/></filter>
+  <marker id="dragArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#91ff5e" stroke-width="2"/></marker>
+  <marker id="cyanArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#55dcff" stroke-width="2"/></marker>
+</defs>
+<style>#tetrais-keyboard text { font-family: Inter, Manrope, Arial, sans-serif; pointer-events:none; }#tetrais-keyboard .muted { fill:#a0b4c8; }#tetrais-keyboard .clickable { cursor:pointer; outline:none; }#tetrais-keyboard .clickable:hover .hot-face, #tetrais-keyboard .clickable:focus .hot-face, #tetrais-keyboard .clickable.is-selected .hot-face { stroke:#fff; stroke-width:3; filter:url(#shadow); }#tetrais-keyboard .key { cursor:pointer; outline:none; }#tetrais-keyboard .key .key-face { fill:url(#keyMetal); stroke:#526176; stroke-width:1.5; transition:fill .14s,stroke .14s; }#tetrais-keyboard .key .key-label { fill:#e7edf9; font-weight:650; text-anchor:middle; pointer-events:none; user-select:none; }#tetrais-keyboard .key .key-action { font-weight:800; fill:#93adc4; text-anchor:middle; letter-spacing:.06em; pointer-events:none; }#tetrais-keyboard .key.is-move .key-face { fill:url(#moveMetal); stroke:#74f44f; stroke-width:2; }#tetrais-keyboard .key.is-move .key-label, #tetrais-keyboard .key.is-move .key-action {fill:#a4ff75;}#tetrais-keyboard .key.is-rotate .key-face { fill:url(#rotateMetal); stroke:#c99bf5; stroke-width:2; }#tetrais-keyboard .key.is-rotate .key-label, #tetrais-keyboard .key.is-rotate .key-action {fill:#ebcaff;}#tetrais-keyboard .key.is-drop .key-face { fill:url(#dropMetal); stroke:#edc57b; stroke-width:2; }#tetrais-keyboard .key.is-drop .key-label, #tetrais-keyboard .key.is-drop .key-action {fill:#ffe1a3;}#tetrais-keyboard .key.is-utility .key-face { fill:url(#utilityMetal); stroke:#4dc9ec; stroke-width:2; }#tetrais-keyboard .key.is-utility .key-label, #tetrais-keyboard .key.is-utility .key-action {fill:#91ebff;}#tetrais-keyboard .key.is-modifier .key-action {fill:#af83ff;}#tetrais-keyboard .key.is-active .key-face, #tetrais-keyboard .key.is-selected .key-face, #tetrais-keyboard .key:hover .key-face, #tetrais-keyboard .key:focus .key-face {stroke:#f5feff;stroke-width:3.4;}#tetrais-keyboard .key.is-active .key-face {fill:#456c64;}#tetrais-keyboard .key-shadow { fill:#080d15; opacity:.85; }
+</style>
+
+<rect x="30" y="17" width="620" height="79" rx="19" fill="#111d2b" stroke="#385064" stroke-width="1" />
+<rect x="30" y="631" width="1595" height="72" rx="16" fill="#152131" stroke="#354b5f" stroke-width="1" />
+<rect x="30" y="100" width="1595" height="522" rx="30" fill="url(#shellMetal)" stroke="#5b738a" stroke-width="2" filter="url(#shadow)"/>
+<rect x="46" y="117" width="1563" height="487" rx="19" fill="#0d1420" stroke="#354a60" stroke-width="1" />
+<text x="56" y="54" fill="#eff7ff" font-size="32" font-weight="850" >TetrAIs 3D</text>
+<text x="57" y="84" fill="#a0b4c8" font-size="15" font-weight="700" letter-spacing=".17em">CONTROLS V3 / KEYBOARD</text>
+<rect x="1231" y="34" width="384" height="50" rx="12" fill="#153345" stroke="#40738d" stroke-width="1" />
+<text x="1256" y="66" fill="#a0b4c8" font-size="16" font-weight="750" >LAYOUT</text>
+<text x="1493" y="66" fill="#55dcff" font-size="20" font-weight="850" text-anchor="middle" id="layout-name">AZERTY</text>
+<text x="64" y="143" fill="#91ff5e" font-size="13" font-weight="850" letter-spacing=".12em">MOVEMENT</text>
+<text x="274" y="143" fill="#d5a7ff" font-size="13" font-weight="850" letter-spacing=".12em">ROTATION</text>
+<text x="467" y="143" fill="#ffcf7b" font-size="13" font-weight="850" letter-spacing=".12em">DROP</text>
+<text x="584" y="143" fill="#55dcff" font-size="13" font-weight="850" letter-spacing=".12em">GAME SHORTCUTS</text>
+<g id="key-Escape" class="key is-utility" data-code="Escape" tabindex="0" role="button" aria-label="Esc toggleSettings"><title>Esc (Escape): toggleSettings</title>
+<rect x="67" y="171" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="67" y="167" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M74.00 174.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="96.0" y="193.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">Esc</text>
+<text x="96.0" y="214" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action">MENU</text>
+</g>
+<g id="key-F1" class="key" data-code="F1" tabindex="0" role="button" aria-label="F1 key"><title>F1 (F1)</title>
+<rect x="197" y="171" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="197" y="167" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M204.00 174.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="226.0" y="196.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">F1</text>
+<text x="226.0" y="214" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-F2" class="key" data-code="F2" tabindex="0" role="button" aria-label="F2 key"><title>F2 (F2)</title>
+<rect x="262" y="171" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="262" y="167" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M269.00 174.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="291.0" y="196.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">F2</text>
+<text x="291.0" y="214" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-F3" class="key" data-code="F3" tabindex="0" role="button" aria-label="F3 key"><title>F3 (F3)</title>
+<rect x="327" y="171" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="327" y="167" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M334.00 174.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="356.0" y="196.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">F3</text>
+<text x="356.0" y="214" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-F4" class="key" data-code="F4" tabindex="0" role="button" aria-label="F4 key"><title>F4 (F4)</title>
+<rect x="392" y="171" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="392" y="167" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M399.00 174.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="421.0" y="196.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">F4</text>
+<text x="421.0" y="214" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-F5" class="key" data-code="F5" tabindex="0" role="button" aria-label="F5 key"><title>F5 (F5)</title>
+<rect x="486.25" y="171" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="486.25" y="167" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M493.25 174.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="515.25" y="196.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">F5</text>
+<text x="515.25" y="214" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-F6" class="key" data-code="F6" tabindex="0" role="button" aria-label="F6 key"><title>F6 (F6)</title>
+<rect x="551.25" y="171" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="551.25" y="167" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M558.25 174.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="580.25" y="196.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">F6</text>
+<text x="580.25" y="214" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-F7" class="key" data-code="F7" tabindex="0" role="button" aria-label="F7 key"><title>F7 (F7)</title>
+<rect x="616.25" y="171" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="616.25" y="167" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M623.25 174.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="645.25" y="196.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">F7</text>
+<text x="645.25" y="214" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-F8" class="key" data-code="F8" tabindex="0" role="button" aria-label="F8 key"><title>F8 (F8)</title>
+<rect x="681.25" y="171" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="681.25" y="167" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M688.25 174.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="710.25" y="196.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">F8</text>
+<text x="710.25" y="214" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-F9" class="key" data-code="F9" tabindex="0" role="button" aria-label="F9 key"><title>F9 (F9)</title>
+<rect x="775.5" y="171" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="775.5" y="167" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M782.50 174.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="804.5" y="196.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">F9</text>
+<text x="804.5" y="214" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-F10" class="key" data-code="F10" tabindex="0" role="button" aria-label="F10 key"><title>F10 (F10)</title>
+<rect x="840.5" y="171" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="840.5" y="167" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M847.50 174.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="869.5" y="196.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">F10</text>
+<text x="869.5" y="214" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-F11" class="key" data-code="F11" tabindex="0" role="button" aria-label="F11 key"><title>F11 (F11)</title>
+<rect x="905.5" y="171" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="905.5" y="167" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M912.50 174.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="934.5" y="196.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">F11</text>
+<text x="934.5" y="214" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-F12" class="key" data-code="F12" tabindex="0" role="button" aria-label="F12 key"><title>F12 (F12)</title>
+<rect x="970.5" y="171" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="970.5" y="167" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M977.50 174.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="999.5" y="196.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">F12</text>
+<text x="999.5" y="214" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Backquote" class="key" data-code="Backquote" tabindex="0" role="button" aria-label="² key"><title>² (Backquote)</title>
+<rect x="67" y="241" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="67" y="237" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M74.00 244.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="96.0" y="266.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">²</text>
+<text x="96.0" y="284" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Digit1" class="key" data-code="Digit1" tabindex="0" role="button" aria-label="1 key"><title>1 (Digit1)</title>
+<rect x="132" y="241" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="132" y="237" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M139.00 244.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="161.0" y="266.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">1</text>
+<text x="161.0" y="284" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Digit2" class="key" data-code="Digit2" tabindex="0" role="button" aria-label="2 key"><title>2 (Digit2)</title>
+<rect x="197" y="241" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="197" y="237" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M204.00 244.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="226.0" y="266.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">2</text>
+<text x="226.0" y="284" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Digit3" class="key" data-code="Digit3" tabindex="0" role="button" aria-label="3 key"><title>3 (Digit3)</title>
+<rect x="262" y="241" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="262" y="237" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M269.00 244.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="291.0" y="266.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">3</text>
+<text x="291.0" y="284" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Digit4" class="key" data-code="Digit4" tabindex="0" role="button" aria-label="4 key"><title>4 (Digit4)</title>
+<rect x="327" y="241" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="327" y="237" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M334.00 244.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="356.0" y="266.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">4</text>
+<text x="356.0" y="284" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Digit5" class="key" data-code="Digit5" tabindex="0" role="button" aria-label="5 key"><title>5 (Digit5)</title>
+<rect x="392" y="241" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="392" y="237" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M399.00 244.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="421.0" y="266.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">5</text>
+<text x="421.0" y="284" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Digit6" class="key" data-code="Digit6" tabindex="0" role="button" aria-label="6 key"><title>6 (Digit6)</title>
+<rect x="457" y="241" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="457" y="237" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M464.00 244.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="486.0" y="266.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">6</text>
+<text x="486.0" y="284" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Digit7" class="key" data-code="Digit7" tabindex="0" role="button" aria-label="7 key"><title>7 (Digit7)</title>
+<rect x="522" y="241" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="522" y="237" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M529.00 244.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="551.0" y="266.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">7</text>
+<text x="551.0" y="284" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Digit8" class="key" data-code="Digit8" tabindex="0" role="button" aria-label="8 key"><title>8 (Digit8)</title>
+<rect x="587" y="241" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="587" y="237" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M594.00 244.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="616.0" y="266.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">8</text>
+<text x="616.0" y="284" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Digit9" class="key" data-code="Digit9" tabindex="0" role="button" aria-label="9 key"><title>9 (Digit9)</title>
+<rect x="652" y="241" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="652" y="237" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M659.00 244.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="681.0" y="266.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">9</text>
+<text x="681.0" y="284" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Digit0" class="key" data-code="Digit0" tabindex="0" role="button" aria-label="0 key"><title>0 (Digit0)</title>
+<rect x="717" y="241" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="717" y="237" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M724.00 244.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="746.0" y="266.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">0</text>
+<text x="746.0" y="284" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Minus" class="key" data-code="Minus" tabindex="0" role="button" aria-label="- key"><title>- (Minus)</title>
+<rect x="782" y="241" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="782" y="237" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M789.00 244.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="811.0" y="266.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">-</text>
+<text x="811.0" y="284" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Equal" class="key" data-code="Equal" tabindex="0" role="button" aria-label="= key"><title>= (Equal)</title>
+<rect x="847" y="241" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="847" y="237" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M854.00 244.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="876.0" y="266.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">=</text>
+<text x="876.0" y="284" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Backspace" class="key" data-code="Backspace" tabindex="0" role="button" aria-label="Bksp key"><title>Bksp (Backspace)</title>
+<rect x="912" y="241" width="123" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="912" y="237" width="123" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M919.00 244.00 h109.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="973.5" y="266.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">Bksp</text>
+<text x="973.5" y="284" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Tab" class="key" data-code="Tab" tabindex="0" role="button" aria-label="Tab key"><title>Tab (Tab)</title>
+<rect x="67" y="311" width="90.5" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="67" y="307" width="90.5" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M74.00 314.00 h76.50" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="112.25" y="336.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">Tab</text>
+<text x="112.25" y="354" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-KeyQ" class="key" data-code="KeyQ" tabindex="0" role="button" aria-label="A key"><title>A (KeyQ)</title>
+<rect x="164.5" y="311" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="164.5" y="307" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M171.50 314.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="193.5" y="336.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">A</text>
+<text x="193.5" y="354" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-KeyW" class="key is-move" data-code="KeyW" tabindex="0" role="button" aria-label="Z moveUp"><title>Z (KeyW): moveUp</title>
+<rect x="229.5" y="311" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="229.5" y="307" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M236.50 314.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="258.5" y="333.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">Z</text>
+<text x="258.5" y="354" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action">UP</text>
+</g>
+<g id="key-KeyE" class="key" data-code="KeyE" tabindex="0" role="button" aria-label="E key"><title>E (KeyE)</title>
+<rect x="294.5" y="311" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="294.5" y="307" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M301.50 314.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="323.5" y="336.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">E</text>
+<text x="323.5" y="354" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-KeyR" class="key is-utility" data-code="KeyR" tabindex="0" role="button" aria-label="R restart"><title>R (KeyR): restart</title>
+<rect x="359.5" y="311" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="359.5" y="307" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M366.50 314.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="388.5" y="333.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">R</text>
+<text x="388.5" y="354" fill="#93adc4" font-size="9" font-weight="800" text-anchor="middle" class="key-action">RESTART</text>
+</g>
+<g id="key-KeyT" class="key" data-code="KeyT" tabindex="0" role="button" aria-label="T key"><title>T (KeyT)</title>
+<rect x="424.5" y="311" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="424.5" y="307" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M431.50 314.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="453.5" y="336.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">T</text>
+<text x="453.5" y="354" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-KeyY" class="key" data-code="KeyY" tabindex="0" role="button" aria-label="Y key"><title>Y (KeyY)</title>
+<rect x="489.5" y="311" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="489.5" y="307" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M496.50 314.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="518.5" y="336.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">Y</text>
+<text x="518.5" y="354" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-KeyU" class="key" data-code="KeyU" tabindex="0" role="button" aria-label="U key"><title>U (KeyU)</title>
+<rect x="554.5" y="311" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="554.5" y="307" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M561.50 314.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="583.5" y="336.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">U</text>
+<text x="583.5" y="354" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-KeyI" class="key" data-code="KeyI" tabindex="0" role="button" aria-label="I key"><title>I (KeyI)</title>
+<rect x="619.5" y="311" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="619.5" y="307" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M626.50 314.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="648.5" y="336.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">I</text>
+<text x="648.5" y="354" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-KeyO" class="key" data-code="KeyO" tabindex="0" role="button" aria-label="O key"><title>O (KeyO)</title>
+<rect x="684.5" y="311" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="684.5" y="307" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M691.50 314.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="713.5" y="336.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">O</text>
+<text x="713.5" y="354" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-KeyP" class="key is-utility" data-code="KeyP" tabindex="0" role="button" aria-label="P togglePause"><title>P (KeyP): togglePause</title>
+<rect x="749.5" y="311" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="749.5" y="307" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M756.50 314.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="778.5" y="333.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">P</text>
+<text x="778.5" y="354" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action">PAUSE</text>
+</g>
+<g id="key-BracketLeft" class="key" data-code="BracketLeft" tabindex="0" role="button" aria-label="[ key"><title>[ (BracketLeft)</title>
+<rect x="814.5" y="311" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="814.5" y="307" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M821.50 314.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="843.5" y="336.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">[</text>
+<text x="843.5" y="354" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-BracketRight" class="key" data-code="BracketRight" tabindex="0" role="button" aria-label="] key"><title>] (BracketRight)</title>
+<rect x="879.5" y="311" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="879.5" y="307" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M886.50 314.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="908.5" y="336.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">]</text>
+<text x="908.5" y="354" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Backslash" class="key" data-code="Backslash" tabindex="0" role="button" aria-label="\ key"><title>\ (Backslash)</title>
+<rect x="944.5" y="311" width="90.5" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="944.5" y="307" width="90.5" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M951.50 314.00 h76.50" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="989.75" y="336.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">\</text>
+<text x="989.75" y="354" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-CapsLock" class="key" data-code="CapsLock" tabindex="0" role="button" aria-label="Caps key"><title>Caps (CapsLock)</title>
+<rect x="67" y="381" width="106.75" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="67" y="377" width="106.75" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M74.00 384.00 h92.75" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="120.38" y="406.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">Caps</text>
+<text x="120.38" y="424" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-KeyA" class="key is-move" data-code="KeyA" tabindex="0" role="button" aria-label="Q moveLeft"><title>Q (KeyA): moveLeft</title>
+<rect x="180.75" y="381" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="180.75" y="377" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M187.75 384.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="209.75" y="403.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">Q</text>
+<text x="209.75" y="424" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action">LEFT</text>
+</g>
+<g id="key-KeyS" class="key" data-code="KeyS" tabindex="0" role="button" aria-label="S key"><title>S (KeyS)</title>
+<rect x="245.75" y="381" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="245.75" y="377" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M252.75 384.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="274.75" y="406.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">S</text>
+<text x="274.75" y="424" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-KeyD" class="key is-move" data-code="KeyD" tabindex="0" role="button" aria-label="D moveRight"><title>D (KeyD): moveRight</title>
+<rect x="310.75" y="381" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="310.75" y="377" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M317.75 384.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="339.75" y="403.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">D</text>
+<text x="339.75" y="424" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action">RIGHT</text>
+</g>
+<g id="key-KeyF" class="key" data-code="KeyF" tabindex="0" role="button" aria-label="F key"><title>F (KeyF)</title>
+<rect x="375.75" y="381" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="375.75" y="377" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M382.75 384.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="404.75" y="406.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">F</text>
+<text x="404.75" y="424" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-KeyG" class="key" data-code="KeyG" tabindex="0" role="button" aria-label="G key"><title>G (KeyG)</title>
+<rect x="440.75" y="381" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="440.75" y="377" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M447.75 384.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="469.75" y="406.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">G</text>
+<text x="469.75" y="424" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-KeyH" class="key" data-code="KeyH" tabindex="0" role="button" aria-label="H key"><title>H (KeyH)</title>
+<rect x="505.75" y="381" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="505.75" y="377" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M512.75 384.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="534.75" y="406.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">H</text>
+<text x="534.75" y="424" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-KeyJ" class="key is-rotate" data-code="KeyJ" tabindex="0" role="button" aria-label="J rotateX"><title>J (KeyJ): rotateX</title>
+<rect x="570.75" y="381" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="570.75" y="377" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M577.75 384.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="599.75" y="403.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">J</text>
+<text x="599.75" y="424" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action">X</text>
+</g>
+<g id="key-KeyK" class="key is-rotate" data-code="KeyK" tabindex="0" role="button" aria-label="K rotateY"><title>K (KeyK): rotateY</title>
+<rect x="635.75" y="381" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="635.75" y="377" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M642.75 384.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="664.75" y="403.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">K</text>
+<text x="664.75" y="424" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action">Y</text>
+</g>
+<g id="key-KeyL" class="key is-rotate" data-code="KeyL" tabindex="0" role="button" aria-label="L rotateZ"><title>L (KeyL): rotateZ</title>
+<rect x="700.75" y="381" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="700.75" y="377" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M707.75 384.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="729.75" y="403.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">L</text>
+<text x="729.75" y="424" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action">Z</text>
+</g>
+<g id="key-Semicolon" class="key" data-code="Semicolon" tabindex="0" role="button" aria-label="M key"><title>M (Semicolon)</title>
+<rect x="765.75" y="381" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="765.75" y="377" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M772.75 384.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="794.75" y="406.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">M</text>
+<text x="794.75" y="424" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Quote" class="key" data-code="Quote" tabindex="0" role="button" aria-label="ù key"><title>ù (Quote)</title>
+<rect x="830.75" y="381" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="830.75" y="377" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M837.75 384.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="859.75" y="406.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">ù</text>
+<text x="859.75" y="424" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Enter" class="key is-drop" data-code="Enter" tabindex="0" role="button" aria-label="Enter hardDrop"><title>Enter (Enter): hardDrop</title>
+<rect x="895.75" y="381" width="139.25" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="895.75" y="377" width="139.25" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M902.75 384.00 h125.25" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="965.38" y="403.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">Enter</text>
+<text x="965.38" y="424" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action">DROP</text>
+</g>
+<g id="key-ShiftLeft" class="key is-drop" data-code="ShiftLeft" tabindex="0" role="button" aria-label="Shift softDrop"><title>Shift (ShiftLeft): softDrop</title>
+<rect x="67" y="451" width="139.25" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="67" y="447" width="139.25" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M74.00 454.00 h125.25" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="136.62" y="473.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">Shift</text>
+<text x="136.62" y="494" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action">SOFT</text>
+</g>
+<g id="key-KeyZ" class="key is-move" data-code="KeyZ" tabindex="0" role="button" aria-label="W moveDown"><title>W (KeyZ): moveDown</title>
+<rect x="213.25" y="451" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="213.25" y="447" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M220.25 454.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="242.25" y="473.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">W</text>
+<text x="242.25" y="494" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action">DOWN</text>
+</g>
+<g id="key-KeyX" class="key" data-code="KeyX" tabindex="0" role="button" aria-label="X key"><title>X (KeyX)</title>
+<rect x="278.25" y="451" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="278.25" y="447" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M285.25 454.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="307.25" y="476.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">X</text>
+<text x="307.25" y="494" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-KeyC" class="key" data-code="KeyC" tabindex="0" role="button" aria-label="C key"><title>C (KeyC)</title>
+<rect x="343.25" y="451" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="343.25" y="447" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M350.25 454.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="372.25" y="476.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">C</text>
+<text x="372.25" y="494" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-KeyV" class="key" data-code="KeyV" tabindex="0" role="button" aria-label="V key"><title>V (KeyV)</title>
+<rect x="408.25" y="451" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="408.25" y="447" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M415.25 454.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="437.25" y="476.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">V</text>
+<text x="437.25" y="494" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-KeyB" class="key" data-code="KeyB" tabindex="0" role="button" aria-label="B key"><title>B (KeyB)</title>
+<rect x="473.25" y="451" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="473.25" y="447" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M480.25 454.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="502.25" y="476.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">B</text>
+<text x="502.25" y="494" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-KeyN" class="key" data-code="KeyN" tabindex="0" role="button" aria-label="N key"><title>N (KeyN)</title>
+<rect x="538.25" y="451" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="538.25" y="447" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M545.25 454.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="567.25" y="476.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">N</text>
+<text x="567.25" y="494" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-KeyM" class="key is-utility" data-code="KeyM" tabindex="0" role="button" aria-label=", toggleMusic"><title>, (KeyM): toggleMusic</title>
+<rect x="603.25" y="451" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="603.25" y="447" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M610.25 454.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="632.25" y="473.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">,</text>
+<text x="632.25" y="494" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action">MUSIC</text>
+</g>
+<g id="key-Comma" class="key" data-code="Comma" tabindex="0" role="button" aria-label="; key"><title>; (Comma)</title>
+<rect x="668.25" y="451" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="668.25" y="447" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M675.25 454.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="697.25" y="476.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">;</text>
+<text x="697.25" y="494" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Period" class="key" data-code="Period" tabindex="0" role="button" aria-label=": key"><title>: (Period)</title>
+<rect x="733.25" y="451" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="733.25" y="447" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M740.25 454.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="762.25" y="476.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">:</text>
+<text x="762.25" y="494" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Slash" class="key" data-code="Slash" tabindex="0" role="button" aria-label="! key"><title>! (Slash)</title>
+<rect x="798.25" y="451" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="798.25" y="447" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M805.25 454.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="827.25" y="476.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">!</text>
+<text x="827.25" y="494" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-ShiftRight" class="key is-drop" data-code="ShiftRight" tabindex="0" role="button" aria-label="Shift softDrop"><title>Shift (ShiftRight): softDrop</title>
+<rect x="863.25" y="451" width="171.75" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="863.25" y="447" width="171.75" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M870.25 454.00 h157.75" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="949.12" y="473.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">Shift</text>
+<text x="949.12" y="494" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action">SOFT</text>
+</g>
+<g id="key-ControlLeft" class="key is-modifier" data-code="ControlLeft" tabindex="0" role="button" aria-label="Ctrl key"><title>Ctrl (ControlLeft)</title>
+<rect x="67" y="521" width="74.25" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="67" y="517" width="74.25" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M74.00 524.00 h60.25" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="104.12" y="546.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">Ctrl</text>
+<text x="104.12" y="564" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action">INV</text>
+</g>
+<g id="key-MetaLeft" class="key" data-code="MetaLeft" tabindex="0" role="button" aria-label="Win key"><title>Win (MetaLeft)</title>
+<rect x="148.25" y="521" width="74.25" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="148.25" y="517" width="74.25" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M155.25 524.00 h60.25" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="185.38" y="546.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">Win</text>
+<text x="185.38" y="564" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-AltLeft" class="key" data-code="AltLeft" tabindex="0" role="button" aria-label="Alt key"><title>Alt (AltLeft)</title>
+<rect x="229.5" y="521" width="74.25" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="229.5" y="517" width="74.25" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M236.50 524.00 h60.25" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="266.62" y="546.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">Alt</text>
+<text x="266.62" y="564" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Space" class="key is-drop" data-code="Space" tabindex="0" role="button" aria-label="Space hardDrop"><title>Space (Space): hardDrop</title>
+<rect x="310.75" y="521" width="399.25" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="310.75" y="517" width="399.25" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M317.75 524.00 h385.25" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="510.38" y="543.64" fill="#e7edf9" font-size="20" font-weight="700" text-anchor="middle" class="key-label">Space</text>
+<text x="510.38" y="564" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action">DROP</text>
+</g>
+<g id="key-AltRight" class="key" data-code="AltRight" tabindex="0" role="button" aria-label="AltGr key"><title>AltGr (AltRight)</title>
+<rect x="717.0" y="521" width="74.25" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="717.0" y="517" width="74.25" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M724.00 524.00 h60.25" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="754.12" y="546.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">AltGr</text>
+<text x="754.12" y="564" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-MetaRight" class="key" data-code="MetaRight" tabindex="0" role="button" aria-label="Win key"><title>Win (MetaRight)</title>
+<rect x="798.25" y="521" width="74.25" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="798.25" y="517" width="74.25" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M805.25 524.00 h60.25" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="835.38" y="546.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">Win</text>
+<text x="835.38" y="564" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-ContextMenu" class="key" data-code="ContextMenu" tabindex="0" role="button" aria-label="Menu key"><title>Menu (ContextMenu)</title>
+<rect x="879.5" y="521" width="74.25" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="879.5" y="517" width="74.25" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M886.50 524.00 h60.25" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="916.62" y="546.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">Menu</text>
+<text x="916.62" y="564" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-ControlRight" class="key is-modifier" data-code="ControlRight" tabindex="0" role="button" aria-label="Ctrl key"><title>Ctrl (ControlRight)</title>
+<rect x="960.75" y="521" width="74.25" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="960.75" y="517" width="74.25" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M967.75 524.00 h60.25" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="997.88" y="546.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">Ctrl</text>
+<text x="997.88" y="564" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action">INV</text>
+</g>
+<g id="key-PrintScreen" class="key" data-code="PrintScreen" tabindex="0" role="button" aria-label="PrtSc key"><title>PrtSc (PrintScreen)</title>
+<rect x="1072" y="171" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1072" y="167" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1079.00 174.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1101.0" y="196.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">PrtSc</text>
+<text x="1101.0" y="214" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-ScrollLock" class="key" data-code="ScrollLock" tabindex="0" role="button" aria-label="ScrLk key"><title>ScrLk (ScrollLock)</title>
+<rect x="1137" y="171" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1137" y="167" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1144.00 174.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1166.0" y="196.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">ScrLk</text>
+<text x="1166.0" y="214" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Pause" class="key" data-code="Pause" tabindex="0" role="button" aria-label="Pause key"><title>Pause (Pause)</title>
+<rect x="1202" y="171" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1202" y="167" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1209.00 174.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1231.0" y="196.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">Pause</text>
+<text x="1231.0" y="214" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Insert" class="key" data-code="Insert" tabindex="0" role="button" aria-label="Ins key"><title>Ins (Insert)</title>
+<rect x="1072" y="241" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1072" y="237" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1079.00 244.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1101.0" y="266.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">Ins</text>
+<text x="1101.0" y="284" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Home" class="key" data-code="Home" tabindex="0" role="button" aria-label="Home key"><title>Home (Home)</title>
+<rect x="1137" y="241" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1137" y="237" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1144.00 244.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1166.0" y="266.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">Home</text>
+<text x="1166.0" y="284" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-PageUp" class="key" data-code="PageUp" tabindex="0" role="button" aria-label="PgUp key"><title>PgUp (PageUp)</title>
+<rect x="1202" y="241" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1202" y="237" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1209.00 244.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1231.0" y="266.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">PgUp</text>
+<text x="1231.0" y="284" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Delete" class="key" data-code="Delete" tabindex="0" role="button" aria-label="Del key"><title>Del (Delete)</title>
+<rect x="1072" y="311" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1072" y="307" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1079.00 314.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1101.0" y="336.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">Del</text>
+<text x="1101.0" y="354" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-End" class="key" data-code="End" tabindex="0" role="button" aria-label="End key"><title>End (End)</title>
+<rect x="1137" y="311" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1137" y="307" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1144.00 314.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1166.0" y="336.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">End</text>
+<text x="1166.0" y="354" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-PageDown" class="key" data-code="PageDown" tabindex="0" role="button" aria-label="PgDn key"><title>PgDn (PageDown)</title>
+<rect x="1202" y="311" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1202" y="307" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1209.00 314.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1231.0" y="336.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">PgDn</text>
+<text x="1231.0" y="354" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-ArrowUp" class="key is-move" data-code="ArrowUp" tabindex="0" role="button" aria-label="↑ moveUp"><title>↑ (ArrowUp): moveUp</title>
+<rect x="1137" y="451" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1137" y="447" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1144.00 454.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1166.0" y="473.64" fill="#e7edf9" font-size="28" font-weight="700" text-anchor="middle" class="key-label">↑</text>
+<text x="1166.0" y="494" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action">UP</text>
+</g>
+<g id="key-ArrowLeft" class="key is-move" data-code="ArrowLeft" tabindex="0" role="button" aria-label="← moveLeft"><title>← (ArrowLeft): moveLeft</title>
+<rect x="1072" y="521" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1072" y="517" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1079.00 524.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1101.0" y="543.64" fill="#e7edf9" font-size="28" font-weight="700" text-anchor="middle" class="key-label">←</text>
+<text x="1101.0" y="564" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action">LEFT</text>
+</g>
+<g id="key-ArrowDown" class="key is-move" data-code="ArrowDown" tabindex="0" role="button" aria-label="↓ moveDown"><title>↓ (ArrowDown): moveDown</title>
+<rect x="1137" y="521" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1137" y="517" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1144.00 524.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1166.0" y="543.64" fill="#e7edf9" font-size="28" font-weight="700" text-anchor="middle" class="key-label">↓</text>
+<text x="1166.0" y="564" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action">DOWN</text>
+</g>
+<g id="key-ArrowRight" class="key is-move" data-code="ArrowRight" tabindex="0" role="button" aria-label="→ moveRight"><title>→ (ArrowRight): moveRight</title>
+<rect x="1202" y="521" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1202" y="517" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1209.00 524.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1231.0" y="543.64" fill="#e7edf9" font-size="28" font-weight="700" text-anchor="middle" class="key-label">→</text>
+<text x="1231.0" y="564" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action">RIGHT</text>
+</g>
+<g id="key-NumLock" class="key" data-code="NumLock" tabindex="0" role="button" aria-label="Num key"><title>Num (NumLock)</title>
+<rect x="1297" y="241" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1297" y="237" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1304.00 244.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1326.0" y="266.64" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">Num</text>
+<text x="1326.0" y="284" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-NumpadDivide" class="key" data-code="NumpadDivide" tabindex="0" role="button" aria-label="/ key"><title>/ (NumpadDivide)</title>
+<rect x="1362" y="241" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1362" y="237" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1369.00 244.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1391.0" y="266.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">/</text>
+<text x="1391.0" y="284" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-NumpadMultiply" class="key" data-code="NumpadMultiply" tabindex="0" role="button" aria-label="* key"><title>* (NumpadMultiply)</title>
+<rect x="1427" y="241" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1427" y="237" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1434.00 244.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1456.0" y="266.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">*</text>
+<text x="1456.0" y="284" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-NumpadSubtract" class="key" data-code="NumpadSubtract" tabindex="0" role="button" aria-label="- key"><title>- (NumpadSubtract)</title>
+<rect x="1492" y="241" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1492" y="237" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1499.00 244.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1521.0" y="266.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">-</text>
+<text x="1521.0" y="284" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Numpad7" class="key" data-code="Numpad7" tabindex="0" role="button" aria-label="7 key"><title>7 (Numpad7)</title>
+<rect x="1297" y="311" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1297" y="307" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1304.00 314.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1326.0" y="336.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">7</text>
+<text x="1326.0" y="354" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Numpad8" class="key" data-code="Numpad8" tabindex="0" role="button" aria-label="8 key"><title>8 (Numpad8)</title>
+<rect x="1362" y="311" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1362" y="307" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1369.00 314.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1391.0" y="336.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">8</text>
+<text x="1391.0" y="354" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Numpad9" class="key" data-code="Numpad9" tabindex="0" role="button" aria-label="9 key"><title>9 (Numpad9)</title>
+<rect x="1427" y="311" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1427" y="307" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1434.00 314.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1456.0" y="336.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">9</text>
+<text x="1456.0" y="354" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-NumpadAdd" class="key" data-code="NumpadAdd" tabindex="0" role="button" aria-label="+ key"><title>+ (NumpadAdd)</title>
+<rect x="1492" y="311" width="58" height="127" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1492" y="307" width="58" height="124" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1499.00 314.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1521.0" y="373.04" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">+</text>
+<text x="1521.0" y="424" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Numpad4" class="key" data-code="Numpad4" tabindex="0" role="button" aria-label="4 key"><title>4 (Numpad4)</title>
+<rect x="1297" y="381" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1297" y="377" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1304.00 384.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1326.0" y="406.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">4</text>
+<text x="1326.0" y="424" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Numpad5" class="key" data-code="Numpad5" tabindex="0" role="button" aria-label="5 key"><title>5 (Numpad5)</title>
+<rect x="1362" y="381" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1362" y="377" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1369.00 384.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1391.0" y="406.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">5</text>
+<text x="1391.0" y="424" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Numpad6" class="key" data-code="Numpad6" tabindex="0" role="button" aria-label="6 key"><title>6 (Numpad6)</title>
+<rect x="1427" y="381" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1427" y="377" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1434.00 384.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1456.0" y="406.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">6</text>
+<text x="1456.0" y="424" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Numpad1" class="key" data-code="Numpad1" tabindex="0" role="button" aria-label="1 key"><title>1 (Numpad1)</title>
+<rect x="1297" y="451" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1297" y="447" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1304.00 454.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1326.0" y="476.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">1</text>
+<text x="1326.0" y="494" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Numpad2" class="key" data-code="Numpad2" tabindex="0" role="button" aria-label="2 key"><title>2 (Numpad2)</title>
+<rect x="1362" y="451" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1362" y="447" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1369.00 454.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1391.0" y="476.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">2</text>
+<text x="1391.0" y="494" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Numpad3" class="key" data-code="Numpad3" tabindex="0" role="button" aria-label="3 key"><title>3 (Numpad3)</title>
+<rect x="1427" y="451" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1427" y="447" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1434.00 454.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1456.0" y="476.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">3</text>
+<text x="1456.0" y="494" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-NumpadEnter" class="key" data-code="NumpadEnter" tabindex="0" role="button" aria-label="Enter key"><title>Enter (NumpadEnter)</title>
+<rect x="1492" y="451" width="58" height="127" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1492" y="447" width="58" height="124" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1499.00 454.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1521.0" y="513.04" fill="#e7edf9" font-size="17" font-weight="700" text-anchor="middle" class="key-label">Enter</text>
+<text x="1521.0" y="564" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-Numpad0" class="key" data-code="Numpad0" tabindex="0" role="button" aria-label="0 key"><title>0 (Numpad0)</title>
+<rect x="1297" y="521" width="123" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1297" y="517" width="123" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1304.00 524.00 h109.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1358.5" y="546.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">0</text>
+<text x="1358.5" y="564" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<g id="key-NumpadDecimal" class="key" data-code="NumpadDecimal" tabindex="0" role="button" aria-label=". key"><title>. (NumpadDecimal)</title>
+<rect x="1427" y="521" width="58" height="57" rx="7" fill="#060a11" stroke="#080c12" stroke-width="1" class="key-shadow"/>
+<rect x="1427" y="517" width="58" height="54" rx="7" fill="url(#keyMetal)" stroke="#526176" stroke-width="1.4" class="key-face"/>
+<path d="M1434.00 524.00 h44.00" fill="none" stroke="#ffffff" stroke-width="0.65" opacity=".13"/>
+<text x="1456.0" y="546.64" fill="#e7edf9" font-size="22" font-weight="700" text-anchor="middle" class="key-label">.</text>
+<text x="1456.0" y="564" fill="#93adc4" font-size="10" font-weight="800" text-anchor="middle" class="key-action"></text>
+</g>
+<text x="60" y="660" fill="#91ff5e" font-size="17" font-weight="780" text-anchor="start" id="footer-legend">MOVE  ↑ ↓ ← →  +  Z / Q / D / W</text>
+<text x="1610" y="660" fill="#a0b4c8" font-size="15" font-weight="600" text-anchor="end" >DIAGONALS  ↖  ↗  ↙  ↘   =  TWO ARROWS</text>
+<text x="60" y="691" fill="#a0b4c8" font-size="13" font-weight="450" >Printed letters follow the selected layout. Remapping changes gameplay only after connecting this editor to InputManager.</text>
+</svg>

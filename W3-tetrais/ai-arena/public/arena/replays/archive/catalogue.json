@@ -1,0 +1,20 @@
+{
+  "schema": "tetrais-public-replay-catalog/v1",
+  "entries": [
+    {
+      "id": "a15c0000000000000000000000000001",
+      "title": "Opening race",
+      "sample": true
+    },
+    {
+      "id": "a15c0000000000000000000000000002",
+      "title": "Grid sprint",
+      "sample": true
+    },
+    {
+      "id": "a15c0000000000000000000000000003",
+      "title": "Placement challenge",
+      "sample": true
+    }
+  ]
+}

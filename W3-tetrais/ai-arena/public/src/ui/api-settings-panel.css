@@ -1,0 +1,64 @@
+#music-settings-container > .settings-brand {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  min-width: 0;
+}
+.settings-brand > .brand-title {
+  width: min(320px, 100%);
+  min-width: 0;
+  margin: 0;
+}
+/* One unbroken group keeps the animated API entry next to Close. */
+#controlGrid > .settings-header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+.settings-header-actions > .settings-action-button {
+  display: inline-flex;
+  position: static;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid #39c6ed;
+  border-radius: 50%;
+  background: #0c2034;
+  color: #b6f2ff;
+  cursor: pointer;
+  box-shadow: none;
+}
+#apiSettingsLink { border-radius: 8px; overflow: hidden; }
+#apiSettingsLink img { display: block; width: 30px; height: 30px; object-fit: contain; }
+#apiSettingsLink[aria-pressed="true"] {
+  border: 2px solid #d2ffdb;
+  background: #123146;
+  box-shadow: 0 0 10px #38e9ff66;
+}
+.settings-header-actions > #closeTutorialButton { color: #f0b5ff; }
+#desktopSettingsContent {
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #2f91ac #081b30;
+  -webkit-overflow-scrolling: touch;
+}
+#apiSettingsFrame {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: 1px;
+  border: 0;
+  background: #071525;
+}

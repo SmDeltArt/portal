@@ -1,0 +1,149 @@
+.arena-workspace {
+  --desk-border: #316276;
+  --desk-blue: #2389ad;
+  --desk-ink: #d6f5ff;
+}
+
+.arena-workspace > .arena-broadcast-heading {
+  position: relative;
+  padding-inline: 12px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #102637, #0b1522 65%);
+  box-shadow: inset 0 0 0 1px #25495b;
+}
+.arena-broadcast-heading::before {
+  content: "";
+  position: absolute;
+  inset: 7px auto 7px 0;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(#b8ef62, #53e0e8 58%, #b490ed);
+}
+.arena-broadcast-heading h1 {
+  color: #e7fbff;
+  letter-spacing: .045em;
+}
+.arena-broadcast-heading #modeDescription {
+  min-width: 0;
+  padding-inline-start: 10px;
+  border-inline-start: 1px solid var(--desk-border);
+  color: #a7cedd;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#matchArchiveLink {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  padding: 3px 8px;
+  color: #b6f1ff;
+  border: 1px solid var(--desk-border);
+  border-radius: 6px;
+  background: #10283a;
+  font-size: .73rem;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+#matchArchiveLink:hover, #matchArchiveLink:focus-visible { border-color: #64e1ec; }
+.arena-replay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.arena-workspace > .arena-control-panel {
+  background: #0c2032;
+  border-color: var(--desk-border);
+  border-radius: 16px;
+  padding: 10px;
+}
+
+.arena-workspace .arena-panel-pinned { background: #0c2032; }
+.arena-workspace .arena-panel-heading { padding: 4px 8px 10px; }
+.arena-panel-heading .arena-brand { display: block; width: 100%; max-height: 64px; object-fit: contain; }
+.arena-desk-toolbar, .arena-mobile-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.arena-workspace :is(.arena-desk-toolbar,.arena-mobile-controls) button {
+  min-width: 35px;
+  min-height: 35px;
+  border: 1px solid var(--desk-border);
+  border-radius: 10px;
+  background: #10283a;
+  color: #b6f1ff;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+.arena-workspace button:is(:hover,[aria-pressed=true]):enabled { border-color: #64e1ec; }
+.arena-workspace .arena-desk-toolbar [aria-pressed=true] { background: #1c4558; }
+.arena-desk-toolbar [data-action=score] { color: #e5b3fa !important; }
+.arena-desk-toolbar [data-action=play] { color: #b9f385 !important; }
+.arena-workspace .arena-panel-settings {
+  border-top: 1px solid var(--desk-border);
+  scrollbar-color: var(--desk-blue) #0b2031;
+  padding-right: 4px;
+}
+.arena-workspace :is(#musicTrack,.arena-panel-settings) { scrollbar-color: var(--desk-blue) #0b2031; }
+.arena-workspace #musicSettings { padding: 10px 0; }
+.arena-workspace .arena-control-panel select {
+  color: var(--desk-ink);
+  border-color: var(--desk-border);
+  background: #112d42;
+}
+.arena-workspace .arena-control-panel input[type=range] { accent-color: #208cee; }
+.arena-workspace .arena-control-panel :is(button,input,select,summary):focus-visible {
+  outline: 2px solid #8be8f9;
+  outline-offset: 2px;
+}
+.arena-desk-setting, .arena-help-row {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  gap: 6px;
+}
+.arena-desk-setting { grid-template-columns: auto minmax(0,1fr) auto; }
+.arena-workspace .arena-control-panel .tetrais-help-trigger {
+  min-width: 26px;
+  min-height: 26px;
+  padding: 0;
+  border-radius: 50%;
+}
+.arena-help-row label select, .arena-help-row label input:not([type=checkbox]) { width: 100%; }
+.arena-help-row:has(> label[hidden]) { display: none; }
+.arena-workspace #arenaCameraDesk fieldset { padding: 6px; }
+.arena-workspace #arenaCameraDesk .camera-options { display: grid; }
+.arena-workspace #scoreGraphPanel { margin-top: 9px; }
+.arena-workspace #scoreGraphPanel header { margin: 0 0 6px; }
+.arena-mobile-controls { display: none; }
+.arena-minimum-view :is(.t-native-bars,.t-native-next,.t-runtime-badge,.arena-caption) { display:none !important; }
+
+@media (max-width: 800px) {
+  .arena-workspace:not(.arena-recording-view) {
+    display: block !important;
+    height: auto;
+    padding: 4px !important;
+    overflow: visible;
+  }
+  .arena-workspace:not(.arena-recording-view) .arena-broadcast-heading { min-height: 30px; }
+  .arena-workspace:not(.arena-recording-view) .arena-playfield {
+    height: max(360px, calc(100dvh - 148px));
+    margin-bottom: 4px;
+  }
+  .arena-workspace:not(.arena-recording-view) .arena-mobile-controls { display: contents; }
+  .arena-mobile-row {
+    padding: 6px 4px;
+    justify-content: center;
+    background: #0c2032;
+    border: 1px solid var(--desk-border);
+  }
+  .arena-mobile-row:first-child { position: sticky; top: 0; z-index: 45; border-radius: 10px 10px 0 0; }
+  .arena-mobile-row:last-child { border-radius: 0 0 10px 10px; }
+  .arena-mobile-row select { min-width: 0; max-width: 100%; padding: 5px; }
+  .arena-mobile-row [data-action=track] { flex: 1 1 95px; width: 0; }
+  .arena-mobile-round { min-width: 48px; text-align: center; font-weight: 650; }
+  .arena-workspace:not(.arena-recording-view) > .arena-control-panel:not(.arena-mobile-open) { display: none; }
+  .arena-workspace:not(.arena-recording-view) > .arena-control-panel { margin-top: 6px; }
+  .arena-workspace:not(.arena-recording-view) .t-native-hud {
+    --score-size: clamp(16px,5vw,26px);
+  }
+}

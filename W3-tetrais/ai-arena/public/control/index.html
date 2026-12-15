@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Controls</title>
+  <link rel="stylesheet" href="./controls.css">
+</head>
+<body>
+  <main>
+    <header class="top">
+      <div>
+        <div class="brand">TETRAIS 3D / INTERACTIVE CONTROLS</div>
+        <h1>Controls</h1>
+        <p class="subtitle">Keyboard, mouse and touch controls for moving and rotating pieces.</p>
+      </div>
+      <span class="badge" id="layout-source" aria-live="polite">Loading controls</span>
+    </header>
+    <p class="action-tip"><strong>Mouse:</strong> Left-click and hold on the falling piece or landing ghost, then drag. <strong>Touch:</strong> Keep one finger on that piece or ghost and drag. Release keeps its position; auto-drop is optional in Settings.</p>
+    <nav class="tabs" aria-label="Control type">
+      <button type="button" class="tab active" data-tab="keyboard" aria-pressed="true">Keyboard</button>
+      <button type="button" class="tab" data-tab="mouse" aria-pressed="false">Mouse</button>
+      <button type="button" class="tab" data-tab="touch" aria-pressed="false">Touch</button>
+    </nav>
+    <section class="figure keyboard-view" id="figure" aria-label="Interactive control diagram">
+      <div id="keyboard-zoom" role="group" aria-label="Keyboard visualization zoom">
+        <button type="button" id="keyboard-zoom-out" aria-label="Zoom keyboard out">−</button>
+        <output id="keyboard-zoom-level" aria-live="polite">1.00×</output>
+        <button type="button" id="keyboard-zoom-in" aria-label="Zoom keyboard in">+</button>
+      </div>
+      <div id="diagram-view" aria-live="polite">Loading control diagram…</div>
+    </section>
+    <p class="tip" id="visual-tip">Select a binding and press a key or choose a keycap. The diagram scales to fit this panel.</p>
+    <section class="layout" id="keyboard-panel">
+      <div class="box">
+        <h2>Customize keyboard</h2>
+        <p class="small">Bindings use physical key positions. Displayed letters change with the selected keyboard layout.</p>
+        <div id="action-list" aria-label="Editable keyboard shortcuts"></div>
+      </div>
+      <aside class="box">
+        <h2>Keyboard layout</h2>
+        <p class="small">Auto uses the browser's physical-layout API when available; otherwise it makes a locale-based guess.</p>
+        <label for="layout-select">Displayed key legends</label>
+        <select id="layout-select" aria-label="Displayed keyboard layout">
+          <option value="auto">Auto</option>
+          <option value="azerty">AZERTY</option>
+          <option value="qwerty">QWERTY</option>
+        </select>
+        <div class="buttons">
+          <button class="btn" id="refresh-layout" type="button">Detect again</button>
+          <button class="btn" id="reset" type="button">Reset bindings</button>
+          <button class="btn primary" id="copy" type="button">Copy JSON</button>
+        </div>
+        <label>Editor status</label>
+        <div role="status" aria-live="polite" id="status">Loading keyboard SVG…</div>
+        <p class="note"><strong>Requested AZERTY defaults:</strong> Z / Q / D / W for Up / Left / Right / Down. Physical <code>KeyM</code> may print as a comma; rebind Music to the printed M key if preferred.</p>
+      </aside>
+    </section>
+    <section class="layout hidden" id="pointer-panel">
+      <div class="box">
+        <h2 id="pointer-title">Mouse controls</h2>
+        <p class="small">Select a hotspot on the diagram or a card to see how the game control works.</p>
+        <div class="cards" id="pointer-cards"></div>
+      </div>
+      <aside class="box">
+        <h2>How to use it</h2>
+        <div class="detail" role="status" aria-live="polite" id="pointer-detail">Choose a control.</div>
+        <p class="note">A valid drag normally keeps the new position. Hard-drop on release only happens when <strong>Auto-drop on release</strong> is enabled in Settings.</p>
+      </aside>
+    </section>
+  </main>
+  <script type="module" src="./controls.js"></script>
+</body>
+</html>

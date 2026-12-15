@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="tetrais-mouse-controls" viewBox="0 0 1280 810" width="1280" height="810" role="img" aria-labelledby="art-title art-desc">
+<title id="art-title">TetrAIs 3D mouse controls: grab with left click and drag</title><desc id="art-desc">Hold left mouse on the active or ghost piece and drag to move. Right-click gestures rotate once: 1 click Z, 2 rapid clicks Y, 3 clicks X. Default interval 250 ms, configurable from 180 to 400 ms. Legacy mode cycles Z to Y to X immediately. Left-button grab stays held. Middle drag orbits, wheel scroll zooms. Release does not drop unless Auto-drop on release is enabled.</desc>
+<defs>
+  <linearGradient id="keyMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#394356"/><stop offset=".12" stop-color="#2b3343"/><stop offset="1" stop-color="#171d28"/></linearGradient>
+  <linearGradient id="shellMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2e3d4e"/><stop offset=".52" stop-color="#101824"/><stop offset="1" stop-color="#253043"/></linearGradient>
+  <linearGradient id="moveMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#234936"/><stop offset="1" stop-color="#132920"/></linearGradient>
+  <linearGradient id="rotateMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#493960"/><stop offset="1" stop-color="#262037"/></linearGradient>
+  <linearGradient id="dropMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#55412b"/><stop offset="1" stop-color="#29241e"/></linearGradient>
+  <linearGradient id="utilityMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#265166"/><stop offset="1" stop-color="#152837"/></linearGradient>
+  <linearGradient id="panelMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1a2738" stop-opacity=".94"/><stop offset="1" stop-color="#101c2a" stop-opacity=".92"/></linearGradient>
+  <filter id="shadow" x="-25%" y="-25%" width="150%" height="170%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#01050a" flood-opacity=".42"/></filter>
+  <marker id="dragArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#91ff5e" stroke-width="2"/></marker>
+  <marker id="cyanArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#55dcff" stroke-width="2"/></marker>
+</defs>
+<style>#tetrais-mouse-controls text { font-family: Inter, Manrope, Arial, sans-serif; pointer-events:none; }#tetrais-mouse-controls .muted { fill:#a0b4c8; }#tetrais-mouse-controls .clickable { cursor:pointer; outline:none; }#tetrais-mouse-controls .clickable:hover .hot-face, #tetrais-mouse-controls .clickable:focus .hot-face, #tetrais-mouse-controls .clickable.is-selected .hot-face { stroke:#fff; stroke-width:3; filter:url(#shadow); }#tetrais-mouse-controls .key { cursor:pointer; outline:none; }#tetrais-mouse-controls .key .key-face { fill:url(#keyMetal); stroke:#526176; stroke-width:1.5; transition:fill .14s,stroke .14s; }#tetrais-mouse-controls .key .key-label { fill:#e7edf9; font-weight:650; text-anchor:middle; pointer-events:none; user-select:none; }#tetrais-mouse-controls .key .key-action { font-weight:800; fill:#93adc4; text-anchor:middle; letter-spacing:.06em; pointer-events:none; }#tetrais-mouse-controls .key.is-move .key-face { fill:url(#moveMetal); stroke:#74f44f; stroke-width:2; }#tetrais-mouse-controls .key.is-move .key-label, #tetrais-mouse-controls .key.is-move .key-action {fill:#a4ff75;}#tetrais-mouse-controls .key.is-rotate .key-face { fill:url(#rotateMetal); stroke:#c99bf5; stroke-width:2; }#tetrais-mouse-controls .key.is-rotate .key-label, #tetrais-mouse-controls .key.is-rotate .key-action {fill:#ebcaff;}#tetrais-mouse-controls .key.is-drop .key-face { fill:url(#dropMetal); stroke:#edc57b; stroke-width:2; }#tetrais-mouse-controls .key.is-drop .key-label, #tetrais-mouse-controls .key.is-drop .key-action {fill:#ffe1a3;}#tetrais-mouse-controls .key.is-utility .key-face { fill:url(#utilityMetal); stroke:#4dc9ec; stroke-width:2; }#tetrais-mouse-controls .key.is-utility .key-label, #tetrais-mouse-controls .key.is-utility .key-action {fill:#91ebff;}#tetrais-mouse-controls .key.is-modifier .key-action {fill:#af83ff;}#tetrais-mouse-controls .key.is-active .key-face, #tetrais-mouse-controls .key.is-selected .key-face, #tetrais-mouse-controls .key:hover .key-face, #tetrais-mouse-controls .key:focus .key-face {stroke:#f5feff;stroke-width:3.4;}#tetrais-mouse-controls .key.is-active .key-face {fill:#456c64;}#tetrais-mouse-controls .key-shadow { fill:#080d15; opacity:.85; }
+</style>
+
+<rect x="34" y="13" width="690" height="106" rx="19" fill="#111d2b" stroke="#385064" stroke-width="1" />
+<rect x="34" y="748" width="1212" height="50" rx="12" fill="#152131" stroke="#354b5f" stroke-width="1" />
+<text x="51" y="63" fill="#eff7ff" font-size="33" font-weight="850" >TetrAIs 3D</text>
+<text x="51" y="95" fill="#a0b4c8" font-size="18" font-weight="670" letter-spacing=".06em">MOUSE / CLICK · HOLD · DRAG</text>
+<rect x="34" y="125" width="598" height="602" rx="26" fill="url(#panelMetal)" stroke="#344d65" stroke-width="1.5" />
+<text x="73" y="173" fill="#91ff5e" font-size="20" font-weight="800" >01  GRAB THE PIECE</text>
+<text x="73" y="204" fill="#eff7ff" font-size="15" font-weight="500" >Hold LEFT on the piece</text>
+<path d="M240 250 Q240 211 275 190 Q307 171 337 171 Q369 171 400 190 Q430 211 430 250 L430 439 Q430 527 336 538 Q243 527 240 439 Z" fill="url(#shellMetal)" stroke="#738496" stroke-width="5" filter="url(#shadow)"/>
+<path d="M335 175 L335 366" fill="none" stroke="#465d72" stroke-width="3" />
+<g data-control="grab" id="mouse-left-grab" class="clickable" tabindex="0" role="button" aria-label="Left click and drag the active piece">
+<path d="M240 253 Q240 197 292 177 Q313 170 333 172 L333 336 Q292 342 240 315 Z" fill="#16402a" stroke="#85fc61" stroke-width="3" class="hot-face"/>
+<text x="288" y="259" fill="#91ff5e" font-size="20" font-weight="850" text-anchor="middle" >LEFT</text>
+<text x="286" y="287" fill="#91ff5e" font-size="15" font-weight="700" text-anchor="middle" >HOLD</text>
+</g>
+<g data-control="rotate" id="mouse-right-rotate" class="clickable" tabindex="0" role="button" aria-label="Right-click gestures: 1 click Z, 2 clicks Y, 3 clicks X; one rotation only, while left stays held">
+<path d="M338 173 Q396 171 429 247 L429 315 Q382 336 338 337 Z" fill="#392b4b" stroke="#cda8ff" stroke-width="2.5" class="hot-face"/>
+<text x="385" y="260" fill="#d5a7ff" font-size="19" font-weight="800" text-anchor="middle" >RIGHT</text>
+<text x="385" y="287" fill="#d5a7ff" font-size="14" font-weight="700" text-anchor="middle" >1 Z · 2 Y · 3 X</text>
+</g>
+<g data-control="zoom" id="mouse-scroll-zoom" class="clickable" tabindex="0" role="button" aria-label="Mouse wheel scroll zooms camera">
+<rect x="320" y="233" width="32" height="86" rx="15" fill="#0e2230" stroke="#6de6ff" stroke-width="2.5" class="hot-face"/>
+<path d="M328 250 h16 M328 260 h16 M328 270 h16 M328 280 h16 M328 290 h16" fill="none" stroke="#66dafe" stroke-width="2" />
+</g>
+<g data-control="orbit" id="mouse-middle-orbit" class="clickable" tabindex="0" role="button" aria-label="Press mouse wheel and drag to orbit the camera">
+<rect x="272" y="383" width="126" height="85" rx="16" fill="#143649" stroke="#46badb" stroke-width="1.8" class="hot-face"/>
+<text x="335" y="418" fill="#55dcff" font-size="15" font-weight="850" text-anchor="middle" >MIDDLE</text>
+<text x="335" y="446" fill="#55dcff" font-size="13" font-weight="700" text-anchor="middle" >PRESS = ORBIT</text>
+</g>
+<path d="M157 350 C127 390 118 438 155 469" fill="none" stroke="#91ff5e" stroke-width="5" stroke-dasharray="8 8" marker-end="url(#dragArrow)"/>
+<text x="72" y="376" fill="#91ff5e" font-size="19" font-weight="800" >HOLD</text>
+<text x="72" y="403" fill="#91ff5e" font-size="19" font-weight="800" >+ DRAG</text>
+<text x="335" y="595" fill="#eff7ff" font-size="18" font-weight="800" text-anchor="middle" >RELEASE = POSITION</text>
+<text x="335" y="623" fill="#a0b4c8" font-size="15" font-weight="520" text-anchor="middle" >Drop only if Auto-drop on release is ON</text>
+<g opacity="1"><path d="M510 334.32 l28.080000000000002 -15.120000000000001 l28.080000000000002 15.120000000000001 l-28.080000000000002 16.2 Z" fill="#69d6fa" stroke="#96e7ff" stroke-width="1.5" /><path d="M510 334.32 l28.080000000000002 16.2 v33.48 l-28.080000000000002 -16.2 Z" fill="#258edb" stroke="#96e7ff" stroke-width="1.3" /><path d="M538.08 350.52 l28.080000000000002 -15.120000000000001 v33.48 l-28.080000000000002 15.120000000000001 Z" fill="#1b638f" stroke="#96e7ff" stroke-width="1.3" /></g>
+<g opacity="1"><path d="M533 317.32 l28.080000000000002 -15.120000000000001 l28.080000000000002 15.120000000000001 l-28.080000000000002 16.2 Z" fill="#69d6fa" stroke="#96e7ff" stroke-width="1.5" /><path d="M533 317.32 l28.080000000000002 16.2 v33.48 l-28.080000000000002 -16.2 Z" fill="#258edb" stroke="#96e7ff" stroke-width="1.3" /><path d="M561.08 333.52 l28.080000000000002 -15.120000000000001 v33.48 l-28.080000000000002 15.120000000000001 Z" fill="#1b638f" stroke="#96e7ff" stroke-width="1.3" /></g>
+<g opacity="0.32"><path d="M515 454.32 l28.080000000000002 -15.120000000000001 l28.080000000000002 15.120000000000001 l-28.080000000000002 16.2 Z" fill="#69d6fa" stroke="#96e7ff" stroke-width="1.5" /><path d="M515 454.32 l28.080000000000002 16.2 v33.48 l-28.080000000000002 -16.2 Z" fill="#258edb" stroke="#96e7ff" stroke-width="1.3" /><path d="M543.08 470.52 l28.080000000000002 -15.120000000000001 v33.48 l-28.080000000000002 15.120000000000001 Z" fill="#1b638f" stroke="#96e7ff" stroke-width="1.3" /></g>
+<g opacity="0.32"><path d="M538 437.32 l28.080000000000002 -15.120000000000001 l28.080000000000002 15.120000000000001 l-28.080000000000002 16.2 Z" fill="#69d6fa" stroke="#96e7ff" stroke-width="1.5" /><path d="M538 437.32 l28.080000000000002 16.2 v33.48 l-28.080000000000002 -16.2 Z" fill="#258edb" stroke="#96e7ff" stroke-width="1.3" /><path d="M566.08 453.52 l28.080000000000002 -15.120000000000001 v33.48 l-28.080000000000002 15.120000000000001 Z" fill="#1b638f" stroke="#96e7ff" stroke-width="1.3" /></g>
+<path d="M514 388 L514 423" fill="none" stroke="#55dcff" stroke-width="3" stroke-dasharray="6 6" marker-end="url(#cyanArrow)"/>
+<text x="548" y="308" fill="#55dcff" font-size="11" font-weight="800" text-anchor="middle" >ACTIVE</text>
+<text x="559" y="536" fill="#a0b4c8" font-size="11" font-weight="800" text-anchor="middle" >GHOST</text>
+<rect x="654" y="125" width="592" height="133" rx="20" fill="#20302a" stroke="#54835b" stroke-width="1.7" id="mouse-card-grab"/>
+<text x="682" y="162" fill="#91ff5e" font-size="20" font-weight="800" >LEFT BUTTON   •   GRAB + MOVE</text>
+<text x="682" y="193" fill="#eff7ff" font-size="16" font-weight="500" >Point at the falling piece OR its landing ghost.</text>
+<text x="682" y="217" fill="#a0b4c8" font-size="15" font-weight="500" >Hold left, drag across the grid, then release.</text>
+<rect x="654" y="278" width="592" height="133" rx="20" fill="#2b243a" stroke="#746191" stroke-width="1.7" id="mouse-card-rotate"/>
+<text x="682" y="316" fill="#d5a7ff" font-size="20" font-weight="800" >RIGHT BUTTON   •   ROTATE</text>
+<text x="682" y="346" fill="#eff7ff" font-size="16" font-weight="520" >1 click = Z · 2 = Y · 3 = X. One +90° rotation.</text>
+<text x="682" y="373" fill="#a0b4c8" font-size="15" font-weight="500" >250 ms interval; LEFT stays held. Legacy: Z→Y→X.</text>
+<rect x="654" y="431" width="592" height="133" rx="20" fill="#1d3140" stroke="#3e8799" stroke-width="1.7" id="mouse-card-orbit"/>
+<text x="682" y="471" fill="#55dcff" font-size="20" font-weight="800" >MIDDLE BUTTON   •   ORBIT</text>
+<text x="682" y="501" fill="#eff7ff" font-size="16" font-weight="520" >Press the wheel and drag to orbit the camera.</text>
+<text x="682" y="529" fill="#a0b4c8" font-size="15" font-weight="500" >Only when you are not dragging a piece.</text>
+<rect x="654" y="584" width="592" height="143" rx="20" fill="#3b3022" stroke="#927449" stroke-width="1.7" id="mouse-card-zoom"/>
+<text x="682" y="623" fill="#ffcf7b" font-size="20" font-weight="800" >WHEEL SCROLL   •   ZOOM</text>
+<text x="682" y="656" fill="#eff7ff" font-size="16" font-weight="520" >Scroll to zoom in or out around the grid.</text>
+<text x="682" y="684" fill="#a0b4c8" font-size="15" font-weight="500" >Zoom is disabled while a piece is grabbed.</text>
+<text x="52" y="778" fill="#a0b4c8" font-size="16" font-weight="550" >MOUSE TIP    Cursor turns to GRAB over selectable pieces; GRABBING while dragging.</text>
+</svg>

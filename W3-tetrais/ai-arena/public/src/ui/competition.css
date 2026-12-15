@@ -1,0 +1,248 @@
+@import url('../../assets/branding/tetrais-score-font.css');
+/* Shared TETRΔIS surfaces; mobile movement/rotation controls keep their layout. */
+:root {
+  --t-ui-bg:#071628;--t-ui-surface:#0c2035;--t-ui-card:#10283e;
+  --t-ui-border:#326078;--t-ui-cyan:#64dce8;--t-ui-lime:#b5e889;
+  --t-ui-pink:#d0a1ef;--t-ui-text:#e0f6ff;--t-ui-muted:#9dbbd2;
+  --t-ui-radius:9px;
+}
+#controlGrid .settings-action-button {border-radius:var(--t-ui-radius);border:1px solid var(--t-ui-border);background:var(--t-ui-surface);box-shadow:none;}
+#controlGrid [data-panel-view][aria-pressed="true"] {background:#204758;color:var(--t-ui-text);border:1px solid var(--t-ui-cyan);box-shadow:none;}
+#controlGrid button:disabled {opacity:.4;cursor:default;}
+#controlGrid button:focus-visible,.arena-actions button:focus-visible {outline:2px solid var(--t-ui-lime);outline-offset:2px;}
+#music-settings-container,#tutorial-music :is(.settings-category-card,.audio-card) {background:var(--t-ui-surface);border-color:var(--t-ui-border);box-shadow:none;}
+.t-competitor-hud {display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:5px 10px;color:var(--t-ui-text);font:12px/1.35 system-ui,sans-serif;min-width:0;}
+.t-competitor-label {min-width:0;display:flex;flex-direction:column;gap:2px;}
+.t-competitor-name {font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.t-competitor-model {font-size:10px;color:var(--t-ui-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.t-competitor-score {font-size:clamp(18px,2.3vw,26px);font-weight:750;color:var(--t-ui-cyan);font-variant-numeric:tabular-nums;}
+.t-status-badge {font-size:10px;line-height:1.4;border:1px solid var(--t-ui-border);border-radius:5px;padding:2px 6px;color:var(--t-ui-muted);white-space:nowrap;}
+.t-competitor-metrics {grid-column:1/-1;display:flex;gap:5px 12px;flex-wrap:wrap;font-size:10px;color:var(--t-ui-muted);}
+.t-competitor-progress {grid-column:1/-1;width:100%;height:5px;accent-color:var(--t-ui-cyan);border:0;}
+#game-hud>.t-competitor-hud {grid-column:1;grid-row:1;padding:6px 9px;border:1px solid var(--t-ui-border);border-radius:var(--t-ui-radius);background:var(--t-ui-surface);}
+#game-hud #statusBar {grid-row:2;}
+#game-hud>.t-competitor-hud .t-competitor-progress,#game-hud>.t-competitor-hud .t-competitor-stack {display:none;}
+#game-hud>.t-competitor-hud .t-competitor-model {display:none;}
+#game-hud>.t-competitor-hud .t-competitor-metrics {grid-column:auto;justify-content:end;}
+.duel-opponent-header {position:relative;inset:auto;height:auto;min-height:72px;flex-shrink:0;flex-wrap:wrap;padding:8px;gap:5px;background:var(--t-ui-surface);border-radius:0;border-bottom:1px solid var(--t-ui-border);}
+.duel-opponent-header>.t-competitor-hud {flex:1 1 180px;}
+.duel-opponent-header>:is(.duel-opponent-score,.duel-opponent-status) {display:none;}
+#duel-opponent-view {display:flex;flex-direction:column;border-color:var(--t-ui-border);box-shadow:none;}
+.game-column.duel-active #duel-opponent-canvas {flex:1;min-height:0;height:auto;}
+.duel-opponent-header button {min-height:28px;border-radius:6px;background:var(--t-ui-card);}
+.duel-chat {background:var(--t-ui-surface);backdrop-filter:none;box-shadow:none;border-color:var(--t-ui-border);}
+.duel-chat.is-collapsed {width:130px;height:32px;min-height:0;resize:none;}
+.duel-chat-toggle {margin-left:auto;border:0;background:transparent;color:var(--t-ui-text);cursor:pointer;font:inherit;}
+.duel-chat-header {font-size:10px;gap:8px;}
+.arena-actions button {min-height:32px;border-radius:var(--t-ui-radius);box-shadow:none;}
+.arena-fields input,.arena-fields select {min-height:32px;}
+.arena-operator-notes {font-size:11px;color:var(--t-ui-muted);margin:8px 0;}
+.arena-operator-notes summary {cursor:pointer;}
+#arenaControlsToggle {display:none;}
+#arenaStage:fullscreen #arenaControlsToggle {display:grid;place-items:center;position:absolute;z-index:2;bottom:10px;right:10px;width:36px;height:36px;border:1px solid var(--t-ui-border);border-radius:var(--t-ui-radius);background:var(--t-ui-surface);color:var(--t-ui-text);cursor:pointer;}
+@media(max-width:1039px) {
+  #arenaControlsToggle {display:grid;place-items:center;position:absolute;z-index:2;bottom:10px;right:10px;width:36px;height:36px;border:1px solid var(--t-ui-border);border-radius:var(--t-ui-radius);background:var(--t-ui-surface);color:var(--t-ui-text);cursor:pointer;}
+}
+/* Arena presentation reuses the same type, colors and HUD surfaces. */
+body:not(.embedded-view) main>header {display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin-bottom:12px;}
+body:not(.embedded-view) #heading {font-size:18px;margin:0;letter-spacing:0;}
+body:not(.embedded-view) #modeDescription {font-size:11px;margin:0;}
+body:not(.embedded-view) #settingsLink {margin-left:auto;font-size:11px;order:4;}
+.arena-brand {width:125px;height:32px;object-fit:contain;}
+.camera-controls {min-width:0;margin:10px 0;padding:10px;border:1px solid var(--t-ui-border);border-radius:var(--t-ui-radius);color:var(--t-ui-text);background:var(--t-ui-surface);display:block;}
+.camera-controls legend {font-size:12px;font-weight:700;}
+.camera-options {display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;}
+.camera-options label,#tutorial-arena .camera-options label {display:flex;flex:0 0 auto;flex-direction:row;align-items:center;gap:5px;font-size:11px;white-space:nowrap;}
+.camera-controls [hidden] {display:none!important;}
+.camera-options select,#tutorial-arena .camera-options select {width:auto;}
+.camera-options select {max-width:135px;min-width:0;padding:5px;border:1px solid var(--t-ui-border);border-radius:6px;background:var(--t-ui-card);color:var(--t-ui-text);}
+.camera-options input[type="checkbox"],#tutorial-arena .camera-options input[type="checkbox"] {width:auto;accent-color:var(--t-ui-cyan);}
+.camera-actions {display:flex;flex-wrap:wrap;gap:5px;margin:9px 0;}
+.camera-actions button {display:grid;place-items:center;width:30px;height:30px;padding:0;border:1px solid var(--t-ui-border);border-radius:6px;color:var(--t-ui-text);background:var(--t-ui-card);font-size:17px;cursor:pointer;}
+.camera-actions button:focus-visible {outline:2px solid var(--t-ui-lime);outline-offset:2px;}
+.camera-controls:disabled {opacity:.5;}
+.camera-status,.camera-help {font-size:10px;color:var(--t-ui-muted);line-height:1.5;}
+.camera-help {margin-top:6px;}.camera-help summary {cursor:pointer;font-size:10px;}.camera-performance {white-space:pre-line;}
+.board canvas {touch-action:none;}.board canvas:focus-visible {outline:2px solid var(--t-ui-cyan);outline-offset:-3px;}
+.player {border-color:var(--t-ui-border);border-radius:var(--t-ui-radius);background:var(--t-ui-surface);}
+.player .identity {gap:8px;}
+.player .identity h2 {font-size:14px;}
+.player .identity strong {font-variant-numeric:tabular-nums;color:var(--t-ui-cyan);}
+.player.b .identity strong {color:var(--t-ui-pink);}
+.player .badge {border-radius:6px;width:26px;height:26px;}
+.player .player-status {padding:0 10px;min-height:20px;font-size:10px;color:var(--t-ui-muted);}
+.competitor-facts {display:flex;gap:12px;padding:0 10px 8px;font-size:10px;color:var(--t-ui-muted);}
+.embedded-view main {padding:8px;}
+.embedded-view .boards {margin-top:0;gap:8px;}
+.embedded-view .boards[data-camera-layout="rows"] {grid-template-columns:minmax(0,1fr)!important;grid-template-rows:repeat(2,minmax(0,1fr));}
+.embedded-view .identity {padding:8px;}
+.embedded-view .player>label {font-size:10px;padding:0 10px 6px;gap:3px;}
+.embedded-view progress {height:6px;}
+@media(max-width:700px) {
+  .t-competitor-hud {font-size:11px;gap:3px 6px;}
+  .duel-opponent-header {padding:5px;min-height:64px;}
+  .duel-opponent-header>.t-competitor-hud {flex-basis:160px;}
+  .embedded-view .identity {gap:4px;}
+  .embedded-view .identity h2 {font-size:12px;}
+  .embedded-view .identity p {font-size:9px;}
+  .embedded-view .badge {display:none;}
+  .competitor-facts {gap:5px;font-size:9px;flex-wrap:wrap;}
+}
+
+/* Human Room entry points are hidden at the user's request; transport remains intact. */
+.human-room-entry {display:none!important;}
+html[data-edition=websim] .human-room-entry:not([hidden]){display:inline-flex!important;}
+.arena-caption {position:absolute;left:12px;right:12px;bottom:10px;z-index:4;margin:0;padding:8px 12px;border-radius:8px;background:#071525e8;color:var(--t-ui-text);font-size:12px;pointer-events:none;}
+.boards {position:relative;}
+
+.embedded-view #humanControls {flex-shrink:0;padding:4px 8px;}
+.embedded-view #humanControls p {display:none;}
+.embedded-view #humanControls .actions {display:flex;flex-wrap:wrap;gap:5px;margin:0;}
+.embedded-view #humanControls button {min-height:32px;padding:4px 10px;}
+
+/* Reconciled native HUD: compact overlays share the original bar palette. */
+.t-native-hud{position:absolute;z-index:5;top:10px;left:10px;right:10px;pointer-events:none;grid-template-columns:minmax(0,1fr) auto 58px;gap:3px 6px;font:11px/1.2 system-ui,sans-serif}
+.t-native-hud .t-competitor-label{grid-column:1}.t-native-hud .t-status-badge{grid-column:2;grid-row:1;font-size:9px;max-width:130px;overflow:hidden;text-overflow:ellipsis}
+.t-native-hud .t-competitor-score{grid-column:2;grid-row:2;font-size:24px;text-align:center;text-shadow:0 2px 6px #000}
+.t-native-hud .t-competitor-metrics{display:none}.t-native-hud>.t-competitor-progress{display:none}
+.t-native-bars{grid-column:1;grid-row:2;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.t-native-bar{position:relative;height:18px;border-radius:6px;overflow:hidden;border:1px solid #38e9ff55;background:#08233a}
+.t-native-bar progress{appearance:none;width:100%;height:100%;border:0;display:block;margin:0;background:transparent}.t-native-bar progress::-webkit-progress-bar{background:#08233a}.t-native-bar progress::-webkit-progress-value{background:linear-gradient(90deg,#1b71c7,#38e9ff)}
+.t-native-bar:nth-child(2) progress::-webkit-progress-value{background:linear-gradient(90deg,#28534b,#a7ff24)}.t-native-bar:nth-child(3) progress::-webkit-progress-value{background:#bc8fe2}
+.t-native-bar span{position:absolute;inset:0;display:grid;place-items:center;font-size:9px;font-weight:700;color:#e4f8ff;text-shadow:0 1px 2px #000}
+.t-native-next{grid-column:3;grid-row:1/3;width:56px;height:62px;border:1px solid #38e9ff55;border-radius:7px;background:#07162899}.t-native-next svg{width:100%;height:100%}
+.game-column.duel-active::before{content:'';position:absolute;inset:0;z-index:2;border:1px solid #326078;border-radius:10px;pointer-events:none}
+.game-column.duel-active #game-hud{position:absolute;top:0;left:0;margin:8px 10px;width:calc(100% - 20px)}
+.game-column.duel-active>canvas{top:0!important;height:100%!important;border-radius:10px}
+.game-column.duel-split>canvas{width:calc(var(--duel-split,50%) - 4px)!important}
+.game-column.duel-split #game-hud{width:calc(var(--duel-split,50%) - 24px)}
+.game-column.duel-split #duel-opponent-view{left:calc(var(--duel-split,50%) + 4px)!important;top:0!important;right:0!important;width:calc(100% - var(--duel-split,50%) - 4px)!important;height:100%!important;border:1px solid #326078;border-radius:10px}
+#duel-opponent-view .duel-opponent-header{position:absolute;inset:0 0 auto;height:105px;min-height:0;border:0;background:transparent;z-index:6;padding:0;pointer-events:none}
+#duel-opponent-view .duel-opponent-header .t-native-hud{width:auto}
+.duel-opponent-header>button{position:absolute;top:78px;right:10px;width:30px;height:30px;min-height:30px!important;padding:0;border:1px solid #326078;border-radius:8px;background:#0c2035df!important;color:#e4f8ff;pointer-events:auto;font-size:16px}
+.duel-opponent-header>.duel-layout-toggle{right:82px}.duel-opponent-header>.duel-chat-button{right:46px}
+.game-column.duel-active #duel-opponent-canvas{position:absolute;inset:0;width:100%;height:100%}
+.game-column.duel-active:not(.duel-split) #duel-opponent-view{top:125px;right:10px;width:40%;height:40%;min-width:160px;min-height:160px;max-width:calc(100% - 12px);max-height:calc(100% - 12px);resize:both;border-radius:10px}
+.duel-separator{display:none;position:absolute;top:0;bottom:0;left:calc(var(--duel-split,50%) - 4px);width:8px;z-index:210;cursor:col-resize;touch-action:none;border-radius:8px;background:#32607866}
+.duel-split .duel-separator{display:block}.duel-separator:hover,.duel-separator:focus-visible{background:#64dce8;outline:none}
+.game-column.duel-active .duel-chat{position:absolute;top:115px;bottom:auto;right:10px;max-height:calc(100% - 125px);z-index:220}
+@media(max-width:1039px){.game-column.duel-split>canvas{width:calc(var(--duel-split,50%) - 4px)!important;height:100%!important}.game-column.duel-split #game-hud{width:calc(var(--duel-split,50%) - 24px)}.game-column.duel-split>:is(.control-section,#rotate-buttons-float){bottom:16px}.game-column.duel-active:not(.duel-split) #duel-opponent-view{width:45%;height:32%;top:125px}.t-native-hud{left:6px;right:6px;grid-template-columns:minmax(0,1fr) auto 42px}.t-native-next{width:40px;height:54px}.t-native-hud .t-competitor-model{font-size:9px}}
+
+/* Spectator boards keep their HUD above a full-height canvas. */
+.embedded-view main{padding:0}.embedded-view .boards{gap:8px;margin:0;min-height:0}.embedded-view .player{position:relative;overflow:hidden;border:1px solid #326078;border-radius:10px;box-sizing:border-box}
+.player>.t-native-hud~:is(.identity,label,.player-status,.competitor-facts){display:none!important}
+.embedded-view .player .board{position:absolute;inset:0;width:100%;height:100%;min-height:0}
+.embedded-view #humanControls{display:none!important}
+.player>.t-native-hud{right:10px}.player>.t-native-hud .t-status-badge{max-width:100px}
+#tutorial-arena .arena-advanced{border:1px solid #326078;border-radius:9px;padding:8px;margin:8px 0}#tutorial-arena summary{cursor:pointer;font-size:11px;color:#9dbbd2}#arenaMatchSummary{font-size:11px;color:#9dbbd2;margin:6px 0}
+#tutorial-arena .arena-actions{display:flex;gap:6px;flex-wrap:wrap}#tutorial-arena .arena-actions button{width:34px;height:34px;min-height:34px;padding:7px;display:grid;place-items:center;border:1px solid #326078;border-radius:8px;background:#0c2035;color:#e0f6ff}#tutorial-arena .arena-actions svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#tutorial-arena .arena-presentation{padding:8px}.camera-advanced{margin-top:8px}.camera-quick{display:flex;gap:5px}.camera-quick button{width:30px;height:30px;border:1px solid #326078;border-radius:8px;background:#10283e;color:#e0f6ff;font-size:17px}.camera-controls .camera-status{display:block;margin-top:5px}
+#duel-opponent-view{box-sizing:border-box}
+
+.duel-race-result{position:absolute;z-index:350;left:50%;top:45%;transform:translate(-50%,-50%);width:min(380px,calc(100% - 30px));padding:16px;box-sizing:border-box;border:1px solid #64dce8;border-radius:12px;background:#071628f5;color:#e0f6ff;font:13px/1.5 system-ui,sans-serif}.duel-race-result button{margin:4px;padding:7px 10px;border:1px solid #326078;border-radius:8px;background:#10283e;color:inherit}.duel-card input{max-width:100%;box-sizing:border-box;padding:7px;background:#0c2035;color:#e0f6ff;border:1px solid #326078;border-radius:7px}.duel-card details{margin:12px 0}.duel-card details label{display:flex;justify-content:space-between;gap:10px;margin:7px 0}.duel-card #ai-setup-note{font-size:11px;color:#9dbbd2}
+
+.game-column.duel-active:not(.duel-split) .duel-opponent-header{pointer-events:auto;cursor:grab;touch-action:none}
+
+.game-column.duel-split::before{right:calc(100% - var(--duel-split,50%) + 4px)}
+.duel-opponent-header>button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+.game-column{border:1px solid #326078;border-radius:10px;box-sizing:border-box;overflow:hidden}
+#welcome-screen .welcome-avatar-row{display:flex;gap:7px;align-items:center;margin-bottom:8px}#welcome-screen .welcome-avatar-row input{margin:0;min-width:0;flex:1}#playerAvatarChoice{width:52px;height:38px;border:1px solid #326078;border-radius:8px;background:#0c2035;color:#e0f6ff;font-size:20px}
+
+html:not([data-arena-active="true"]) .arena-toolbar-only,html[data-arena-active="true"] .game-toolbar-only{display:none!important}
+.score-graph-card{padding:10px;border:1px solid #326078;border-radius:10px;background:radial-gradient(at 0 0,#17425266,#071628 90%)}.score-graph-card header{display:flex;align-items:center;justify-content:space-between}.score-graph-card h2{font-size:15px;margin:0;color:#64dce8}.score-log-options{display:flex;align-items:end;justify-content:space-between;margin:10px 0}.score-log-options label{font-size:11px}.score-log-options select{max-width:150px}.score-log-options button{border:1px solid #326078;border-radius:8px;color:#64dce8;background:#0c2035;width:32px;height:32px}
+#scoreLogChart{display:block;width:100%;height:auto;touch-action:pan-y;overflow:visible}#scoreLogChart text{font:11px system-ui}#scoreLogChart.is-animated polyline{animation:score-line-in .35s ease-out}#scoreLogTotals{display:flex;gap:8px}#scoreLogTotals>div{flex:1;min-width:0;display:flex;flex-direction:column;padding:8px;border:1px solid var(--score-color);border-radius:9px;background:#07162899}#scoreLogTotals span{overflow:hidden;text-overflow:ellipsis;font-size:10px;white-space:nowrap;color:#9dbbd2}#scoreLogTotals strong{font:26px 'TetrisMania','Arial Black',sans-serif;color:var(--score-color);font-variant-numeric:tabular-nums}#scoreLogReadout,#scoreLogOrigin{font-size:10px;line-height:1.5;color:#9dbbd2}.score-log-scrub{font-size:10px}.score-log-scrub input{width:100%}
+.score-advanced{margin:10px 0;border:1px solid #326078;border-radius:9px;padding:8px}.score-advanced>summary{font-size:11px;color:#9dbbd2;cursor:pointer}#tutorial-scoreRules .score-credits{font-size:10px;opacity:.8}
+@keyframes score-line-in{from{opacity:.4}to{opacity:1}}
+.t-native-hud{grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr) 46px!important;align-items:center}
+.t-native-hud .t-competitor-label{grid-column:1/3;grid-row:1;display:flex;flex-direction:row;align-items:center;gap:6px;overflow:hidden}.t-native-hud .t-competitor-name{display:none}.t-native-hud[data-provider="human"] .t-competitor-name{display:block}.t-native-hud .t-competitor-model{font-size:9px}.t-native-hud .t-status-badge{grid-column:3;grid-row:1;justify-self:end;max-width:90px}
+.t-provider-logo{width:22px;height:22px;object-fit:contain;flex-shrink:0}.t-native-hud .t-competitor-score{grid-column:2;grid-row:2;font:24px 'TetrisMania','Arial Black',sans-serif;text-align:center}.t-native-hud .t-native-bars{grid-row:2;display:flex;flex-direction:column;gap:3px;min-width:0}.t-native-bars-left{grid-column:1}.t-native-bars-right{grid-column:3}.t-native-hud .t-native-next{grid-column:4;grid-row:1/3;width:42px;height:62px}.t-native-bar span{font-size:8px}
+.player{background:radial-gradient(ellipse at 30% 10%,#166b8738,transparent 70%),#071628}.player[data-provider="openai"]{background:radial-gradient(ellipse at 20% 30%,#bcd7cc35,transparent 75%),#071628}.player[data-provider="moonshot"]{background:radial-gradient(ellipse at 30% 20%,#5479ff40,transparent 75%),#071628}.player[data-provider="human"]::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(1px 1px at 20px 30px,#7bddff 90%,transparent),radial-gradient(1px 1px at 81px 93px,#e0f6ff 90%,transparent);background-size:137px 191px,211px 273px;animation:score-stars 65s linear infinite}
+@keyframes score-stars{to{background-position:40px 191px,-40px 273px}}.t-human-avatar{font-size:19px;color:#64dce8;line-height:1}
+@media(prefers-reduced-motion:reduce){#scoreLogChart.is-animated polyline,.player[data-provider="human"]::before{animation:none}}
+@media(max-width:700px){.t-native-hud{grid-template-columns:minmax(0,1fr) 35px minmax(0,1fr) 34px!important}.t-native-hud .t-native-next{width:30px}.t-native-hud .t-competitor-score{font-size:19px}.t-provider-logo{width:18px;height:18px}}
+
+.game-column.arena-active>#welcome-screen{visibility:visible;pointer-events:auto;z-index:400}
+
+/* Model identity lighting is CSS and can be switched off independently. */
+.t-identity-lit{--identity-primary:#65deeb;--identity-secondary:#ac9aff;background-image:radial-gradient(ellipse at 30% 70%,color-mix(in srgb,var(--identity-primary) 18%,transparent),transparent 70%),radial-gradient(ellipse at 90% 15%,color-mix(in srgb,var(--identity-secondary) 9%,transparent),transparent 75%)!important}
+html[data-model-lighting="false"] .t-identity-lit{background-image:none!important}
+.t-native-hud .t-competitor-name{color:var(--identity-primary)}
+.t-native-bar progress{accent-color:var(--identity-primary)}
+.t-native-hud .t-competitor-score{min-width:3ch;max-width:8ch;padding:5px 3px;border:1px solid #326078;border-radius:7px;background:#061b2de8;color:var(--identity-primary,#64dce8);font-size:var(--score-size,20px);white-space:nowrap;box-sizing:border-box;overflow:hidden}
+.t-native-hud{grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr) 38px!important;column-gap:5px}.t-native-hud .t-native-next{width:36px}.t-native-hud .t-competitor-label{min-width:0}.t-native-hud .t-competitor-model{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.t-native-hud .t-status-badge{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.t-native-bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.settings-brand{position:relative}#music-settings-container .settings-brand #arenaPanelButton{position:absolute;right:5%;top:12%;width:25%;height:76%;border:0;background:transparent;box-shadow:none;z-index:1}#arenaPanelButton:focus-visible{outline:2px solid #65deeb;border-radius:8px}#controlGrid{gap:4px}#controlGrid .settings-action-button{width:29px;min-width:26px;height:31px;padding:3px}#controlGrid>.settings-header-actions{gap:4px}
+/* A small block editor: four cells per side, with a stronger 3x3 helper. */
+.t-avatar-picker{display:flex;flex-direction:column;align-items:flex-end;gap:4px;margin:-2px 0 8px}.t-avatar-palette{display:flex;gap:4px;width:100%;justify-content:space-between}.t-avatar-palette button,.t-avatar-upload{border:1px solid #326078;border-radius:7px;background:#10283e;color:#e4f8ff;padding:2px;min-width:28px;min-height:27px}.t-avatar-palette img{width:35px;height:25px}.t-avatar-palette [aria-pressed=true]{border-color:#b5ee75;background:#285244}.t-avatar-upload{width:30px}.t-human-avatar img{width:26px;height:24px;object-fit:contain;vertical-align:middle}
+.t-block-maker{--maker-color:#65deeb;width:min(280px,calc(100vw - 40px));box-sizing:border-box;padding:48px 20px 18px;border:1px solid #36c9e4;border-radius:16px;background:linear-gradient(145deg,#112d43,#06172b 55%,#16162f);box-shadow:0 0 28px #29cce125;color:#e0f6ff;overflow:visible}.t-block-maker::backdrop{background:#020c19bb}.t-maker-close{position:absolute;top:9px;left:10px;display:grid;place-items:center;width:28px;height:28px;border:1px solid #9b69c7;border-radius:7px;background:#251e38;color:#ecd6ff;font:22px/1 system-ui;cursor:pointer}
+.t-maker-grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;aspect-ratio:1;border:1px solid #3c738c;border-radius:5px;background:#030e1d;padding:4px}.t-maker-grid::after{content:'';position:absolute;left:2px;top:2px;width:calc(75% - 3px);height:calc(75% - 3px);border-right:2px solid #a0ecf1;border-bottom:2px solid #a0ecf1;border-radius:0 0 3px 0;pointer-events:none;opacity:.7}
+.t-maker-grid button{min-width:0;min-height:0;aspect-ratio:1;border:1px solid #27516c;border-radius:3px;background:#0c2033;cursor:pointer;padding:0}.t-maker-grid button[data-filled=true],.t-maker-colors button{background:linear-gradient(145deg,#ffffff40,transparent 48%,#00000035),var(--block-color);border-color:#c5f4ff77;box-shadow:inset 2px 2px 0 #ffffff40,inset -3px -3px 0 #00000035}.t-maker-grid button:focus-visible,.t-maker-colors :focus-visible{outline:2px solid #f0feff;outline-offset:2px}.t-maker-grid button:hover{border-color:var(--maker-color)}
+.t-maker-colors{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:15px 0}.t-maker-colors button,.t-maker-custom{box-sizing:border-box;width:100%;aspect-ratio:1;min-height:0;min-width:0;padding:0;border:1px solid #b8d5e070;border-radius:3px;cursor:pointer}.t-maker-colors button[aria-pressed=true]{outline:2px solid white;outline-offset:2px}.t-maker-custom{background:conic-gradient(#ff768c,#ffdf59,#9ae952,#38dce9,#ba7fff,#ff768c);padding:2px}.t-maker-custom::-webkit-color-swatch-wrapper{padding:2px}.t-maker-custom::-webkit-color-swatch{border:0;border-radius:1px}.t-maker-apply{display:block;width:100%;padding:10px 5px 7px;border:1px solid var(--maker-color);border-radius:6px;background:linear-gradient(120deg,#193747,#26213e);color:#c1ff8c;font:19px/1.2 'TetrisMania','Arial Black',sans-serif;letter-spacing:2px;text-shadow:0 0 8px #9cff7a66;box-shadow:inset 0 -2px 0 #a079e9;cursor:pointer}.t-maker-apply:disabled{opacity:.35;cursor:default}
+
+/* Bonus overlays never contribute to measured HUD height or canvas framing. */
+:is(.bonus-challenge,.bonus-reward,.t-competitor-bonus){position:absolute;left:8px;right:8px;top:104px;width:fit-content;max-width:calc(100% - 16px);margin:0 auto;box-sizing:border-box;align-items:center;justify-content:center;gap:clamp(8px,1.2vw,21px);padding:9px 24px 9px 9px;min-height:102px;flex-wrap:wrap;border:1px solid #80cbea38;border-radius:7px;background:rgb(4 17 31 / .24);z-index:12;pointer-events:none!important;color:#88edff;line-height:1;box-shadow:none;animation:bonus-pending 2.6s ease-in-out infinite}
+#game-hud>:is(.bonus-challenge,.bonus-reward){top:calc(100% + 8px)}
+.t-competitor-bonus{display:inline-flex}.t-competitor-bonus[hidden]{display:none}.bonus-reward,.t-competitor-bonus[data-earned=true]{animation:bonus-earned .65s ease-out}
+:is(.bonus-challenge,.bonus-reward,.t-competitor-bonus) .bonus-highlight{font:clamp(39px,3.9vw,54px)/1.1 'TetrisMania','Arial Black',sans-serif!important;letter-spacing:.5px;background:linear-gradient(45deg,magenta,cyan,yellow,lime,red)!important;background-size:400%!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent;text-shadow:none!important;filter:drop-shadow(0 1px 2px #000);animation:t-bonus-gradient 5s ease infinite}
+.t-bonus-diagram{display:block;width:129px;height:90px;flex:0 0 129px;overflow:visible;color:#78ecf7}.t-bonus-count{margin-left:-10px;opacity:1;text-align:center}:is(.bonus-challenge,.t-competitor-bonus) .t-bonus-count{background:none!important;color:#eaffb2!important;-webkit-text-fill-color:#eaffb2!important;filter:drop-shadow(0 1px 3px #000)!important}.t-bonus-count::after{content:'LINES';display:block;font:10px/1.2 system-ui,sans-serif;letter-spacing:1px;color:#eaffb2;-webkit-text-fill-color:#eaffb2}.t-bonus-clock{min-width:2ch;border-left:1px solid #86d7e533;padding-left:7px}.t-bonus-clock::after{content:'s';font:18px system-ui,sans-serif;margin-left:2px}.bonus-reward .t-bonus-diagram,.t-competitor-bonus[data-earned=true] .t-bonus-diagram{color:#c5ff79}
+@keyframes t-bonus-gradient{50%{background-position:100% 50%}}
+
+@keyframes bonus-pending{50%{filter:brightness(1.18);transform:scale(1.015)}}@keyframes bonus-earned{0%{transform:scale(.94)}40%{transform:scale(1.04)}70%{transform:scale(.99)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.t-competitor-bonus,#bonus-challenge-msg,#bonus-reward-msg,.player::before{animation:none!important}}
+@media(max-width:500px){.t-native-hud{grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr)!important}.t-native-hud .t-native-next{display:none}.t-native-hud .t-competitor-score{padding:4px 2px}.t-native-hud .t-competitor-label{gap:3px}.t-avatar-palette img{width:28px}}
+
+.t-runtime-badge{font:7px/1.3 system-ui,sans-serif;color:var(--identity-primary);border:1px solid color-mix(in srgb,var(--identity-primary) 50%,transparent);border-radius:4px;padding:1px 3px;white-space:nowrap}.t-native-hud .t-runtime-badge{flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.t-native-hud .t-competitor-model{flex:1;min-width:0}
+.player::after,#duel-opponent-view::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 25px 40px,var(--identity-primary,#7bddff) 80%,transparent),radial-gradient(1px 1px at 90px 103px,#e0f6ff 80%,transparent);background-size:173px 211px,227px 293px;opacity:.24;z-index:0}.player .board{z-index:1}html[data-model-lighting=false] :is(.player::after,#duel-opponent-view::before){opacity:0}
+
+.player.t-identity-lit[data-provider]{background-image:radial-gradient(ellipse at 30% 70%,color-mix(in srgb,var(--identity-primary) 18%,transparent),transparent 70%),radial-gradient(ellipse at 90% 15%,color-mix(in srgb,var(--identity-secondary) 9%,transparent),transparent 75%)}
+.game-column.t-identity-lit::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 25px 40px,var(--identity-primary) 80%,transparent);background-size:173px 211px;opacity:.25}
+
+#music-settings-container>.settings-brand{width:min(320px,100%);align-self:center;margin-inline:auto}#music-settings-container .settings-brand #arenaPanelButton{right:1%;width:33%}
+.t-native-hud .t-native-bar progress::-webkit-progress-value{background:linear-gradient(90deg,color-mix(in srgb,var(--identity-secondary) 65%,#08233a),var(--identity-primary))}.t-native-hud .t-native-bar progress::-moz-progress-bar{background:linear-gradient(90deg,var(--identity-secondary),var(--identity-primary))}
+#tutorial-arena .arena-presentation .arena-toggle{display:flex;align-items:center;gap:5px}
+
+html[data-arena-effects=false] .t-competitor-bonus{animation:none!important}
+
+/* Resizing overlays never participate in grid flow or change canvas positioning. */
+.boards,.container{position:relative}.t-layout-divider{position:absolute;z-index:30;border:0;background:transparent;padding:0;margin:0;touch-action:none;cursor:col-resize;border-radius:4px}.t-layout-divider[hidden]{display:none!important}.t-layout-divider::after{content:'';position:absolute;left:50%;top:calc(50% - 20px);width:3px;height:40px;transform:translateX(-50%);border-radius:4px;background:#38829bb0;box-shadow:0 0 0 1px #06172b}.t-layout-divider:hover::after,.t-layout-divider:focus-visible::after,.t-layout-divider[data-dragging=true]::after{background:#66edee;box-shadow:0 0 9px #38cbd780}.t-layout-divider:focus-visible{outline:1px solid #66edee;outline-offset:-2px}.t-board-divider{top:0;bottom:0;width:14px;transform:translateX(-50%)}.t-board-divider.t-divider-rows{left:0;right:0;bottom:auto;width:100%;height:14px;transform:translateY(-50%);cursor:row-resize}.t-divider-rows::after{top:50%;left:calc(50% - 20px);width:40px;height:3px;transform:translateY(-50%)}.t-settings-divider{top:10px;bottom:10px;width:14px;transform:translateX(-50%)}.t-divider-shield{position:fixed;inset:0;z-index:100000;cursor:col-resize;background:transparent}.t-layout-resizing,.t-layout-resizing *{user-select:none!important}.t-layout-resizing iframe{pointer-events:none}
+@media(min-width:1040px){html[data-arena-active=true]:not([data-panel-closed]) .container{grid-template-columns:minmax(0,1fr) var(--t-panel-width,clamp(380px,32vw,440px))}}
+@media(max-width:1039px){.t-settings-divider{display:none}}
+
+@media(prefers-reduced-motion:reduce){:is(.bonus-challenge,.bonus-reward,.t-competitor-bonus) .bonus-highlight{animation:none!important}}
+
+/* Shared challenge is an overlay across the playable columns, never a grid item. */
+.boards{position:relative}
+.boards>.player{position:relative}
+.t-shared-bonus{left:50%!important;right:auto!important;top:112px!important;transform:translateX(-50%);max-width:calc(100% - 24px)!important;width:max-content!important;animation:none!important;z-index:24}
+[data-shared-bonus=true] .t-competitor-bonus:not(.t-shared-bonus),[data-shared-bonus=true] #bonus-challenge-msg,[data-shared-bonus=true] #bonus-reward-msg{display:none!important}
+.t-shared-bonus-status{display:flex;gap:10px;flex-basis:100%;justify-content:center;font:16px 'TetrisMania',sans-serif;color:#a9eaf4}
+.t-shared-bonus-status [data-earned=true]{color:#c5ff79;text-shadow:0 0 6px #88edff}
+.arena-workspace .t-shared-bonus,.embedded-view .t-shared-bonus{transform:translateX(-50%) scale(.75);transform-origin:top center}
+.boards .player[data-clear-phase=highlight]{border-color:#72e8ff;box-shadow:inset 0 0 18px #65d8ff3b,0 0 10px #52d8ff3f}
+.boards .player.b[data-clear-phase=highlight]{border-color:#d8aaff;box-shadow:inset 0 0 18px #dca4ff3b,0 0 10px #dca4ff3f}
+.boards .player[data-clear-phase=return]{transition:border-color 1s,box-shadow 1s}
+#controlGrid>.arena-score-step{flex:0 0 22px;min-width:22px;width:22px;padding-inline:0;color:#83dcf5}
+#toolbarArenaPause[data-playing=true],#arenaMusicMode[data-music-mode=auto]{color:#edb4f8;border-color:#9468ab}
+#toolbarArenaPause[data-playing=false],#arenaMusicMode[data-music-mode=play]{color:#c4fa8d;border-color:#649767}
+html[data-arena-active=true] :is(#controlPanelToggle,#campaignPanelButton){display:none!important}
+#tutorial-arena .arena-replay .arena-actions button{border-color:#326177;color:#a6d9e7;background:#10283a}
+#tutorial-arena .arena-replay .arena-actions svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75}
+.arena-score-sidebar{margin:8px 0 12px}
+.arena-graph-close,.arena-graph-float{margin-left:6px;border:1px solid #477489;color:#cbf6fb;border-radius:8px;background:#10283b;min-width:28px;min-height:26px}
+.arena-graph-float{color:#86e7fc}
+.arena-score-overlay{position:absolute;z-index:23;left:var(--score-x,max(8px,calc(50% - 155px)));top:var(--score-y,min(224px,42%));width:min(310px,calc(100% - 16px));max-height:calc(100% - min(224px,42%) - 8px);overflow:auto;box-sizing:border-box;background:#0b1c2b9c;animation:arena-graph-in .22s ease-out}
+.arena-score-overlay header{cursor:grab;touch-action:none;user-select:none}
+.arena-score-overlay h2{flex:1}
+.arena-score-overlay svg{max-height:110px}
+html[data-panel-closed=true] #arenaStage>#arenaControlsToggle{display:grid;place-items:center;position:absolute;z-index:2;bottom:10px;right:10px;width:36px;height:36px;border:1px solid var(--t-ui-border);border-radius:var(--t-ui-radius);background:var(--t-ui-surface);color:var(--t-ui-text);cursor:pointer}
+.arena-score-overlay.arena-score-closing{pointer-events:none;animation:arena-graph-in .16s ease-in reverse both}
+@keyframes arena-graph-in{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.arena-score-overlay{animation:none}}
+.camera-quick button[data-camera-action=reset],.camera-actions button[data-camera-action=reset]{color:#ecd1fe}
+.camera-actions button:is([data-camera-action=left],[data-camera-action=right]){color:#7fe6f5}
+.camera-actions button[data-camera-action=zoom-in]{color:#c3ef8f}
+.camera-actions button[data-camera-action=zoom-out]{color:#ffc49c}
+.camera-board-actions .camera-actions{display:grid;grid-template-columns:16px repeat(5,minmax(24px,34px));align-items:center;margin-block:5px}
+.camera-board-actions button{width:100%;touch-action:none}
+.camera-separate .camera-advanced>.camera-actions button:is([data-camera-action=left],[data-camera-action=right],[data-camera-action=zoom-in],[data-camera-action=zoom-out]){display:none}
+@media(max-width:500px){.t-shared-bonus{gap:8px;padding:6px;min-height:75px}.t-shared-bonus .t-bonus-diagram{width:80px;height:58px;flex-basis:80px}.t-shared-bonus .bonus-highlight{font-size:30px!important}}

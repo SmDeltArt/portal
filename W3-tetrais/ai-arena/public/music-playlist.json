@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "project": "TetrAIs 3D",
+  "purpose": "Selectable looping background music playlist",
+  "defaultSelectedIds": [
+    "ambient-120bpm-en-v001"
+  ],
+  "notes": [
+    "BPM and language labels follow provided filenames; they were not independently verified by beat analysis.",
+    "OGG Vorbis files were transcoded from user-provided MP3; The original MP3 files are available separately; not included in this OGG-only bundle.",
+    "Converting to OGG does not edit song structure or guarantee seamless loop boundaries.",
+    "MP3 compatibility copies in this project were transcoded from the supplied OGG files because the original MP3s were not included. No trimming, tempo or pitch changes; an additional lossy conversion."
+  ],
+  "tracks": [
+    {
+      "id": "ai-arena-128bpm-en-v001",
+      "title": "AI Arena - English (v1)",
+      "bpmLabel": 128,
+      "languageLabel": "en",
+      "durationSeconds": 86.595,
+      "srcOgg": "./assets/audio/music/tetrais-music-ai-arena-128bpm-en-v001.ogg",
+      "selectedByDefault": false,
+      "originalFilename": "tetrais-music-ai-arena-128bpm-1m26-en-V001.mp3",
+      "srcMp3": "./assets/audio/music/tetrais-music-ai-arena-128bpm-1m26-en-V001.mp3"
+    },
+    {
+      "id": "ambient-120bpm-en-v001",
+      "title": "Ambient - English (long)",
+      "bpmLabel": 120,
+      "languageLabel": "en",
+      "durationSeconds": 180.388,
+      "srcOgg": "./assets/audio/music/tetrais-music-ambient-120bpm-en-v001.ogg",
+      "selectedByDefault": true,
+      "originalFilename": "tetrais-music-ambient-120bpm-3m-en-V001.mp3",
+      "srcMp3": "./assets/audio/music/tetrais-music-ambient-120bpm-3m-en-V001.mp3"
+    },
+    {
+      "id": "biba-trance-128bpm-ar-v001",
+      "title": "Biba Trance - Arabic",
+      "bpmLabel": 128,
+      "languageLabel": "ar",
+      "durationSeconds": 74.775,
+      "srcOgg": "./assets/audio/music/tetrais-music-biba-trance-128bpm-ar-v001.ogg",
+      "selectedByDefault": false,
+      "originalFilename": "tetrais-music-biba-trance-128bpm-1m14s-ar-V001.mp3",
+      "srcMp3": "./assets/audio/music/tetrais-music-biba-trance-128bpm-1m14s-ar-V001.mp3"
+    },
+    {
+      "id": "main-intrance-128bpm-fr-v001",
+      "title": "Main In-Trance - French",
+      "bpmLabel": 128,
+      "languageLabel": "fr",
+      "durationSeconds": 88,
+      "srcOgg": "./assets/audio/music/tetrais-music-main-intrance-128bpm-fr-v001.ogg",
+      "selectedByDefault": false,
+      "originalFilename": "tetrais-music-main-intrance-128bpm-1m28s-fr-V001.mp3",
+      "srcMp3": "./assets/audio/music/tetrais-music-main-intrance-128bpm-1m28s-fr-V001.mp3"
+    },
+    {
+      "id": "official-long-en-v001",
+      "title": "Official - English (long)",
+      "languageLabel": "en",
+      "srcOgg": "./assets/audio/music/tetrais-music-official-long-en-v001.ogg",
+      "srcMp3": "./assets/audio/music/tetrais-music-official-long-en-v001.mp3",
+      "selectedByDefault": false,
+      "originalFilename": "tetrais-music-official-long-en-v001.mp3"
+    }
+  ]
+}

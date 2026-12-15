@@ -1,0 +1,24 @@
+.game-column { position: relative; }
+#arenaStage { position:absolute; inset:0; z-index:35; background:#071525; border-radius:12px; overflow:hidden; }
+#arenaStage[hidden] { display:none; }
+#arenaFrame { display:block; width:100%; height:100%; min-height:0; border:0; }
+.game-column.arena-active > :not(#arenaStage) { visibility:hidden; pointer-events:none; }
+#tutorial-arena { color:#cfe9f3; padding:10px; }
+#tutorial-arena h2 { font-size:16px; color:#66e7f5; margin:6px 0; }
+.arena-hint { font-size:12px; line-height:1.5; opacity:.85; }
+.arena-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+#tutorial-arena label { display:flex; flex-direction:column; gap:5px; font-size:12px; min-width:0; }
+#tutorial-arena select,#tutorial-arena input:not([type="range"]) { width:100%; min-width:0; box-sizing:border-box; padding:7px; color:#e7f6ff; background:#0e2238; border:1px solid #326177; border-radius:5px; }
+.arena-actions { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+.arena-actions button { padding:7px 10px; border:1px solid #47a6bc; border-radius:6px; background:#14354a; color:#e4f9ff; cursor:pointer; }
+.arena-actions button:disabled { opacity:.4; cursor:default; }
+.arena-replay { border:1px solid #326177; border-radius:6px; margin:14px 0; padding:10px; }
+#arenaStatus,#arenaReplayStatus { font-size:12px; line-height:1.5; overflow-wrap:anywhere; }
+#arenaStats { white-space:pre-wrap; font-size:11px; }
+#arenaPanelButton[aria-pressed="true"] { border-color:#92f4ec; background:#143c4a; }
+@media(max-width:1039px) { #arenaStage { min-height:0; } }
+
+#tutorial-arena .arena-presentation {display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;}
+#tutorial-arena .arena-presentation .arena-toggle {flex-direction:row;align-items:center;white-space:nowrap;}
+#tutorial-arena .arena-presentation input[type="checkbox"] {width:auto;margin:0;}
+#tutorial-arena .arena-presentation .arena-hint {flex-basis:100%;font-size:10px;margin:0;}
