@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" data-original-width="24" data-original-height="24" style="width: 96px; height: 96px; --anim-speed: 0.5s; --anim-easing: ease-in; --anim-iteration: 1; filter: none;" class=""><title>Created new animated</title><desc>Animated outlined 3D box creation icon</desc><metadata><keywords>animated, outlined, 3d box, create, package, isometric, blue, new</keywords>
+<generator>smart-svg-editor • smdeltart.com</generator>
+<modified>2026-05-07T12:58:45.096Z</modified></metadata>
+  <g stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path d="M12 3L5 7" stroke-dasharray="7" stroke-dashoffset="7" data-original-stroke-width="" data-path-length="8.062257766723633" data-path-index="0" style="cursor: pointer; pointer-events: all;">
+      <animate attributeName="stroke-dashoffset" values="7;0;0" keyTimes="0;0.12;1" dur="3s" repeatCount="3" fill="freeze"></animate>
+    </path>
+    <path d="M12 3L19 7L12 11L5 7L12 3Z" fill="#60a5fa" fill-opacity="0" data-original-stroke-width="" data-path-length="32.24903106689453" data-path-index="1" style="cursor: pointer; pointer-events: all;">
+      <animate attributeName="fill-opacity" values="0;0;0;0.9;0.9" keyTimes="0;0.12;0.32;0.42;1" dur="3s" repeatCount="3" fill="freeze"></animate>
+    </path>
+    <path d="M5 7V15L12 19V11L5 7Z" fill="#34d399" fill-opacity="0" data-original-stroke-width="" data-path-length="32.124515533447266" data-path-index="2" style="cursor: pointer; pointer-events: all;">
+      <animate attributeName="fill-opacity" values="0;0;0;0;0.9;0.9" keyTimes="0;0.32;0.42;0.62;0.72;1" dur="3s" repeatCount="3" fill="freeze"></animate>
+    </path>
+    <path d="M19 7V15L12 19V11L19 7Z" fill="#f59e0b" fill-opacity="0" data-original-stroke-width="" data-path-length="32.124515533447266" data-path-index="3" style="cursor: pointer; pointer-events: all;">
+      <animate attributeName="fill-opacity" values="0;0;0;0;0;0.9;0.9" keyTimes="0;0.42;0.72;0.82;0.9;0.94;1" dur="3s" repeatCount="3" fill="freeze"></animate>
+    </path>
+    <path d="M12 3L19 7L12 11L5 7L12 3Z" stroke-dasharray="28" stroke-dashoffset="28" data-original-stroke-width="" data-path-length="32.24903106689453" data-path-index="4" style="cursor: pointer; pointer-events: all;">
+      <animate attributeName="stroke-dashoffset" values="28;28;0;0" keyTimes="0;0.12;0.32;1" dur="3s" repeatCount="3" fill="freeze"></animate>
+    </path>
+    <path d="M5 7V15L12 19V11L5 7Z" stroke-dasharray="26" stroke-dashoffset="26" data-original-stroke-width="" data-path-length="32.124515533447266" data-path-index="5" style="cursor: pointer; pointer-events: all;">
+      <animate attributeName="stroke-dashoffset" values="26;26;26;0;0" keyTimes="0;0.32;0.42;0.62;1" dur="3s" repeatCount="3" fill="freeze"></animate>
+    </path>
+    <path d="M19 7V15L12 19V11L19 7Z" stroke-dasharray="26" stroke-dashoffset="26" data-original-stroke-width="" data-path-length="32.124515533447266" data-path-index="6" style="cursor: pointer; pointer-events: all;">
+      <animate attributeName="stroke-dashoffset" values="26;26;26;26;0;0" keyTimes="0;0.42;0.72;0.82;0.94;1" dur="3s" repeatCount="3" fill="freeze"></animate>
+    </path>
+  </g>
+<desc id="smde-state">{"groups":[],"timeline":{"actions":[{"id":"action-1","name":"hover-pulse","type":"pulse","scope":"global","trigger":"hover","pathIndices":[],"drawMode":"stroke","fillDirection":"left","effects":{"shadow":false,"glow":true,"shadowColor":"#000000","shadowBlur":4,"glowColor":"#6366f1","glowIntensity":8},"timing":{"delay":0,"duration":1000,"iterations":1,"easing":"ease-in-out"},"order":1},{"id":"action-2","name":"active-pulse","type":"pulse","scope":"global","trigger":"active","pathIndices":[],"drawMode":"stroke","fillDirection":"left","effects":{"shadow":false,"glow":true,"shadowColor":"#000000","shadowBlur":6,"glowColor":"#8b5cf6","glowIntensity":12},"timing":{"delay":0,"duration":500,"iterations":1,"easing":"ease-in"},"order":2}],"loopCount":2,"reverse":false,"speed":1,"groups":[],"pathAnimations":{}},"pathAnimations":{}}</desc></svg>

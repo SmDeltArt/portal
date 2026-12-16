@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" data-original-width="64" data-original-height="64" class="">
+  <path d="M18 14c-5 0-8 3-8 7 0 10 16 5 16 15 0 4-3 7-8 7-4 0-7-2-10-5" stroke="#facc15" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" data-original-stroke-width="4" data-path-length="59.35881042480469" style="cursor: pointer; pointer-events: all; transform-origin: center center; transform-box: fill-box;">
+    <animate attributeName="stroke-dashoffset" from="100" to="0" dur="0.9s" begin="0s" fill="freeze"></animate>
+  </path>
+  <path d="M28 16l6 28 6-28" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" data-original-stroke-width="4" data-path-length="57.27128601074219" style="cursor: pointer; pointer-events: all; transform-origin: center center; transform-box: fill-box;">
+    <animate attributeName="stroke-dashoffset" from="100" to="0" dur="0.7s" begin="0.8s" fill="freeze"></animate>
+  </path>
+  <path d="M54 20c-2-3-5-4-8-4-6 0-10 6-10 14s4 14 10 14c4 0 8-2 8-7v-3h-7" stroke="#22c55e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" data-original-stroke-width="4" data-path-length="69.64846801757812" style="cursor: pointer; pointer-events: all; transform-origin: center center; transform-box: fill-box;">
+    <animate attributeName="stroke-dashoffset" from="100" to="0" dur="0.9s" begin="1.4s" fill="freeze"></animate>
+  </path>
+</svg>

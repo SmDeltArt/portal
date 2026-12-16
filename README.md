@@ -1,6 +1,6 @@
 ﻿# SmΔrt Portal - 3D Interactive Hub
 
-**Version:** v3.9vs  
+**Version:** v1beta
 **Updated:** February 13, 2026  
 **Developer:** BenDes | SmΔrt Coding  
 
@@ -22,21 +22,14 @@
 
 ---
 
-## Project Structure
+## v1beta public preview
 
-```
-portal/
-├── index.html                   # Main Portal
-├── api-settings/                # Limited BYOK and local-model edition
-├── studio/                      # App 1 coming-soon page
-├── player-widget/               # W2 entry
-└── widgets/
-    ├── index.html               # W1 coming-soon page and widget navigation
-    ├── player_widget.html       # W2 player and adjacent playlist
-    └── tetrais/ai-arena/         # W3 WebSim launcher
-```
-
----
+- `/api-settings/` serves restricted Settings for personal BYOK and local Ollama. The Portal shares its Settings bridge from `/lib/`.
+- `/widgets/clipboard/` and `/widgets/clipboard/smart-svg-editor.html` serve W1.
+- `/smart-color-picker/` opens the same hosted picker used by SVG Editor.
+- `/widgets/player_widget.html` serves W2.
+- Wheel 3–9 opens the offline W3 Arena and Match Archive.
+- Studio remains a linked entry. Media Forge and the four remaining numbered app slots do not have a public bundle in this snapshot.
 
 ## Quick Start
 

@@ -2,7 +2,5 @@
   "buildCommand": "",
   "installCommand": "",
   "outputDirectory": ".",
-  "framework": null,
-  "cleanUrls": true,
-  "trailingSlash": false
+  "framework": null
 }

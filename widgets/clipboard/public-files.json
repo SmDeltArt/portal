@@ -1,0 +1,1477 @@
+{
+  "schema": "portal-clipboard/v1",
+  "sourceCommit": null,
+  "sourceInputs": {
+    "release-profiles/w1.json": "eb6d6d32c21e9be491cfe5be978618a835525bc6462842826d5fecb980add9e8",
+    "clipboard/src/clipboard-manager.js": "e4a2d80075ade4cf19b96fd500cf6fa0a480682ca43d45ffab451bd9144da7b4",
+    "clipboard/src/clipboard-shared-library.js": "4a6778c4cdc78579b215215501b4a1a6ef6ef3beb3806f6cae9ceedc552877ad",
+    "clipboard/src/clipboard-tts-lab-tools.js": "43eb6b7e8035a0a1b4023b7b221c188e91527662df0e70d5761f4cd86ba511fe",
+    "clipboard/i18n/clipboard-manager.csv": "12a1834e8ad19a9cbf1b84dde5c58f01ead6af1f27519767ff37b91888daceef",
+    "clipboard/assets/emoji/emoji-database.json": "3f7e9c71723284b33cd29a940b2f661d5e13cc4906eb87712eaf1b5e9c9e4317",
+    "clipboard/assets/emoji/emojis.txt": "fab4906694e056c4aeee540373b7334d4bd4591acf3b98ef584bd21e7891efa4",
+    "clipboard/assets/emoji/sample.csv": "c1aee252344070716403f928fd5d70a7b3ae034ae5fdef0bcadb57ea5bd843b6",
+    "assets/widgets/icons/3d.svg": "964fa4ec81267236ffae8e772b01afc2689f3b2677cd510a43b6040271538fa1",
+    "assets/widgets/icons/actions/add.svg": "706c59f19f46e594931eb5e53d152ad63dd92ff542986d84735629bd4e001587",
+    "assets/widgets/icons/actions/annotate.svg": "f7d1d1f4dd8fe276e6bc56baa1e1fdde77e01d9f35bac24162effa1161abb95a",
+    "assets/widgets/icons/actions/chevron.svg": "d0790484ac51a0354633fa4866ba41cbc358faa09a5126fa89bf539c83f0900e",
+    "assets/widgets/icons/actions/code.svg": "98d1c1dc1ce4ece9ced3f96604359f7e3d6240b4467a8d0942c23b8bacf36316",
+    "assets/widgets/icons/actions/collapse-delta.svg": "40e2cc92791a912db7b4bccc2105923e35f033246cfc0752b62ec37e47a0f071",
+    "assets/widgets/icons/actions/copy.svg": "0057d7141b0aa67c263d4372058f6379f41682c9514af1fb3a58d654781a1d70",
+    "assets/widgets/icons/actions/edit.svg": "76ffc63976016ec43d66d5ca647892779828d6b04d78755897a7007c91e4bfb8",
+    "assets/widgets/icons/actions/export.svg": "8899ffd58df65bb7695259b5fc4728c1bdff3ec4a1d247a620603403038c7489",
+    "assets/widgets/icons/actions/file.svg": "bc96729e164d034b64540a1114060398f767570760ad95b4a515f77a8db2fa68",
+    "assets/widgets/icons/actions/folder.svg": "8bc77a611491374bb7eaaee4a8e7d34efb9e5a399db5c7b418691297544b926c",
+    "assets/widgets/icons/actions/help.svg": "985c157f4ec0e9595e32845f6b57e82b8c6f52878f07f7b4b083660bde507f34",
+    "assets/widgets/icons/actions/import.svg": "2d519399b2144b39a3eff14cbb67276f819c59c80cf12a19a927ecd884612ddd",
+    "assets/widgets/icons/actions/link.svg": "603703d2ba418f4805fc9a35657279d5ba845a674b58d80d0c102bb43195d63f",
+    "assets/widgets/icons/actions/media.svg": "f1d4dc6e3373c717bfef7c5140ea48e55002a5997c66aa016b84f2e296649eb8",
+    "assets/widgets/icons/actions/paste.svg": "e31220f8156b3331049c748d17d9a408d35d60fddebb7a8228315f430af27c8c",
+    "assets/widgets/icons/actions/preview.svg": "659a95f4418ef1fa05ec77e9041bc5874d36ff5cf64a7edf4ebbca3a9bab1c59",
+    "assets/widgets/icons/actions/redo.svg": "db510752418d97fe9d91937262921d67e364cad1a33e5d37ef144c8017e3f571",
+    "assets/widgets/icons/actions/remove.svg": "ada0e3d1c836931748e74d6ff48575a11597f84bb0fa1909b7ebae0a19e75bee",
+    "assets/widgets/icons/actions/save.svg": "a1953fb54afe6e210c0b6fce47c184c95a2bc1bd15b008a55cf2b3643e1c5a31",
+    "assets/widgets/icons/actions/search.svg": "7c559e702818e1487e4b37162e6b85e4be89029a7da0bd50b511c42f8b915edc",
+    "assets/widgets/icons/actions/settings.svg": "ed631781c72fd442debfc9053e05768d2d2e10fc34ef93367fca536f996b98fd",
+    "assets/widgets/icons/actions/trash.svg": "4619a9a82eff6bea05582a0049f8aee886c9a660706eeb87ad862938dad1a80e",
+    "assets/widgets/icons/actions/tree.svg": "1008e86ec77d9cf845426a1d1266313c30fd1d8bada635fbd2e9da241bb4b3a7",
+    "assets/widgets/icons/actions/undo.svg": "183fe18d17385be219abfbcac11286ea86d94412aa0ec41808fe7455037ffa96",
+    "assets/widgets/icons/api.svg": "0721f55f0966c8cdc278aa32f3a2793d1a316ba112005c3157ed0978ee099dc7",
+    "assets/widgets/icons/bottom-bar.svg": "3fc4e75f6394f1f8dcf33650121764cb006204fc48624e68c064847fb6944cf9",
+    "assets/widgets/icons/clip.svg": "d2d2e71de1557410e6412a273c3eb76938eccdd9e1952019bdc264f130d75869",
+    "assets/widgets/icons/code.svg": "922c5d44bafc8e47ba0e804c900c54bffe34cde132b40d83f5bbc8e24d2c24e9",
+    "assets/widgets/icons/color.svg": "08b912ec768f177788ca7c90da94c56ef6d4f9dd38d7f7037e93b33f65dbbd1d",
+    "assets/widgets/icons/extensions/css.svg": "1243e0163272b8447abcfce343e86f5651d65127fb1f9f49896fe6cf79712dc9",
+    "assets/widgets/icons/extensions/csv.svg": "0a0f9eb34c91b157eacb057fa956835a2149c8a233337f5be644e5b5bb5222e4",
+    "assets/widgets/icons/extensions/gif.svg": "235fa233bfa7f0fb0d999d6ff90cf21adca9bc883cd99512ea9fa52af56a07c2",
+    "assets/widgets/icons/extensions/glb.svg": "bafce9840cfe912a520d3e540bfc440384ef39be831fc3f73b7460bb68d56559",
+    "assets/widgets/icons/extensions/gltf.svg": "63165c91dfd1bd5b3fe8f7e7a2138f349f7a62e98c4e5bb49be81dcbc12b6e1f",
+    "assets/widgets/icons/extensions/html.svg": "525280a55875b0f5aca3f7a05fe2b1c2a09ceaf91697216310add75e5e65bc9c",
+    "assets/widgets/icons/extensions/ico.svg": "46262dd6f02b5f4c8949a1287e5e71bb2af20c30f478662357409b574ccc43cf",
+    "assets/widgets/icons/extensions/js.svg": "010e514f749a702c41ec460fbbe75d8968da38cfcb32155149df45dbef3e478e",
+    "assets/widgets/icons/extensions/json.svg": "aa721c4404270e5b4b31eade0d76939e8056ced1cfc5ec0e3c48ac649144915a",
+    "assets/widgets/icons/extensions/md.svg": "c6a19e946fa000a76df0249240e00925e67acfaca742665f5eefeef89e9fc2b1",
+    "assets/widgets/icons/extensions/mjs.svg": "c6aa05b7ee6e412ebd6f5581fac60c7f4b4b308e6a8c3b029de52b25c1c04ed0",
+    "assets/widgets/icons/extensions/mp3.svg": "295fbc9b2d470f04a00d0e46a5e066a3bc30db1375a38deda1bb31b91f49216e",
+    "assets/widgets/icons/extensions/obj.svg": "6c32dde152fe96bfeedcd431d26195c65448258d8f3e77e90a89cf47f5a2d415",
+    "assets/widgets/icons/extensions/pdf.svg": "8dc429e883b3ac702de1babc1f99dad3fd6735376866b98b62a4f5a44f33da77",
+    "assets/widgets/icons/extensions/png.svg": "7a76859f66066a343cf30a2d57e4a496494827b5c2cb19de9e3b11c989f5c2ee",
+    "assets/widgets/icons/extensions/py.svg": "d2318f855b844b09a5c67904e8fac474d66cba05ea1564ea9676e6cec8190bd0",
+    "assets/widgets/icons/extensions/svg.svg": "44bff01017a77506b2ab67c0094bd90ec79fddf9cd7a0c5d5fa2f4a33f155470",
+    "assets/widgets/icons/extensions/ts.svg": "74bdf2f8084191cb37538726613be551947795281ac9015940a202b1e610f36d",
+    "assets/widgets/icons/extensions/txt.svg": "22127f69cd250c3accb0c68852ca10ef90548c6427abc3ba32e33ae35208a932",
+    "assets/widgets/icons/extensions/wav.svg": "7c60c2b822a1738797775254ae98a6a98171c57b5ea22e2b47b86d01e4b6a8d1",
+    "assets/widgets/icons/extensions/webm.svg": "622a118346efee76e222c506af6e3b7b9016fe1d04566215bf4a32ad6ce7941d",
+    "assets/widgets/icons/extensions/webp.svg": "9edcb9eec1f46302a24269bb01b08837fd22559506bf82c54823b3a119127c72",
+    "assets/widgets/icons/extensions/woff2.svg": "9569a180137f798e31cc04482a40eab9aed86e42aaa7a3fe56d5e7f4d0ca4b08",
+    "assets/widgets/icons/extensions/xml.svg": "620d82494ff65faba5f3cacdbff4d0f2e224deab068b6b3698254dc62290448c",
+    "assets/widgets/icons/extensions/yaml.svg": "ee8627c375c2df77bd7e0450d0be85acc2281c8fdde10209ca486e12d186e629",
+    "assets/widgets/icons/extensions/zip.svg": "6f1b953a103a2ceb96ce0366ab5f3b7dfcf1ff0042e1de093d852833f9c58e30",
+    "assets/widgets/icons/favicon-animated.svg": "915efb4feaa5406783d1bc33f8daa9e5fdbb9cede0e1f29bc5bca78be6ca6648",
+    "assets/widgets/icons/glyphs/digits/U0030.svg": "86054ceac8c55f6362cd76dba703266c778a24f36fa2ede519203930804fdc5a",
+    "assets/widgets/icons/glyphs/digits/U0031.svg": "217688d3b577d59a5df848a28b2420325aa17ae531ead2d5a03b2fc0ad001d6f",
+    "assets/widgets/icons/glyphs/digits/U0032.svg": "5e6f6b4afae0a59837488a5e1ea3e69be21a81f529db70b64c8c7cf840038d77",
+    "assets/widgets/icons/glyphs/digits/U0033.svg": "326de63f58968b170a79cc414403aa0463327289e66ebed642d11c1eba26ff4e",
+    "assets/widgets/icons/glyphs/digits/U0034.svg": "6ea5db8eb4d2914221291a47b3c3ebad17833f14957af5b3518cb9f520c17b60",
+    "assets/widgets/icons/glyphs/digits/U0035.svg": "cea449b9d83344246e795f72a337f51c19a8334c3eb9ebedc69ddd4a5e4b436f",
+    "assets/widgets/icons/glyphs/digits/U0036.svg": "de49dc75a0d9ca2f0c5395604c6212d091b5e33a13ad7ef0de45f3ba9fddb26d",
+    "assets/widgets/icons/glyphs/digits/U0037.svg": "28fc47fa932ce1617d9206705a05dd3292284a7d9e8bfad77c04322e76a2da10",
+    "assets/widgets/icons/glyphs/digits/U0038.svg": "8bd40813aacf1665fce17487809a4b22ae134715385939512141d7a3e3c2501f",
+    "assets/widgets/icons/glyphs/digits/U0039.svg": "f66441ffafcc0eb7a5ef0d28c2999fc624ce5ee4fe7082b48a95408e03453595",
+    "assets/widgets/icons/glyphs/lowercase/U0061.svg": "50d0fb3e6ccfd005c244a61bbf665d40de2cfc8d94cbcc54e5c7f1484ef0c009",
+    "assets/widgets/icons/glyphs/lowercase/U0062.svg": "1b31de235c9459b2a8670467bf8f835cf1686bc9c6ca04cbc51f77b5e4f8816b",
+    "assets/widgets/icons/glyphs/lowercase/U0063.svg": "f9f4a36c7452f25e3ce292fe827dd812d76f0deb6dbff566c483ca4cd8b1c555",
+    "assets/widgets/icons/glyphs/lowercase/U0064.svg": "8fd074d81702cbf7dca44f6755486dd01e2e51ab6ed510981bbd6a4a2c1805c9",
+    "assets/widgets/icons/glyphs/lowercase/U0065.svg": "9b00209ff7410abaf12d94e2aba43601b26b0d11c437612c126e2c984ca04138",
+    "assets/widgets/icons/glyphs/lowercase/U0066.svg": "78e6ff4c4c504aba9aff435589f0b7be24ba1f07cd86276c462fc4a1dcee4e62",
+    "assets/widgets/icons/glyphs/lowercase/U0067.svg": "834b5e829a0f4981aa5e821530872b8947d82bb2f2e08bfaedc47b9f9c45f64e",
+    "assets/widgets/icons/glyphs/lowercase/U0068.svg": "d3b87941fc434cf156c947c5d4a88523e1b8f81655662b92f95221f908122ee7",
+    "assets/widgets/icons/glyphs/lowercase/U0069.svg": "d69586b19234598bab80f550d562705cc505d44cf68a79859b037ba48ddf08fb",
+    "assets/widgets/icons/glyphs/lowercase/U006A.svg": "da525bcafd1c77a371825597b75f4869d7d116a9908cb1de56f708d7825dffe2",
+    "assets/widgets/icons/glyphs/lowercase/U006B.svg": "1f3ec2262b80536aa0c96864b814ceee4fae35e7ba934afb13e309536b3a9fa7",
+    "assets/widgets/icons/glyphs/lowercase/U006C.svg": "9b6457c37174fbfd6243e2183235807466cc4cff4e171505fccd6b4f8fa356f6",
+    "assets/widgets/icons/glyphs/lowercase/U006D.svg": "bd94aff150085a8a556320990391cba248dea8429f2c68145d2f7ab1389b183d",
+    "assets/widgets/icons/glyphs/lowercase/U006E.svg": "a791839a605000e63f18663afba55a762a69f70220808156038c9837e6d1e7ee",
+    "assets/widgets/icons/glyphs/lowercase/U006F.svg": "701d4948e4ae67104c918375b1477315f26f7bb054de4d53879630ca43094931",
+    "assets/widgets/icons/glyphs/lowercase/U0070.svg": "737998e630a0b3088292d491975f0882c9d5483e7adc2f2c544a2be8306e6d28",
+    "assets/widgets/icons/glyphs/lowercase/U0071.svg": "5512ff0a40ea5daf7b8566d0ca9051ceb2cabb166d696b78cb348b89fbaed0b3",
+    "assets/widgets/icons/glyphs/lowercase/U0072.svg": "f7943a954a38cb3974813f68a02ec4497a4407ed3f8485055274602d4b391dcb",
+    "assets/widgets/icons/glyphs/lowercase/U0073.svg": "efe53e0785c9212c6a34f94de966992f3f01db2ffb5bbd46e9443e647fcd4e2a",
+    "assets/widgets/icons/glyphs/lowercase/U0074.svg": "d172782e1b15767b96cae765478f1546a859f4a8b98ac5589c6b4736add25771",
+    "assets/widgets/icons/glyphs/lowercase/U0075.svg": "8d93d8eb563ca98a54bb18315f4bf2e25f1849051e516abd3a14f0fd7d11616d",
+    "assets/widgets/icons/glyphs/lowercase/U0076.svg": "befc89d2806d04119f6e247185f3de5b16ec9ace9547334ca9ddf19b7f3ebb2f",
+    "assets/widgets/icons/glyphs/lowercase/U0077.svg": "0c194465672252ae990cec420cddbd996a1b1ffaa543ee6ceeaac786712f8ee5",
+    "assets/widgets/icons/glyphs/lowercase/U0078.svg": "389186a292e875249cfaf8aca184a74086a1027d4cb8cf9685210150959ed8a7",
+    "assets/widgets/icons/glyphs/lowercase/U0079.svg": "1e7fb163a92899dbe6438f46cfd3629afae631cc0cbae590e47a016a0736c0ff",
+    "assets/widgets/icons/glyphs/lowercase/U007A.svg": "ce47edbc1d70e2663460c4ba44a02bf4d3c70b2d04874f697cb90d143cc3c827",
+    "assets/widgets/icons/glyphs/special/U0021.svg": "106bc4e7abbefe596d5a2345431de9a86da0ca92af5198aaa8818fc431ba51e1",
+    "assets/widgets/icons/glyphs/special/U0023.svg": "ff9f95cdebb6fe43bce570fcb22796a002ec7298f3fac2e7f7d0021008dd4995",
+    "assets/widgets/icons/glyphs/special/U0025.svg": "33630db23ecbf5848f5e20b1cda9bfbed37cb1358863e4de087765a46fc4e0c6",
+    "assets/widgets/icons/glyphs/special/U0026.svg": "cd9a3903ff4625ceb2211b646f9d84032af8be5917262954b74082606badc1a8",
+    "assets/widgets/icons/glyphs/special/U0028.svg": "cb7527d211cecee8060532daa1609a1c069451ab212c3ac8b9fdadc34eeaa733",
+    "assets/widgets/icons/glyphs/special/U0029.svg": "c7098c22f9502505165de89a73b0e3e00efc1d43324b08032edca3ea00fd8c0d",
+    "assets/widgets/icons/glyphs/special/U002B.svg": "90bc0400bfbdf6b4104e204c2f6cc56a1493719572d335769666d20c271b02f1",
+    "assets/widgets/icons/glyphs/special/U002C.svg": "949549fa8059f08adc65a22726bdb01b8d5f4904b417502d903ca3857eebd83f",
+    "assets/widgets/icons/glyphs/special/U002D.svg": "f898d6c7c2ae6693590bcee9a42abc8e7cbb2d90b6712e2c44241dd033ef67ca",
+    "assets/widgets/icons/glyphs/special/U003A.svg": "13e97c341fc2870172407c7efc5071d6e7d407e82ddc50ee6f6fc03a140ffd06",
+    "assets/widgets/icons/glyphs/special/U003B.svg": "756de50d50ff93294d51ddea814adc4754eb3379e723380a2cd7db24cbe22ebd",
+    "assets/widgets/icons/glyphs/special/U003D.svg": "0d89dd3bae2f116e52c1a12915638ae662b27c276294c53809c004f865484981",
+    "assets/widgets/icons/glyphs/special/U003F.svg": "5a7721a210d1586b16d86c39e07807d5950a9be295e2d0da7c5a15d623159a8a",
+    "assets/widgets/icons/glyphs/special/U0040.svg": "d2d6f17adcd02d8d0ed7f2d9598d7c93445eae1bac2539902981f1b35c72405d",
+    "assets/widgets/icons/glyphs/special/U005B.svg": "568755a4deca976cde7887a17d261c648b146deb68410b8b73d699199c73ea32",
+    "assets/widgets/icons/glyphs/special/U005D.svg": "7c61125b0c5d70fe43e5feda6c7c57bfde088a55bc5ebb7d514040956bd7fb43",
+    "assets/widgets/icons/glyphs/special/U007B.svg": "6e1e80ce554f93ef6053e0d9df800e3540e7bcde8386455551cb357a0cf40a86",
+    "assets/widgets/icons/glyphs/special/U007D.svg": "67d3a01f730df4a2a4500df1faecbe9ce278b33e59871134162f487398cf810a",
+    "assets/widgets/icons/glyphs/special/U00C0.svg": "46235eb348e70ec3c19a053847774ad1acd9d50959e25649e7d510d805e4a034",
+    "assets/widgets/icons/glyphs/special/U00C2.svg": "af8a44781e26018e3710893f47aa829d94ebcce690d0aea9e7127f5fd8994910",
+    "assets/widgets/icons/glyphs/special/U00C7.svg": "353e6922bc9036b02631b13a70c5ebe8342f465180b050ce810d0916427c5e7a",
+    "assets/widgets/icons/glyphs/special/U00C8.svg": "7651e5211b27879add4d8fcf507056a8de6f14efee57b59653252af4c8845487",
+    "assets/widgets/icons/glyphs/special/U00C9.svg": "51b24fdbd75d90531d5a398e60f4590ab5d1eb98049e59e2de6742a347d3bdd4",
+    "assets/widgets/icons/glyphs/special/U00CA.svg": "66ae8d2dc063caf4fe3bf5f233d7e46b51d062cce26421b6543b6ad023ade6b0",
+    "assets/widgets/icons/glyphs/special/U00CB.svg": "4af838fac69f69dbe91e8574bcd6e5b934511f35428a4c0c562d0cb84aeec3af",
+    "assets/widgets/icons/glyphs/special/U00CE.svg": "e36339d27d5af903bdc49c362d32c208cbc43caa4a321d519caadd796bb2f46f",
+    "assets/widgets/icons/glyphs/special/U00CF.svg": "43c392a733232a028f14ed985bcc16599fc7dbe12f25603c62ed7a0e6824964c",
+    "assets/widgets/icons/glyphs/special/U00D4.svg": "716974c7d78009618fcfcaa2a34aba19ab3d16c907b0dfa46f787f5d17d88246",
+    "assets/widgets/icons/glyphs/special/U00D9.svg": "fa696056d6c609e5a7eb647b1c50a54546497af60505f2d4c46d398a818efa10",
+    "assets/widgets/icons/glyphs/special/U00DB.svg": "038d247afa5b82055faf2b786e4ac2d3f1a7c5d12fd462ff7e97d2a17daf36e1",
+    "assets/widgets/icons/glyphs/special/U00E0.svg": "22c2c9e6e93061d5dec2d307c58ecb46b04f3cfbe483c8500bcd7450f6b9c17d",
+    "assets/widgets/icons/glyphs/special/U00E2.svg": "8245873845ebb53dbad1eb14b53ea6409a4ed8a211bc5db875f4589e8fc08a35",
+    "assets/widgets/icons/glyphs/special/U00E7.svg": "d6c67510de14b92151c660467233f71eb50a740177707c29473a683d0f8c94ba",
+    "assets/widgets/icons/glyphs/special/U00E8.svg": "955e2f935fe4956701ced86b448adc482fbf11ce1be037e8570a812cf6695172",
+    "assets/widgets/icons/glyphs/special/U00E9.svg": "5718ca234720d8ee694eab636514e18e73fad71cb0a2727b2e64f7204c3d13df",
+    "assets/widgets/icons/glyphs/special/U00EA.svg": "39b5cc035d7f3eb1199545c5d1acf680df7a161952702aa75e03b2d5001d196e",
+    "assets/widgets/icons/glyphs/special/U00EB.svg": "298c1188b6453a2fdde2381dd2e7ace2896c628c6162326428c65aaf6997127c",
+    "assets/widgets/icons/glyphs/special/U00EE.svg": "2d4bfa15429d9372c6bbb8adf6037cf01418270e8b33fe05265e1725fa6a269a",
+    "assets/widgets/icons/glyphs/special/U00EF.svg": "e51914d7df7bd9d56c7734bd7c43be13eef8d7736d10dabe3f07f87c819f5496",
+    "assets/widgets/icons/glyphs/special/U00F4.svg": "96986e8e1608290a9276be15171f9e779cd15c9d680f389a597e22b945a602e8",
+    "assets/widgets/icons/glyphs/special/U00F9.svg": "498350897b672b69545d47a4d5d69663c89043f48f09c4dca3c5e22b06796f1c",
+    "assets/widgets/icons/glyphs/special/U00FB.svg": "f4485ffd9002d1dc6506bfe63036bcf733be3dccb4520a7d588a9bd87440bbac",
+    "assets/widgets/icons/glyphs/special/U0394.svg": "44d5ada8bcbc672ebfb47eab83adcbae3b7dd89a65e54dc9bad0402de008209c",
+    "assets/widgets/icons/glyphs/uppercase/U0041.svg": "bd721a492acb50ee89d867f28c743fe82fcd317809857aa58ed1ecf1411cd17d",
+    "assets/widgets/icons/glyphs/uppercase/U0042.svg": "7f309e5299ea2324b27a8f73dbc54cc13b7b3d6adec180d3c19f87976cfa8a00",
+    "assets/widgets/icons/glyphs/uppercase/U0043.svg": "5b2dfcdfb38a07268c73727e4acf3cbb607135f199753d005b023dc82deeac5d",
+    "assets/widgets/icons/glyphs/uppercase/U0044.svg": "3ed7c01391cd1f3d3c35e9dbbc77c8d688b8a3949d44ea3a4bb717ba6bd7d971",
+    "assets/widgets/icons/glyphs/uppercase/U0045.svg": "05ec8a819cce07cf765d24b863d99bca4ed248feae4fdaefbe257a027bf3543b",
+    "assets/widgets/icons/glyphs/uppercase/U0046.svg": "20ec40877727a901806ca21bfc301f3ef2815467c72f9a1ab70e3ff0af7ed0d2",
+    "assets/widgets/icons/glyphs/uppercase/U0047.svg": "fb18111cad2efc9aab25a85612aa19a8fd8e092259e9b150bbd8cc81428978bb",
+    "assets/widgets/icons/glyphs/uppercase/U0048.svg": "a19bba0031abbf45051d16a7ba0f5b9f7d46bd1a07fd8990e59ed5dedfad0254",
+    "assets/widgets/icons/glyphs/uppercase/U0049.svg": "afc5f99b5812d5d35f47a67c21f734f531453dd4440e060567c6c1614da8ec08",
+    "assets/widgets/icons/glyphs/uppercase/U004A.svg": "6f05781a0b1634484fd145aecfa59331bf9491b1e611ec55161e1d06f4b2e110",
+    "assets/widgets/icons/glyphs/uppercase/U004B.svg": "d3c81f3184a6438768c18e31a358e3a159f416f59491d77c28f5a06ebec28cfb",
+    "assets/widgets/icons/glyphs/uppercase/U004C.svg": "2f6a31355203dc691f0f58b0e772dd5fcd890c84fe8fcc45372371f634ff7178",
+    "assets/widgets/icons/glyphs/uppercase/U004D.svg": "a7701c897eba401f13b9999517a4dcfe869f9ca2a85546e711477d5e6cb98a4e",
+    "assets/widgets/icons/glyphs/uppercase/U004E.svg": "447f8f6ad67a99fb2f15c4da9d76849d0c46e4d1bef10deb399fc213fa583034",
+    "assets/widgets/icons/glyphs/uppercase/U004F.svg": "d92141f62db0e03033cab0043e58d2dc93fc25d760b70a05e7da2589e1d28d63",
+    "assets/widgets/icons/glyphs/uppercase/U0050.svg": "864fc5df0398675d6353c5dd255360a4eeee9f07a4c9b322d3922ca14bfed4f7",
+    "assets/widgets/icons/glyphs/uppercase/U0051.svg": "3c73bc3714a8ef54bd6eb76bd2ab90b253617ebd24f38bec4c05e8e766681fe3",
+    "assets/widgets/icons/glyphs/uppercase/U0052.svg": "80e7da500c7626d2107b122c63ebef25c7f9d647cccbb5dd2ea78ca78de41b86",
+    "assets/widgets/icons/glyphs/uppercase/U0053.svg": "e5a49e2d27db42812c062a87275b0703c7f493000c796dd2d72c8e9caaa2bba4",
+    "assets/widgets/icons/glyphs/uppercase/U0054.svg": "20bc8a3a8739a446dcd9d893a8a52705e658a35fc9d8d223d5c511879e2dd5b7",
+    "assets/widgets/icons/glyphs/uppercase/U0055.svg": "f6199734f4471deff97df46820b86cf3d32fbffbda3ce72f535e8b166e38d0af",
+    "assets/widgets/icons/glyphs/uppercase/U0056.svg": "e521bd257efb9da1ed76538bb8dee4ae864488fa55213b8c6447be99efbd845b",
+    "assets/widgets/icons/glyphs/uppercase/U0057.svg": "efa13dc9edbfeb4a697cf796e90e9b3ae46b54c51fab0301a0fdd8266bc739c0",
+    "assets/widgets/icons/glyphs/uppercase/U0058.svg": "8dec308e8bb831f29aa9fbf5a7d9d49d1d17fb2e847674be1869f8ce43461159",
+    "assets/widgets/icons/glyphs/uppercase/U0059.svg": "31f4094a69f6263c409711fe9ab8c04180737f802e3e62052f173c9c14413b4e",
+    "assets/widgets/icons/glyphs/uppercase/U005A.svg": "d51d0644e5d8d5516c7a9cf460f2a155a3b525b4a1459472e300bac6fafe6ccf",
+    "assets/widgets/icons/iceo.svg": "7cfac265c832a958e490d9b9838e2e64cbe8f6ba32663634039a7da9375dd3f2",
+    "assets/widgets/icons/skel/bone.svg": "b771fcf6e357cb7302509e47e47c72a95fcc8ee5e83bb6da1cf3854ac649a764",
+    "assets/widgets/icons/skel/camera.svg": "48c1ea4a749301ba929abcfd635ac6ee3c0aebbb13d9f161bb67a9fcf8eaab84",
+    "assets/widgets/icons/skel/crouch.svg": "5fa8f36f7282f41e74193f4162a48a6905be52782f482193529e8f6d18a9c045",
+    "assets/widgets/icons/skel/dance.svg": "2ba287b7e1119dc0f283712a9fdc4b499c4347383d6624d0dac85e214ac36782",
+    "assets/widgets/icons/skel/dog.svg": "b21928b33a7c49ddf2856f1f47e3d9c278bf6306b5015453de21918c4ddbd520",
+    "assets/widgets/icons/skel/export.svg": "4141d687b9901cc7141afac8e664e416b8c50bdbef434f71970c0a3f6e343735",
+    "assets/widgets/icons/skel/eye.svg": "7eb4c566b9b63a498fa550c9f7a1d9bbd5dc9156631d1f77ffb693490be89b47",
+    "assets/widgets/icons/skel/hand.svg": "ec1f402e300711ab750662ac16556dfc96268b069fdd874d8b19252bf199e749",
+    "assets/widgets/icons/skel/human.svg": "c0cad5f788131539574189f67266d7aeb46e68b401ca8ae0d3651f6e44ad1ffc",
+    "assets/widgets/icons/skel/infinity.svg": "c82a500ef6c5ca530c92924732dd73c679fa599809d7158eb736ba976fe36ac3",
+    "assets/widgets/icons/skel/jump.svg": "cc48dd790036e88fd5e5895029743a79a84327ecf28b20a24945a7389e78c36c",
+    "assets/widgets/icons/skel/link.svg": "1a34f215ae7a467ee5571d33dc3b87612687bfc2ce2c2209d2afb5b2d522e40e",
+    "assets/widgets/icons/skel/mech-arm.svg": "4805831d2cfc24ad6883b32ee26d5d93e7d78162ec6b3addd640467ae6dea2cf",
+    "assets/widgets/icons/skel/mirror.svg": "1e0d3619d5c6da5506c6b89bbb3438f12d8a68bd207a3c4df9d2e331263efd87",
+    "assets/widgets/icons/skel/ping-pong.svg": "d25da3fe77bde77ec9c83d338943299bddb55cc839a19558f0b83e44029eceef",
+    "assets/widgets/icons/skel/play-reverse.svg": "35d5942100fdd22d7f95f87e8b33e680727ead6453f861e7505f908a0aefe2f6",
+    "assets/widgets/icons/skel/play.svg": "da1dbbe03d4903c4b265efb875304ef491644da35d6d7603281d086f6928cfe7",
+    "assets/widgets/icons/skel/plus.svg": "f4230a1bba0274440fc28a92cbd17fc26ed2a615416dc75636794b35094c8493",
+    "assets/widgets/icons/skel/refresh.svg": "8ce5ddcc1938c578b133661698a3cc8980b4e0f923c4e876a998a88fcf5e46fe",
+    "assets/widgets/icons/skel/reset.svg": "47dff418f2e22b50579fa90480148d6d7aed2c3e0ae0b9cd4b8f1f1ca82aa866",
+    "assets/widgets/icons/skel/robot.svg": "856a81748519fc704076d9d5ff17e7bb2940d74f9dbbf9899e94e5d324e57cf6",
+    "assets/widgets/icons/skel/rocket.svg": "c6c6c29115d38478ff7ce96c46c451754c519febd2d710c6e0dc28a95cac2523",
+    "assets/widgets/icons/skel/rotate.svg": "b56869334dd61406d543432be18f3e20834538bac224f46253d43f97c1974746",
+    "assets/widgets/icons/skel/run.svg": "ebe3098ee64366060ddd40f21c5d733ee6c28ae2ea4536ddd908cfab829c7ff5",
+    "assets/widgets/icons/skel/search.svg": "9669d5b0e73aa7afe544e1f62a5d184246e66c1396752fb5c9294f68659b1ce5",
+    "assets/widgets/icons/skel/shuffle.svg": "052b43977d4d23e3522cf8b99125dd9512c7e2de119c412bdacfeb8002e4c776",
+    "assets/widgets/icons/skel/skel-icons-manifest.json": "dad21f2b88513735ec254c03b471c0d5aa03592d239128e74dd368f5f6dc65c0",
+    "assets/widgets/icons/skel/speaker.svg": "dc92fdcf03c2473a8a3dd2b6885d95b7bbc96352dcc607f38ddf1f425721fae2",
+    "assets/widgets/icons/skel/stand.svg": "8098ef695d15c7d9c6ffd487c37b1cc366a1d32942509cbe4eaea9a2e44ef9a2",
+    "assets/widgets/icons/skel/stop.svg": "1b4c87fcd9dbfcb873589fe8672e21397636630990716ecb42005d85f602e67a",
+    "assets/widgets/icons/skel/target.svg": "327682276e67228892396228fb18f757376fd42cc975e83bb3f65db8b05684dc",
+    "assets/widgets/icons/skel/timeline-add.svg": "54626763328e293357b1bdbd2d2eceeeadc83cf3c72a7145f1af605cd605c25e",
+    "assets/widgets/icons/skel/tpose.svg": "e51992a51fd348abaff2938479ea940285d0e291aafe399e271ede1e38b409e7",
+    "assets/widgets/icons/skel/undo-arrow.svg": "ba903ec39716a13d8ec95d276a232a755e20a08bfd5d11438301a9e6e12bb10c",
+    "assets/widgets/icons/skel/undo.svg": "0f8704463c6339d9e41e5b48900f3a73691177640d694fc73491443dc183bb7f",
+    "assets/widgets/icons/skel/walk.svg": "24bedbf24ce2f45c549ae5e8d78527a96d119ed2dc5499349eb080a60d841076",
+    "assets/widgets/icons/skel/wave-hand.svg": "73d7f553823ca185a6e96e5f8e2cea5988dd847435e1c41279e17f22acf530ae",
+    "assets/widgets/icons/skel/wave-pose.svg": "8aec572d5a5c7ede52bbe607601ef9291be199a31040ecb98134c76982758fba",
+    "assets/widgets/icons/status/error.svg": "513d63a8c8a41f765fbc384359daecc43c2a5ab360c16899c40b149e5fd8c0e8",
+    "assets/widgets/icons/status/info.svg": "885c11819087f3f40e2268db7a133ff7d1cbf514cfee2aaa24ae271b030ef26d",
+    "assets/widgets/icons/status/locked.svg": "78fb9422ef0f13b0f04852cd2dd757d854a95e3f3541f1ec6e5496a1a13a2b0e",
+    "assets/widgets/icons/status/ok.svg": "090498fdd754706eda308eb599533e674220125d4371a3f74b35cfd52f47ae5e",
+    "assets/widgets/icons/status/selected.svg": "b1d8411f3a3ae0a3fe3ff055d463665ec350161e73de54702a80e1952fd68af8",
+    "assets/widgets/icons/status/warning.svg": "83c259910b87f6f8f0f748950f9fe8a11d7675610ea43cc12fb546539740ce5e",
+    "assets/widgets/icons/svg.svg": "3c9f2cef758e3532f6aafb0cc865f70be9dab78ea73f173a3df3f6268dcf3322",
+    "svg-editor/src/smart-svg-editor.js": "c83c285c11dd306d118dcb47fac80d0f9423c20fc4dec45569b9899f9f50ac47",
+    "shared/ffmpeg/const.js": "f2bd8d9ad542bb6b693aa31770b1460686f2a2c8e687d474f10d67c7098fc3e3",
+    "shared/ffmpeg/errors.js": "3b6a31e4d930bae8ea5fa35365f2fa74a408b43aebe713cb08f88a2ee2ae1545",
+    "shared/ffmpeg/worker.js": "b7f8936464cbf5ae329c6dd354270d4594f9931c120954c326dc27fb2691435f",
+    "shared/smart-spa-base.css": "995d44f56714fada4becee4f41191cb1fcec85fdce42317310121b2bd2ea90fa",
+    "shared/smart-favicon.js": "8bbda6ac971aa612e13985a23545584e95fb63e35b004ff65d56675419c7c900",
+    "shared/smart-title-animation.js": "714e33a90ff6ddaa4437efbeee33c2bd4d353960bdb04b7f2d12fd463daefa7f",
+    "shared/smart-text-snippets.js": "878eb872103a0bf136ca74b38aa47712d79c9a89dd6465aed34db7fdec0efc5d",
+    "shared/smart-nav-manager.js": "e102592b30668043b2cca6cd2dcf6d031f4674aaf2867f5f1d0e4c7d485afd27",
+    "shared/smart-widget-sync.js": "03f8d26794229844c7574ed81b3635190a9c47b4f29abae74fbd984595cfdac0",
+    "shared/smart-app-binding.js": "a4cd61c0272a2f9165d15037d75b3e7b831598e9756406f9a155be71384e8ebc",
+    "shared/smart-api-settings-bridge.js": "2a0dc2ed24772a2b20fa7b1d8ecdc4448e0eb9f6d10ae443cad289c87ddede76",
+    "shared/widget-bridge.js": "94d3c656681d006c58983f5319ca2d98d33ccd04d3c3ab708767a65bedd3aa22",
+    "shared/smart-controls.js": "0a1df4a9447f5a9f6e78f6b14580916d66ae6a18cc00cd097d9f47483e201a93",
+    "clipboard-manager.html": "01b36ae9e317294169f6516f299acba160dbfe06d41491fca1daf680a2b914f8",
+    "smart-svg-editor.html": "d5acd06b06f151b0a19ef16ef344f9df1e78b537ee11ff29916778a23c92b298",
+    "color/smart-color-picker.html": "80b5d63a36e8bec870e39f6222b8afb2256764ed655e755f59c3476a01db1414",
+    "color/smart-colorset.json": "84657feaea8f3f5eae271e257ffed364683bcfcad546cf1c452e6243643a00b7",
+    "color/smart-color-picker.i18n.csv": "4a8899f3e847681f5ab76b2303e7142a591ccb1a11d28a6872551414464bf9c2",
+    "shared/smart-frame-messaging.js": "2230b0070ee0bb4b7ae47e0e5eaecac2ac32bc1260d13d2f5c326302243fce05",
+    "shared/smart-writing-dna/src/index.js": "a63fcec39910185f3f126f24ca30ab67619a9043477491aff6253abe44804ede",
+    "shared/smart-image-edit.js": "83ddf6139381d976e9a8eaf91e0d4a4864669e10a9dc018612bff9c67a1a7d43",
+    "shared/smart-library-client.js": "230a320515e6ce52d0e5554a317917337010d2e6a4a0a9c56f22d6330b9ca649",
+    "shared/smart-library-schema.js": "40d779de87953e26c645333be1cd76c5eb48f1764fdec3940ca318c7aa001730",
+    "shared/smart-writing-dna/src/writing-dna-core.js": "7add749f67ffe50f8f3191398b8670ca6699f9e302b28b1c309a3e5812745eca",
+    "shared/smart-writing-dna/src/writing-dna-adapter.js": "07ff1c8947333b820bd02d9bb4d8ad2c7f09f8f455f64b4f6f68c3c6763216db",
+    "shared/smart-writing-dna/src/writing-dna-manager.js": "f6560b5c7114a8eed15337f418d5107d833f99f5c84b180ade91d4105aeef671",
+    "shared/smart-writing-dna/src/writing-dna-selection.js": "24f72e045e59a101dbe5ea70fa8dbd0ddcffdaeab57ad50beb2bd39b235771a1"
+  },
+  "apps": [
+    "clipboard",
+    "svg-editor"
+  ],
+  "apiSettings": "/api-settings/",
+  "sharedSettingsBridge": {
+    "path": "lib/smart-api-settings-bridge.js",
+    "sha256": "da55c62d6634ab0db4b4b763b047d70c202862eb1cc4335faf9ae93d66090bc4",
+    "bytes": 15028
+  },
+  "files": [
+    {
+      "path": "clipboard/src/clipboard-manager.js",
+      "sha256": "284341a27033286f49670b4eae32e34656c00bd84c1e11c5f7823ce7b714b9c3",
+      "bytes": 809710
+    },
+    {
+      "path": "clipboard/src/clipboard-shared-library.js",
+      "sha256": "4a6778c4cdc78579b215215501b4a1a6ef6ef3beb3806f6cae9ceedc552877ad",
+      "bytes": 9052
+    },
+    {
+      "path": "clipboard/src/clipboard-tts-lab-tools.js",
+      "sha256": "43eb6b7e8035a0a1b4023b7b221c188e91527662df0e70d5761f4cd86ba511fe",
+      "bytes": 22654
+    },
+    {
+      "path": "clipboard/i18n/clipboard-manager.csv",
+      "sha256": "12a1834e8ad19a9cbf1b84dde5c58f01ead6af1f27519767ff37b91888daceef",
+      "bytes": 28026
+    },
+    {
+      "path": "clipboard/assets/emoji/emoji-database.json",
+      "sha256": "3f7e9c71723284b33cd29a940b2f661d5e13cc4906eb87712eaf1b5e9c9e4317",
+      "bytes": 33944
+    },
+    {
+      "path": "clipboard/assets/emoji/emojis.txt",
+      "sha256": "fab4906694e056c4aeee540373b7334d4bd4591acf3b98ef584bd21e7891efa4",
+      "bytes": 2689
+    },
+    {
+      "path": "clipboard/assets/emoji/sample.csv",
+      "sha256": "c1aee252344070716403f928fd5d70a7b3ae034ae5fdef0bcadb57ea5bd843b6",
+      "bytes": 93
+    },
+    {
+      "path": "assets/widgets/icons/3d.svg",
+      "sha256": "964fa4ec81267236ffae8e772b01afc2689f3b2677cd510a43b6040271538fa1",
+      "bytes": 4135
+    },
+    {
+      "path": "assets/widgets/icons/actions/add.svg",
+      "sha256": "706c59f19f46e594931eb5e53d152ad63dd92ff542986d84735629bd4e001587",
+      "bytes": 321
+    },
+    {
+      "path": "assets/widgets/icons/actions/annotate.svg",
+      "sha256": "f7d1d1f4dd8fe276e6bc56baa1e1fdde77e01d9f35bac24162effa1161abb95a",
+      "bytes": 332
+    },
+    {
+      "path": "assets/widgets/icons/actions/chevron.svg",
+      "sha256": "d0790484ac51a0354633fa4866ba41cbc358faa09a5126fa89bf539c83f0900e",
+      "bytes": 297
+    },
+    {
+      "path": "assets/widgets/icons/actions/code.svg",
+      "sha256": "98d1c1dc1ce4ece9ced3f96604359f7e3d6240b4467a8d0942c23b8bacf36316",
+      "bytes": 320
+    },
+    {
+      "path": "assets/widgets/icons/actions/collapse-delta.svg",
+      "sha256": "40e2cc92791a912db7b4bccc2105923e35f033246cfc0752b62ec37e47a0f071",
+      "bytes": 307
+    },
+    {
+      "path": "assets/widgets/icons/actions/copy.svg",
+      "sha256": "0057d7141b0aa67c263d4372058f6379f41682c9514af1fb3a58d654781a1d70",
+      "bytes": 338
+    },
+    {
+      "path": "assets/widgets/icons/actions/edit.svg",
+      "sha256": "76ffc63976016ec43d66d5ca647892779828d6b04d78755897a7007c91e4bfb8",
+      "bytes": 321
+    },
+    {
+      "path": "assets/widgets/icons/actions/export.svg",
+      "sha256": "8899ffd58df65bb7695259b5fc4728c1bdff3ec4a1d247a620603403038c7489",
+      "bytes": 323
+    },
+    {
+      "path": "assets/widgets/icons/actions/file.svg",
+      "sha256": "bc96729e164d034b64540a1114060398f767570760ad95b4a515f77a8db2fa68",
+      "bytes": 313
+    },
+    {
+      "path": "assets/widgets/icons/actions/folder.svg",
+      "sha256": "8bc77a611491374bb7eaaee4a8e7d34efb9e5a399db5c7b418691297544b926c",
+      "bytes": 354
+    },
+    {
+      "path": "assets/widgets/icons/actions/help.svg",
+      "sha256": "985c157f4ec0e9595e32845f6b57e82b8c6f52878f07f7b4b083660bde507f34",
+      "bytes": 370
+    },
+    {
+      "path": "assets/widgets/icons/actions/import.svg",
+      "sha256": "2d519399b2144b39a3eff14cbb67276f819c59c80cf12a19a927ecd884612ddd",
+      "bytes": 323
+    },
+    {
+      "path": "assets/widgets/icons/actions/link.svg",
+      "sha256": "603703d2ba418f4805fc9a35657279d5ba845a674b58d80d0c102bb43195d63f",
+      "bytes": 365
+    },
+    {
+      "path": "assets/widgets/icons/actions/media.svg",
+      "sha256": "f1d4dc6e3373c717bfef7c5140ea48e55002a5997c66aa016b84f2e296649eb8",
+      "bytes": 379
+    },
+    {
+      "path": "assets/widgets/icons/actions/paste.svg",
+      "sha256": "e31220f8156b3331049c748d17d9a408d35d60fddebb7a8228315f430af27c8c",
+      "bytes": 363
+    },
+    {
+      "path": "assets/widgets/icons/actions/preview.svg",
+      "sha256": "659a95f4418ef1fa05ec77e9041bc5874d36ff5cf64a7edf4ebbca3a9bab1c59",
+      "bytes": 360
+    },
+    {
+      "path": "assets/widgets/icons/actions/redo.svg",
+      "sha256": "db510752418d97fe9d91937262921d67e364cad1a33e5d37ef144c8017e3f571",
+      "bytes": 329
+    },
+    {
+      "path": "assets/widgets/icons/actions/remove.svg",
+      "sha256": "ada0e3d1c836931748e74d6ff48575a11597f84bb0fa1909b7ebae0a19e75bee",
+      "bytes": 318
+    },
+    {
+      "path": "assets/widgets/icons/actions/save.svg",
+      "sha256": "a1953fb54afe6e210c0b6fce47c184c95a2bc1bd15b008a55cf2b3643e1c5a31",
+      "bytes": 344
+    },
+    {
+      "path": "assets/widgets/icons/actions/search.svg",
+      "sha256": "7c559e702818e1487e4b37162e6b85e4be89029a7da0bd50b511c42f8b915edc",
+      "bytes": 321
+    },
+    {
+      "path": "assets/widgets/icons/actions/settings.svg",
+      "sha256": "ed631781c72fd442debfc9053e05768d2d2e10fc34ef93367fca536f996b98fd",
+      "bytes": 381
+    },
+    {
+      "path": "assets/widgets/icons/actions/trash.svg",
+      "sha256": "4619a9a82eff6bea05582a0049f8aee886c9a660706eeb87ad862938dad1a80e",
+      "bytes": 332
+    },
+    {
+      "path": "assets/widgets/icons/actions/tree.svg",
+      "sha256": "1008e86ec77d9cf845426a1d1266313c30fd1d8bada635fbd2e9da241bb4b3a7",
+      "bytes": 443
+    },
+    {
+      "path": "assets/widgets/icons/actions/undo.svg",
+      "sha256": "183fe18d17385be219abfbcac11286ea86d94412aa0ec41808fe7455037ffa96",
+      "bytes": 327
+    },
+    {
+      "path": "assets/widgets/icons/api.svg",
+      "sha256": "0721f55f0966c8cdc278aa32f3a2793d1a316ba112005c3157ed0978ee099dc7",
+      "bytes": 969
+    },
+    {
+      "path": "assets/widgets/icons/bottom-bar.svg",
+      "sha256": "3fc4e75f6394f1f8dcf33650121764cb006204fc48624e68c064847fb6944cf9",
+      "bytes": 2970
+    },
+    {
+      "path": "assets/widgets/icons/clip.svg",
+      "sha256": "d2d2e71de1557410e6412a273c3eb76938eccdd9e1952019bdc264f130d75869",
+      "bytes": 2388
+    },
+    {
+      "path": "assets/widgets/icons/code.svg",
+      "sha256": "922c5d44bafc8e47ba0e804c900c54bffe34cde132b40d83f5bbc8e24d2c24e9",
+      "bytes": 5154
+    },
+    {
+      "path": "assets/widgets/icons/color.svg",
+      "sha256": "08b912ec768f177788ca7c90da94c56ef6d4f9dd38d7f7037e93b33f65dbbd1d",
+      "bytes": 4686
+    },
+    {
+      "path": "assets/widgets/icons/extensions/css.svg",
+      "sha256": "1243e0163272b8447abcfce343e86f5651d65127fb1f9f49896fe6cf79712dc9",
+      "bytes": 597
+    },
+    {
+      "path": "assets/widgets/icons/extensions/csv.svg",
+      "sha256": "0a0f9eb34c91b157eacb057fa956835a2149c8a233337f5be644e5b5bb5222e4",
+      "bytes": 597
+    },
+    {
+      "path": "assets/widgets/icons/extensions/gif.svg",
+      "sha256": "235fa233bfa7f0fb0d999d6ff90cf21adca9bc883cd99512ea9fa52af56a07c2",
+      "bytes": 597
+    },
+    {
+      "path": "assets/widgets/icons/extensions/glb.svg",
+      "sha256": "bafce9840cfe912a520d3e540bfc440384ef39be831fc3f73b7460bb68d56559",
+      "bytes": 597
+    },
+    {
+      "path": "assets/widgets/icons/extensions/gltf.svg",
+      "sha256": "63165c91dfd1bd5b3fe8f7e7a2138f349f7a62e98c4e5bb49be81dcbc12b6e1f",
+      "bytes": 600
+    },
+    {
+      "path": "assets/widgets/icons/extensions/html.svg",
+      "sha256": "525280a55875b0f5aca3f7a05fe2b1c2a09ceaf91697216310add75e5e65bc9c",
+      "bytes": 600
+    },
+    {
+      "path": "assets/widgets/icons/extensions/ico.svg",
+      "sha256": "46262dd6f02b5f4c8949a1287e5e71bb2af20c30f478662357409b574ccc43cf",
+      "bytes": 597
+    },
+    {
+      "path": "assets/widgets/icons/extensions/js.svg",
+      "sha256": "010e514f749a702c41ec460fbbe75d8968da38cfcb32155149df45dbef3e478e",
+      "bytes": 594
+    },
+    {
+      "path": "assets/widgets/icons/extensions/json.svg",
+      "sha256": "aa721c4404270e5b4b31eade0d76939e8056ced1cfc5ec0e3c48ac649144915a",
+      "bytes": 600
+    },
+    {
+      "path": "assets/widgets/icons/extensions/md.svg",
+      "sha256": "c6a19e946fa000a76df0249240e00925e67acfaca742665f5eefeef89e9fc2b1",
+      "bytes": 594
+    },
+    {
+      "path": "assets/widgets/icons/extensions/mjs.svg",
+      "sha256": "c6aa05b7ee6e412ebd6f5581fac60c7f4b4b308e6a8c3b029de52b25c1c04ed0",
+      "bytes": 597
+    },
+    {
+      "path": "assets/widgets/icons/extensions/mp3.svg",
+      "sha256": "295fbc9b2d470f04a00d0e46a5e066a3bc30db1375a38deda1bb31b91f49216e",
+      "bytes": 597
+    },
+    {
+      "path": "assets/widgets/icons/extensions/obj.svg",
+      "sha256": "6c32dde152fe96bfeedcd431d26195c65448258d8f3e77e90a89cf47f5a2d415",
+      "bytes": 597
+    },
+    {
+      "path": "assets/widgets/icons/extensions/pdf.svg",
+      "sha256": "8dc429e883b3ac702de1babc1f99dad3fd6735376866b98b62a4f5a44f33da77",
+      "bytes": 597
+    },
+    {
+      "path": "assets/widgets/icons/extensions/png.svg",
+      "sha256": "7a76859f66066a343cf30a2d57e4a496494827b5c2cb19de9e3b11c989f5c2ee",
+      "bytes": 597
+    },
+    {
+      "path": "assets/widgets/icons/extensions/py.svg",
+      "sha256": "d2318f855b844b09a5c67904e8fac474d66cba05ea1564ea9676e6cec8190bd0",
+      "bytes": 594
+    },
+    {
+      "path": "assets/widgets/icons/extensions/svg.svg",
+      "sha256": "44bff01017a77506b2ab67c0094bd90ec79fddf9cd7a0c5d5fa2f4a33f155470",
+      "bytes": 597
+    },
+    {
+      "path": "assets/widgets/icons/extensions/ts.svg",
+      "sha256": "74bdf2f8084191cb37538726613be551947795281ac9015940a202b1e610f36d",
+      "bytes": 594
+    },
+    {
+      "path": "assets/widgets/icons/extensions/txt.svg",
+      "sha256": "22127f69cd250c3accb0c68852ca10ef90548c6427abc3ba32e33ae35208a932",
+      "bytes": 597
+    },
+    {
+      "path": "assets/widgets/icons/extensions/wav.svg",
+      "sha256": "7c60c2b822a1738797775254ae98a6a98171c57b5ea22e2b47b86d01e4b6a8d1",
+      "bytes": 597
+    },
+    {
+      "path": "assets/widgets/icons/extensions/webm.svg",
+      "sha256": "622a118346efee76e222c506af6e3b7b9016fe1d04566215bf4a32ad6ce7941d",
+      "bytes": 600
+    },
+    {
+      "path": "assets/widgets/icons/extensions/webp.svg",
+      "sha256": "9edcb9eec1f46302a24269bb01b08837fd22559506bf82c54823b3a119127c72",
+      "bytes": 600
+    },
+    {
+      "path": "assets/widgets/icons/extensions/woff2.svg",
+      "sha256": "9569a180137f798e31cc04482a40eab9aed86e42aaa7a3fe56d5e7f4d0ca4b08",
+      "bytes": 602
+    },
+    {
+      "path": "assets/widgets/icons/extensions/xml.svg",
+      "sha256": "620d82494ff65faba5f3cacdbff4d0f2e224deab068b6b3698254dc62290448c",
+      "bytes": 597
+    },
+    {
+      "path": "assets/widgets/icons/extensions/yaml.svg",
+      "sha256": "ee8627c375c2df77bd7e0450d0be85acc2281c8fdde10209ca486e12d186e629",
+      "bytes": 600
+    },
+    {
+      "path": "assets/widgets/icons/extensions/zip.svg",
+      "sha256": "6f1b953a103a2ceb96ce0366ab5f3b7dfcf1ff0042e1de093d852833f9c58e30",
+      "bytes": 597
+    },
+    {
+      "path": "assets/widgets/icons/favicon-animated.svg",
+      "sha256": "915efb4feaa5406783d1bc33f8daa9e5fdbb9cede0e1f29bc5bca78be6ca6648",
+      "bytes": 1323
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/digits/U0030.svg",
+      "sha256": "86054ceac8c55f6362cd76dba703266c778a24f36fa2ede519203930804fdc5a",
+      "bytes": 833
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/digits/U0031.svg",
+      "sha256": "217688d3b577d59a5df848a28b2420325aa17ae531ead2d5a03b2fc0ad001d6f",
+      "bytes": 430
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/digits/U0032.svg",
+      "sha256": "5e6f6b4afae0a59837488a5e1ea3e69be21a81f529db70b64c8c7cf840038d77",
+      "bytes": 763
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/digits/U0033.svg",
+      "sha256": "326de63f58968b170a79cc414403aa0463327289e66ebed642d11c1eba26ff4e",
+      "bytes": 1121
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/digits/U0034.svg",
+      "sha256": "6ea5db8eb4d2914221291a47b3c3ebad17833f14957af5b3518cb9f520c17b60",
+      "bytes": 540
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/digits/U0035.svg",
+      "sha256": "cea449b9d83344246e795f72a337f51c19a8334c3eb9ebedc69ddd4a5e4b436f",
+      "bytes": 1002
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/digits/U0036.svg",
+      "sha256": "de49dc75a0d9ca2f0c5395604c6212d091b5e33a13ad7ef0de45f3ba9fddb26d",
+      "bytes": 1056
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/digits/U0037.svg",
+      "sha256": "28fc47fa932ce1617d9206705a05dd3292284a7d9e8bfad77c04322e76a2da10",
+      "bytes": 411
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/digits/U0038.svg",
+      "sha256": "8bd40813aacf1665fce17487809a4b22ae134715385939512141d7a3e3c2501f",
+      "bytes": 1206
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/digits/U0039.svg",
+      "sha256": "f66441ffafcc0eb7a5ef0d28c2999fc624ce5ee4fe7082b48a95408e03453595",
+      "bytes": 1080
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U0061.svg",
+      "sha256": "50d0fb3e6ccfd005c244a61bbf665d40de2cfc8d94cbcc54e5c7f1484ef0c009",
+      "bytes": 988
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U0062.svg",
+      "sha256": "1b31de235c9459b2a8670467bf8f835cf1686bc9c6ca04cbc51f77b5e4f8816b",
+      "bytes": 923
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U0063.svg",
+      "sha256": "f9f4a36c7452f25e3ce292fe827dd812d76f0deb6dbff566c483ca4cd8b1c555",
+      "bytes": 882
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U0064.svg",
+      "sha256": "8fd074d81702cbf7dca44f6755486dd01e2e51ab6ed510981bbd6a4a2c1805c9",
+      "bytes": 909
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U0065.svg",
+      "sha256": "9b00209ff7410abaf12d94e2aba43601b26b0d11c437612c126e2c984ca04138",
+      "bytes": 819
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U0066.svg",
+      "sha256": "78e6ff4c4c504aba9aff435589f0b7be24ba1f07cd86276c462fc4a1dcee4e62",
+      "bytes": 779
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U0067.svg",
+      "sha256": "834b5e829a0f4981aa5e821530872b8947d82bb2f2e08bfaedc47b9f9c45f64e",
+      "bytes": 1179
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U0068.svg",
+      "sha256": "d3b87941fc434cf156c947c5d4a88523e1b8f81655662b92f95221f908122ee7",
+      "bytes": 748
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U0069.svg",
+      "sha256": "d69586b19234598bab80f550d562705cc505d44cf68a79859b037ba48ddf08fb",
+      "bytes": 616
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U006A.svg",
+      "sha256": "da525bcafd1c77a371825597b75f4869d7d116a9908cb1de56f708d7825dffe2",
+      "bytes": 731
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U006B.svg",
+      "sha256": "1f3ec2262b80536aa0c96864b814ceee4fae35e7ba934afb13e309536b3a9fa7",
+      "bytes": 447
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U006C.svg",
+      "sha256": "9b6457c37174fbfd6243e2183235807466cc4cff4e171505fccd6b4f8fa356f6",
+      "bytes": 350
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U006D.svg",
+      "sha256": "bd94aff150085a8a556320990391cba248dea8429f2c68145d2f7ab1389b183d",
+      "bytes": 1067
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U006E.svg",
+      "sha256": "a791839a605000e63f18663afba55a762a69f70220808156038c9837e6d1e7ee",
+      "bytes": 730
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U006F.svg",
+      "sha256": "701d4948e4ae67104c918375b1477315f26f7bb054de4d53879630ca43094931",
+      "bytes": 821
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U0070.svg",
+      "sha256": "737998e630a0b3088292d491975f0882c9d5483e7adc2f2c544a2be8306e6d28",
+      "bytes": 908
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U0071.svg",
+      "sha256": "5512ff0a40ea5daf7b8566d0ca9051ceb2cabb166d696b78cb348b89fbaed0b3",
+      "bytes": 894
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U0072.svg",
+      "sha256": "f7943a954a38cb3974813f68a02ec4497a4407ed3f8485055274602d4b391dcb",
+      "bytes": 647
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U0073.svg",
+      "sha256": "efe53e0785c9212c6a34f94de966992f3f01db2ffb5bbd46e9443e647fcd4e2a",
+      "bytes": 961
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U0074.svg",
+      "sha256": "d172782e1b15767b96cae765478f1546a859f4a8b98ac5589c6b4736add25771",
+      "bytes": 676
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U0075.svg",
+      "sha256": "8d93d8eb563ca98a54bb18315f4bf2e25f1849051e516abd3a14f0fd7d11616d",
+      "bytes": 602
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U0076.svg",
+      "sha256": "befc89d2806d04119f6e247185f3de5b16ec9ace9547334ca9ddf19b7f3ebb2f",
+      "bytes": 500
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U0077.svg",
+      "sha256": "0c194465672252ae990cec420cddbd996a1b1ffaa543ee6ceeaac786712f8ee5",
+      "bytes": 831
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U0078.svg",
+      "sha256": "389186a292e875249cfaf8aca184a74086a1027d4cb8cf9685210150959ed8a7",
+      "bytes": 709
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U0079.svg",
+      "sha256": "1e7fb163a92899dbe6438f46cfd3629afae631cc0cbae590e47a016a0736c0ff",
+      "bytes": 663
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/lowercase/U007A.svg",
+      "sha256": "ce47edbc1d70e2663460c4ba44a02bf4d3c70b2d04874f697cb90d143cc3c827",
+      "bytes": 470
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U0021.svg",
+      "sha256": "106bc4e7abbefe596d5a2345431de9a86da0ca92af5198aaa8818fc431ba51e1",
+      "bytes": 568
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U0023.svg",
+      "sha256": "ff9f95cdebb6fe43bce570fcb22796a002ec7298f3fac2e7f7d0021008dd4995",
+      "bytes": 863
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U0025.svg",
+      "sha256": "33630db23ecbf5848f5e20b1cda9bfbed37cb1358863e4de087765a46fc4e0c6",
+      "bytes": 1535
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U0026.svg",
+      "sha256": "cd9a3903ff4625ceb2211b646f9d84032af8be5917262954b74082606badc1a8",
+      "bytes": 1522
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U0028.svg",
+      "sha256": "cb7527d211cecee8060532daa1609a1c069451ab212c3ac8b9fdadc34eeaa733",
+      "bytes": 524
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U0029.svg",
+      "sha256": "c7098c22f9502505165de89a73b0e3e00efc1d43324b08032edca3ea00fd8c0d",
+      "bytes": 606
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U002B.svg",
+      "sha256": "90bc0400bfbdf6b4104e204c2f6cc56a1493719572d335769666d20c271b02f1",
+      "bytes": 420
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U002C.svg",
+      "sha256": "949549fa8059f08adc65a22726bdb01b8d5f4904b417502d903ca3857eebd83f",
+      "bytes": 349
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U002D.svg",
+      "sha256": "f898d6c7c2ae6693590bcee9a42abc8e7cbb2d90b6712e2c44241dd033ef67ca",
+      "bytes": 330
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U003A.svg",
+      "sha256": "13e97c341fc2870172407c7efc5071d6e7d407e82ddc50ee6f6fc03a140ffd06",
+      "bytes": 704
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U003B.svg",
+      "sha256": "756de50d50ff93294d51ddea814adc4754eb3379e723380a2cd7db24cbe22ebd",
+      "bytes": 700
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U003D.svg",
+      "sha256": "0d89dd3bae2f116e52c1a12915638ae662b27c276294c53809c004f865484981",
+      "bytes": 414
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U003F.svg",
+      "sha256": "5a7721a210d1586b16d86c39e07807d5950a9be295e2d0da7c5a15d623159a8a",
+      "bytes": 1047
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U0040.svg",
+      "sha256": "d2d6f17adcd02d8d0ed7f2d9598d7c93445eae1bac2539902981f1b35c72405d",
+      "bytes": 1459
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U005B.svg",
+      "sha256": "568755a4deca976cde7887a17d261c648b146deb68410b8b73d699199c73ea32",
+      "bytes": 393
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U005D.svg",
+      "sha256": "7c61125b0c5d70fe43e5feda6c7c57bfde088a55bc5ebb7d514040956bd7fb43",
+      "bytes": 381
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U007B.svg",
+      "sha256": "6e1e80ce554f93ef6053e0d9df800e3540e7bcde8386455551cb357a0cf40a86",
+      "bytes": 851
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U007D.svg",
+      "sha256": "67d3a01f730df4a2a4500df1faecbe9ce278b33e59871134162f487398cf810a",
+      "bytes": 862
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U00C0.svg",
+      "sha256": "46235eb348e70ec3c19a053847774ad1acd9d50959e25649e7d510d805e4a034",
+      "bytes": 653
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U00C2.svg",
+      "sha256": "af8a44781e26018e3710893f47aa829d94ebcce690d0aea9e7127f5fd8994910",
+      "bytes": 764
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U00C7.svg",
+      "sha256": "353e6922bc9036b02631b13a70c5ebe8342f465180b050ce810d0916427c5e7a",
+      "bytes": 1081
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U00C8.svg",
+      "sha256": "7651e5211b27879add4d8fcf507056a8de6f14efee57b59653252af4c8845487",
+      "bytes": 475
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U00C9.svg",
+      "sha256": "51b24fdbd75d90531d5a398e60f4590ab5d1eb98049e59e2de6742a347d3bdd4",
+      "bytes": 487
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U00CA.svg",
+      "sha256": "66ae8d2dc063caf4fe3bf5f233d7e46b51d062cce26421b6543b6ad023ade6b0",
+      "bytes": 610
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U00CB.svg",
+      "sha256": "4af838fac69f69dbe91e8574bcd6e5b934511f35428a4c0c562d0cb84aeec3af",
+      "bytes": 1108
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U00CE.svg",
+      "sha256": "e36339d27d5af903bdc49c362d32c208cbc43caa4a321d519caadd796bb2f46f",
+      "bytes": 512
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U00CF.svg",
+      "sha256": "43c392a733232a028f14ed985bcc16599fc7dbe12f25603c62ed7a0e6824964c",
+      "bytes": 982
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U00D4.svg",
+      "sha256": "716974c7d78009618fcfcaa2a34aba19ab3d16c907b0dfa46f787f5d17d88246",
+      "bytes": 998
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U00D9.svg",
+      "sha256": "fa696056d6c609e5a7eb647b1c50a54546497af60505f2d4c46d398a818efa10",
+      "bytes": 714
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U00DB.svg",
+      "sha256": "038d247afa5b82055faf2b786e4ac2d3f1a7c5d12fd462ff7e97d2a17daf36e1",
+      "bytes": 860
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U00E0.svg",
+      "sha256": "22c2c9e6e93061d5dec2d307c58ecb46b04f3cfbe483c8500bcd7450f6b9c17d",
+      "bytes": 1067
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U00E2.svg",
+      "sha256": "8245873845ebb53dbad1eb14b53ea6409a4ed8a211bc5db875f4589e8fc08a35",
+      "bytes": 1147
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U00E7.svg",
+      "sha256": "d6c67510de14b92151c660467233f71eb50a740177707c29473a683d0f8c94ba",
+      "bytes": 1125
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U00E8.svg",
+      "sha256": "955e2f935fe4956701ced86b448adc482fbf11ce1be037e8570a812cf6695172",
+      "bytes": 886
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U00E9.svg",
+      "sha256": "5718ca234720d8ee694eab636514e18e73fad71cb0a2727b2e64f7204c3d13df",
+      "bytes": 911
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U00EA.svg",
+      "sha256": "39b5cc035d7f3eb1199545c5d1acf680df7a161952702aa75e03b2d5001d196e",
+      "bytes": 1015
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U00EB.svg",
+      "sha256": "298c1188b6453a2fdde2381dd2e7ace2896c628c6162326428c65aaf6997127c",
+      "bytes": 1506
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U00EE.svg",
+      "sha256": "2d4bfa15429d9372c6bbb8adf6037cf01418270e8b33fe05265e1725fa6a269a",
+      "bytes": 559
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U00EF.svg",
+      "sha256": "e51914d7df7bd9d56c7734bd7c43be13eef8d7736d10dabe3f07f87c819f5496",
+      "bytes": 1002
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U00F4.svg",
+      "sha256": "96986e8e1608290a9276be15171f9e779cd15c9d680f389a597e22b945a602e8",
+      "bytes": 1004
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U00F9.svg",
+      "sha256": "498350897b672b69545d47a4d5d69663c89043f48f09c4dca3c5e22b06796f1c",
+      "bytes": 682
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U00FB.svg",
+      "sha256": "f4485ffd9002d1dc6506bfe63036bcf733be3dccb4520a7d588a9bd87440bbac",
+      "bytes": 774
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/special/U0394.svg",
+      "sha256": "44d5ada8bcbc672ebfb47eab83adcbae3b7dd89a65e54dc9bad0402de008209c",
+      "bytes": 435
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U0041.svg",
+      "sha256": "bd721a492acb50ee89d867f28c743fe82fcd317809857aa58ed1ecf1411cd17d",
+      "bytes": 574
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U0042.svg",
+      "sha256": "7f309e5299ea2324b27a8f73dbc54cc13b7b3d6adec180d3c19f87976cfa8a00",
+      "bytes": 880
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U0043.svg",
+      "sha256": "5b2dfcdfb38a07268c73727e4acf3cbb607135f199753d005b023dc82deeac5d",
+      "bytes": 818
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U0044.svg",
+      "sha256": "3ed7c01391cd1f3d3c35e9dbbc77c8d688b8a3949d44ea3a4bb717ba6bd7d971",
+      "bytes": 619
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U0045.svg",
+      "sha256": "05ec8a819cce07cf765d24b863d99bca4ed248feae4fdaefbe257a027bf3543b",
+      "bytes": 408
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U0046.svg",
+      "sha256": "20ec40877727a901806ca21bfc301f3ef2815467c72f9a1ab70e3ff0af7ed0d2",
+      "bytes": 382
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U0047.svg",
+      "sha256": "fb18111cad2efc9aab25a85612aa19a8fd8e092259e9b150bbd8cc81428978bb",
+      "bytes": 822
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U0048.svg",
+      "sha256": "a19bba0031abbf45051d16a7ba0f5b9f7d46bd1a07fd8990e59ed5dedfad0254",
+      "bytes": 466
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U0049.svg",
+      "sha256": "afc5f99b5812d5d35f47a67c21f734f531453dd4440e060567c6c1614da8ec08",
+      "bytes": 337
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U004A.svg",
+      "sha256": "6f05781a0b1634484fd145aecfa59331bf9491b1e611ec55161e1d06f4b2e110",
+      "bytes": 561
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U004B.svg",
+      "sha256": "d3c81f3184a6438768c18e31a358e3a159f416f59491d77c28f5a06ebec28cfb",
+      "bytes": 567
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U004C.svg",
+      "sha256": "2f6a31355203dc691f0f58b0e772dd5fcd890c84fe8fcc45372371f634ff7178",
+      "bytes": 354
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U004D.svg",
+      "sha256": "a7701c897eba401f13b9999517a4dcfe869f9ca2a85546e711477d5e6cb98a4e",
+      "bytes": 899
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U004E.svg",
+      "sha256": "447f8f6ad67a99fb2f15c4da9d76849d0c46e4d1bef10deb399fc213fa583034",
+      "bytes": 727
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U004F.svg",
+      "sha256": "d92141f62db0e03033cab0043e58d2dc93fc25d760b70a05e7da2589e1d28d63",
+      "bytes": 773
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U0050.svg",
+      "sha256": "864fc5df0398675d6353c5dd255360a4eeee9f07a4c9b322d3922ca14bfed4f7",
+      "bytes": 647
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U0051.svg",
+      "sha256": "3c73bc3714a8ef54bd6eb76bd2ab90b253617ebd24f38bec4c05e8e766681fe3",
+      "bytes": 973
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U0052.svg",
+      "sha256": "80e7da500c7626d2107b122c63ebef25c7f9d647cccbb5dd2ea78ca78de41b86",
+      "bytes": 814
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U0053.svg",
+      "sha256": "e5a49e2d27db42812c062a87275b0703c7f493000c796dd2d72c8e9caaa2bba4",
+      "bytes": 1052
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U0054.svg",
+      "sha256": "20bc8a3a8739a446dcd9d893a8a52705e658a35fc9d8d223d5c511879e2dd5b7",
+      "bytes": 368
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U0055.svg",
+      "sha256": "f6199734f4471deff97df46820b86cf3d32fbffbda3ce72f535e8b166e38d0af",
+      "bytes": 635
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U0056.svg",
+      "sha256": "e521bd257efb9da1ed76538bb8dee4ae864488fa55213b8c6447be99efbd845b",
+      "bytes": 550
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U0057.svg",
+      "sha256": "efa13dc9edbfeb4a697cf796e90e9b3ae46b54c51fab0301a0fdd8266bc739c0",
+      "bytes": 835
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U0058.svg",
+      "sha256": "8dec308e8bb831f29aa9fbf5a7d9d49d1d17fb2e847674be1869f8ce43461159",
+      "bytes": 751
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U0059.svg",
+      "sha256": "31f4094a69f6263c409711fe9ab8c04180737f802e3e62052f173c9c14413b4e",
+      "bytes": 566
+    },
+    {
+      "path": "assets/widgets/icons/glyphs/uppercase/U005A.svg",
+      "sha256": "d51d0644e5d8d5516c7a9cf460f2a155a3b525b4a1459472e300bac6fafe6ccf",
+      "bytes": 653
+    },
+    {
+      "path": "assets/widgets/icons/iceo.svg",
+      "sha256": "7cfac265c832a958e490d9b9838e2e64cbe8f6ba32663634039a7da9375dd3f2",
+      "bytes": 2085
+    },
+    {
+      "path": "assets/widgets/icons/skel/bone.svg",
+      "sha256": "b771fcf6e357cb7302509e47e47c72a95fcc8ee5e83bb6da1cf3854ac649a764",
+      "bytes": 285
+    },
+    {
+      "path": "assets/widgets/icons/skel/camera.svg",
+      "sha256": "48c1ea4a749301ba929abcfd635ac6ee3c0aebbb13d9f161bb67a9fcf8eaab84",
+      "bytes": 351
+    },
+    {
+      "path": "assets/widgets/icons/skel/crouch.svg",
+      "sha256": "5fa8f36f7282f41e74193f4162a48a6905be52782f482193529e8f6d18a9c045",
+      "bytes": 388
+    },
+    {
+      "path": "assets/widgets/icons/skel/dance.svg",
+      "sha256": "2ba287b7e1119dc0f283712a9fdc4b499c4347383d6624d0dac85e214ac36782",
+      "bytes": 428
+    },
+    {
+      "path": "assets/widgets/icons/skel/dog.svg",
+      "sha256": "b21928b33a7c49ddf2856f1f47e3d9c278bf6306b5015453de21918c4ddbd520",
+      "bytes": 447
+    },
+    {
+      "path": "assets/widgets/icons/skel/export.svg",
+      "sha256": "4141d687b9901cc7141afac8e664e416b8c50bdbef434f71970c0a3f6e343735",
+      "bytes": 314
+    },
+    {
+      "path": "assets/widgets/icons/skel/eye.svg",
+      "sha256": "7eb4c566b9b63a498fa550c9f7a1d9bbd5dc9156631d1f77ffb693490be89b47",
+      "bytes": 276
+    },
+    {
+      "path": "assets/widgets/icons/skel/hand.svg",
+      "sha256": "ec1f402e300711ab750662ac16556dfc96268b069fdd874d8b19252bf199e749",
+      "bytes": 393
+    },
+    {
+      "path": "assets/widgets/icons/skel/human.svg",
+      "sha256": "c0cad5f788131539574189f67266d7aeb46e68b401ca8ae0d3651f6e44ad1ffc",
+      "bytes": 376
+    },
+    {
+      "path": "assets/widgets/icons/skel/infinity.svg",
+      "sha256": "c82a500ef6c5ca530c92924732dd73c679fa599809d7158eb736ba976fe36ac3",
+      "bytes": 283
+    },
+    {
+      "path": "assets/widgets/icons/skel/jump.svg",
+      "sha256": "cc48dd790036e88fd5e5895029743a79a84327ecf28b20a24945a7389e78c36c",
+      "bytes": 447
+    },
+    {
+      "path": "assets/widgets/icons/skel/link.svg",
+      "sha256": "1a34f215ae7a467ee5571d33dc3b87612687bfc2ce2c2209d2afb5b2d522e40e",
+      "bytes": 332
+    },
+    {
+      "path": "assets/widgets/icons/skel/mech-arm.svg",
+      "sha256": "4805831d2cfc24ad6883b32ee26d5d93e7d78162ec6b3addd640467ae6dea2cf",
+      "bytes": 578
+    },
+    {
+      "path": "assets/widgets/icons/skel/mirror.svg",
+      "sha256": "1e0d3619d5c6da5506c6b89bbb3438f12d8a68bd207a3c4df9d2e331263efd87",
+      "bytes": 364
+    },
+    {
+      "path": "assets/widgets/icons/skel/ping-pong.svg",
+      "sha256": "d25da3fe77bde77ec9c83d338943299bddb55cc839a19558f0b83e44029eceef",
+      "bytes": 300
+    },
+    {
+      "path": "assets/widgets/icons/skel/play-reverse.svg",
+      "sha256": "35d5942100fdd22d7f95f87e8b33e680727ead6453f861e7505f908a0aefe2f6",
+      "bytes": 144
+    },
+    {
+      "path": "assets/widgets/icons/skel/play.svg",
+      "sha256": "da1dbbe03d4903c4b265efb875304ef491644da35d6d7603281d086f6928cfe7",
+      "bytes": 143
+    },
+    {
+      "path": "assets/widgets/icons/skel/plus.svg",
+      "sha256": "f4230a1bba0274440fc28a92cbd17fc26ed2a615416dc75636794b35094c8493",
+      "bytes": 265
+    },
+    {
+      "path": "assets/widgets/icons/skel/refresh.svg",
+      "sha256": "8ce5ddcc1938c578b133661698a3cc8980b4e0f923c4e876a998a88fcf5e46fe",
+      "bytes": 258
+    },
+    {
+      "path": "assets/widgets/icons/skel/reset.svg",
+      "sha256": "47dff418f2e22b50579fa90480148d6d7aed2c3e0ae0b9cd4b8f1f1ca82aa866",
+      "bytes": 258
+    },
+    {
+      "path": "assets/widgets/icons/skel/robot.svg",
+      "sha256": "856a81748519fc704076d9d5ff17e7bb2940d74f9dbbf9899e94e5d324e57cf6",
+      "bytes": 650
+    },
+    {
+      "path": "assets/widgets/icons/skel/rocket.svg",
+      "sha256": "c6c6c29115d38478ff7ce96c46c451754c519febd2d710c6e0dc28a95cac2523",
+      "bytes": 499
+    },
+    {
+      "path": "assets/widgets/icons/skel/rotate.svg",
+      "sha256": "b56869334dd61406d543432be18f3e20834538bac224f46253d43f97c1974746",
+      "bytes": 312
+    },
+    {
+      "path": "assets/widgets/icons/skel/run.svg",
+      "sha256": "ebe3098ee64366060ddd40f21c5d733ee6c28ae2ea4536ddd908cfab829c7ff5",
+      "bytes": 387
+    },
+    {
+      "path": "assets/widgets/icons/skel/search.svg",
+      "sha256": "9669d5b0e73aa7afe544e1f62a5d184246e66c1396752fb5c9294f68659b1ce5",
+      "bytes": 265
+    },
+    {
+      "path": "assets/widgets/icons/skel/shuffle.svg",
+      "sha256": "052b43977d4d23e3522cf8b99125dd9512c7e2de119c412bdacfeb8002e4c776",
+      "bytes": 373
+    },
+    {
+      "path": "assets/widgets/icons/skel/skel-icons-manifest.json",
+      "sha256": "dad21f2b88513735ec254c03b471c0d5aa03592d239128e74dd368f5f6dc65c0",
+      "bytes": 5239
+    },
+    {
+      "path": "assets/widgets/icons/skel/speaker.svg",
+      "sha256": "dc92fdcf03c2473a8a3dd2b6885d95b7bbc96352dcc607f38ddf1f425721fae2",
+      "bytes": 421
+    },
+    {
+      "path": "assets/widgets/icons/skel/stand.svg",
+      "sha256": "8098ef695d15c7d9c6ffd487c37b1cc366a1d32942509cbe4eaea9a2e44ef9a2",
+      "bytes": 382
+    },
+    {
+      "path": "assets/widgets/icons/skel/stop.svg",
+      "sha256": "1b4c87fcd9dbfcb873589fe8672e21397636630990716ecb42005d85f602e67a",
+      "bytes": 160
+    },
+    {
+      "path": "assets/widgets/icons/skel/target.svg",
+      "sha256": "327682276e67228892396228fb18f757376fd42cc975e83bb3f65db8b05684dc",
+      "bytes": 435
+    },
+    {
+      "path": "assets/widgets/icons/skel/timeline-add.svg",
+      "sha256": "54626763328e293357b1bdbd2d2eceeeadc83cf3c72a7145f1af605cd605c25e",
+      "bytes": 343
+    },
+    {
+      "path": "assets/widgets/icons/skel/tpose.svg",
+      "sha256": "e51992a51fd348abaff2938479ea940285d0e291aafe399e271ede1e38b409e7",
+      "bytes": 374
+    },
+    {
+      "path": "assets/widgets/icons/skel/undo-arrow.svg",
+      "sha256": "ba903ec39716a13d8ec95d276a232a755e20a08bfd5d11438301a9e6e12bb10c",
+      "bytes": 257
+    },
+    {
+      "path": "assets/widgets/icons/skel/undo.svg",
+      "sha256": "0f8704463c6339d9e41e5b48900f3a73691177640d694fc73491443dc183bb7f",
+      "bytes": 251
+    },
+    {
+      "path": "assets/widgets/icons/skel/walk.svg",
+      "sha256": "24bedbf24ce2f45c549ae5e8d78527a96d119ed2dc5499349eb080a60d841076",
+      "bytes": 387
+    },
+    {
+      "path": "assets/widgets/icons/skel/wave-hand.svg",
+      "sha256": "73d7f553823ca185a6e96e5f8e2cea5988dd847435e1c41279e17f22acf530ae",
+      "bytes": 458
+    },
+    {
+      "path": "assets/widgets/icons/skel/wave-pose.svg",
+      "sha256": "8aec572d5a5c7ede52bbe607601ef9291be199a31040ecb98134c76982758fba",
+      "bytes": 428
+    },
+    {
+      "path": "assets/widgets/icons/status/error.svg",
+      "sha256": "513d63a8c8a41f765fbc384359daecc43c2a5ab360c16899c40b149e5fd8c0e8",
+      "bytes": 330
+    },
+    {
+      "path": "assets/widgets/icons/status/info.svg",
+      "sha256": "885c11819087f3f40e2268db7a133ff7d1cbf514cfee2aaa24ae271b030ef26d",
+      "bytes": 345
+    },
+    {
+      "path": "assets/widgets/icons/status/locked.svg",
+      "sha256": "78fb9422ef0f13b0f04852cd2dd757d854a95e3f3541f1ec6e5496a1a13a2b0e",
+      "bytes": 354
+    },
+    {
+      "path": "assets/widgets/icons/status/ok.svg",
+      "sha256": "090498fdd754706eda308eb599533e674220125d4371a3f74b35cfd52f47ae5e",
+      "bytes": 317
+    },
+    {
+      "path": "assets/widgets/icons/status/selected.svg",
+      "sha256": "b1d8411f3a3ae0a3fe3ff055d463665ec350161e73de54702a80e1952fd68af8",
+      "bytes": 346
+    },
+    {
+      "path": "assets/widgets/icons/status/warning.svg",
+      "sha256": "83c259910b87f6f8f0f748950f9fe8a11d7675610ea43cc12fb546539740ce5e",
+      "bytes": 345
+    },
+    {
+      "path": "assets/widgets/icons/svg.svg",
+      "sha256": "3c9f2cef758e3532f6aafb0cc865f70be9dab78ea73f173a3df3f6268dcf3322",
+      "bytes": 1688
+    },
+    {
+      "path": "svg-editor/src/smart-svg-editor.js",
+      "sha256": "c215f89878769f0ec8fd80d9e96711190e943a9d98e29913ea0eefccc9b78429",
+      "bytes": 1390293
+    },
+    {
+      "path": "shared/ffmpeg/const.js",
+      "sha256": "f2bd8d9ad542bb6b693aa31770b1460686f2a2c8e687d474f10d67c7098fc3e3",
+      "bytes": 996
+    },
+    {
+      "path": "shared/ffmpeg/errors.js",
+      "sha256": "3b6a31e4d930bae8ea5fa35365f2fa74a408b43aebe713cb08f88a2ee2ae1545",
+      "bytes": 336
+    },
+    {
+      "path": "shared/ffmpeg/worker.js",
+      "sha256": "b7f8936464cbf5ae329c6dd354270d4594f9931c120954c326dc27fb2691435f",
+      "bytes": 4961
+    },
+    {
+      "path": "shared/smart-spa-base.css",
+      "sha256": "995d44f56714fada4becee4f41191cb1fcec85fdce42317310121b2bd2ea90fa",
+      "bytes": 13014
+    },
+    {
+      "path": "shared/smart-favicon.js",
+      "sha256": "8bbda6ac971aa612e13985a23545584e95fb63e35b004ff65d56675419c7c900",
+      "bytes": 5062
+    },
+    {
+      "path": "shared/smart-title-animation.js",
+      "sha256": "714e33a90ff6ddaa4437efbeee33c2bd4d353960bdb04b7f2d12fd463daefa7f",
+      "bytes": 5156
+    },
+    {
+      "path": "shared/smart-text-snippets.js",
+      "sha256": "878eb872103a0bf136ca74b38aa47712d79c9a89dd6465aed34db7fdec0efc5d",
+      "bytes": 6026
+    },
+    {
+      "path": "shared/smart-nav-manager.js",
+      "sha256": "e102592b30668043b2cca6cd2dcf6d031f4674aaf2867f5f1d0e4c7d485afd27",
+      "bytes": 8157
+    },
+    {
+      "path": "shared/smart-widget-sync.js",
+      "sha256": "03f8d26794229844c7574ed81b3635190a9c47b4f29abae74fbd984595cfdac0",
+      "bytes": 12342
+    },
+    {
+      "path": "shared/smart-app-binding.js",
+      "sha256": "ac4997acaaf3cee79a8dffaf8fd964b418aeccc619a7060ea9515a74390abe17",
+      "bytes": 24185
+    },
+    {
+      "path": "shared/smart-api-settings-bridge.js",
+      "sha256": "da55c62d6634ab0db4b4b763b047d70c202862eb1cc4335faf9ae93d66090bc4",
+      "bytes": 15028
+    },
+    {
+      "path": "shared/widget-bridge.js",
+      "sha256": "94d3c656681d006c58983f5319ca2d98d33ccd04d3c3ab708767a65bedd3aa22",
+      "bytes": 4047
+    },
+    {
+      "path": "shared/smart-controls.js",
+      "sha256": "0a1df4a9447f5a9f6e78f6b14580916d66ae6a18cc00cd097d9f47483e201a93",
+      "bytes": 12827
+    },
+    {
+      "path": "smart-svg-editor.html",
+      "sha256": "a81b0e49064d70279cf4f30f78ca06828ebd25602020e6d2f1a237f0477dbdfa",
+      "bytes": 361407
+    },
+    {
+      "path": "color/smart-color-picker.html",
+      "sha256": "80b5d63a36e8bec870e39f6222b8afb2256764ed655e755f59c3476a01db1414",
+      "bytes": 184161
+    },
+    {
+      "path": "color/smart-colorset.json",
+      "sha256": "84657feaea8f3f5eae271e257ffed364683bcfcad546cf1c452e6243643a00b7",
+      "bytes": 3162
+    },
+    {
+      "path": "color/smart-color-picker.i18n.csv",
+      "sha256": "4a8899f3e847681f5ab76b2303e7142a591ccb1a11d28a6872551414464bf9c2",
+      "bytes": 13467
+    },
+    {
+      "path": "shared/smart-frame-messaging.js",
+      "sha256": "2230b0070ee0bb4b7ae47e0e5eaecac2ac32bc1260d13d2f5c326302243fce05",
+      "bytes": 3454
+    },
+    {
+      "path": "shared/smart-writing-dna/src/index.js",
+      "sha256": "a63fcec39910185f3f126f24ca30ab67619a9043477491aff6253abe44804ede",
+      "bytes": 167
+    },
+    {
+      "path": "shared/smart-image-edit.js",
+      "sha256": "83ddf6139381d976e9a8eaf91e0d4a4864669e10a9dc018612bff9c67a1a7d43",
+      "bytes": 5381
+    },
+    {
+      "path": "shared/smart-library-client.js",
+      "sha256": "b3b90279f554eff5518f16b6f0b0ed61c5cecd3f60e61982921898336cdef432",
+      "bytes": 8440
+    },
+    {
+      "path": "shared/smart-library-schema.js",
+      "sha256": "40d779de87953e26c645333be1cd76c5eb48f1764fdec3940ca318c7aa001730",
+      "bytes": 12259
+    },
+    {
+      "path": "shared/smart-writing-dna/src/writing-dna-core.js",
+      "sha256": "7add749f67ffe50f8f3191398b8670ca6699f9e302b28b1c309a3e5812745eca",
+      "bytes": 5943
+    },
+    {
+      "path": "shared/smart-writing-dna/src/writing-dna-adapter.js",
+      "sha256": "07ff1c8947333b820bd02d9bb4d8ad2c7f09f8f455f64b4f6f68c3c6763216db",
+      "bytes": 1737
+    },
+    {
+      "path": "shared/smart-writing-dna/src/writing-dna-manager.js",
+      "sha256": "f6560b5c7114a8eed15337f418d5107d833f99f5c84b180ade91d4105aeef671",
+      "bytes": 3990
+    },
+    {
+      "path": "shared/smart-writing-dna/src/writing-dna-selection.js",
+      "sha256": "24f72e045e59a101dbe5ea70fa8dbd0ddcffdaeab57ad50beb2bd39b235771a1",
+      "bytes": 4381
+    },
+    {
+      "path": "index.html",
+      "sha256": "196d1a24ae5062cf79457811e6aff19c303e35758430ee53ddbc440d51fe724a",
+      "bytes": 275617
+    }
+  ]
+}

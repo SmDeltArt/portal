@@ -1342,7 +1342,7 @@ const PRICE_DATA_AS_OF = "2026-07-29";
 const PRICE_COMPARISON_BUDGET_USD = 5;
 const TEXT_USAGE_MIX = { input: 0.8, output: 0.2 };
 const HISTORICAL_PRICING_DATA_URL =
-  "api-settings/data/old-eu-june2026-price-2-Now.json";
+  "/api-settings/data/old-eu-june2026-price-2-Now.json";
 
 const apiList = [
   {

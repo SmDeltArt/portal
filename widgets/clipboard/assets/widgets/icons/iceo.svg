@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" aria-label="Iceoff animated icon">
+  <defs>
+    <linearGradient id="iceoffStrokeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="50%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#60a5fa" />
+      <animate attributeName="x1" values="-100%;0%;-100%" dur="5s" repeatCount="indefinite" />
+      <animate attributeName="x2" values="0%;100%;0%" dur="5s" repeatCount="indefinite" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .ice-spark {
+      stroke: url(#iceoffStrokeGradient);
+      stroke-width: 3;
+      stroke-linecap: round;
+      fill: none;
+      stroke-dasharray: 10 50;
+      animation: iceoffDash 2.6s linear infinite;
+    }
+
+    .ice-core {
+      fill: url(#iceoffStrokeGradient);
+      transform-origin: 32px 32px;
+      animation: iceoffPulse 2.4s ease-in-out infinite;
+    }
+
+    .ice-flake {
+      transform-origin: 32px 32px;
+      animation: iceoffSpin 24s linear infinite;
+    }
+
+    @keyframes iceoffDash {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -60; }
+    }
+
+    @keyframes iceoffPulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+
+    @keyframes iceoffSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ice-core,
+      .ice-flake,
+      .ice-spark {
+        animation: none;
+      }
+    }
+  </style>
+
+  <g class="ice-flake">
+    <g class="ice-spark">
+      <line x1="32" y1="12" x2="32" y2="22" />
+      <line x1="32" y1="42" x2="32" y2="52" />
+      <line x1="12" y1="32" x2="22" y2="32" />
+      <line x1="42" y1="32" x2="52" y2="32" />
+      <line x1="18" y1="18" x2="25" y2="25" />
+      <line x1="39" y1="39" x2="46" y2="46" />
+      <line x1="46" y1="18" x2="39" y2="25" />
+      <line x1="25" y1="39" x2="18" y2="46" />
+    </g>
+  </g>
+
+  <circle class="ice-core" cx="32" cy="32" r="5.5" />
+</svg>
