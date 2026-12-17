@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <style>
+    @keyframes r{0%,8%{transform:rotate(0)}33.33%,41.33%{transform:rotate(120deg)}66.66%,74.66%{transform:rotate(240deg)}100%{transform:rotate(360deg)}}
+    @keyframes b{0%,32%{opacity:1}33.33%,100%{opacity:0}}
+    @keyframes g{0%,33.32%{opacity:0}33.33%,65%{opacity:1}66.66%,100%{opacity:0}}
+    @keyframes y{0%,66.65%{opacity:0}66.66%,100%{opacity:1}}
+    .c{transform-origin:16px 16px;animation:r 4s linear infinite}
+    #b{animation:b 4s linear infinite}
+    #g{animation:g 4s linear infinite}
+    #y{animation:y 4s linear infinite}
+  </style>
+  <g class="c" id="G_01">
+    <polygon id="b" points="16,5.33 26.67,24 5.33,24" fill="none" stroke="#00ffff" stroke-width="2.5"/>
+    <polygon id="g" points="16,5.33 26.67,24 5.33,24" fill="none" stroke="#1dff00" stroke-width="2.5"/>
+    <polygon id="y" points="16,5.33 26.67,24 5.33,24" fill="none" stroke="#fcf20a" stroke-width="2.5"/>
+  </g>
+<metadata><dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">BenDes-ΔI</dc:creator><dc:subject xmlns:dc="http://purl.org/dc/elements/1.1/">SmΔrt,smdeltart,SmDeltArt,Sm-Delt-Art,Smart,CAD-AI,CAD-ΔI,CAD-AI-Support.blog</dc:subject></metadata></svg>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  smdeltart-animated.svg — SmΔrt brand mark with built-in random stop.
+
+  How it works
+  ────────────
+  • The Δ rotates in 120° steps (one "third") every 0.8 s.
+  • At each step the colour swaps cyan → green → yellow → cyan …
+  • After N steps the animation freezes (animation-fill-mode: forwards
+    on CSS keyframes; fill="freeze" on SMIL).
+
+  N is chosen randomly from {4, 5, 6} on every load — the same rule as
+  the JS pair (smart-favicon.js + smart-title-animation.js). Because
+  120° × N mod 360° determines the final orientation, the resting
+  colour is also random:
+
+      N = 4  →  rest at 120°, colour green
+      N = 5  →  rest at 240°, colour yellow
+      N = 6  →  rest at   0°, colour cyan
+
+  Embedding modes
+  ───────────────
+  • Inline (<svg>…</svg>) or <object> / <iframe>:  scripts run, full
+    randomness on every load.
+  • <img src="…">, CSS background, <link rel="icon">:  scripts are
+    blocked. The SVG falls back to the static default (N = 5, yellow).
+    Pair with shared/smart-favicon.js for a JS-driven animated favicon.
+
+  © BenDes-ΔI — SmΔrt / smdeltart / SmDeltArt / CAD-AI / CAD-ΔI
+-->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:dc="http://purl.org/dc/elements/1.1/"
+  width="32"
+  height="32"
+  viewBox="0 0 32 32"
+  role="img"
+  aria-label="SmΔrt rotating delta"
+>
+  <metadata>
+    <dc:creator>BenDes-ΔI</dc:creator>
+    <dc:subject>SmΔrt,smdeltart,SmDeltArt,Sm-Delt-Art,Smart,CAD-AI,CAD-ΔI,CAD-AI-Support.blog</dc:subject>
+    <dc:rights>SmΔrt brand mark — shared rotating Δ</dc:rights>
+  </metadata>
+
+  <!-- Default fallback for non-script contexts: N = 5 thirds.
+       Step duration = 0.8 s, total = 0.8 × 5 = 4.0 s, then freeze. -->
+  <defs>
+    <style><![CDATA[
+      :root { --step: 0.8s; --N: 5; }
+      .delta {
+        transform-origin: 16px 16px;
+        animation: spin calc(var(--step) * var(--N)) steps(var(--N)) 1 forwards;
+      }
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(calc(120deg * var(--N))); }
+      }
+      /* Colours flip every step — keyTimes match the rotation steps. */
+      #b { animation: colB calc(var(--step) * var(--N)) steps(var(--N)) 1 forwards; }
+      #g { animation: colG calc(var(--step) * var(--N)) steps(var(--N)) 1 forwards; }
+      #y { animation: colY calc(var(--step) * var(--N)) steps(var(--N)) 1 forwards; }
+      /* Each polygon is opaque only on its own third of the cycle. */
+      @keyframes colB { 0%,33% { opacity: 1 } 33.01%,100% { opacity: 0 } }
+      @keyframes colG { 0%,33% { opacity: 0 } 33.01%,66% { opacity: 1 } 66.01%,100% { opacity: 0 } }
+      @keyframes colY { 0%,66% { opacity: 0 } 66.01%,100% { opacity: 1 } }
+      /* Resting tints when the static colour pattern alone runs:
+         keep all three layered so freeze frames show the right one. */
+      polygon { transition: opacity 80ms linear; }
+    ]]></style>
+  </defs>
+
+  <g class="delta" id="smartDelta">
+    <polygon id="b" points="16,5.33 26.67,24 5.33,24"
+             fill="none" stroke="#00ffff" stroke-width="2.5"/>
+    <polygon id="g" points="16,5.33 26.67,24 5.33,24"
+             fill="none" stroke="#1dff00" stroke-width="2.5" opacity="0"/>
+    <polygon id="y" points="16,5.33 26.67,24 5.33,24"
+             fill="none" stroke="#fcf20a" stroke-width="2.5" opacity="0"/>
+  </g>
+
+  <!-- Per-load randomiser. Picks N ∈ {4,5,6} and rewrites the CSS
+       custom property so EVERY animation in this SVG re-derives its
+       duration / final angle / final colour from the new N.
+
+       Suppressed automatically when scripts are blocked (e.g. the SVG
+       is loaded as a favicon or via <img>) — fallback N = 5 then. -->
+  <script type="application/ecmascript"><![CDATA[
+    (function () {
+      try {
+        var N = 4 + Math.floor(Math.random() * 3); // 4, 5, or 6
+        var root = document.documentElement;
+        if (root && root.style) {
+          root.style.setProperty('--N', N);
+        }
+        // Cross-broadcast with the shared JS pair (smart-favicon.js +
+        // smart-title-animation.js) when this SVG is inlined into a
+        // host page — keeps the SVG, favicon and any visible Δ all
+        // resting on the same colour.
+        if (typeof window !== 'undefined') {
+          window._smartAnimationStopAt = window._smartAnimationStopAt || N;
+        }
+      } catch (e) { /* favicon / sandboxed: ignore */ }
+    })();
+  ]]></script>
+</svg>

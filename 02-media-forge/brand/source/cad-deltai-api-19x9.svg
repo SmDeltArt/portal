@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 1900 900"
+   role="img"
+   aria-labelledby="title desc"
+   version="1.1"
+   id="svg16"
+   sodipodi:docname="cad-deltai-api-19x9.svg"
+   xml:space="preserve"
+   inkscape:version="1.4.3 (0d15f75, 2025-12-25)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><sodipodi:namedview
+     id="namedview16"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.61439722"
+     inkscape:cx="441.08272"
+     inkscape:cy="511.88383"
+     inkscape:window-width="1920"
+     inkscape:window-height="974"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg16" /><title
+     id="title">CAD-DELTΔI API Settings — 19:9</title><desc
+     id="desc">Animated 19:9 CAD-DELTΔI API Settings SVG with the official logo and organic architecture mesh.</desc><defs
+     id="defs6"><linearGradient
+       id="bg"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1"><stop
+         offset="0"
+         stop-color="#010409"
+         id="stop1" /><stop
+         offset="0.52"
+         stop-color="#03070d"
+         id="stop2" /><stop
+         offset="1"
+         stop-color="#061629"
+         id="stop3" /></linearGradient><linearGradient
+       id="scan"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="0"><stop
+         offset="0"
+         stop-color="#008dff"
+         stop-opacity="0"
+         id="stop4" /><stop
+         offset="0.5"
+         stop-color="#008dff"
+         stop-opacity="0.22"
+         id="stop5" /><stop
+         offset="1"
+         stop-color="#008dff"
+         stop-opacity="0"
+         id="stop6" /></linearGradient><pattern
+       id="grid"
+       width="56"
+       height="56"
+       patternUnits="userSpaceOnUse"><path
+         d="M56 0H0V56"
+         fill="none"
+         stroke="#008dff"
+         stroke-opacity="0.25"
+         id="path6" /></pattern><style
+       id="style6"><![CDATA[
+      .txt{font-family:Inter,Segoe UI,Arial,sans-serif}
+      .mono{font-family:Consolas,monospace}
+      .mesh{fill:none;stroke:#008dff;stroke-width:2;stroke-opacity:.38;stroke-linecap:round;stroke-dasharray:14 22}
+      .thin{fill:none;stroke:#008dff;stroke-width:1;stroke-opacity:.22;stroke-linecap:round}
+      .axis-green{stroke:#20ff80;stroke-opacity:.72}
+      .axis-red{stroke:#ff3155;stroke-opacity:.82}
+      .soft{filter:drop-shadow(0 0 10px rgba(0,141,255,.35))}
+      @media (prefers-reduced-motion:reduce){animate,animateTransform{display:none!important}}
+    ]]></style></defs><rect
+     width="1900"
+     height="900"
+     fill="url(#bg)"
+     id="rect6" /><rect
+     width="1900"
+     height="900"
+     fill="url(#grid)"
+     id="rect7"><animateTransform
+       attributeName="transform"
+       type="translate"
+       from="0 0"
+       to="56 0"
+       dur="9s"
+       repeatCount="1" /></rect><g
+     opacity="0.65"
+     id="g9"><path
+       d="M950.0 90.0V810.0"
+       class="axis-green"
+       id="path7" /><path
+       d="M152.0 450.0H1748.0"
+       class="axis-red"
+       id="path8" /><circle
+       cx="950.0"
+       cy="450.0"
+       r="120"
+       class="thin"
+       id="circle8" /><circle
+       cx="950.0"
+       cy="450.0"
+       r="210"
+       class="thin"
+       id="circle9" /><rect
+       x="935.0"
+       y="435.0"
+       width="30"
+       height="30"
+       fill="none"
+       stroke="#fff"
+       stroke-opacity="0.55"
+       id="rect9" /></g><g
+     transform="translate(740 235)"
+     class="soft"
+     id="g14"><path
+       class="mesh"
+       d="M0 330 C170 80 360 125 535 250 S850 470 1080 130"
+       id="path9"><animate
+         attributeName="stroke-dashoffset"
+         from="0"
+         to="-260"
+         dur="4.5s"
+         repeatCount="2" /></path><path
+       class="mesh"
+       d="M0 395 C190 155 380 170 560 315 S875 545 1080 220"
+       id="path10"><animate
+         attributeName="stroke-dashoffset"
+         from="0"
+         to="-260"
+         dur="4.5s"
+         repeatCount="2" /></path><path
+       class="mesh"
+       d="M0 460 C210 255 430 230 615 390 S905 625 1080 330"
+       id="path11"><animate
+         attributeName="stroke-dashoffset"
+         from="0"
+         to="-260"
+         dur="9s"
+         repeatCount="1" /></path><path
+       class="thin"
+       d="M110 345 L265 145 L420 315 L585 160 L750 350 L930 210"
+       id="path12" /><path
+       class="thin"
+       d="M190 430 L345 240 L530 410 L690 275 L890 485"
+       id="path13" /><path
+       class="thin"
+       d="M300 180 L380 500 L545 230 L660 555 L840 330"
+       id="path14" /><animateTransform
+       attributeName="transform"
+       type="translate"
+       values="740 235;740 220;740 235"
+       dur="9s"
+       repeatCount="1" /></g>
+         <g
+     id="scanBar"
+     opacity="0.95"
+     style="mix-blend-mode:screen">
+    <rect
+       x="-342"
+       y="0"
+       width="342"
+       height="900"
+       fill="url(#scan)">
+      <animate
+         attributeName="x"
+         values="-342;1900"
+         dur="9s"
+         repeatCount="1" />
+    </rect>
+  </g>
+       <g
+     class="txt"
+     id="g16"
+     transform="translate(4.6035806,-55.242967)"><g
+       id="g1"
+       transform="matrix(2.6126447,0,0,2.6126447,190.2504,573.02162)"
+       inkscape:export-filename="cad-deltai-logo+api-settings-animated-128.svg"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"><path
+         d="m 3.5923382,23.26539 7.9999998,-16.0000003 8,16.0000003 z"
+         fill="#262261"
+         stroke="#2baae2"
+         stroke-width="3.24556"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="path1-0"><animate
+           attributeName="opacity"
+           values="0.35;1;0.35"
+           dur="1.6s"
+           repeatCount="indefinite" /></path><line
+         x1="22.592339"
+         y1="9.2653894"
+         x2="22.592339"
+         y2="21.26539"
+         fill="none"
+         stroke="#2baae2"
+         stroke-width="3.24556"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="line1"><animate
+           attributeName="y1"
+           values="12;10;12"
+           dur="1.6s"
+           repeatCount="indefinite" /><animate
+           attributeName="y2"
+           values="20;22;20"
+           dur="1.6s"
+           repeatCount="indefinite" /></line><line
+         x1="22.592339"
+         y1="7.2653899"
+         x2="22.592339"
+         y2="7.2653899"
+         fill="none"
+         stroke="#2baae2"
+         stroke-width="3.24556"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="line2"><animate
+           attributeName="opacity"
+           values="0;1;0"
+           dur="1.6s"
+           repeatCount="indefinite" /></line><text
+         x="35.527206"
+         y="23.259012"
+         font-size="25.1849px"
+         font-weight="800"
+         fill="#f5f7fa"
+         id="text14-8"
+         style="stroke-width:0.406208">API Settings</text></g><text
+       x="194.00038"
+       y="693.08466"
+       font-size="30.4158px"
+       fill="#c9d4e6"
+       id="text15"
+       style="stroke-width:0.981157">Configure your AI API providers and test connections</text><text
+       x="193.59425"
+       y="754.55188"
+       font-size="27.7507px"
+       fill="#008dff"
+       class="mono"
+       id="text16"
+       style="stroke-width:1.06733">api.caddeltai.com · BYOK / local / cloud provider registry</text></g><style
+     id="style1">
+
+    .arcC { animation: cadDeltaiArcC 2.4s linear 0s 1 forwards; }
+    .arcD { animation: cadDeltaiArcD 2.4s linear 0s 1 forwards; }
+    @keyframes cadDeltaiDeltaSpin {
+      0% { transform: rotate(0deg); }
+      29.166% { transform: rotate(120deg); }
+      50% { transform: rotate(120deg); }
+      79.166% { transform: rotate(240deg); }
+      100% { transform: rotate(240deg); }
+    }
+    @keyframes cadDeltaiArcC {
+      0%,29.15% { fill: #ffffff; }
+      29.17%,79.15% { fill: #008dff; }
+      79.17%,100% { fill: #ffffff; }
+    }
+    @keyframes cadDeltaiArcD {
+      0%,29.15% { fill: #008dff; }
+      29.17%,79.15% { fill: #ffffff; }
+      79.17%,100% { fill: #008dff; }
+    }
+@media (prefers-reduced-motion: reduce) { .deltaSpin, .arcC, .arcD { animation: none !important; } }
+</style><g
+     id="g19"
+     transform="matrix(0.9926328,0,0,0.9926328,369.58132,144.2935)"
+     inkscape:export-filename="cad-deltai-logo+text-animated-827x200.svg"
+     inkscape:export-xdpi="96"
+     inkscape:export-ydpi="96"><g
+       class="logoMark"
+       aria-label="CAD-DELTΔI geometric logo"
+       id="g4"
+       transform="matrix(1.5625,0,0,1.5625,-190.32431,56.784009)"><rect
+         x="0.050000001"
+         y="0.050000001"
+         width="128"
+         height="128"
+         ry="64"
+         fill="#06080b"
+         stroke="#000000"
+         stroke-width="0.95"
+         id="rect1" /><path
+         class="arcC"
+         d="m 60.347032,127.83849 c -1.997096,-0.15661 -5.282688,-0.5419 -6.788723,-0.79608 -11.384351,-1.92143 -22.199212,-6.95187 -30.909907,-14.37748 -1.836822,-1.56584 -5.248488,-4.9638 -6.902706,-6.87498 C 7.6739384,96.464359 2.4049489,84.762578 0.74483739,72.474885 0.09833921,67.689681 0.0584189,60.940895 0.64940575,56.341548 2.5033236,41.913459 8.7824926,29.047122 18.914807,18.914807 27.99446,9.8351526 39.415909,3.7721674 52.047922,1.3263561 56.480023,0.46821216 58.45622,0.2998934 64.146118,0.29591523 c 2.893151,-0.002023 5.375343,0.0435736 5.515982,0.10132534 0.239598,0.0983878 0.255708,0.66781973 0.255708,9.03846403 0,7.7531614 -0.02806,8.9226954 -0.21235,8.8519734 -0.116793,-0.04482 -1.459133,-0.1617 -2.982977,-0.259742 C 58.304917,17.486371 49.479886,19.429013 42.1156,23.444619 20.989371,34.964348 12.227339,60.38564 21.776443,82.454633 c 3.603534,8.328152 9.96495,15.709712 17.748671,20.594917 5.904903,3.70603 12.348101,5.92889 19.652968,6.78012 1.916725,0.22336 7.812091,0.23035 9.570737,0.0114 0.683083,-0.0851 1.250619,-0.14368 1.261194,-0.13026 0.01057,0.0134 0.0484,4.04594 0.08407,8.96116 l 0.06484,8.93677 -0.522385,0.0809 c -0.663106,0.10267 -8.315054,0.22533 -9.289506,0.14891 z"
+         fill="#ffffff"
+         stroke="#000000"
+         stroke-width="0.95"
+         stroke-linecap="square"
+         paint-order="fill markers stroke"
+         id="path1" /><path
+         class="arcD"
+         d="m 59.808101,127.79104 c -0.698238,-0.0493 -1.298806,-0.12106 -1.334597,-0.1595 -0.03579,-0.0384 -0.09328,-4.08341 -0.127763,-8.98882 l -0.06269,-8.91891 1.03199,0.12951 c 1.61605,0.20281 7.701687,0.18808 9.506875,-0.023 6.338446,-0.74118 12.020657,-2.50981 17.221101,-5.36021 C 103.19306,95.070057 112.46015,76.259338 109.50788,56.840182 106.7491,38.693764 93.023052,23.702488 75.127565,19.290775 70.033197,18.034877 64.258773,17.629487 59.214611,18.173614 L 58.22831,18.280009 V 9.3376213 0.39523473 l 2.00905,-0.10760361 c 2.759074,-0.14777446 8.609326,0.006018 10.995516,0.28905115 C 82.548725,1.9188915 93.367777,6.2164835 102.2831,12.910592 c 13.17872,9.895295 22.04709,24.456082 24.7533,40.641919 0.50887,3.043542 0.74915,5.610816 0.84106,8.986301 0.41303,15.169374 -4.7465,30.127072 -14.50595,42.053298 -12.08295,14.7656 -30.640493,23.4762 -49.663748,23.31133 -1.446575,-0.0125 -3.201422,-0.0631 -3.899661,-0.1124 z"
+         fill="#008dff"
+         stroke="#000000"
+         stroke-width="0.95"
+         stroke-linecap="square"
+         paint-order="fill markers stroke"
+         id="path2" /><g
+         class="deltaSpin"
+         id="g3">
+          <animateTransform
+    attributeName="transform"
+    type="rotate"
+    values="
+      0 63.5 63.5;
+      120 63.5 63.5;
+      120 63.5 63.5;
+      240 63.5 63.5;
+      240 63.5 63.5"
+    keyTimes="0;0.29166;0.5;0.79166;1"
+    dur="2.4s"
+    repeatCount="1" />
+         <path
+           d="M 60.325259,83.174207 30.671181,83.085047 47.14361,54.751108 C 60.01919,32.604047 63.661021,26.466616 63.822047,26.643614 c 0.247666,0.272232 32.432863,56.435035 32.432863,56.594977 0,0.06139 -1.412004,0.09208 -3.137786,0.0682 -1.725783,-0.02388 -16.482122,-0.08354 -32.791865,-0.132583 z m 22.67135,-8.265083 C 82.996508,74.646666 63.812611,41.556816 63.656457,41.549755 c -0.149885,-0.0068 -19.355272,33.072494 -19.368008,33.359369 -0.0032,0.07292 8.704785,0.132583 19.351161,0.132583 10.646377,0 19.357025,-0.05966 19.356999,-0.132583 z"
+           fill="#008dff"
+           stroke="#000000"
+           stroke-width="0.95"
+           stroke-linecap="square"
+           paint-order="fill markers stroke"
+           id="path3" /></g></g><g
+       transform="matrix(2.2728556,0,0,2.2728556,-713.69413,336.22797)"
+       id="g18"><g
+         transform="matrix(1.3473959,0,0,1.3473959,-207.2664,107.57743)"
+         id="g18-8"><path
+           style="fill:#f8f8f8;fill-opacity:1;stroke:none;stroke-width:0.544911;stroke-linecap:square;stroke-dasharray:none;paint-order:fill markers stroke"
+           d="m 434.95921,-124.94698 c -11.41307,8.03071 -19.70899,0.51807 -20.33929,-8.15247 -0.5877,-8.0845 10.39215,-16.78825 20.16155,-8.12006 l -3.43881,4.29362 c -5.64996,-5.43752 -11.28818,-0.85031 -11.72162,3.59984 -0.45696,4.69158 6.20126,10.49081 11.81932,4.1695 z"
+           id="path4-0" /><path
+           d="m 459.6694,-144.48114 c -0.0199,7.5602 -0.0349,15.12014 -0.0449,22.68036 l 9.89182,0.17944 c 6.37627,-0.52208 10.72735,-4.77607 10.96527,-12.03979 -0.41005,-6.83425 -5.32441,-9.98847 -10.55191,-10.7869 z m 7.4234,4.51599 c 4.78927,0.0182 8.0265,2.56624 7.95212,6.59989 -0.11377,4.04069 -2.19517,6.40667 -5.24444,6.69708 l -4.72962,-0.0203 -0.1207,-13.12713 c 0.7424,-0.10372 1.45846,-0.15213 2.14264,-0.14954 z"
+           style="display:inline;fill:#f8f8f8;stroke-width:0.546875;stroke-linecap:square;paint-order:fill markers stroke"
+           id="path5-9" /><path
+           style="fill:#008dff;fill-opacity:1;stroke:none;stroke-width:0.546875;stroke-linecap:square;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+           d="m 498.93354,-126.94233 0.005,-8.08605 -5.42803,0.009 -0.0231,12.96482 9.89135,0.17907 c 6.37627,-0.52208 10.72755,-4.77592 10.96547,-12.03965 -0.41005,-6.83424 -5.32397,-9.98801 -10.55147,-10.78644 l -10.26055,-0.0336 -0.0126,4.85816 c 1.302,0.0541 5.68952,0.0838 10.23986,0.10772 2.4999,0.44414 4.95153,2.34789 5.14761,6.14966 -0.11377,4.04069 -2.19465,6.40701 -5.24392,6.69742 l -4.73043,-0.0205"
+           id="path6-9-4" /><path
+           style="fill:#f8f8f8;fill-opacity:1;stroke:none;stroke-width:0.546875;stroke-linecap:square;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+           d="m 481.97386,-129.17215 h 9.57725 l 0.0238,-4.84833 -9.60113,1e-5 z"
+           id="path7-1-8" /><path
+           style="fill:#008dff;fill-opacity:1;stroke:none;stroke-width:0.545811;stroke-linecap:square;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+           d="m 516.83272,-122.04108 16.48496,-0.0841 0.0302,-5.01907 -11.65277,0.007 0.0423,-3.70707 10.28811,0.006 0.004,-4.86649 -10.24537,-0.0618 -0.0644,-3.97021 11.57223,0.005 0.006,-4.90036 -16.466,1e-5 z"
+           id="path8-5-8" /><path
+           style="fill:#008dff;fill-opacity:1;stroke:none;stroke-width:0.532737;stroke-linecap:square;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+           d="m 596.64692,-121.88295 -0.0797,-22.50891 -4.88021,0.0385 0.0799,22.56505 z"
+           id="path9-0-2" /><path
+           d="m 449.1944,-144.56979 -4.70825,0.063 -10.04456,22.63336 5.34912,-0.0502 1.83929,-4.1742 9.44642,0.11536 1.79123,4.09729 h 5.95794 z m -2.72049,7.5473 2.72262,6.10428 -5.3865,-0.0246 z"
+           style="fill:#f8f8f8;stroke-width:0.546875;stroke-linecap:square;paint-order:fill markers stroke"
+           id="path10-3-4" /><path
+           d="m 578.12872,-145.58878 -12.05688,23.6908 c 0,0 23.67338,-0.0307 23.87024,-0.0107 z m -0.18264,9.44535 4.6997,9.94308 -9.19967,-0.21469 z"
+           style="fill:#008dff;stroke-width:0.546875;stroke-linecap:square;paint-order:fill markers stroke"
+           id="path11-6-5" /><path
+           style="fill:#008dff;fill-opacity:1;stroke:none;stroke-width:0.546875;stroke-linecap:square;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+           d="m 568.76562,-144.29102 c 0,4.7168 -0.0339,4.5459 -0.0339,4.5459 h -7.17774 v 17.77344 h -4.78515 v -17.63672 h -6.66504 v -4.78515 z"
+           id="path12-4-5" /><path
+           style="fill:#008dff;fill-opacity:1;stroke:none;stroke-width:0.546875;stroke-linecap:square;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+           d="m 536.55971,-144.40321 -0.12807,22.53407 h 15.79101 v -4.99023 l -10.80078,-0.0684 -0.0159,-17.47962 z"
+           id="path13-9-1" /><rect
+           style="fill:#008dff;fill-opacity:1;stroke:none;stroke-width:0.427617;stroke-linecap:square;stroke-dasharray:none;stroke-opacity:1;paint-order:fill markers stroke"
+           width="1.9140625"
+           height="95.703125"
+           x="145.43173"
+           y="15.124216"
+           transform="matrix(0.43997515,0,0,0.43997515,336.41184,-154.98456)"
+           id="rect18-2" /><text
+           xml:space="preserve"
+           style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.77229px;font-family:'Microsoft Sans Serif';-inkscape-font-specification:'Microsoft Sans Serif, Normal';font-variant-ligatures:normal;font-variant-position:sub;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;writing-mode:lr-tb;direction:ltr;fill:#008dff;stroke-width:0.328961;stroke-linecap:square;paint-order:fill markers stroke"
+           x="417.91849"
+           y="-107.5229"
+           id="text1"><tspan
+             sodipodi:role="line"
+             id="tspan1"
+             style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.77229px;font-family:'Microsoft Sans Serif';-inkscape-font-specification:'Microsoft Sans Serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#ffffff;fill-opacity:1;stroke-width:0.328961"
+             x="417.91849"
+             y="-107.5229">DESIGN <tspan
+   style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:6.57922px;font-family:'Microsoft Sans Serif';-inkscape-font-specification:'Microsoft Sans Serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#008dff;fill-opacity:1"
+   id="tspan4">●</tspan> MODEL <tspan
+   style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:8.77229px;font-family:'Microsoft Sans Serif';-inkscape-font-specification:'Microsoft Sans Serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;fill:#008dff;fill-opacity:1"
+   id="tspan5"><tspan
+   style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:6.57922px;font-family:'Microsoft Sans Serif';-inkscape-font-specification:'Microsoft Sans Serif, Normal';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal"
+   id="tspan7">●</tspan> </tspan>INNOVATIVE</tspan></text></g></g></g></svg>

@@ -1,0 +1,19 @@
+{
+  "name": "SmΔrt Widgets — W1",
+  "version": 1,
+  "baseUrl": "https://widgets.smdeltart.com",
+  "widgets": {
+    "clipboard-manager": {
+      "file": "clipboard-manager.html",
+      "route": "/?app=clip"
+    },
+    "svg-editor": {
+      "file": "smart-svg-editor.html",
+      "route": "/?app=svg"
+    },
+    "api-settings": {
+      "file": "api-settings.html",
+      "route": "/?app=api"
+    }
+  }
+}

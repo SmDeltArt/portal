@@ -1,0 +1,230 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-03-11",
+  "description": "SmΔrt SVG Editor - Skeleton Section Custom Icons",
+  "basePath": "assets/widgets/icons/skel/",
+  "icons": {
+    "eye": {
+      "file": "eye.svg",
+      "emoji": "👁️",
+      "label": "Toggle Overlay",
+      "section": "viewer-toolbar"
+    },
+    "play": {
+      "file": "play.svg",
+      "emoji": "▶️",
+      "label": "Play/Stop",
+      "section": "viewer-toolbar"
+    },
+    "rotate": {
+      "file": "rotate.svg",
+      "emoji": "🔄",
+      "label": "Rotate Bones",
+      "section": "viewer-toolbar"
+    },
+    "hand": {
+      "file": "hand.svg",
+      "emoji": "✋",
+      "label": "Drag Bones",
+      "section": "viewer-toolbar"
+    },
+    "rocket": {
+      "file": "rocket.svg",
+      "emoji": "🚀",
+      "label": "Move All",
+      "section": "viewer-toolbar"
+    },
+    "shuffle": {
+      "file": "shuffle.svg",
+      "emoji": "🔀",
+      "label": "Stretch",
+      "section": "viewer-toolbar"
+    },
+    "refresh": {
+      "file": "refresh.svg",
+      "emoji": "🔃",
+      "label": "Reset All Positions",
+      "section": "viewer-toolbar"
+    },
+    "human": {
+      "file": "human.svg",
+      "emoji": "🧍",
+      "label": "Human",
+      "section": "creature-carousel"
+    },
+    "dog": {
+      "file": "dog.svg",
+      "emoji": "🐕",
+      "label": "Dog",
+      "section": "creature-carousel"
+    },
+    "robot": {
+      "file": "robot.svg",
+      "emoji": "🤖",
+      "label": "Robot",
+      "section": "creature-carousel"
+    },
+    "mech-arm": {
+      "file": "mech-arm.svg",
+      "emoji": "🦾",
+      "label": "Roboto Plain",
+      "section": "creature-carousel"
+    },
+    "camera": {
+      "file": "camera.svg",
+      "emoji": "📸",
+      "label": "Snapshot Pose",
+      "section": "pose-carousel"
+    },
+    "stand": {
+      "file": "stand.svg",
+      "emoji": "🧍",
+      "label": "Stand",
+      "section": "pose-carousel"
+    },
+    "walk": {
+      "file": "walk.svg",
+      "emoji": "🚶",
+      "label": "Walk",
+      "section": "pose-carousel"
+    },
+    "run": {
+      "file": "run.svg",
+      "emoji": "🏃",
+      "label": "Run",
+      "section": "pose-carousel"
+    },
+    "jump": {
+      "file": "jump.svg",
+      "emoji": "🦘",
+      "label": "Jump",
+      "section": "pose-carousel"
+    },
+    "crouch": {
+      "file": "crouch.svg",
+      "emoji": "🧎",
+      "label": "Crouch",
+      "section": "pose-carousel"
+    },
+    "wave-hand": {
+      "file": "wave-hand.svg",
+      "emoji": "👋",
+      "label": "Wave Hand",
+      "section": "pose-carousel"
+    },
+    "wave-pose": {
+      "file": "wave-pose.svg",
+      "emoji": "👋",
+      "label": "Wave Pose",
+      "section": "movement-carousel"
+    },
+    "tpose": {
+      "file": "tpose.svg",
+      "emoji": "✝️",
+      "label": "T-Pose",
+      "section": "pose-carousel"
+    },
+    "undo": {
+      "file": "undo.svg",
+      "emoji": "↩️",
+      "label": "Reset Pose",
+      "section": "pose-carousel"
+    },
+    "mirror": {
+      "file": "mirror.svg",
+      "emoji": "🪞",
+      "label": "Mirror Pose",
+      "section": "pose-carousel"
+    },
+    "dance": {
+      "file": "dance.svg",
+      "emoji": "🕺",
+      "label": "Dance",
+      "section": "movement-carousel"
+    },
+    "timeline-add": {
+      "file": "timeline-add.svg",
+      "emoji": "⏱️+",
+      "label": "Add to Timeline",
+      "section": "movement-carousel"
+    },
+    "link": {
+      "file": "link.svg",
+      "emoji": "🔗",
+      "label": "Link Mode",
+      "section": "floating-bar"
+    },
+    "undo-arrow": {
+      "file": "undo-arrow.svg",
+      "emoji": "↶",
+      "label": "Undo",
+      "section": "floating-bar"
+    },
+    "reset": {
+      "file": "reset.svg",
+      "emoji": "🔄",
+      "label": "Reset",
+      "section": "floating-bar"
+    },
+    "bone": {
+      "file": "bone.svg",
+      "emoji": "🦴",
+      "label": "Bone",
+      "section": "skeleton-panel"
+    },
+    "target": {
+      "file": "target.svg",
+      "emoji": "🎯",
+      "label": "Bind Bones",
+      "section": "skeleton-panel"
+    },
+    "search": {
+      "file": "search.svg",
+      "emoji": "🔍",
+      "label": "AI Auto-Detect",
+      "section": "skeleton-panel"
+    },
+    "speaker": {
+      "file": "speaker.svg",
+      "emoji": "🔊",
+      "label": "Speak (TTS)",
+      "section": "tts-section"
+    },
+    "export": {
+      "file": "export.svg",
+      "emoji": "📤",
+      "label": "Export Skeleton",
+      "section": "skeleton-toolbar"
+    },
+    "stop": {
+      "file": "stop.svg",
+      "emoji": "⏹️",
+      "label": "Stop Animation",
+      "section": "skeleton-toolbar"
+    },
+    "play-reverse": {
+      "file": "play-reverse.svg",
+      "emoji": "◀️",
+      "label": "Play Reverse",
+      "section": "skeleton-toolbar"
+    },
+    "ping-pong": {
+      "file": "ping-pong.svg",
+      "emoji": "↔️",
+      "label": "Ping-Pong",
+      "section": "skeleton-toolbar"
+    },
+    "infinity": {
+      "file": "infinity.svg",
+      "emoji": "∞",
+      "label": "Infinite",
+      "section": "skeleton-toolbar"
+    },
+    "plus": {
+      "file": "plus.svg",
+      "emoji": "➕",
+      "label": "Add/Create",
+      "section": "skeleton-panel"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "smart-color-picker",
+  "version": "1.3.0",
+  "description": "Self-contained color picker widget (solid, gradient, alpha, presets, tutorial tips, i18n) — single HTML, zero dependencies.",
+  "main": "smart-color-picker.html",
+  "files": [
+    "smart-color-picker.html",
+    "smart-colorset.json",
+    "smart-color-picker.i18n.csv",
+    "demo.html",
+    "README.md"
+  ],
+  "keywords": [
+    "color-picker",
+    "gradient",
+    "widget",
+    "spa",
+    "standalone",
+    "smart-widget"
+  ],
+  "browser": "smart-color-picker.html",
+  "cdn": {
+    "jsdelivr": "smart-color-picker.html",
+    "type": "html-spa"
+  },
+  "api": {
+    "global": "SmartColorPicker",
+    "config": "SmartColorPickerConfig",
+    "messages": {
+      "envelope": { "type": "smart-widget", "action": "<scp:*>", "data": {} },
+      "in": ["scp:open", "scp:close", "scp:set", "scp:setTheme", "scp:get", "scp:setGradient"],
+      "out": ["scp:color", "scp:validate", "scp:close", "scp:size"]
+    }
+  }
+}

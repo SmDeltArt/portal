@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmΔrt Widgets — W1</title>
+  <meta name="description" content="SmΔrt Widgets W1: Clipboard, SVG Editor and API Settings.">
+  <style>
+    :root { color-scheme: dark; --bg:#101724; --card:#1b2739; --line:#395572; --text:#f0f6fc; --accent:#64dfc1; }
+    * { box-sizing: border-box; }
+    html,body { height:100%; margin:0; color:var(--text); background:var(--bg); font:16px/1.4 system-ui,Arial,sans-serif; }
+    body { display:flex; flex-direction:column; }
+    header { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; padding:.7rem 1rem; border-bottom:1px solid var(--line); }
+    h1 { margin:0 .7rem 0 0; font-size:1rem; white-space:nowrap; }
+    nav { display:flex; gap:.4rem; flex-wrap:wrap; }
+    nav button { cursor:pointer; color:var(--text); background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.42rem .7rem; font:inherit; }
+    nav button[aria-current="page"] { border-color:var(--accent); color:var(--accent); }
+    iframe { display:block; flex:1; width:100%; min-height:0; border:0; background:var(--bg); }
+  </style>
+</head>
+<body>
+  <header><h1>SmΔrt Widgets · W1</h1><nav aria-label="Applications">
+    <button data-app="clip">📋 Clipboard</button>
+    <button data-app="svg">🎨 SVG Editor</button>
+    <button data-app="api">⚙ API Settings</button>
+  </nav></header>
+  <iframe id="w1-app-frame" title="SmΔrt Widgets application" allow="clipboard-read; clipboard-write; microphone; fullscreen"></iframe>
+  <script>
+    (() => {
+      const paths = Object.freeze({ clip:'clipboard-manager.html', svg:'smart-svg-editor.html', api:'api-settings.html?embed=true' });
+      const frame = document.querySelector('#w1-app-frame');
+      function show(app) {
+        if (!Object.hasOwn(paths,app)) app='clip';
+        const target=paths[app];
+        if (frame.dataset.app !== app) { frame.src=target; frame.dataset.app=app; }
+        document.querySelectorAll('nav button[data-app]').forEach(button=>{
+          if (button.dataset.app===app) button.setAttribute('aria-current','page');
+          else button.removeAttribute('aria-current');
+        });
+        return app;
+      }
+      function fromUrl() { return new URLSearchParams(location.search).get('app')||'clip'; }
+      document.querySelectorAll('nav button[data-app]').forEach(button=>button.addEventListener('click',()=>{
+        const app=show(button.dataset.app);
+        const url=new URL(location.href);url.searchParams.set('app',app);
+        history.pushState({app},'',url);
+      }));
+      addEventListener('popstate',()=>show(fromUrl()));
+      show(fromUrl());
+    })();
+  </script>
+</body>
+</html>

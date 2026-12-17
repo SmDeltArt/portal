@@ -28,7 +28,6 @@
 portal/
 ├── index.html                   # Main Portal
 ├── api-settings/                # Limited BYOK and local-model edition
-├── studio/                      # App 1 coming-soon page
 ├── player-widget/               # W2 entry
 └── widgets/
     ├── index.html               # W1 coming-soon page and widget navigation
@@ -42,10 +41,10 @@ portal/
 
 ```powershell
 # Run from this Portal folder
-python -m http.server 5511 --bind 127.0.0.1
+python -m http.server 5510 --bind 127.0.0.1
 ```
 
-Open http://localhost:5511/ to test the Portal with these routes at the web root.
+Open http://localhost:5510/ to test the Portal with these routes at the web root.
 
 ---
 

@@ -1,0 +1,4182 @@
+﻿<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover"
+    />
+
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <meta name="theme-color" content="#1a1a2e" />
+
+    <title>SmΔrt Media Forge</title>
+
+    <!-- Animated delta favicon: 12×120° steps, stops at random 9–12 -->
+
+    <link
+      rel="icon"
+      id="dynamicFavicon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpolygon points='16,5.33 26.67,24 5.33,24' fill='none' stroke='%2300ffff' stroke-width='2.5'/%3E%3C/svg%3E"
+    />
+
+    <script>
+      (function () {
+        var STEP_DEG = 120;
+
+        var STEP_MS = 350;
+
+        var steps = 9 + Math.floor(Math.random() * 4); // 9‒12
+
+        var total = steps * STEP_DEG;
+
+        var duration = steps * STEP_MS;
+
+        var colors = ["%2300ffff", "%231dff00", "%23fcf20a"];
+
+        var link = document.getElementById("dynamicFavicon");
+
+        function svgAt(rot, col) {
+          return (
+            "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpolygon points='16,5.33 26.67,24 5.33,24' fill='none' stroke='" +
+            col +
+            "' stroke-width='2.5' transform='rotate(" +
+            rot +
+            " 16 17.78)'/%3E%3C/svg%3E"
+          );
+        }
+
+        var start = null;
+
+        function frame(ts) {
+          if (!start) start = ts;
+
+          var t = Math.min((ts - start) / duration, 1);
+
+          var rot = Math.round((t * total) / STEP_DEG) * STEP_DEG; // snap to step
+
+          var col = colors[Math.floor(rot / STEP_DEG) % 3];
+
+          if (link) link.href = svgAt(rot % 360, col);
+
+          if (t < 1) requestAnimationFrame(frame);
+        }
+
+        requestAnimationFrame(frame);
+      })();
+    </script>
+
+    <link rel="stylesheet" href="styles.css" />
+
+    <link rel="stylesheet" href="viewer-smart-toolbar.css" />
+
+    <!-- SmΔrt Popup Library for API Settings Widget -->
+
+    <script src="lib/smart-popup-library.js"></script>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "jszip": "https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"
+        }
+      }
+    </script>
+
+    <script type="module" src="src/script.js"></script>
+
+    <script type="module" src="src/protectionDetector.js"></script>
+
+    <script type="module" src="src/watermark.js"></script>
+
+    <script type="module" src="src/metadata.js"></script>
+
+    <script type="module" src="src/fileHandler.js"></script>
+
+    <script type="module" src="src/imageConverter.js?v=20251116"></script>
+
+    <script type="module" src="src/assetGenerator.js?v=20251116"></script>
+
+    <script type="module" src="src/svgExporter.js?v=20251116"></script>
+
+    <script type="module" src="src/bgRemovalTools.js?v=20251116"></script>
+
+    <script type="module" src="src/viewer.js?v=20251116"></script>
+
+    <script type="module" src="src/aiSvgGen.js?v=20251116"></script>
+
+    <script type="module" src="src/svgAnimator.js"></script>
+
+    <script type="module" src="src/aiBackgroundGen.js?v=20251116"></script>
+
+    <script src="src/rasterDraw.js?v=20251116"></script>
+  </head>
+
+  <body>
+    <div id="appContainer" class="container">
+      <div class="container">
+        <header>
+          <h1 class="title">
+            <button
+              id="apiSettingsBtn"
+              title="Open API Settings (CAD-AI)"
+              style="
+                display: inline-flex;
+
+                align-items: center;
+
+                background: none;
+
+                border: none;
+
+                padding: 0;
+
+                cursor: pointer;
+              "
+            >
+              <img
+                id="forgeLogo"
+                src="brand/logo/media-forge-logo-animated.svg"
+                alt="SmΔrt Media Forge logo"
+                width="40"
+                height="40"
+                style="vertical-align: middle; margin-right: 8px"
+              />
+            </button>
+
+            <span class="title-sm">Sm</span><span class="title-delta">Δ</span
+            ><span class="title-sm">rt Media Forge</span>
+          </h1>
+
+          <p class="subtitle">SmΔrt = Self-made Media Forge in real time</p>
+        </header>
+
+        <div class="upload-section">
+          <h2>Image Gallery <span id="imageCount">(0/8)</span></h2>
+
+          <button
+            id="clearAllBtn"
+            class="clear-all-btn"
+            title="Clear all uploaded files, previews, and generated assets"
+          >
+            ×
+          </button>
+
+          <div class="drop-area" id="dropArea">
+            <p>Drag & drop images here or</p>
+
+            <button id="selectFiles">Select Files</button>
+
+            <input
+              type="file"
+              id="fileInput"
+              multiple
+              accept=".svg,.png,.jpg,.jpeg,.webp,.ico,.pdf"
+              hidden
+            />
+          </div>
+
+          <!-- Multi-Image Gallery -->
+
+          <div id="imageGallery" class="image-gallery">
+            <!-- Image thumbnails will be dynamically added here -->
+          </div>
+
+          <!-- Quick Actions -->
+
+          <div class="gallery-actions" id="galleryActions">
+            <button id="openViewerBtn" class="primary-btn">
+              📝 Open in Viewer & Editor
+            </button>
+
+            <button id="aiBackgroundGeneratorBtn" class="secondary-btn">
+              🎨 Create New with AI BG
+            </button>
+
+            <button id="openAiGeneratorBtn" class="secondary-btn">
+              🎨 Generate with AI
+            </button>
+
+            <button id="openSvgStudioBtn" class="secondary-btn">
+              🎞 SVG Studio
+            </button>
+          </div>
+
+          <!-- AI Background Generator inline panel (below its button) -->
+          <div id="aiBgInlineContainer"></div>
+          <!-- AI SVG Generator inline panel injected here by viewer.js -->
+          <div id="aiInlinePanelContainer"></div>
+
+          <!-- Legacy file list for compatibility -->
+
+          <div class="file-list" id="fileList" style="display: none">
+            <!-- File items will be dynamically added here -->
+
+            <!-- Header with rename/matrix buttons added by JS -->
+          </div>
+
+          <div class="file-options">
+            <!-- Protection status injected by JS -->
+
+            <!-- Compatibility Matrix Button moved to file-list-header -->
+
+            <!-- File Handling Options will be injected here conditionally -->
+          </div>
+        </div>
+
+        <div class="config-section">
+          <h2>Configuration</h2>
+
+          <div class="view-toggle">
+            <button id="metadataTabBtn" class="active">⚙ Metadata</button>
+
+            <button id="assetGenerationBtn">🏭 Media Factory</button>
+
+            <!-- hidden: JS tab-system compatibility aliases -->
+
+            <button id="tableViewBtn" style="display: none">Table View</button>
+
+            <button id="jsonViewBtn" style="display: none">JSON View</button>
+
+            <button id="metadataTableBtn" style="display: none">
+              Metadata Table
+            </button>
+
+            <button id="svgPreviewStudioBtn" style="display: none">
+              SVG Preview Studio
+            </button>
+
+            <button id="viewerBtn" style="display: none">Viewer +</button>
+          </div>
+
+          <div id="metadataSubNav" class="metadata-sub-nav">
+            <!-- Brand preset row + Load/Save — centralized above all 3 sub-tabs -->
+
+            <div
+              id="brandPresetBar"
+              style="
+                display: flex;
+
+                flex-wrap: wrap;
+
+                gap: 6px;
+
+                align-items: center;
+
+                padding: 6px 0 8px;
+
+                border-bottom: 1px solid rgba(0, 255, 255, 0.15);
+
+                margin-bottom: 6px;
+
+                width: 100%;
+              "
+            >
+              <label style="font-size: 12px"
+                >Preset
+
+                <select id="brandPreset" style="margin-left: 4px">
+                  <option value="smdeltart">SmDeltArt</option>
+
+                  <option value="caddeltai">CadDeltAI SPRL</option>
+
+                  <option value="tetrais">Tetrais</option>
+
+                  <option value="topic-earth">topic.earth</option>
+
+                  <option value="custom">Custom</option>
+                </select>
+              </label>
+
+              <!-- Hidden brand fields — populated by applyBrandPreset() -->
+
+              <input
+                type="hidden"
+                id="brandTitle"
+                value="SmDeltArt Collection"
+              />
+
+              <input
+                type="hidden"
+                id="brandCreator"
+                value="BenDes / SmDeltArt"
+              />
+
+              <input
+                type="hidden"
+                id="brandCopyright"
+                value="© 2026 SmDeltArt"
+              />
+
+              <input
+                type="hidden"
+                id="brandUrl"
+                value="https://smdeltart.com"
+              />
+
+              <button
+                id="brandSyncMetaBtn"
+                class="secondary-btn"
+                title="Apply preset to all 3 metadata tabs"
+                style="font-size: 11px; padding: 3px 8px"
+              >
+                → Sync
+              </button>
+
+              <button
+                id="loadConfigBtn"
+                style="font-size: 11px; padding: 3px 8px"
+              >
+                📂 Load
+              </button>
+
+              <button
+                id="saveConfigBtn"
+                style="font-size: 11px; padding: 3px 8px"
+              >
+                💾 Save
+              </button>
+
+              <button
+                id="defaultConfigBtn"
+                style="font-size: 11px; padding: 3px 8px"
+              >
+                ↺ Default
+              </button>
+            </div>
+
+            <button id="metaSubTableBtn" class="sub-active">⚙ Settings</button>
+
+            <button id="metaSubJsonBtn">{ } JSON</button>
+
+            <button id="metaSubSchemaBtn">🗂 XMP Fields</button>
+          </div>
+
+          <div id="tableView" class="config-view">
+            <table>
+              <tr>
+                <th colspan="2">Metadata</th>
+              </tr>
+
+              <tr>
+                <td>Creator Name</td>
+
+                <td>
+                  <input type="text" id="creatorName" value="Your Name" />
+                </td>
+              </tr>
+
+              <tr>
+                <td>License</td>
+
+                <td>
+                  <select id="license">
+                    <option value="all-rights-reserved">
+                      All Rights Reserved
+                    </option>
+
+                    <option value="cc-by">Creative Commons (CC BY)</option>
+
+                    <option value="cc-by-sa">CC BY-SA</option>
+
+                    <option value="cc-by-nc">CC BY-NC</option>
+
+                    <option value="public-domain">Public Domain</option>
+                  </select>
+                </td>
+              </tr>
+
+              <tr>
+                <td>Creation Date</td>
+
+                <td><input type="text" id="creationDate" value="" /></td>
+              </tr>
+
+              <tr>
+                <th colspan="2">Protection</th>
+              </tr>
+
+              <tr>
+                <td>SVG Script Protection</td>
+
+                <td>
+                  <input type="checkbox" id="svgScriptProtection" checked />
+                </td>
+              </tr>
+
+              <tr>
+                <td>Webhook URL (for SVG alerts)</td>
+
+                <td><input type="text" id="webhookUrl" value="" /></td>
+              </tr>
+            </table>
+          </div>
+
+          <div id="jsonView" class="config-view hidden">
+            <textarea id="configJson"></textarea>
+          </div>
+
+          <div id="metadataTableView" class="config-view hidden">
+            <div class="metadata-actions">
+              <button id="loadExampleMetadataBtn">Load Example</button>
+
+              <button id="clearMetadataBtn">Clear All</button>
+
+              <button id="addMetadataRowBtn">Add Field</button>
+            </div>
+
+            <table id="metadataTable">
+              <thead>
+                <tr>
+                  <th>Field</th>
+
+                  <th>Value</th>
+
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                <!-- Metadata rows will be added here -->
+              </tbody>
+            </table>
+          </div>
+
+          <div id="assetGenerationView" class="config-view hidden">
+            <h3>Media Factory</h3>
+
+            <!-- Asset Uploads: Logo square + Banner rectangular, centered -->
+
+            <div
+              class="asset-upload-container"
+              style="
+                display: flex;
+
+                flex-wrap: wrap;
+
+                gap: 20px;
+
+                justify-content: center;
+
+                align-items: flex-start;
+              "
+            >
+              <div class="asset-upload asset-upload--square">
+                <h4>
+                  Logo SVG
+
+                  <span
+                    id="logoSmilBadge"
+                    style="display: none; color: #ffe94d; font-size: 11px"
+                    >SMIL ✦</span
+                  >
+                </h4>
+
+                <div
+                  class="drop-area asset-drop asset-drop--square"
+                  id="logoDropArea"
+                >
+                  <p>Drag &amp; drop SVG (static or animated) or</p>
+
+                  <button id="selectLogoBtn">Select Logo</button>
+
+                  <input
+                    type="file"
+                    id="logoInput"
+                    accept=".svg,image/svg+xml"
+                    hidden
+                  />
+                </div>
+
+                <div
+                  id="logoPreview"
+                  class="asset-preview asset-preview--square"
+                ></div>
+
+                <div
+                  id="logoSmilControls"
+                  style="display: none; margin-top: 8px; font-size: 12px"
+                >
+                  <label
+                    >Frames<input
+                      id="logoAnimFrameCount"
+                      type="number"
+                      min="24"
+                      max="360"
+                      value="72"
+                      style="width: 62px; margin-left: 4px"
+                  /></label>
+
+                  <label style="margin-left: 8px"
+                    >FPS<input
+                      id="logoAnimFps"
+                      type="number"
+                      min="6"
+                      max="60"
+                      value="12"
+                      style="width: 52px; margin-left: 4px"
+                  /></label>
+
+                  <label style="margin-left: 8px"
+                    >Size
+
+                    <select id="logoAnimSizePreset">
+                      <option value="500x500">Profile 500×500</option>
+
+                      <option value="256x256">Icon 256×256</option>
+
+                      <option value="1080x1080">Square 1080×1080</option>
+
+                      <option value="1200x630">OG 1200×630</option>
+                    </select>
+                  </label>
+
+                  <button
+                    id="genLogoAnimExportBtn"
+                    class="primary-btn"
+                    style="margin-left: 8px; font-size: 12px"
+                  >
+                    ⬇ Animated ZIP
+                  </button>
+                </div>
+              </div>
+
+              <div class="asset-upload asset-upload--rect">
+                <h4>
+                  Banner SVG
+
+                  <span
+                    id="bannerSmilBadge"
+                    style="display: none; color: #ffe94d; font-size: 11px"
+                    >SMIL ✦</span
+                  >
+                </h4>
+
+                <div
+                  class="drop-area asset-drop asset-drop--rect"
+                  id="bannerDropArea"
+                >
+                  <p>Drag &amp; drop SVG (static or animated) or</p>
+
+                  <button id="selectBannerBtn">Select Banner</button>
+
+                  <input
+                    type="file"
+                    id="bannerInput"
+                    accept=".svg,image/svg+xml"
+                    hidden
+                  />
+                </div>
+
+                <div
+                  id="bannerPreview"
+                  class="asset-preview asset-preview--rect"
+                ></div>
+
+                <div
+                  id="bannerSmilControls"
+                  style="display: none; margin-top: 8px; font-size: 12px"
+                >
+                  <label
+                    >Frames<input
+                      id="bannerAnimFrameCount"
+                      type="number"
+                      min="24"
+                      max="360"
+                      value="72"
+                      style="width: 62px; margin-left: 4px"
+                  /></label>
+
+                  <label style="margin-left: 8px"
+                    >FPS<input
+                      id="bannerAnimFps"
+                      type="number"
+                      min="6"
+                      max="60"
+                      value="12"
+                      style="width: 52px; margin-left: 4px"
+                  /></label>
+
+                  <label style="margin-left: 8px"
+                    >Size
+
+                    <select id="bannerAnimSizePreset">
+                      <option value="1200x630">OG 1200×630</option>
+
+                      <option value="1500x500">X Banner 1500×500</option>
+
+                      <option value="1584x396">LinkedIn 1584×396</option>
+
+                      <option value="1080x1080">Square 1080×1080</option>
+
+                      <option value="1920x1080">Wide 1920×1080</option>
+                    </select>
+                  </label>
+
+                  <button
+                    id="genBannerAnimExportBtn"
+                    class="primary-btn"
+                    style="margin-left: 8px; font-size: 12px"
+                  >
+                    ⬇ Animated ZIP
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="visual-style-options option-row">
+              <label>Visual Style:</label>
+
+              <label
+                ><input
+                  type="radio"
+                  name="visualStyle"
+                  value="original"
+                  checked
+                />
+
+                Original Colors</label
+              >
+
+              <label
+                ><input type="radio" name="visualStyle" value="bw" /> Black
+                &amp; White</label
+              >
+
+              <label
+                ><input
+                  type="radio"
+                  name="visualStyle"
+                  value="white_transparent"
+                />
+
+                White + Transparency</label
+              >
+            </div>
+
+            <div class="asset-protection-options option-row">
+              <label
+                for="applyProtectionToAssets"
+                title="Apply the main protection settings (metadata, watermark, etc.) to the generated assets."
+              >
+                <input type="checkbox" id="applyProtectionToAssets" /> Apply
+                Protections
+              </label>
+
+              <div id="assetProtectionLog" class="protection-log hidden"></div>
+            </div>
+
+            <div class="asset-generation-buttons">
+              <button id="generateLogoAssetsBtn" class="primary-btn" disabled>
+                Generate Logo Assets
+              </button>
+
+              <button id="generateBannerAssetsBtn" class="primary-btn" disabled>
+                Generate Banner Assets
+              </button>
+            </div>
+
+            <div class="generation-output" id="generationOutput">
+              <!-- Asset list and download options dynamically added here -->
+            </div>
+          </div>
+
+          <!-- SVG Preview Studio -->
+
+          <div id="svgPreviewStudioView" class="config-view hidden">
+            <div class="studio-toolbar">
+              <strong
+                style="color: #00ffff; margin-right: 6px; white-space: nowrap"
+                >SVG Preview Studio</strong
+              >
+
+              <button
+                id="studioLoadSvgBtn"
+                style="color: #ffe94d; border-color: rgba(255, 233, 77, 0.55)"
+              >
+                📂 Load SVG (SMIL)
+              </button>
+
+              <input
+                id="studioSvgInput"
+                type="file"
+                accept=".svg,image/svg+xml"
+                hidden
+              />
+
+              <button
+                id="studioBridgeBtn"
+                style="color: #ff2bd6; border-color: rgba(255, 43, 214, 0.45)"
+                title="Open widgets/smart-svg-editor in new tab"
+              >
+                🔗 SVG Editor
+              </button>
+
+              <label
+                >Format
+
+                <select id="studioFormat">
+                  <option value="1200x630">OG 1200×630</option>
+
+                  <option value="1500x500">X Banner 1500×500</option>
+
+                  <option value="1584x396">LinkedIn 1584×396</option>
+
+                  <option value="1080x1080">Square 1080×1080</option>
+
+                  <option value="500x500">Profile 500×500</option>
+
+                  <option value="1920x1080">Widescreen 1920×1080</option>
+
+                  <option value="custom">Custom</option>
+                </select>
+              </label>
+
+              <label
+                >W<input
+                  id="studioW"
+                  type="number"
+                  min="128"
+                  max="4096"
+                  value="1200"
+                  style="width: 68px"
+              /></label>
+
+              <label
+                >H<input
+                  id="studioH"
+                  type="number"
+                  min="128"
+                  max="4096"
+                  value="630"
+                  style="width: 68px"
+              /></label>
+
+              <label
+                >BG
+
+                <select id="studioBgMode">
+                  <option value="dark">Dark grid</option>
+
+                  <option value="transparent">Transparent</option>
+
+                  <option value="custom">Custom color</option>
+                </select>
+              </label>
+
+              <input
+                id="studioBgColor"
+                type="color"
+                value="#030413"
+                style="
+                  display: none;
+
+                  width: 36px;
+
+                  height: 28px;
+
+                  padding: 0;
+
+                  border: none;
+
+                  cursor: pointer;
+                "
+              />
+
+              <label
+                >Brand
+
+                <select id="studioBrandPreset">
+                  <option value="smdeltart">SmDeltArt</option>
+
+                  <option value="caddeltai">CadDeltAI</option>
+
+                  <option value="tetrais">Tetrais</option>
+
+                  <option value="topic-earth">topic.earth</option>
+
+                  <option value="custom">Custom</option>
+                </select>
+              </label>
+
+              <label
+                >Frames<input
+                  id="studioFrameCount"
+                  type="number"
+                  min="24"
+                  max="360"
+                  value="72"
+                  style="width: 58px"
+              /></label>
+
+              <label
+                >FPS<input
+                  id="studioFps"
+                  type="number"
+                  min="6"
+                  max="60"
+                  value="12"
+                  style="width: 52px"
+              /></label>
+
+              <button id="studioPause">⏸ Pause</button>
+
+              <button
+                id="studioSavePng"
+                style="color: #60ff00; border-color: rgba(96, 255, 0, 0.55)"
+              >
+                ⬇ PNG
+              </button>
+
+              <button
+                id="studioSaveZip"
+                style="color: #ffe94d; border-color: rgba(255, 233, 77, 0.55)"
+              >
+                ⬇ ZIP+CMDs
+              </button>
+
+              <button
+                id="studioRecWebm"
+                style="color: #ff2bd6; border-color: rgba(255, 43, 214, 0.55)"
+              >
+                ● WebM
+              </button>
+
+              <span
+                id="studioStatus"
+                style="
+                  margin-left: auto;
+
+                  color: #ffe94d;
+
+                  min-width: 160px;
+
+                  text-align: right;
+                "
+                >ready — load SVG or use dark BG</span
+              >
+            </div>
+
+            <div
+              id="studioProgress"
+              style="
+                height: 2px;
+
+                width: 0;
+
+                background: #60ff00;
+
+                transition: width 0.1s;
+              "
+            ></div>
+
+            <div class="studio-layout">
+              <div class="studio-panel">
+                <div class="studio-panel-header">Layers</div>
+
+                <ul id="studioLayerTree" class="layer-tree"></ul>
+
+                <div class="studio-panel-header" style="margin-top: 14px">
+                  Text overlays
+                </div>
+
+                <div class="studio-text-controls">
+                  <label style="display: block; margin-bottom: 6px"
+                    >Title
+
+                    <input
+                      id="studioTitle"
+                      type="text"
+                      value="SmΔrt Collection"
+                    />
+                  </label>
+
+                  <label style="display: block"
+                    >Subtitle
+
+                    <input
+                      id="studioSubtitle"
+                      type="text"
+                      value="smdeltart.com"
+                    />
+                  </label>
+                </div>
+
+                <div class="studio-panel-header" style="margin-top: 14px">
+                  SVG layer · drag canvas to move
+                </div>
+
+                <div class="studio-svg-controls">
+                  <label style="display: block; margin-bottom: 6px"
+                    >Scale
+
+                    <input
+                      id="studioSvgScale"
+                      type="range"
+                      min="10"
+                      max="200"
+                      value="80"
+                      style="width: 110px; margin: 0 6px"
+                    />
+
+                    <span id="studioSvgScaleVal">80%</span>
+                  </label>
+
+                  <label
+                    >X <input id="studioSvgX" type="number" value="0"
+                  /></label>
+
+                  &nbsp;
+
+                  <label
+                    >Y <input id="studioSvgY" type="number" value="0"
+                  /></label>
+                </div>
+              </div>
+
+              <div class="studio-canvas-wrap">
+                <canvas
+                  id="studioCanvas"
+                  width="1200"
+                  height="630"
+                  style="
+                    max-width: 100%;
+
+                    height: auto;
+
+                    display: block;
+
+                    cursor: grab;
+
+                    background: #030413;
+
+                    border: 1px solid rgba(0, 255, 255, 0.15);
+                  "
+                ></canvas>
+              </div>
+            </div>
+
+            <pre
+              id="studioCmdPreview"
+              style="
+                margin-top: 10px;
+
+                background: rgba(2, 4, 9, 0.75);
+
+                border: 1px solid rgba(0, 255, 255, 0.18);
+
+                border-radius: 4px;
+
+                padding: 10px 14px;
+
+                color: #00ffff;
+
+                font-size: 11px;
+
+                white-space: pre-wrap;
+
+                overflow-x: auto;
+              "
+            ></pre>
+          </div>
+
+          <div id="viewerView" class="config-view hidden">
+            <h3>Advanced Image Viewer & Editor</h3>
+
+            <p class="info-text">
+              Select an image from the gallery above to open it in the viewer.
+            </p>
+
+            <p class="info-text">
+              The viewer provides advanced editing tools including:
+            </p>
+
+            <ul class="feature-list">
+              <li>✨ AI-powered image generation</li>
+
+              <li>🎨 Background removal (AI & manual tools)</li>
+
+              <li>🖼️ Vectorization (convert raster to SVG)</li>
+
+              <li>💧 Watermarking and protection</li>
+
+              <li>📐 Format conversion and optimization</li>
+            </ul>
+          </div>
+
+          <div class="config-actions" style="display: none">
+            <button id="_loadConfigBtnLegacy">Load Config</button>
+
+            <button id="_saveConfigBtnLegacy">Save Config</button>
+
+            <button id="_defaultConfigBtnLegacy">Default Config</button>
+          </div>
+        </div>
+
+        <div class="process-section">
+          <button id="processBtn" class="primary-btn">Protect Files</button>
+        </div>
+
+        <div class="output-section">
+          <h2>Protected Files</h2>
+
+          <div id="outputFiles" class="output-files"></div>
+
+          <!-- Download All button and customization section added by JS -->
+        </div>
+
+        <footer>
+          <p>SmΔrt Media Forge v1.0 2024</p>
+
+          <!-- Logout button will be removed by JS -->
+        </footer>
+      </div>
+    </div>
+
+    <!-- Image Viewer Modal -->
+
+    <div id="imageViewerModal" class="image-viewer-modal hidden">
+      <div class="viewer-backdrop"></div>
+
+      <div class="viewer-container">
+        <!-- Header - Single Line -->
+
+        <div class="viewer-header">
+          <div
+            class="file-info-group"
+            style="display: flex; align-items: center; gap: 8px"
+          >
+            <input
+              type="text"
+              id="viewerFilename"
+              class="filename-input"
+              value="untitled"
+              title="Edit filename"
+            />
+
+            <button
+              id="reloadOriginalBtn"
+              class="icon-btn"
+              title="Reload Original Image"
+              style="
+                font-size: 1.1rem;
+
+                padding: 6px 10px;
+
+                background: rgba(255, 152, 0, 0.1);
+
+                border: 1px solid rgba(255, 152, 0, 0.3);
+              "
+            >
+              🔄
+            </button>
+
+            <span id="viewerFormatBadge" class="format-badge">PNG</span>
+          </div>
+
+          <div class="toolbar-menu">
+            <div class="toolbar-item export-format">
+              <span class="item-icon">💾</span>
+
+              <select
+                id="exportFormatSelect"
+                class="format-select"
+                title="Export format"
+              >
+                <option value="png">PNG</option>
+
+                <option value="jpg">JPG</option>
+
+                <option value="webp">WebP</option>
+
+                <option value="svg">SVG</option>
+              </select>
+            </div>
+
+            <button
+              class="toolbar-item"
+              id="imageInfoBtn"
+              title="View image details"
+            >
+              <span class="item-icon">ℹ️</span>
+
+              <span class="item-label">Info</span>
+            </button>
+
+            <div
+              class="toolbar-item export-format"
+              id="viewerBgColorPicker"
+              style="display: none"
+            >
+              <span class="item-icon">🎨</span>
+
+              <input
+                type="color"
+                id="viewerBgColor"
+                value="#1a1a2e"
+                title="Preview background color"
+                style="
+                  width: 40px;
+
+                  height: 28px;
+
+                  border: 1px solid rgba(255, 255, 255, 0.2);
+
+                  border-radius: 4px;
+
+                  cursor: pointer;
+                "
+              />
+
+              <button
+                id="checkerboardToggleBtn"
+                title="Checkerboard settings"
+                style="
+                  background: none;
+
+                  border: none;
+
+                  font-size: 20px;
+
+                  cursor: pointer;
+
+                  padding: 0 4px;
+
+                  line-height: 1;
+                "
+              >
+                ▦
+              </button>
+            </div>
+
+            <button
+              class="toolbar-item"
+              id="sendToGalleryBtn"
+              title="Add to gallery"
+            >
+              <span class="item-icon">📸</span>
+
+              <span class="item-label">Gallery</span>
+            </button>
+
+            <button
+              class="toolbar-item"
+              id="downloadOriginalBtn"
+              title="Download original"
+            >
+              <span class="item-icon">⬇️</span>
+
+              <span class="item-label">Original</span>
+            </button>
+
+            <button
+              class="toolbar-item primary"
+              id="downloadEditedBtn"
+              title="Download edited"
+            >
+              <span class="item-icon">💾</span>
+
+              <span class="item-label">Download</span>
+            </button>
+          </div>
+
+          <button id="closeViewerBtn" class="close-viewer">×</button>
+        </div>
+
+        <!-- Main Layout: Image Viewer + Right Panel -->
+
+        <div class="viewer-main-layout">
+          <!-- Left: Image Display (Full Width) -->
+
+          <div class="viewer-content">
+            <div class="image-display-area">
+              <div id="image-content-wrapper">
+                <img id="viewerImage" src="" alt="Viewer Image" />
+              </div>
+
+              <div id="cropOverlay" class="crop-overlay hidden">
+                <div class="crop-rectangle">
+                  <div class="crop-handle corner top-left"></div>
+
+                  <div class="crop-handle corner top-right"></div>
+
+                  <div class="crop-handle corner bottom-left"></div>
+
+                  <div class="crop-handle corner bottom-right"></div>
+
+                  <div class="crop-handle edge top"></div>
+
+                  <div class="crop-handle edge bottom"></div>
+
+                  <div class="crop-handle edge left"></div>
+
+                  <div class="crop-handle edge right"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="viewer-tools">
+              <div class="viewer-tools-header">
+                <div class="header-controls">
+                  <button
+                    id="refreshRasterViewBtn"
+                    class="icon-btn"
+                    title="Refresh View"
+                  >
+                    🔄
+                  </button>
+
+                  <button
+                    id="applyRasterQuickBtn"
+                    class="icon-btn"
+                    title="Apply Changes"
+                  >
+                    ✅
+                  </button>
+
+                  <button
+                    id="collapseRasterBtn"
+                    class="icon-btn"
+                    title="Collapse (3 states)"
+                  >
+                    ▽
+                  </button>
+
+                  <button
+                    id="closeToolsBtn"
+                    class="icon-btn"
+                    title="Close Current Tool"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div class="viewer-tools-content">
+                <div class="tool-section crop-section hidden">
+                  <h4>Crop Tool</h4>
+
+                  <div class="crop-inputs">
+                    <label
+                      >Left:
+
+                      <input
+                        type="number"
+                        id="cropLeft"
+                        min="0"
+                        max="100"
+                        value="0"
+                      />%</label
+                    >
+
+                    <label
+                      >Top:
+
+                      <input
+                        type="number"
+                        id="cropTop"
+                        min="0"
+                        max="100"
+                        value="0"
+                      />%</label
+                    >
+
+                    <label
+                      >Width:
+
+                      <input
+                        type="number"
+                        id="cropWidth"
+                        min="1"
+                        max="100"
+                        value="100"
+                      />%</label
+                    >
+
+                    <label
+                      >Height:
+
+                      <input
+                        type="number"
+                        id="cropHeight"
+                        min="1"
+                        max="100"
+                        value="100"
+                      />%</label
+                    >
+                  </div>
+
+                  <div
+                    class="crop-ratio-lock"
+                    style="margin: 10px 0; text-align: center"
+                  >
+                    <button
+                      id="cropRatioLockBtn"
+                      class="icon-btn"
+                      title="Lock Aspect Ratio"
+                      style="font-size: 1.2rem; padding: 8px 16px"
+                    >
+                      🔓
+                    </button>
+                  </div>
+
+                  <div class="crop-actions">
+                    <button id="applyCropBtn" class="primary-btn">
+                      Apply Crop
+                    </button>
+
+                    <button id="resetCropBtn" class="secondary-btn">
+                      Reset
+                    </button>
+                  </div>
+                </div>
+
+                <div class="tool-section filter-section hidden">
+                  <h4>Filters</h4>
+
+                  <div
+                    class="filter-controls"
+                    style="
+                      display: grid;
+
+                      grid-template-columns: repeat(3, 1fr);
+
+                      gap: 8px;
+
+                      margin-bottom: 15px;
+                    "
+                  >
+                    <button class="filter-btn active" data-filter="none">
+                      Original
+                    </button>
+
+                    <button class="filter-btn" data-filter="grayscale">
+                      Grayscale
+                    </button>
+
+                    <button class="filter-btn" data-filter="sepia">
+                      Sepia
+                    </button>
+
+                    <button class="filter-btn" data-filter="invert">
+                      Invert
+                    </button>
+
+                    <button class="filter-btn" data-filter="blur">Blur</button>
+
+                    <button class="filter-btn" data-filter="brightness">
+                      Brightness
+                    </button>
+
+                    <button class="filter-btn" data-filter="contrast">
+                      Contrast
+                    </button>
+
+                    <button class="filter-btn" data-filter="saturate">
+                      Saturation
+                    </button>
+
+                    <button class="filter-btn" data-filter="hue-rotate">
+                      Hue Shift
+                    </button>
+
+                    <button class="filter-btn" data-filter="pixelate">
+                      Pixelate
+                    </button>
+
+                    <button class="filter-btn" data-filter="edge-detect">
+                      Edge Detect
+                    </button>
+
+                    <button class="filter-btn" data-filter="posterize">
+                      Posterize
+                    </button>
+                  </div>
+
+                  <div
+                    class="filter-intensity"
+                    style="
+                      margin-top: 15px;
+
+                      padding-top: 15px;
+
+                      border-top: 1px solid rgba(100, 255, 218, 0.2);
+                    "
+                  >
+                    <label
+                      style="
+                        display: block;
+
+                        margin-bottom: 8px;
+
+                        font-size: 0.9rem;
+                      "
+                    >
+                      Intensity: <span id="filterIntensityValue">100</span>%
+                    </label>
+
+                    <input
+                      type="range"
+                      id="filterIntensitySlider"
+                      min="0"
+                      max="100"
+                      value="100"
+                      style="width: 100%; cursor: pointer"
+                    />
+                  </div>
+
+                  <div
+                    class="filter-actions"
+                    style="margin-top: 15px; display: flex; gap: 10px"
+                  >
+                    <button
+                      id="applyFilterBtn"
+                      class="primary-btn"
+                      style="flex: 1"
+                    >
+                      Apply Filter
+                    </button>
+
+                    <button
+                      id="resetFilterBtn"
+                      class="secondary-btn"
+                      style="flex: 1"
+                    >
+                      Reset Preview
+                    </button>
+                  </div>
+                </div>
+
+                <div class="tool-section resize-section hidden">
+                  <h4>Resize Image</h4>
+
+                  <div
+                    class="resize-inputs"
+                    style="display: flex; flex-direction: column; gap: 10px"
+                  >
+                    <div style="display: flex; gap: 10px; align-items: center">
+                      <label style="flex: 1"
+                        >Width:
+
+                        <input
+                          type="number"
+                          id="resizeWidth"
+                          min="10"
+                          max="8192"
+                          value="800"
+                          style="width: 100px"
+                        />px</label
+                      >
+
+                      <button
+                        id="resizeAspectLockBtn"
+                        class="icon-btn"
+                        title="Lock Aspect Ratio"
+                        style="font-size: 1.2rem; padding: 8px; min-width: 40px"
+                      >
+                        🔒
+                      </button>
+
+                      <label style="flex: 1"
+                        >Height:
+
+                        <input
+                          type="number"
+                          id="resizeHeight"
+                          min="10"
+                          max="8192"
+                          value="600"
+                          style="width: 100px"
+                        />px</label
+                      >
+                    </div>
+
+                    <div style="display: flex; gap: 10px">
+                      <label style="flex: 1"
+                        >Scale:
+
+                        <input
+                          type="number"
+                          id="resizeScale"
+                          min="10"
+                          max="400"
+                          value="100"
+                          style="width: 80px"
+                        />%</label
+                      >
+                    </div>
+                  </div>
+
+                  <div class="resize-presets" style="margin-top: 15px">
+                    <label
+                      style="
+                        display: block;
+
+                        margin-bottom: 8px;
+
+                        font-size: 0.9rem;
+
+                        font-weight: 600;
+                      "
+                      >Quick Presets:</label
+                    >
+
+                    <div
+                      style="
+                        display: grid;
+
+                        grid-template-columns: repeat(3, 1fr);
+
+                        gap: 6px;
+
+                        margin-bottom: 10px;
+                      "
+                    >
+                      <button
+                        class="resize-preset-btn"
+                        data-size="original"
+                        style="
+                          padding: 6px;
+
+                          font-size: 0.85rem;
+
+                          background: rgba(100, 255, 218, 0.1);
+
+                          border: 1px solid rgba(100, 255, 218, 0.3);
+
+                          border-radius: 4px;
+
+                          cursor: pointer;
+                        "
+                      >
+                        Original
+                      </button>
+
+                      <button
+                        class="resize-preset-btn"
+                        data-size="1920x1080"
+                        style="
+                          padding: 6px;
+
+                          font-size: 0.85rem;
+
+                          background: rgba(59, 130, 246, 0.1);
+
+                          border: 1px solid rgba(59, 130, 246, 0.3);
+
+                          border-radius: 4px;
+
+                          cursor: pointer;
+                        "
+                      >
+                        1920×1080
+                      </button>
+
+                      <button
+                        class="resize-preset-btn"
+                        data-size="1280x720"
+                        style="
+                          padding: 6px;
+
+                          font-size: 0.85rem;
+
+                          background: rgba(59, 130, 246, 0.1);
+
+                          border: 1px solid rgba(59, 130, 246, 0.3);
+
+                          border-radius: 4px;
+
+                          cursor: pointer;
+                        "
+                      >
+                        1280×720
+                      </button>
+
+                      <button
+                        class="resize-preset-btn"
+                        data-size="800x600"
+                        style="
+                          padding: 6px;
+
+                          font-size: 0.85rem;
+
+                          background: rgba(59, 130, 246, 0.1);
+
+                          border: 1px solid rgba(59, 130, 246, 0.3);
+
+                          border-radius: 4px;
+
+                          cursor: pointer;
+                        "
+                      >
+                        800×600
+                      </button>
+
+                      <button
+                        class="resize-preset-btn"
+                        data-size="512x512"
+                        style="
+                          padding: 6px;
+
+                          font-size: 0.85rem;
+
+                          background: rgba(168, 85, 247, 0.1);
+
+                          border: 1px solid rgba(168, 85, 247, 0.3);
+
+                          border-radius: 4px;
+
+                          cursor: pointer;
+                        "
+                      >
+                        512² POT
+                      </button>
+
+                      <button
+                        class="resize-preset-btn"
+                        data-size="1024x1024"
+                        style="
+                          padding: 6px;
+
+                          font-size: 0.85rem;
+
+                          background: rgba(168, 85, 247, 0.1);
+
+                          border: 1px solid rgba(168, 85, 247, 0.3);
+
+                          border-radius: 4px;
+
+                          cursor: pointer;
+                        "
+                      >
+                        1024² POT
+                      </button>
+
+                      <button
+                        class="resize-preset-btn"
+                        data-size="2048x2048"
+                        style="
+                          padding: 6px;
+
+                          font-size: 0.85rem;
+
+                          background: rgba(168, 85, 247, 0.1);
+
+                          border: 1px solid rgba(168, 85, 247, 0.3);
+
+                          border-radius: 4px;
+
+                          cursor: pointer;
+                        "
+                      >
+                        2048² POT
+                      </button>
+
+                      <button
+                        class="resize-preset-btn"
+                        data-size="256x256"
+                        style="
+                          padding: 6px;
+
+                          font-size: 0.85rem;
+
+                          background: rgba(168, 85, 247, 0.1);
+
+                          border: 1px solid rgba(168, 85, 247, 0.3);
+
+                          border-radius: 4px;
+
+                          cursor: pointer;
+                        "
+                      >
+                        256² POT
+                      </button>
+
+                      <button
+                        class="resize-preset-btn"
+                        data-size="4096x4096"
+                        style="
+                          padding: 6px;
+
+                          font-size: 0.85rem;
+
+                          background: rgba(168, 85, 247, 0.1);
+
+                          border: 1px solid rgba(168, 85, 247, 0.3);
+
+                          border-radius: 4px;
+
+                          cursor: pointer;
+                        "
+                      >
+                        4096² POT
+                      </button>
+                    </div>
+                  </div>
+
+                  <div
+                    class="resize-algorithm"
+                    style="
+                      margin-top: 15px;
+
+                      padding-top: 15px;
+
+                      border-top: 1px solid rgba(100, 255, 218, 0.2);
+                    "
+                  >
+                    <label
+                      style="
+                        display: block;
+
+                        margin-bottom: 8px;
+
+                        font-size: 0.9rem;
+
+                        font-weight: 600;
+                      "
+                      >Resize Quality:</label
+                    >
+
+                    <select
+                      id="resizeAlgorithm"
+                      style="
+                        width: 100%;
+
+                        padding: 8px;
+
+                        background: rgba(26, 26, 46, 0.8);
+
+                        border: 1px solid rgba(100, 255, 218, 0.3);
+
+                        border-radius: 4px;
+
+                        color: #64ffda;
+
+                        cursor: pointer;
+                      "
+                    >
+                      <option value="pixelated">
+                        Pixelated (Nearest Neighbor)
+                      </option>
+
+                      <option value="smooth" selected>Smooth (Bilinear)</option>
+
+                      <option value="high-quality">
+                        High Quality (Bicubic)
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="resize-fit-mode" style="margin-top: 15px">
+                    <label
+                      style="
+                        display: block;
+
+                        margin-bottom: 8px;
+
+                        font-size: 0.9rem;
+
+                        font-weight: 600;
+                      "
+                      >Fit Mode:</label
+                    >
+
+                    <select
+                      id="resizeFitMode"
+                      style="
+                        width: 100%;
+
+                        padding: 8px;
+
+                        background: rgba(26, 26, 46, 0.8);
+
+                        border: 1px solid rgba(100, 255, 218, 0.3);
+
+                        border-radius: 4px;
+
+                        color: #64ffda;
+
+                        cursor: pointer;
+                      "
+                    >
+                      <option value="fill" selected>Fill (Stretch)</option>
+
+                      <option value="contain">Contain (Fit Inside)</option>
+
+                      <option value="cover">Cover (Fill & Crop)</option>
+
+                      <option value="scale-down">Scale Down Only</option>
+                    </select>
+                  </div>
+
+                  <div
+                    class="resize-actions"
+                    style="margin-top: 15px; display: flex; gap: 10px"
+                  >
+                    <button
+                      id="applyResizeBtn"
+                      class="primary-btn"
+                      style="flex: 1"
+                    >
+                      Apply Resize
+                    </button>
+                  </div>
+                </div>
+
+                <div class="tool-section raster-draw-section hidden">
+                  <h4>🎨 Selection & Paint Tools</h4>
+
+                  <p class="tool-instruction">
+                    Select areas and paint on your image.
+                  </p>
+
+                  <!-- Drawing Tools -->
+
+                  <div class="draw-tools-grid">
+                    <button
+                      class="draw-tool-btn active"
+                      data-tool="select-rect"
+                      title="Rectangle Selection"
+                    >
+                      <span class="tool-icon">▭</span>
+
+                      <span class="tool-name">Rect Select</span>
+                    </button>
+
+                    <button
+                      class="draw-tool-btn"
+                      data-tool="select-freehand"
+                      title="Freehand Selection"
+                    >
+                      <span class="tool-icon">✂️</span>
+
+                      <span class="tool-name">Freehand</span>
+                    </button>
+
+                    <button
+                      class="draw-tool-btn"
+                      data-tool="magic-wand"
+                      title="Magic Wand Selection"
+                    >
+                      <span class="tool-icon">🪄</span>
+
+                      <span class="tool-name">Magic Wand</span>
+                    </button>
+
+                    <button
+                      class="draw-tool-btn"
+                      data-tool="pencil"
+                      title="Pencil"
+                    >
+                      <span class="tool-icon">✏️</span>
+
+                      <span class="tool-name">Pencil</span>
+                    </button>
+
+                    <button
+                      class="draw-tool-btn"
+                      data-tool="eraser"
+                      title="Eraser"
+                    >
+                      <span class="tool-icon">🧹</span>
+
+                      <span class="tool-name">Eraser</span>
+                    </button>
+
+                    <button class="draw-tool-btn" data-tool="line" title="Line">
+                      <span class="tool-icon">📏</span>
+
+                      <span class="tool-name">Line</span>
+                    </button>
+
+                    <button
+                      class="draw-tool-btn"
+                      data-tool="rectangle"
+                      title="Rectangle"
+                    >
+                      <span class="tool-icon">▭</span>
+
+                      <span class="tool-name">Rectangle</span>
+                    </button>
+
+                    <button
+                      class="draw-tool-btn"
+                      data-tool="circle"
+                      title="Circle"
+                    >
+                      <span class="tool-icon">⭕</span>
+
+                      <span class="tool-name">Circle</span>
+                    </button>
+
+                    <button
+                      class="draw-tool-btn"
+                      data-tool="triangle"
+                      title="Triangle"
+                    >
+                      <span class="tool-icon">△</span>
+
+                      <span class="tool-name">Triangle</span>
+                    </button>
+
+                    <button class="draw-tool-btn" data-tool="star" title="Star">
+                      <span class="tool-icon">⭐</span>
+
+                      <span class="tool-name">Star</span>
+                    </button>
+
+                    <button
+                      class="draw-tool-btn"
+                      data-tool="fill"
+                      title="Smart Fill"
+                    >
+                      <span class="tool-icon">🎨</span>
+
+                      <span class="tool-name">Fill</span>
+                    </button>
+
+                    <button class="draw-tool-btn" data-tool="text" title="Text">
+                      <span class="tool-icon">📝</span>
+
+                      <span class="tool-name">Text</span>
+                    </button>
+
+                    <button
+                      class="draw-tool-btn"
+                      data-tool="badge"
+                      title="Military Badge"
+                    >
+                      <span class="tool-icon">🎖️</span>
+
+                      <span class="tool-name">Badge</span>
+                    </button>
+
+                    <button
+                      class="draw-tool-btn"
+                      data-tool="comment"
+                      title="Comment with Rappel Line"
+                    >
+                      <span class="tool-icon">💬</span>
+
+                      <span class="tool-name">Comment</span>
+                    </button>
+                  </div>
+
+                  <!-- Tool Options -->
+
+                  <div class="draw-options">
+                    <!-- Tolerance for Magic Wand & Fill -->
+
+                    <div class="control-group">
+                      <label for="rasterDrawTolerance">
+                        🎨 Fill Tolerance:
+
+                        <span id="rasterDrawToleranceValue">32</span>
+                      </label>
+
+                      <input
+                        type="range"
+                        id="rasterDrawTolerance"
+                        min="0"
+                        max="100"
+                        value="32"
+                      />
+                    </div>
+
+                    <!-- Detection Sensitivity for Magic Wand -->
+
+                    <div class="control-group">
+                      <label for="magicWandSensitivity">
+                        🪄 Detection Sensitivity:
+
+                        <span id="magicWandSensitivityValue">30</span>
+                      </label>
+
+                      <input
+                        type="range"
+                        id="magicWandSensitivity"
+                        min="1"
+                        max="100"
+                        value="30"
+                      />
+                    </div>
+
+                    <!-- Brush/Pencil Size -->
+
+                    <div class="control-group">
+                      <label for="rasterDrawSize">
+                        Size: <span id="rasterDrawSizeValue">5</span>px
+                      </label>
+
+                      <input
+                        type="range"
+                        id="rasterDrawSize"
+                        min="1"
+                        max="50"
+                        value="5"
+                      />
+                    </div>
+
+                    <!-- Color Picker -->
+
+                    <div class="control-group">
+                      <label>Color:</label>
+
+                      <div class="color-picker-row">
+                        <input
+                          type="color"
+                          id="rasterDrawColor"
+                          value="#000000"
+                        />
+
+                        <span id="rasterDrawColorHex">#000000</span>
+                      </div>
+                    </div>
+
+                    <!-- Quick Colors -->
+
+                    <div class="control-group">
+                      <label>Quick Colors:</label>
+
+                      <div class="quick-colors">
+                        <button
+                          class="quick-color-btn"
+                          data-color="#000000"
+                          style="background: #000000"
+                          title="Black"
+                        ></button>
+
+                        <button
+                          class="quick-color-btn"
+                          data-color="#FFFFFF"
+                          style="background: #ffffff; border: 1px solid #666"
+                          title="White"
+                        ></button>
+
+                        <button
+                          class="quick-color-btn"
+                          data-color="#FF0000"
+                          style="background: #ff0000"
+                          title="Red"
+                        ></button>
+
+                        <button
+                          class="quick-color-btn"
+                          data-color="#00FF00"
+                          style="background: #00ff00"
+                          title="Green"
+                        ></button>
+
+                        <button
+                          class="quick-color-btn"
+                          data-color="#0000FF"
+                          style="background: #0000ff"
+                          title="Blue"
+                        ></button>
+
+                        <button
+                          class="quick-color-btn"
+                          data-color="#FFFF00"
+                          style="background: #ffff00"
+                          title="Yellow"
+                        ></button>
+
+                        <button
+                          class="quick-color-btn"
+                          data-color="#FF00FF"
+                          style="background: #ff00ff"
+                          title="Magenta"
+                        ></button>
+
+                        <button
+                          class="quick-color-btn"
+                          data-color="#00FFFF"
+                          style="background: #00ffff"
+                          title="Cyan"
+                        ></button>
+                      </div>
+                    </div>
+
+                    <!-- Fill/Stroke Options -->
+
+                    <div
+                      class="control-group shape-options"
+                      style="display: none"
+                    >
+                      <label>
+                        <input type="checkbox" id="shapeFilled" checked /> Fill
+                        Shape
+                      </label>
+
+                      <label style="margin-top: 8px">
+                        <input type="checkbox" id="shapeStroked" checked />
+
+                        Stroke Outline
+                      </label>
+
+                      <label style="margin-top: 8px">Stroke Color:</label>
+
+                      <div class="color-picker-row" style="margin-top: 4px">
+                        <input
+                          type="color"
+                          id="rasterStrokeColor"
+                          value="#000000"
+                        />
+
+                        <span id="rasterStrokeColorHex">#000000</span>
+                      </div>
+                    </div>
+
+                    <!-- Text Options -->
+
+                    <div
+                      class="control-group text-options"
+                      style="display: none"
+                    >
+                      <label for="rasterTextInput">Text:</label>
+
+                      <input
+                        type="text"
+                        id="rasterTextInput"
+                        placeholder="Enter text..."
+                        autofocus
+                      />
+
+                      <label for="rasterTextFont" style="margin-top: 8px"
+                        >Font:</label
+                      >
+
+                      <select id="rasterTextFont">
+                        <option value="Arial">Arial</option>
+
+                        <option value="Verdana">Verdana</option>
+
+                        <option value="Helvetica">Helvetica</option>
+
+                        <option value="Times New Roman">Times New Roman</option>
+
+                        <option value="Georgia">Georgia</option>
+
+                        <option value="Courier New">Courier New</option>
+
+                        <option value="Comic Sans MS">Comic Sans MS</option>
+
+                        <option value="Impact">Impact</option>
+
+                        <option value="Trebuchet MS">Trebuchet MS</option>
+
+                        <option value="Arial Black">Arial Black</option>
+
+                        <option value="Palatino">Palatino</option>
+
+                        <option value="Garamond">Garamond</option>
+
+                        <option value="Bookman">Bookman</option>
+
+                        <option value="Tahoma">Tahoma</option>
+
+                        <option value="Lucida Console">Lucida Console</option>
+                      </select>
+
+                      <label for="rasterTextSize" style="margin-top: 8px">
+                        Font Size: <span id="rasterTextSizeValue">24</span>px
+                      </label>
+
+                      <input
+                        type="range"
+                        id="rasterTextSize"
+                        min="10"
+                        max="100"
+                        value="24"
+                      />
+                    </div>
+
+                    <!-- Badge Options -->
+
+                    <div
+                      class="control-group badge-options"
+                      style="display: none"
+                    >
+                      <label>Badge Style:</label>
+
+                      <div
+                        style="
+                          display: flex;
+
+                          gap: 8px;
+
+                          margin-top: 8px;
+
+                          flex-wrap: wrap;
+                        "
+                      >
+                        <button
+                          class="secondary-btn badge-style-btn active"
+                          data-style="military"
+                        >
+                          🎖️ Military
+                        </button>
+
+                        <button
+                          class="secondary-btn badge-style-btn"
+                          data-style="shield"
+                        >
+                          🛡️ Shield
+                        </button>
+
+                        <button
+                          class="secondary-btn badge-style-btn"
+                          data-style="ribbon"
+                        >
+                          🎗️ Ribbon
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Arrow Direction (for Line/Comment) -->
+
+                    <div
+                      class="control-group arrow-options"
+                      style="display: none"
+                    >
+                      <label>Arrow Direction:</label>
+
+                      <div style="display: flex; gap: 8px; margin-top: 8px">
+                        <button
+                          class="secondary-btn arrow-direction-btn"
+                          data-direction="left"
+                        >
+                          ← Left
+                        </button>
+
+                        <button
+                          class="secondary-btn arrow-direction-btn active"
+                          data-direction="right"
+                        >
+                          Right →
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Comment Options -->
+
+                    <div
+                      class="control-group comment-options"
+                      style="display: none"
+                    >
+                      <label for="commentTextInput">Comment Text:</label>
+
+                      <input
+                        type="text"
+                        id="commentTextInput"
+                        placeholder="Enter comment..."
+                        autofocus
+                      />
+
+                      <label style="margin-top: 8px">Frame Style:</label>
+
+                      <div style="display: flex; gap: 8px; margin-top: 8px">
+                        <button
+                          class="secondary-btn comment-frame-btn active"
+                          data-frame="rectangle"
+                        >
+                          ▭ Rectangle
+                        </button>
+
+                        <button
+                          class="secondary-btn comment-frame-btn"
+                          data-frame="line"
+                        >
+                          ─ Line
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Actions -->
+
+                  <div class="draw-actions">
+                    <div class="draw-action-group">
+                      <button
+                        id="undoRasterDrawBtn"
+                        class="icon-btn"
+                        title="Undo (Ctrl+Z)"
+                      >
+                        ↶
+                      </button>
+
+                      <button
+                        id="redoRasterDrawBtn"
+                        class="icon-btn"
+                        title="Redo (Ctrl+Y)"
+                      >
+                        ↷
+                      </button>
+                    </div>
+
+                    <div class="draw-action-group">
+                      <button
+                        id="clearSelectionBtn"
+                        class="secondary-btn"
+                        title="Clear Selection"
+                      >
+                        ❌ Clear Select
+                      </button>
+
+                      <button
+                        id="invertSelectionBtn"
+                        class="secondary-btn"
+                        title="Invert Selection"
+                      >
+                        🔄 Invert
+                      </button>
+                    </div>
+
+                    <div class="draw-action-group">
+                      <label
+                        for="lockAspectRatio"
+                        class="aspect-ratio-lock"
+                        title="Lock aspect ratio when resizing selection"
+                      >
+                        <input type="checkbox" id="lockAspectRatio" checked />
+
+                        <span class="lock-icon">🔒</span>
+
+                        <span class="lock-text">Lock Ratio</span>
+                      </label>
+                    </div>
+
+                    <button id="clearRasterDrawBtn" class="secondary-btn">
+                      🗑️ Clear Canvas
+                    </button>
+
+                    <button id="applyRasterDrawBtn" class="primary-btn">
+                      ✅ Apply
+                    </button>
+                  </div>
+
+                  <div
+                    class="tool-instruction"
+                    style="margin-top: 10px; font-size: 0.85em; opacity: 0.8"
+                  >
+                    💡 <strong>Tip:</strong> Use Magic Wand to select similar
+                    colors. Adjust tolerance for more/less selection.
+                  </div>
+                </div>
+
+                <div class="tool-section remove-background-section hidden">
+                  <h4>Remove Background</h4>
+
+                  <p class="tool-instruction">
+                    Remove background automatically or pick colors manually.
+                  </p>
+
+                  <!-- Color Picker Tool -->
+
+                  <div class="control-group">
+                    <label>
+                      <input type="checkbox" id="bgColorPickerMode" /> 🎨 Pick
+                      BG Color (Click on image)
+                    </label>
+                  </div>
+
+                  <div
+                    class="control-group"
+                    id="pickedColorsDisplay"
+                    style="display: none; margin-top: 8px"
+                  >
+                    <label>Selected Colors:</label>
+
+                    <div
+                      id="pickedColorsList"
+                      style="
+                        display: flex;
+
+                        gap: 5px;
+
+                        flex-wrap: wrap;
+
+                        margin-top: 5px;
+                      "
+                    ></div>
+
+                    <button
+                      id="clearPickedColors"
+                      style="margin-top: 5px; font-size: 0.9em"
+                    >
+                      Clear All
+                    </button>
+                  </div>
+
+                  <div class="control-group">
+                    <label for="bgRemovalTolerance">
+                      Tolerance: <span id="bgRemovalToleranceValue">30</span>
+                    </label>
+
+                    <input
+                      type="range"
+                      id="bgRemovalTolerance"
+                      min="5"
+                      max="100"
+                      value="30"
+                    />
+                  </div>
+
+                  <div class="remove-background-actions">
+                    <button id="applyRemoveBackgroundBtn" class="primary-btn">
+                      Remove Background
+                    </button>
+
+                    <button id="bgEraserBtn" class="secondary-btn">
+                      ✏️ Draw to Erase
+                    </button>
+
+                    <div class="control-group" style="margin-top: 10px">
+                      <label
+                        style="
+                          flex-direction: row;
+
+                          justify-content: center;
+
+                          gap: 8px;
+                        "
+                      >
+                        <input type="checkbox" id="vectorizeAfterRemoveBg" />
+
+                        Vectorize after removal
+                      </label>
+                    </div>
+                  </div>
+
+                  <!-- Eraser Controls (hidden by default) -->
+
+                  <div
+                    id="eraserControls"
+                    class="control-group"
+                    style="
+                      display: none;
+
+                      margin-top: 10px;
+
+                      border-top: 1px solid #444;
+
+                      padding-top: 10px;
+                    "
+                  >
+                    <label for="eraserSize">
+                      Eraser Size: <span id="eraserSizeValue">20</span>px
+                    </label>
+
+                    <input
+                      type="range"
+                      id="eraserSize"
+                      min="5"
+                      max="100"
+                      value="20"
+                    />
+
+                    <div style="display: flex; gap: 8px; margin-top: 8px">
+                      <button
+                        id="applyEraserBtn"
+                        class="primary-btn"
+                        style="flex: 1"
+                      >
+                        Apply Eraser
+                      </button>
+
+                      <button
+                        id="cancelEraserBtn"
+                        class="secondary-btn"
+                        style="flex: 1"
+                      >
+                        Cancel
+                      </button>
+                    </div>
+                  </div>
+
+                  <div
+                    id="removeBackgroundLoader"
+                    class="loader hidden"
+                    style="margin-top: 10px"
+                  >
+                    <p>Removing background, please wait...</p>
+                  </div>
+                </div>
+
+                <div class="tool-section vectorize-section hidden">
+                  <h4>Vectorize Image</h4>
+
+                  <p class="tool-instruction">
+                    Convert this raster image into a scalable SVG vector
+                    graphic.
+                  </p>
+
+                  <div class="vectorize-controls">
+                    <div class="control-group">
+                      <label for="vectorizePreset">Quality Preset:</label>
+
+                      <select id="vectorizePreset">
+                        <option value="moderate" selected>
+                          Moderate (Default)
+                        </option>
+
+                        <option value="simple">Simple (Posterized)</option>
+
+                        <option value="detailed">Detailed</option>
+
+                        <option value="realistic">Realistic</option>
+                      </select>
+                    </div>
+
+                    <div class="control-group">
+                      <label for="vectorizeColors">Number of Colors:</label>
+
+                      <div class="range-with-value">
+                        <input
+                          type="range"
+                          id="vectorizeColors"
+                          min="2"
+                          max="64"
+                          step="1"
+                          value="16"
+                        />
+
+                        <span id="vectorizeColorsValue">16</span>
+                      </div>
+                    </div>
+
+                    <div class="control-group">
+                      <label for="vectorizeDetail"
+                        >Path Detail (lower=more detail):</label
+                      >
+
+                      <div class="range-with-value">
+                        <input
+                          type="range"
+                          id="vectorizeDetail"
+                          min="0"
+                          max="32"
+                          step="1"
+                          value="8"
+                        />
+
+                        <span id="vectorizeDetailValue">8</span>
+                      </div>
+                    </div>
+
+                    <div class="control-group">
+                      <label
+                        style="
+                          flex-direction: row;
+
+                          justify-content: flex-start;
+
+                          gap: 8px;
+                        "
+                      >
+                        <input type="checkbox" id="aiRemoveBackground" /> Remove
+                        Background
+                      </label>
+                    </div>
+
+                    <div
+                      class="control-group"
+                      id="bgRemovalOptions"
+                      style="
+                        display: none;
+
+                        margin-left: 20px;
+
+                        border-left: 2px solid #444;
+
+                        padding-left: 15px;
+                      "
+                    >
+                      <!-- Color Picker for Vectorization -->
+
+                      <div class="control-group">
+                        <label
+                          style="
+                            flex-direction: row;
+
+                            justify-content: flex-start;
+
+                            gap: 8px;
+                          "
+                        >
+                          <input type="checkbox" id="vecColorPickerMode" /> 🎨
+                          Pick BG Color (Click on image)
+                        </label>
+                      </div>
+
+                      <div
+                        class="control-group"
+                        id="vecPickedColorsDisplay"
+                        style="display: none; margin-top: 8px"
+                      >
+                        <label>Selected Colors:</label>
+
+                        <div
+                          id="vecPickedColorsList"
+                          style="
+                            display: flex;
+
+                            gap: 5px;
+
+                            flex-wrap: wrap;
+
+                            margin-top: 5px;
+                          "
+                        ></div>
+
+                        <button
+                          id="vecClearPickedColors"
+                          style="margin-top: 5px; font-size: 0.9em"
+                        >
+                          Clear All
+                        </button>
+                      </div>
+
+                      <div class="control-group">
+                        <label for="bgTolerance"
+                          >Tolerance:
+
+                          <span id="bgToleranceValue">30</span></label
+                        >
+
+                        <input
+                          type="range"
+                          id="bgTolerance"
+                          min="10"
+                          max="100"
+                          step="5"
+                          value="30"
+                        />
+
+                        <small style="color: #64748b"
+                          >Auto-detects edges or uses picked colors</small
+                        >
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="vectorize-actions">
+                    <button id="applyVectorizeBtn" class="primary-btn">
+                      Apply Vectorization
+                    </button>
+                  </div>
+                </div>
+
+                <div class="tool-section draw-section hidden">
+                  <h4>Drawing Tools</h4>
+
+                  <div class="draw-tools-selection">
+                    <button
+                      id="draw-tool-select"
+                      class="draw-tool-btn active"
+                      title="Select & Move Shapes"
+                    >
+                      ✋
+                    </button>
+
+                    <button
+                      id="draw-tool-pencil"
+                      class="draw-tool-btn"
+                      title="Pencil"
+                    >
+                      ✏️
+                    </button>
+
+                    <button
+                      id="draw-tool-line"
+                      class="draw-tool-btn"
+                      title="Line"
+                    >
+                      \
+                    </button>
+
+                    <button
+                      id="draw-tool-rect"
+                      class="draw-tool-btn"
+                      title="Rectangle"
+                    >
+                      ⬜
+                    </button>
+
+                    <button
+                      id="draw-tool-circle"
+                      class="draw-tool-btn"
+                      title="Circle"
+                    >
+                      ⚪
+                    </button>
+
+                    <button
+                      id="draw-tool-arc"
+                      class="draw-tool-btn"
+                      title="Arc"
+                    >
+                      ⌒
+                    </button>
+
+                    <button
+                      id="draw-tool-triangle"
+                      class="draw-tool-btn"
+                      title="Triangle"
+                    >
+                      △
+                    </button>
+
+                    <button
+                      id="draw-tool-star"
+                      class="draw-tool-btn"
+                      title="Star"
+                    >
+                      ⭐
+                    </button>
+
+                    <button
+                      id="draw-tool-fill"
+                      class="draw-tool-btn"
+                      title="Fill Shape"
+                    >
+                      🎨
+                    </button>
+
+                    <button
+                      id="draw-tool-eraser"
+                      class="draw-tool-btn"
+                      title="Eraser"
+                    >
+                      🧼
+                    </button>
+                  </div>
+
+                  <div class="draw-options">
+                    <div class="control-row">
+                      <div class="control-group">
+                        <label
+                          ><input type="checkbox" id="drawEnableFill" checked />
+
+                          Enable Fill</label
+                        >
+                      </div>
+
+                      <div class="control-group">
+                        <label
+                          ><input
+                            type="checkbox"
+                            id="drawEnableStroke"
+                            checked
+                          />
+
+                          Enable Stroke</label
+                        >
+                      </div>
+                    </div>
+
+                    <div class="control-group">
+                      <label
+                        ><input type="checkbox" id="drawUseGradient" /> Use
+                        Gradient Fill</label
+                      >
+                    </div>
+
+                    <div id="drawGradientControls" class="hidden">
+                      <div class="control-row">
+                        <div class="control-group">
+                          <label for="drawGradientColor1">Color 1:</label>
+
+                          <input
+                            type="color"
+                            id="drawGradientColor1"
+                            value="#3b82f6"
+                          />
+                        </div>
+
+                        <div class="control-group">
+                          <label for="drawGradientColor2">Color 2:</label>
+
+                          <input
+                            type="color"
+                            id="drawGradientColor2"
+                            value="#ef4444"
+                          />
+                        </div>
+                      </div>
+
+                      <div class="control-group">
+                        <label for="drawGradientType">Type:</label>
+
+                        <select id="drawGradientType">
+                          <option value="linear">Linear</option>
+
+                          <option value="radial">Radial</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="control-row" id="drawSolidColorControls">
+                      <div class="control-group">
+                        <label for="drawFillColor">Fill:</label>
+
+                        <input
+                          type="color"
+                          id="drawFillColor"
+                          value="#3b82f6"
+                        />
+                      </div>
+
+                      <div class="control-group">
+                        <label for="drawStrokeColor">Stroke:</label>
+
+                        <input
+                          type="color"
+                          id="drawStrokeColor"
+                          value="#ffffff"
+                        />
+                      </div>
+                    </div>
+
+                    <div class="control-group">
+                      <label for="drawStrokeWidth">Stroke Width:</label>
+
+                      <div class="range-with-value">
+                        <input
+                          type="range"
+                          id="drawStrokeWidth"
+                          min="0"
+                          max="50"
+                          step="1"
+                          value="2"
+                        />
+
+                        <span id="drawStrokeWidthValue">2</span>
+                      </div>
+                    </div>
+
+                    <div class="control-group">
+                      <label for="drawOpacity">Opacity:</label>
+
+                      <div class="range-with-value">
+                        <input
+                          type="range"
+                          id="drawOpacity"
+                          min="0"
+                          max="100"
+                          step="1"
+                          value="100"
+                        />
+
+                        <span id="drawOpacityValue">100</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="draw-actions">
+                    <p class="tool-instruction">
+                      Select a tool and draw on the SVG canvas.
+                    </p>
+
+                    <div class="z-index-controls">
+                      <button
+                        id="sendBackwardBtn"
+                        class="secondary-btn"
+                        title="Send Backward (-)"
+                      >
+                        Send Backward
+                      </button>
+
+                      <button
+                        id="bringForwardBtn"
+                        class="secondary-btn"
+                        title="Bring Forward (+)"
+                      >
+                        Bring Forward
+                      </button>
+                    </div>
+
+                    <button id="clearDrawingBtn" class="secondary-btn">
+                      Clear All Drawings
+                    </button>
+                  </div>
+                </div>
+
+                <div class="tool-section text-section hidden">
+                  <h4>Text Tool (SVG only)</h4>
+
+                  <div class="text-inputs">
+                    <div class="control-group">
+                      <label for="textContent">Text:</label>
+
+                      <textarea id="textContent" rows="2">Your Text</textarea>
+                    </div>
+
+                    <div class="control-group">
+                      <label for="textFontFamily">Font:</label>
+
+                      <select id="textFontFamily">
+                        <option value="Arial, sans-serif">Arial</option>
+
+                        <option value="Verdana, sans-serif">Verdana</option>
+
+                        <option value="Georgia, serif">Georgia</option>
+
+                        <option value="Courier New, monospace">
+                          Courier New
+                        </option>
+
+                        <option value="Impact, fantasy">Impact</option>
+
+                        <option value="'Comic Sans MS', cursive, sans-serif">
+                          Comic Sans
+                        </option>
+
+                        <option
+                          value="'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"
+                        >
+                          Segoe UI
+                        </option>
+                      </select>
+                    </div>
+
+                    <div class="control-row">
+                      <div class="control-group">
+                        <label for="textFontSize">Size:</label>
+
+                        <input
+                          type="number"
+                          id="textFontSize"
+                          min="1"
+                          value="24"
+                        />
+                      </div>
+
+                      <div class="control-group">
+                        <label for="textFontWeight">Weight:</label>
+
+                        <select id="textFontWeight">
+                          <option value="normal">Normal</option>
+
+                          <option value="bold">Bold</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div class="control-row">
+                      <div class="control-group">
+                        <label for="textFillColor">Fill:</label>
+
+                        <input
+                          type="color"
+                          id="textFillColor"
+                          value="#3b82f6"
+                        />
+                      </div>
+
+                      <div class="control-group">
+                        <label for="textStrokeColor">Stroke:</label>
+
+                        <input
+                          type="color"
+                          id="textStrokeColor"
+                          value="#ffffff"
+                        />
+                      </div>
+                    </div>
+
+                    <div class="control-group">
+                      <label
+                        ><input type="checkbox" id="textUseGradient" /> Use
+                        Gradient Fill</label
+                      >
+                    </div>
+
+                    <div id="textGradientControls" class="hidden">
+                      <div class="control-row">
+                        <div class="control-group">
+                          <label for="textGradientColor2">Color 2:</label>
+
+                          <input
+                            type="color"
+                            id="textGradientColor2"
+                            value="#ef4444"
+                          />
+                        </div>
+
+                        <div class="control-group">
+                          <label for="textGradientType">Type:</label>
+
+                          <select id="textGradientType">
+                            <option value="linear">Linear</option>
+
+                            <option value="radial">Radial</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="control-group">
+                      <label for="textStrokeWidth">Stroke Width:</label>
+
+                      <input
+                        type="number"
+                        id="textStrokeWidth"
+                        min="0"
+                        max="20"
+                        value="1"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="text-actions">
+                    <p class="tool-instruction">
+                      Click on the image to add text.
+                    </p>
+
+                    <button id="resetTextBtn" class="secondary-btn">
+                      Reset Text Tool
+                    </button>
+                  </div>
+                </div>
+
+                <div class="tool-section artboard-section hidden">
+                  <h4>SVG Artboard Settings</h4>
+
+                  <div class="artboard-inputs">
+                    <div class="control-group">
+                      <label for="svgWidth">Width:</label>
+
+                      <input
+                        type="number"
+                        id="svgWidth"
+                        min="1"
+                        placeholder="e.g., 800"
+                      />
+                    </div>
+
+                    <div class="control-group">
+                      <label for="svgHeight">Height:</label>
+
+                      <input
+                        type="number"
+                        id="svgHeight"
+                        min="1"
+                        placeholder="e.g., 600"
+                      />
+                    </div>
+
+                    <div class="control-group">
+                      <label for="svgViewBox">ViewBox:</label>
+
+                      <input
+                        type="text"
+                        id="svgViewBox"
+                        placeholder="0 0 800 600"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="artboard-actions">
+                    <p class="tool-instruction">
+                      Adjust the width, height, and viewBox of the root SVG
+                      element.
+                    </p>
+
+                    <button id="applyArtboardSizeBtn" class="primary-btn">
+                      Apply Size
+                    </button>
+                  </div>
+                </div>
+
+                <div class="tool-section import-svg-section hidden">
+                  <h4>Import SVG from Gallery</h4>
+
+                  <p class="tool-instruction">
+                    Import and merge SVG images from your gallery into this SVG.
+                  </p>
+
+                  <div id="svgGalleryImportList" class="svg-import-list">
+                    <!-- Gallery SVG items will be listed here -->
+                  </div>
+
+                  <div class="import-svg-actions">
+                    <p class="tool-instruction" id="svgImportMessage">
+                      No SVG images available in gallery
+                    </p>
+                  </div>
+                </div>
+
+                <div class="tool-section path-delete-section hidden">
+                  <h4>Path Delete Tool</h4>
+
+                  <p class="tool-instruction">
+                    Click on any path/shape in the SVG to select it, then delete
+                    it. Perfect for removing unwanted background elements.
+                  </p>
+
+                  <div class="path-delete-info" id="pathDeleteInfo">
+                    <p style="margin: 10px 0; color: #64748b">
+                      <strong>How to use:</strong><br />
+
+                      • Click any path to select it (highlighted in red)<br />
+
+                      • Hold <kbd>Shift</kbd> + Click to add/remove from
+                      selection<br />
+
+                      • Press <kbd>Delete</kbd> key or click button below<br />
+
+                      • Use color picker to select all matching colors
+                    </p>
+
+                    <!-- Drag Selection Mode -->
+
+                    <div
+                      class="path-drag-selection"
+                      style="
+                        margin: 10px 0;
+
+                        padding: 10px;
+
+                        background: rgba(0, 0, 0, 0.2);
+
+                        border-radius: 4px;
+                      "
+                    >
+                      <label
+                        style="
+                          display: flex;
+
+                          align-items: center;
+
+                          gap: 10px;
+
+                          margin-bottom: 8px;
+                        "
+                      >
+                        <input
+                          type="checkbox"
+                          id="pathDragSelectMode"
+                          style="width: 18px; height: 18px; cursor: pointer"
+                        />
+
+                        <span style="font-weight: 600"
+                          >📦 Drag Selection Mode</span
+                        >
+                      </label>
+
+                      <p style="margin: 5px 0; font-size: 12px; color: #94a3b8">
+                        • <strong>Left→Right:</strong> Selects all paths touched
+                        by rectangle<br />
+
+                        • <strong>Right→Left:</strong> Selects only paths fully
+                        within rectangle<br />
+
+                        • Press <kbd>ESC</kbd> to clear selection
+                      </p>
+                    </div>
+
+                    <!-- Color Filter Section -->
+
+                    <div
+                      class="path-color-filter"
+                      style="
+                        margin: 10px 0;
+
+                        padding: 10px;
+
+                        background: rgba(0, 0, 0, 0.2);
+
+                        border-radius: 4px;
+                      "
+                    >
+                      <label
+                        style="
+                          display: flex;
+
+                          align-items: center;
+
+                          gap: 10px;
+
+                          margin-bottom: 8px;
+                        "
+                      >
+                        <span style="font-weight: 600"
+                          >🎨 Select by Color:</span
+                        >
+
+                        <input
+                          type="color"
+                          id="pathColorPicker"
+                          value="#000000"
+                          style="
+                            width: 50px;
+
+                            height: 30px;
+
+                            border: none;
+
+                            border-radius: 4px;
+
+                            cursor: pointer;
+                          "
+                        />
+
+                        <button
+                          id="selectByColorBtn"
+                          class="secondary-btn"
+                          style="padding: 4px 12px"
+                        >
+                          Select All Matching
+                        </button>
+                      </label>
+
+                      <p style="margin: 5px 0; font-size: 12px; color: #94a3b8">
+                        Selects all paths with the chosen fill or stroke color
+                      </p>
+                    </div>
+
+                    <div
+                      id="selectedPathInfo"
+                      class="selected-path-info hidden"
+                    >
+                      <p style="margin: 5px 0">
+                        <strong>Selected:</strong>
+
+                        <span id="selectedPathCount">0</span> path(s)
+                      </p>
+
+                      <p style="margin: 5px 0; font-size: 12px">
+                        <span id="selectedPathType">None</span>
+                      </p>
+
+                      <div style="display: flex; gap: 8px; margin-top: 10px">
+                        <button
+                          id="clearSelectionBtn"
+                          class="secondary-btn"
+                          style="flex: 1"
+                        >
+                          ✖️ Clear Selection
+                        </button>
+
+                        <button
+                          id="deleteSelectedPathBtn"
+                          class="primary-btn"
+                          style="flex: 1"
+                        >
+                          🗑️ Delete Selected
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- viewer-tools-content -->
+            </div>
+
+            <!-- viewer-tools -->
+          </div>
+
+          <!-- Right: Tools Panel -->
+
+          <div class="right-tools-panel">
+            <!-- Quick Tools Icons -->
+
+            <div class="tools-icons-section">
+              <div class="tools-list" id="rasterToolsList">
+                <button id="cropToolBtn" class="tool-btn" title="Crop image">
+                  <span>✂️</span>
+                </button>
+
+                <button
+                  id="filterToolBtn"
+                  class="tool-btn"
+                  title="Apply filters"
+                >
+                  <span>🎨</span>
+                </button>
+
+                <button
+                  id="resizeToolBtn"
+                  class="tool-btn"
+                  title="Resize image"
+                >
+                  <span>📏</span>
+                </button>
+
+                <button
+                  id="rasterDrawToolBtn"
+                  class="tool-btn"
+                  title="Draw on image"
+                >
+                  <span>✏️</span>
+                </button>
+
+                <button
+                  id="removeBackgroundToolBtn"
+                  class="tool-btn"
+                  title="Remove background"
+                >
+                  <span>🧹</span>
+                </button>
+
+                <button
+                  id="vectorizeToolBtn"
+                  class="tool-btn"
+                  title="Convert to vector"
+                >
+                  <span>🔷</span>
+                </button>
+              </div>
+
+              <div class="tools-list hidden" id="svgToolsList">
+                <button id="textToolBtn" class="tool-btn" title="Add text">
+                  <span>📝</span>
+                </button>
+
+                <button id="drawToolBtn" class="tool-btn" title="Draw">
+                  <span>✏️</span>
+                </button>
+
+                <button
+                  id="pathDeleteToolBtn"
+                  class="tool-btn"
+                  title="Delete paths"
+                >
+                  <span>🗑️</span>
+                </button>
+
+                <button
+                  id="artboardToolBtn"
+                  class="tool-btn"
+                  title="Adjust artboard"
+                >
+                  <span>🎯</span>
+                </button>
+
+                <button
+                  id="importSvgToolBtn"
+                  class="tool-btn"
+                  title="Import SVG"
+                >
+                  <span>📥</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Zoom Controls -->
+
+            <div class="zoom-controls-section">
+              <button
+                id="undoBtn"
+                class="control-btn"
+                title="Undo (Ctrl+Z)"
+                disabled
+              >
+                <span>↩️</span>
+              </button>
+
+              <button
+                id="redoBtn"
+                class="control-btn"
+                title="Redo (Ctrl+Y)"
+                disabled
+              >
+                <span>↪️</span>
+              </button>
+
+              <button id="zoomOutBtn" class="control-btn" title="Zoom out (-)">
+                <span>−</span>
+              </button>
+
+              <span id="zoomLevelIndicator" class="zoom-level">100%</span>
+
+              <button id="zoomInBtn" class="control-btn" title="Zoom in (+)">
+                <span>+</span>
+              </button>
+
+              <button
+                id="zoomResetBtn"
+                class="control-btn"
+                title="Reset zoom (0)"
+              >
+                <span>⊡</span>
+              </button>
+            </div>
+
+            <!-- SVG Send Controls -->
+
+            <div id="viewerSendControls" class="svg-send-section hidden">
+              <h4>📤 Send SVG To:</h4>
+
+              <button id="sendToAssetGenLogoBtn" class="send-btn">
+                <span>🎨</span> Logo
+              </button>
+
+              <button id="sendToAssetGenBannerBtn" class="send-btn">
+                <span>🖼️</span> Banner
+              </button>
+
+              <button id="sendToSvgExporterBtn" class="send-btn">
+                <span>💾</span> Export
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Viewer Settings Modal -->
+
+    <div
+      id="viewerSettingsModal"
+      class="ai-svg-popup-panel hidden"
+      style="z-index: 1001"
+    >
+      <div class="popup-header">
+        <h3>⚙️ Viewer Display Settings</h3>
+
+        <button id="closeViewerSettingsBtn" class="close-popup">×</button>
+      </div>
+
+      <div class="popup-content">
+        <div class="control-group">
+          <label for="viewerSettingsBgColor">Background Color:</label>
+
+          <input type="color" id="viewerSettingsBgColor" value="#1a1a2e" />
+        </div>
+
+        <div class="control-group">
+          <label for="checkerboardIntensity">Checkerboard Intensity:</label>
+
+          <div class="range-with-value">
+            <input
+              type="range"
+              id="checkerboardIntensity"
+              min="0"
+              max="100"
+              value="15"
+            />
+
+            <span id="checkerboardIntensityValue">15</span>%
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="checkerboardSize">Checkerboard Size:</label>
+
+          <div class="range-with-value">
+            <input
+              type="range"
+              id="checkerboardSize"
+              min="10"
+              max="50"
+              value="20"
+            />
+
+            <span id="checkerboardSizeValue">20</span>px
+          </div>
+        </div>
+
+        <div class="control-group">
+          <button
+            id="resetViewerSettingsBtn"
+            class="secondary-btn"
+            style="width: 100%"
+          >
+            Reset to Defaults
+          </button>
+        </div>
+
+        <p style="font-size: 0.9em; color: #94a3b8; margin-top: 10px">
+          These settings help you see transparency better by adjusting the
+          checkerboard pattern and background color behind transparent images.
+        </p>
+      </div>
+    </div>
+
+    <!-- Checkerboard popup (positioned via JavaScript) -->
+
+    <div
+      id="checkerboardPopup"
+      style="
+        display: none;
+
+        position: fixed;
+
+        background: rgba(15, 23, 42, 0.98);
+
+        border: 1px solid rgba(99, 102, 241, 0.3);
+
+        border-radius: 8px;
+
+        padding: 16px;
+
+        min-width: 250px;
+
+        z-index: 10000;
+
+        backdrop-filter: blur(10px);
+
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      "
+    >
+      <div
+        style="
+          display: flex;
+
+          justify-content: space-between;
+
+          align-items: center;
+
+          margin-bottom: 12px;
+        "
+      >
+        <h4 style="margin: 0; color: #e2e8f0; font-size: 14px">
+          Checkerboard Settings
+        </h4>
+
+        <button
+          id="checkerboardCloseBtn"
+          style="
+            background: none;
+
+            border: none;
+
+            color: #94a3b8;
+
+            cursor: pointer;
+
+            font-size: 20px;
+
+            line-height: 1;
+
+            padding: 0;
+          "
+        >
+          ×
+        </button>
+      </div>
+
+      <div style="margin-bottom: 12px">
+        <label
+          style="
+            display: block;
+
+            color: #cbd5e1;
+
+            font-size: 12px;
+
+            margin-bottom: 6px;
+          "
+          >Intensity:
+
+          <span id="checkerboardPopupIntensityValue">15</span>%</label
+        >
+
+        <input
+          type="range"
+          id="checkerboardPopupIntensity"
+          min="0"
+          max="100"
+          value="15"
+          style="width: 100%"
+        />
+      </div>
+
+      <div>
+        <label
+          style="
+            display: block;
+
+            color: #cbd5e1;
+
+            font-size: 12px;
+
+            margin-bottom: 6px;
+          "
+          >Size: <span id="checkerboardPopupSizeValue">20</span>px</label
+        >
+
+        <input
+          type="range"
+          id="checkerboardPopupSize"
+          min="10"
+          max="50"
+          value="20"
+          style="width: 100%"
+        />
+      </div>
+    </div>
+
+    <script>
+      /* ── Media Forge UI wiring: simplified 2-tab layout + brand auto-populate ── */
+
+      (function () {
+        /* ── Brand preset data ── */
+
+        const BRAND = {
+          smdeltart: {
+            title: "SmDeltArt Collection",
+
+            creator: "BenDes / SmDeltArt",
+
+            copyright: "© 2026 SmDeltArt",
+
+            url: "https://smdeltart.com",
+
+            keywords: "SmDeltArt, WebApp, Collection, BenDes",
+
+            description:
+              "SmDeltArt Collection – smart web applications by BenDes",
+
+            license: "all-rights-reserved",
+          },
+
+          caddeltai: {
+            title: "CAD-AI Support",
+
+            creator: "BenDes / CadDeltAI SPRL",
+
+            copyright: "© 2026 CadDeltAI SPRL",
+
+            url: "https://caddeltai.com",
+
+            keywords: "CAD, AI, CadDeltAI, BenDes, SPRL",
+
+            description: "Professional CAD-AI solutions by CadDeltAI SPRL",
+
+            license: "all-rights-reserved",
+          },
+
+          tetrais: {
+            title: "TETRAIS-3D",
+
+            creator: "BenDes / CadDeltAI",
+
+            copyright: "© 2026 CadDeltAI",
+
+            url: "https://tetrais.caddeltart.com",
+
+            keywords: "Tetrais, 3D, game, puzzle, CadDeltAI",
+
+            description: "TETRAIS-3D – immersive 3D puzzle game by CadDeltAI",
+
+            license: "all-rights-reserved",
+          },
+
+          "topic-earth": {
+            title: "topic.earth",
+
+            creator: "BenDes / topic.earth ASBL",
+
+            copyright: "© 2026 topic.earth",
+
+            url: "https://topic.earth",
+
+            keywords: "environment, cooperation, earth, sustainability",
+
+            description: "topic.earth – cooperative environmental platform",
+
+            license: "cc-by",
+          },
+        };
+
+        /* ── Sub-nav helpers ── */
+
+        function setSubNavVisible(v) {
+          const nav = document.getElementById("metadataSubNav");
+
+          if (nav) nav.style.display = v ? "flex" : "none";
+        }
+
+        /* ── Apply preset to brand inputs + all 3 Metadata sub-tabs ── */
+
+        function applyBrandPreset(key, opts = {}) {
+          const d = BRAND[key];
+
+          if (!d) return;
+
+          /* 1. Populate brand input row */
+
+          const setVal = (id, v) => {
+            const el = document.getElementById(id);
+
+            if (el) el.value = v;
+          };
+
+          setVal("brandTitle", d.title);
+
+          setVal("brandCreator", d.creator);
+
+          setVal("brandCopyright", d.copyright);
+
+          setVal("brandUrl", d.url);
+
+          /* 2. Settings sub-tab ── standard protection fields */
+
+          setVal("creatorName", d.creator);
+
+          setVal("watermarkText", "© " + d.creator);
+
+          const licEl = document.getElementById("license");
+
+          if (licEl) licEl.value = d.license;
+
+          // copyrightText / websiteUrl if those optional fields exist in the table
+
+          setVal("copyrightText", d.copyright);
+
+          setVal("websiteUrl", d.url);
+
+          /* 3. XMP Fields sub-tab ── push rows into metadataState */
+
+          const xmpRows = [
+            { field: "dc:title", value: d.title },
+
+            { field: "dc:creator", value: d.creator },
+
+            { field: "dc:rights", value: d.copyright },
+
+            { field: "dc:subject", value: d.keywords },
+
+            { field: "dc:description", value: d.description },
+
+            {
+              field: "xmp:MetadataDate",
+
+              value: new Date().toISOString().slice(0, 10),
+            },
+
+            { field: "xmp:CreatorTool", value: "SmDeltArt Media Forge" },
+
+            { field: "xmpRights:WebStatement", value: d.url },
+          ];
+
+          if (window.metadataHandler) {
+            window.metadataHandler.getMetadataState().fields = xmpRows;
+
+            window.metadataHandler.updateMetadataTable();
+          }
+
+          /* 4. JSON sub-tab ── update configJson textarea */
+
+          const jsonArea = document.getElementById("configJson");
+
+          if (jsonArea) {
+            let cfg = {};
+
+            try {
+              cfg = JSON.parse(jsonArea.value || "{}");
+            } catch {
+              cfg = {};
+            }
+
+            cfg.metadata = Object.assign(cfg.metadata || {}, {
+              creator: d.creator,
+
+              copyright: d.copyright,
+
+              title: d.title,
+
+              url: d.url,
+
+              keywords: d.keywords,
+
+              description: d.description,
+
+              customFields: xmpRows,
+            });
+
+            jsonArea.value = JSON.stringify(cfg, null, 2);
+          }
+
+          if (opts.navigate) {
+            document.getElementById("metaSubTableBtn")?.click();
+
+            document.getElementById("metadataTabBtn")?.click();
+          }
+        }
+
+        /* ── Preset dropdown change → auto-apply ── */
+
+        document
+
+          .getElementById("brandPreset")
+
+          ?.addEventListener("change", function () {
+            applyBrandPreset(this.value);
+          });
+
+        /* ── Sync button → apply + navigate to Settings ── */
+
+        document
+
+          .getElementById("brandSyncMetaBtn")
+
+          ?.addEventListener("click", function () {
+            const key =
+              document.getElementById("brandPreset")?.value || "smdeltart";
+
+            applyBrandPreset(key, { navigate: true });
+          });
+
+        /* ── Tab wiring ── */
+
+        document
+
+          .getElementById("metadataTabBtn")
+
+          ?.addEventListener("click", function () {
+            document.getElementById("tableViewBtn")?.click();
+
+            this.classList.add("active");
+
+            document
+
+              .getElementById("assetGenerationBtn")
+
+              .classList.remove("active");
+
+            setSubNavVisible(true);
+          });
+
+        document
+
+          .getElementById("assetGenerationBtn")
+
+          ?.addEventListener("click", function () {
+            document
+
+              .getElementById("metadataTabBtn")
+
+              ?.classList.remove("active");
+
+            setSubNavVisible(false);
+          });
+
+        document
+
+          .getElementById("metaSubTableBtn")
+
+          ?.addEventListener("click", function () {
+            document.getElementById("tableViewBtn")?.click();
+
+            document
+
+              .querySelectorAll("#metadataSubNav button")
+
+              .forEach((b) => b.classList.remove("sub-active"));
+
+            this.classList.add("sub-active");
+          });
+
+        document
+
+          .getElementById("metaSubJsonBtn")
+
+          ?.addEventListener("click", function () {
+            document.getElementById("jsonViewBtn")?.click();
+
+            document
+
+              .querySelectorAll("#metadataSubNav button")
+
+              .forEach((b) => b.classList.remove("sub-active"));
+
+            this.classList.add("sub-active");
+          });
+
+        document
+
+          .getElementById("metaSubSchemaBtn")
+
+          ?.addEventListener("click", function () {
+            document.getElementById("metadataTableBtn")?.click();
+
+            document
+
+              .querySelectorAll("#metadataSubNav button")
+
+              .forEach((b) => b.classList.remove("sub-active"));
+
+            this.classList.add("sub-active");
+          });
+
+        /* SVG Studio gallery button */
+
+        document
+
+          .getElementById("openSvgStudioBtn")
+
+          ?.addEventListener("click", function () {
+            document.getElementById("svgPreviewStudioBtn")?.click();
+
+            document
+
+              .getElementById("svgPreviewStudioView")
+
+              ?.scrollIntoView({ behavior: "smooth" });
+          });
+
+        /* ── Initial state: apply default preset + show sub-nav ── */
+
+        setSubNavVisible(true);
+
+        /* ── Forward legacy config button IDs to the new bar IDs ── */
+
+        ["loadConfigBtn", "saveConfigBtn", "defaultConfigBtn"].forEach((id) => {
+          const legacyEl = document.getElementById("_" + id + "Legacy");
+
+          const barEl = document.getElementById(id);
+
+          if (legacyEl && barEl) {
+            legacyEl.addEventListener("click", () => barEl.click());
+          }
+        });
+
+        // Wait for metadata.js module to initialize window.metadataHandler
+
+        setTimeout(() => applyBrandPreset("smdeltart"), 200);
+      })();
+    </script>
+
+    <!-- API Settings overlay -->
+
+    <div
+      id="apiOverlay"
+      style="
+        display: none;
+
+        position: fixed;
+
+        inset: 0;
+
+        z-index: 9999;
+
+        background: rgba(0, 0, 0, 0.72);
+
+        align-items: center;
+
+        justify-content: center;
+      "
+    >
+      <div
+        style="
+          position: relative;
+
+          width: 460px;
+
+          max-width: 96vw;
+
+          height: 90dvh;
+
+          border-radius: 12px;
+
+          overflow: hidden;
+
+          box-shadow:
+            0 8px 40px rgba(0, 0, 0, 0.7),
+            0 0 0 1px rgba(99, 102, 241, 0.25);
+        "
+      >
+        <button
+          id="apiOverlayClose"
+          style="
+            position: absolute;
+
+            top: 8px;
+
+            right: 8px;
+
+            z-index: 10;
+
+            background: rgba(248, 113, 113, 0.15);
+
+            border: none;
+
+            color: #f87171;
+
+            width: 26px;
+
+            height: 26px;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+            font-size: 14px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+          "
+          aria-label="Close API settings"
+        >
+          ×
+        </button>
+
+        <iframe
+          id="apiOverlayFrame"
+          src=""
+          title="SmΔrt API Settings"
+          style="
+            width: 100%;
+
+            height: 100%;
+
+            border: none;
+
+            display: block;
+
+            border-radius: 12px;
+          "
+          sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups allow-storage-access-by-user-activation"
+        ></iframe>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        // Local dev:  same-origin (../api/api-settings.html) → localStorage shared directly.
+        // Production: cross-origin (api.caddeltai.com) → api-settings sends full settings
+        //             via postMessage → receiver below stores in mediaForgeApiSettings
+        //             → api-bridge reads it as priority-1 key. No Vercel rewrite needed.
+        const isLocal = ["127.0.0.1", "localhost"].includes(
+          window.location.hostname,
+        );
+        const API_SETTINGS_URL = isLocal
+          ? "../api/api-settings.html?embed=true"
+      : "https://api-caddeltai.vercel.app/api-settings.html?embed=true";
+        const overlay = document.getElementById("apiOverlay");
+
+        const frame = document.getElementById("apiOverlayFrame");
+
+        const closeBtn = document.getElementById("apiOverlayClose");
+
+        function openOverlay() {
+          if (!frame.src || frame.src === window.location.href)
+            frame.src = API_SETTINGS_URL;
+
+          overlay.style.display = "flex";
+
+          document.body.style.overflow = "hidden";
+        }
+
+        function closeOverlay() {
+          overlay.style.display = "none";
+
+          document.body.style.overflow = "";
+        }
+
+        document
+
+          .getElementById("apiSettingsBtn")
+
+          ?.addEventListener("click", openOverlay);
+
+        closeBtn?.addEventListener("click", closeOverlay);
+
+        overlay?.addEventListener("click", (e) => {
+          if (e.target === overlay) closeOverlay();
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeOverlay();
+        });
+      })();
+    </script>
+
+    <!-- API Bridge: reads shared localStorage keys set by api-settings -->
+
+    <script type="module">
+      import {
+        getAllSettings,
+        getApiKey,
+        getProvider,
+        getBridgeStatus,
+        saveLocalSettings,
+        clearLocalSettings,
+        getModelBadgeHTML,
+      } from "./src/api-bridge.js";
+
+      // Expose globally so AI gen modules can call getApiKey() / getModelBadgeHTML()
+
+      window.SmartApiBridge = {
+        getApiKey,
+
+        getProvider,
+
+        getAllSettings,
+
+        getBridgeStatus,
+
+        saveLocalSettings,
+
+        clearLocalSettings,
+
+        getModelBadgeHTML,
+      };
+    </script>
+
+    <!-- Cross-origin settings receiver: cache api-settings postMessage into local storage
+
+
+
+
+
+         so viewer.js and api-bridge.js can read keys even when iframe is on a different origin -->
+
+    <script>
+      window.addEventListener("message", function (e) {
+        try {
+          var msg = e.data;
+
+          if (
+            msg &&
+            msg.type === "smart-widget" &&
+            msg.action === "settings-saved" &&
+            msg.data &&
+            typeof msg.data === "object"
+          ) {
+            var payload = JSON.stringify(msg.data);
+            // Priority-1: app-specific key (api-bridge reads this first)
+            localStorage.setItem("mediaForgeApiSettings", payload);
+            // Mirror to shared keys so api-bridge fallback keys also work
+            localStorage.setItem("smdeltartApiSettings", payload);
+            localStorage.setItem("cadAiApiSettings", payload);
+
+            console.log(
+              "[MediaForge] ✅ API settings received from cross-origin iframe and cached locally",
+            );
+
+            // Refresh any open AI modal badges so they show the new provider/model
+
+            ["_aiBgGenBadge", "_aiSvgGenBadge"].forEach(function (id) {
+              var el = document.getElementById(id);
+
+              if (el && window.SmartApiBridge) {
+                el.innerHTML =
+                  window.SmartApiBridge.getModelBadgeHTML("image") +
+                  window.SmartApiBridge.getModelBadgeHTML("text");
+              }
+            });
+          }
+        } catch (err) {
+          /* ignore */
+        }
+      });
+    </script>
+  </body>
+</html>

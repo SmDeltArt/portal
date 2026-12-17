@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" style="width: 96px; height: 96px;">
+  <path d="M16 10h16a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4Z" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+  <path d="M19 10.5V8.5A2.5 2.5 0 0 1 21.5 6h5A2.5 2.5 0 0 1 29 8.5v2" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+  <path d="M19 12h10" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+  <path d="M24 18v14l-5-8h10l-5 8" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="0 40">
+    <animate attributeName="stroke-dasharray" values="0 40;10 30;20 20;30 10;40 0" dur="0.9s" begin="0s;cycle1.end;cycle2.end;cycle3.end;cycle4.end;cycle5.end;cycle6.end;cycle7.end;cycle8.end" fill="freeze"></animate>
+    <animateTransform attributeName="transform" type="rotate" values="0 24 25;0 24 25; -24 24 25; -24 24 25" keyTimes="0;0.55;0.8;1" dur="0.9s" begin="0s;cycle1.end;cycle2.end;cycle3.end;cycle4.end;cycle5.end;cycle6.end;cycle7.end;cycle8.end" fill="freeze"></animateTransform>
+    <animate id="cycle1" attributeName="stroke" values="#facc15;#facc15" dur="0.9s" begin="0s" fill="freeze"></animate>
+    <animate id="cycle2" attributeName="stroke" values="#facc15;#22d3ee" dur="0.9s" begin="cycle1.end" fill="freeze"></animate>
+    <animate id="cycle3" attributeName="stroke" values="#22d3ee;#16a34a" dur="0.9s" begin="cycle2.end" fill="freeze"></animate>
+    <animate id="cycle4" attributeName="stroke" values="#16a34a;#facc15" dur="0.9s" begin="cycle3.end" fill="freeze"></animate>
+    <animate id="cycle5" attributeName="stroke" values="#facc15;#22d3ee" dur="0.9s" begin="cycle4.end" fill="freeze"></animate>
+    <animate id="cycle6" attributeName="stroke" values="#22d3ee;#16a34a" dur="0.9s" begin="cycle5.end" fill="freeze"></animate>
+    <animate id="cycle7" attributeName="stroke" values="#16a34a;#16a34a" dur="0.9s" begin="cycle6.end" fill="freeze"></animate>
+    <animate id="cycle8" attributeName="stroke" values="#16a34a;#facc15" dur="0.9s" begin="cycle7.end" fill="freeze"></animate>
+    <animate id="cycle9" attributeName="stroke" values="#facc15;#22d3ee" dur="0.9s" begin="cycle8.end" fill="freeze"></animate>
+  </path>
+</svg>

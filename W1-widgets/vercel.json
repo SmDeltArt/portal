@@ -1,0 +1,40 @@
+{
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/clipboard",
+      "destination": "/clipboard-manager.html"
+    },
+    {
+      "source": "/svg-editor",
+      "destination": "/smart-svg-editor.html"
+    },
+    {
+      "source": "/settings",
+      "destination": "/api-settings.html"
+    },
+    {
+      "source": "/color-picker",
+      "destination": "/color/smart-color-picker.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self' https://*.smdeltart.com https://*.caddeltai.com"
+        }
+      ]
+    }
+  ]
+}

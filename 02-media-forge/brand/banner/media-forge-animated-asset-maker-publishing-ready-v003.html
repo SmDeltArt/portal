@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Media-Forge — Banner & Social Maker</title>
+    <link rel="icon" href="data:," />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="toolbar">
+      <span class="title">Media-Forge · Animated Asset Maker</span>
+      <div class="mode-switch" role="group" aria-label="Asset mode">
+        <button id="modeBanner" class="mode-btn active" type="button">
+          Banner
+        </button>
+        <button id="modeLogo" class="mode-btn" type="button">Logo</button>
+        <button id="modeFavicon" class="mode-btn" type="button">Favicon</button>
+      </div>
+      <input id="logoMode" type="checkbox" hidden />
+      <input id="faviconMode" type="checkbox" hidden />
+      <button
+        id="loadSvgBtn"
+        class="ghost-btn warn"
+        type="button"
+        title="Load an animated SVG file"
+      >
+        Load SVG
+      </button>
+      <input
+        id="svgFileInput"
+        type="file"
+        accept=".svg,image/svg+xml"
+        style="display: none"
+      />
+      <label class="toolbar-section"
+        >Format
+        <select id="format">
+          <option value="1200x630">OG Share 1200×630</option>
+          <option value="1500x500">X Banner 1500×500</option>
+          <option value="1584x396">LinkedIn 1584×396</option>
+          <option value="1080x1080">Square 1080×1080</option>
+          <option value="1080x1920">Mobile Story 1080×1920</option>
+          <option value="1920x1080">Widescreen 1920×1080</option>
+          <option value="2560x1440">Hi-res Video 2560×1440</option>
+          <option value="851x315">Facebook 851×315</option>
+          <option value="500x500">Profile 500×500</option>
+          <option value="custom">Custom</option>
+        </select>
+      </label>
+      <button
+        id="toggleMetaPanel"
+        class="delta-collapse-btn"
+        type="button"
+        aria-expanded="true"
+        aria-controls="metadataPanel"
+        title="Collapse naming and setup controls"
+      >
+        <span class="delta-symbol" aria-hidden="true">Δ</span
+        ><span class="collapse-label">Toggle naming controls</span>
+      </button>
+      <div id="metadataPanel" class="metadata-panel">
+        <label class="toolbar-section"
+          >W
+          <input
+            id="cw"
+            class="mini-input"
+            type="number"
+            min="16"
+            max="4096"
+            value="1200"
+        /></label>
+        <label class="toolbar-section"
+          >H
+          <input
+            id="ch"
+            class="mini-input"
+            type="number"
+            min="16"
+            max="4096"
+            value="630"
+        /></label>
+        <label class="toolbar-section"
+          >Brand
+          <select id="brandPrefix">
+            <option value="smd" selected>smd</option>
+            <option value="smrt" selected>smrt</option>
+            <option value="smd" selected>smai</option>
+            <option value="cad-deltai">cad-deltai</option>
+            <option value="topic">topic</option>
+            <option value="our">our</option>
+          </select>
+        </label>
+        <label class="toolbar-section"
+          >Project <input id="projectSlug" type="text" value="media-forge"
+        /></label>
+        <label class="toolbar-section"
+          >Slug
+          <input id="assetSlug" class="slug-input" type="text" value="source"
+        /></label>
+        <label class="toolbar-section"
+          >Lang <input id="assetLang" class="mini-input" type="text" value="en"
+        /></label>
+        <label class="toolbar-section"
+          >v
+          <input id="assetVersion" class="mini-input" type="text" value="001"
+        /></label>
+        <input
+          id="sourceFolderHint"
+          type="hidden"
+          value="content/units/apps/media-forge/assets"
+        />
+        <label class="toolbar-section"
+          >Domain
+          <select id="domainName">
+            <option value="media.smdeltart.com" selected>
+              media.smdeltart.com
+            </option>
+            <option value="widgets.smdeltart.com" selected>
+              widgets.smdeltart.com
+            </option>
+            <option value="studio.smdeltart.com" selected>
+              studio.smdeltart.com
+            </option>
+            <option value="media.caddeltai.com">media.caddeltai.com</option>
+            <option value="media-forge.caddeltai.com">
+              media-forge.caddeltai.com
+            </option>
+            <option value="caddeltai.com">caddeltai.com</option>
+          </select>
+        </label>
+        <label class="toolbar-section" data-mode-filter="banner"
+          ><input id="fitLogo" type="checkbox" checked /> fit logo</label
+        >
+        <label class="toolbar-section"
+          ><input id="transpBg" type="checkbox" /> transparent bg</label
+        >
+        <label class="toolbar-section hidden-by-mode" data-mode-filter="banner"
+          ><input id="noLogoTitle" type="checkbox" checked /> no title</label
+        >
+        <label class="toolbar-section"
+          >Frames
+          <input
+            id="frameCount"
+            class="mini-input"
+            type="number"
+            min="1"
+            max="600"
+            value="108"
+        /></label>
+        <label class="toolbar-section">
+          Sec
+          <input
+            id="durationSec"
+            class="mini-input"
+            type="number"
+            min="0.1"
+            max="60"
+            step="0.1"
+            value=""
+            placeholder="auto"
+            title="Export duration in seconds. Leave blank to derive from Frames÷FPS. Auto-filled on SVG load."
+          />
+        </label>
+      </div>
+      <label class="toolbar-section"
+        >FPS
+        <input
+          id="fps"
+          class="mini-input"
+          type="number"
+          min="0.5"
+          max="60"
+          step="0.1"
+          value="9"
+      /></label>
+      <button
+        id="detectSmilDuration"
+        class="ghost-btn warn"
+        type="button"
+        title="Auto-detect loop duration from SMIL animate elements"
+      >
+        Detect sec
+      </button>
+      <label class="toolbar-section" data-mode-filter="favicon"
+        >Icon sec
+        <input
+          id="iconSec"
+          class="mini-input"
+          type="number"
+          min="0"
+          max="60"
+          step="0.01"
+          value=""
+          placeholder="auto"
+          title="Static favicon capture second. Leave empty for auto = max(loop/2, intro end)."
+        />
+      </label>
+      <label class="toolbar-section" data-mode-filter="logo favicon"
+        ><input id="circleGuide" type="checkbox" checked /> guide</label
+      >
+      <label class="toolbar-section" data-mode-filter="logo favicon"
+        ><input id="dotShape" type="checkbox" checked /> dots</label
+      >
+      <label id="svgFitModeLabel" class="toolbar-section"
+        >SVG fit
+        <select id="svgFitMode">
+          <option value="contain" selected>contain</option>
+          <option value="cover">cover</option>
+          <option value="stretch">stretch</option>
+        </select>
+      </label>
+      <label id="svgZoomLabel" class="toolbar-section"
+        >SVG zoom
+        <input
+          id="svgZoom"
+          class="mini-input"
+          type="number"
+          min="0.20"
+          max="4"
+          step="0.01"
+          value="1"
+        />
+      </label>
+      <label id="svgPanXLabel" class="toolbar-section"
+        >X
+        <input
+          id="svgPanX"
+          class="mini-input"
+          type="number"
+          min="-100"
+          max="100"
+          step="1"
+          value="0"
+      /></label>
+      <label id="svgPanYLabel" class="toolbar-section"
+        >Y
+        <input
+          id="svgPanY"
+          class="mini-input"
+          type="number"
+          min="-100"
+          max="100"
+          step="1"
+          value="0"
+      /></label>
+      <label class="toolbar-section range-label"
+        >Preview
+        <input
+          id="previewZoom"
+          type="range"
+          min="25"
+          max="300"
+          step="5"
+          value="100"
+        />
+        <span id="previewZoomValue" class="range-value">100%</span>
+      </label>
+      <button
+        id="svgAutoFit"
+        class="ghost-btn warn"
+        type="button"
+        title="Reset live SVG frame fit"
+      >
+        Fit
+      </button>
+      <button id="pause" type="button">Pause</button>
+      <button id="savePng" class="green" type="button">PNG</button>
+      <button id="saveSmilSvg" class="green" type="button">SMIL SVG</button>
+      <label
+        class="toolbar-section"
+        title="Force CSS→SMIL conversion even when not every animation converts (for testing/improving the converter). When off, incomplete conversions fall back to the original CSS animation — never a CSS+SMIL mix."
+        ><input id="forceSmil" type="checkbox" /> force SMIL</label
+      >
+      <button id="saveFaviconSet" class="yellow" type="button">ICO set</button>
+      <span
+        id="wasmStatus"
+        title="ffmpeg.wasm availability"
+        style="
+          font-size: 10px;
+          padding: 3px 6px;
+          border-radius: 4px;
+          border: 1px solid rgba(99, 102, 241, 0.4);
+          background: rgba(15, 15, 35, 0.8);
+          color: #94a3b8;
+        "
+        >wasm ⏳</span
+      >
+      <span id="frameCacheStatus" style="font-size:10px;padding:3px 6px;border-radius:4px;border:1px solid rgba(99,102,241,0.4);background:rgba(15,15,35,0.8);color:#94a3b8;" title="Shared PNG frame cache">frames cached: 0</span>
+      <button id="clearFrameCache" class="ghost-btn" type="button" title="Clear shared frame cache">Clear cache</button>
+      <button id="batchToggle" class="ghost-btn" type="button" title="Show/hide batch export panel">Batch</button>
+      <button
+        id="recGif"
+        class="yellow"
+        type="button"
+        title="Export animated GIF — uses ffmpeg.wasm online or ffmpeg.exe locally"
+      >
+        GIF
+      </button>
+      <button
+        id="recWebp"
+        class="yellow"
+        type="button"
+        title="Export animated WebP — uses ffmpeg.wasm online or ffmpeg.exe locally"
+      >
+        WebP
+      </button>
+      <button
+        id="saveZip"
+        class="yellow"
+        type="button"
+        title="Export deterministic PNG frames + ffmpeg CMD scripts"
+      >
+        Frames ZIP
+      </button>
+      <button
+        id="recWebm"
+        class="pink"
+        type="button"
+        title="Export WebM video via MediaRecorder"
+      >
+        WebM
+      </button>
+      <span id="status">ready</span>
+    </div>
+    <div id="progress"></div>
+    <div id="batchPanel" class="batch-panel is-hidden">
+      <div class="batch-row">
+        <label class="toolbar-section">Preset
+          <select id="batchPresetSelect">
+            <option value="publishing">Publishing set</option>
+            <option value="social">Social banners</option>
+            <option value="logo-favicon">Logo + favicon</option>
+            <option value="current">Current format only</option>
+            <option value="custom">Custom</option>
+          </select>
+        </label>
+        <button id="batchSavePreset" class="ghost-btn warn" type="button">Save preset</button>
+        <button id="batchLoadPreset" class="ghost-btn warn" type="button">Load preset</button>
+        <button id="batchRun" class="green" type="button">Run batch</button>
+        <button id="batchStop" class="pink" type="button" disabled>Stop batch</button>
+        <span id="batchStatus" class="batch-status"></span>
+      </div>
+      <div class="batch-cols">
+        <div class="batch-col">
+          <div class="batch-col-title">Export targets</div>
+          <div id="batchTargetList" class="batch-checklist"></div>
+        </div>
+        <div class="batch-col">
+          <div class="batch-col-title">Output formats</div>
+          <div class="batch-checklist" id="batchFormatList">
+            <label><input type="checkbox" id="bfPng" checked /> PNG fixed</label>
+            <label><input type="checkbox" id="bfSmil" checked /> SMIL SVG animated</label>
+            <label><input type="checkbox" id="bfWebm" /> WebM animated</label>
+            <label><input type="checkbox" id="bfGif" checked /> GIF animated</label>
+            <label><input type="checkbox" id="bfWebp" /> WebP animated</label>
+            <label><input type="checkbox" id="bfZip" /> Frames ZIP</label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <main class="stage">
+      <div class="preview" id="previewViewport">
+        <div id="previewScaler">
+          <canvas id="cv" width="1200" height="630"></canvas>
+          <div id="svgLivePreview" aria-label="Live animated SVG preview"></div>
+          <div id="formatGuide" aria-hidden="true">
+            <div class="guide-circle"></div>
+            <span class="guide-dot"></span><span class="guide-dot"></span
+            ><span class="guide-dot"></span><span class="guide-dot"></span>
+            <span class="guide-dot"></span><span class="guide-dot"></span
+            ><span class="guide-dot"></span><span class="guide-dot"></span>
+            <span class="guide-label"></span>
+          </div>
+        </div>
+        <div class="empty-state" id="emptyState">
+          <div>
+            <strong>Load an animated SVG source</strong>Canvas stays empty on
+            page load. Filenames are auto-built from source name, mode, size,
+            language and version.
+          </div>
+        </div>
+      </div>
+      <p class="note">
+        Exports follow the linked asset naming grammar:
+        <strong
+          >{brand}-{project}-{slug}-{asset_role}-{variant}-{size}-{lang}-v001</strong
+        >. Edit the output paths below to change the asset root folder; click
+        outside the log to apply it. ZIP contains deterministic PNG frames plus
+        make-gif.cmd / make-webp.cmd for <code>c:\ffmpeg\bin\ffmpeg.exe</code>.
+        Loaded animated SVGs preview live as inline SVG; PNG/ZIP/WebM are
+        rendered from per-frame Blob SVG snapshots.
+      </p>
+      <div
+        class="cmd editable-log"
+        id="cmdInfo"
+        contenteditable="true"
+        spellcheck="false"
+        aria-label="Editable output paths"
+      ></div>
+    </main>
+    <script src="src/script.js"></script>
+  </body>
+</html>

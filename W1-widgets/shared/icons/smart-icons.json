@@ -1,0 +1,61 @@
+{
+    "generated":  "2026-04-22T14:02:54.5710580+02:00",
+    "count":  11,
+    "icons":  [
+                  {
+                      "name":  "close",
+                      "viewBox":  "0 0 24 24",
+                      "file":  "close.svg"
+                  },
+                  {
+                      "name":  "copy",
+                      "viewBox":  "0 0 24 24",
+                      "file":  "copy.svg"
+                  },
+                  {
+                      "name":  "delta",
+                      "viewBox":  "0 0 24 24",
+                      "file":  "delta.svg"
+                  },
+                  {
+                      "name":  "drag-handle",
+                      "viewBox":  "0 0 24 24",
+                      "file":  "drag-handle.svg"
+                  },
+                  {
+                      "name":  "eyedropper",
+                      "viewBox":  "0 0 24 24",
+                      "file":  "eyedropper.svg"
+                  },
+                  {
+                      "name":  "load",
+                      "viewBox":  "0 0 24 24",
+                      "file":  "load.svg"
+                  },
+                  {
+                      "name":  "plus",
+                      "viewBox":  "0 0 24 24",
+                      "file":  "plus.svg"
+                  },
+                  {
+                      "name":  "random",
+                      "viewBox":  "0 0 24 24",
+                      "file":  "random.svg"
+                  },
+                  {
+                      "name":  "save",
+                      "viewBox":  "0 0 24 24",
+                      "file":  "save.svg"
+                  },
+                  {
+                      "name":  "shuffle",
+                      "viewBox":  "0 0 24 24",
+                      "file":  "shuffle.svg"
+                  },
+                  {
+                      "name":  "swap",
+                      "viewBox":  "0 0 24 24",
+                      "file":  "swap.svg"
+                  }
+              ]
+}

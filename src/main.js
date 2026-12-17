@@ -1,3 +1,4 @@
+import { bindApiSettingsPopupClose } from "./portal-settings-popup.js";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import {
@@ -1667,7 +1668,8 @@ function openAPISettingsWidget() {
     const apiSettingsUrl = "/api-settings/";
     console.log("📍 API Settings URL:", apiSettingsUrl);
 
-    window.SmartPopup.widget({
+    let unbindSettingsClose = () => {};
+    const settingsPopup = window.SmartPopup.widget({
       title: "API Settings",
       icon: "🔧",
       url: apiSettingsUrl,
@@ -1679,12 +1681,14 @@ function openAPISettingsWidget() {
       maxHeight: "85vh", // Prevent overflow
       keepOthersOpen: true, // Keep clipboard manager open underneath
       onClose: () => {
+        unbindSettingsClose();
         // 🔊 Resume spatial audio
         if (window.resumeSpatialAudio) window.resumeSpatialAudio();
       },
     });
+    unbindSettingsClose = bindApiSettingsPopupClose(settingsPopup);
   } else {
-    console.error("❌ SmartPopup library not loaded");
+    window.location.assign("/api-settings/");
   }
 }
 
@@ -4597,7 +4601,7 @@ function showDraggableWidget(item, url) {
   // Create content
   const content = document.createElement("div");
   content.className = "clipboard-widget-content";
-  content.innerHTML = `<iframe src="${modifiedUrl}" title="${item.title}"></iframe>`;
+  content.innerHTML = `<iframe src="${modifiedUrl}" title="${item.title}" ${new URL(modifiedUrl, location.href).pathname === "/widgets/clipboard/" ? `allow="clipboard-read 'self'; clipboard-write 'self'"` : ""}></iframe>`;
 
   // Create resize handle
   const resizeHandle = document.createElement("div");
@@ -5484,6 +5488,9 @@ function createCSS3DWidgetPanel(
 
   const iframe = document.createElement("iframe");
   iframe.src = htmlUrl;
+  if (new URL(htmlUrl, location.href).pathname === "/widgets/clipboard/") {
+    iframe.allow = "clipboard-read 'self'; clipboard-write 'self'";
+  }
   iframe.style.cssText = `
         width: 100%;
         height: 100%;
@@ -6248,6 +6255,9 @@ function createCSS3DPanel(htmlUrl, title, panelMesh, center, size, meshQuat) {
 
   const iframe = document.createElement("iframe");
   iframe.src = htmlUrl;
+  if (new URL(htmlUrl, location.href).pathname === "/widgets/clipboard/") {
+    iframe.allow = "clipboard-read 'self'; clipboard-write 'self'";
+  }
   iframe.style.cssText = `
         width: 100%;
         height: 100%;
