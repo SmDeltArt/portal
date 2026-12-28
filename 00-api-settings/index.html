@@ -10,9 +10,9 @@
     <meta name="robots" content="noindex,nofollow" />
     <meta name="theme-color" content="#000000" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <link rel="icon" type="image/x-icon" href="./api-settings/assets/favicon/favicon.ico" />
-    <link rel="icon" type="image/svg+xml" sizes="any" href="./api-settings/assets/favicon/favicon.svg" />
-    <link rel="apple-touch-icon" sizes="180x180" href="./api-settings/assets/favicon/apple-touch-icon-180.png" />
+    <link rel="icon" type="image/x-icon" href="/00-api-settings/assets/favicon/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/00-api-settings/assets/favicon/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/00-api-settings/assets/favicon/apple-touch-icon-180.png" />
     <script>
       if (new URLSearchParams(location.search).get("portable") === "true")
         document.documentElement.classList.add("portable-mode");
@@ -95,9 +95,9 @@
       window.SMART_CDN_POLICY = window.SMART_CDN_POLICY || {};
     </script>
     <!-- Domain & CDN guard — edit domain-config.js to change allowed hosts -->
-    <script src="api-settings/src/restricted-edition-policy.js?v=20261211-restricted2"></script>
-    <script src="api-settings/domain-config.js?v=20261211-restricted2"></script>
-    <link rel="stylesheet" href="api-settings/shared/smart-spa-base.css" />
+    <script src="/00-api-settings/src/restricted-edition-policy.js?v=20261211-restricted2"></script>
+    <script src="/00-api-settings/domain-config.js?v=20261211-restricted2"></script>
+    <link rel="stylesheet" href="/00-api-settings/shared/smart-spa-base.css" />
     <!-- smart-favicon.js and smart-nav-manager.js NOT loaded here:
          api-settings has its own initAnimatedFavicon() and handleApiSettingsBack() -->
 
@@ -1209,7 +1209,7 @@
           <span class="header-title-text">
             <img
               id="apiSettingsBrandLogo"
-              src="api-settings/cad-deltai-logo-128.svg"
+              src="/00-api-settings/cad-deltai-logo-128.svg"
               alt="CAD-ΔI"
               style="
                 height: 2em;
@@ -1233,7 +1233,7 @@
 
       <div class="api-settings-container">
         <section class="portable-ollama-card" aria-labelledby="portableOllamaTitle">
-          <h2 id="portableOllamaTitle"><img src="api-settings/cad-deltai-logo-128.svg" alt="" aria-hidden="true" />Free local AI for learning</h2>
+          <h2 id="portableOllamaTitle"><img src="/00-api-settings/cad-deltai-logo-128.svg" alt="" aria-hidden="true" />Free local AI for learning</h2>
           <p>
             Ollama runs on this computer, needs no API key, and keeps classroom prompts local.
             Install it, add any model that fits the computer, then let this page detect it.
@@ -3957,13 +3957,12 @@
       ];
     </script>
 
-    <script src="api-settings/src/api-settings.js?v=20261211-restricted2"></script>
-    <script src="api-settings/src/restricted-edition-ui.js?v=20261211-restricted2"></script>
-    <script type="module" src="api-settings/src/api-model-updater.js?v=20261211-restricted2"></script>
+    <script src="/00-api-settings/src/api-settings.js?v=20261211-restricted2"></script>
+    <script src="/00-api-settings/src/restricted-edition-ui.js?v=20261211-restricted2"></script>
+    <script type="module" src="/00-api-settings/src/api-model-updater.js?v=20261211-restricted2"></script>
 
     <!-- SmΔrt Popup Library (optional - for popup integration) -->
     <!-- The library path is relative to parent app, not the widget itself -->
-    <!-- <script src="../libs/smart-popup-library.js"></script> -->
   </body>
 </html>
 

@@ -1,5 +1,7 @@
 // Shared participant and clock vocabulary; engines and scoring remain their existing owners.
 export const COMPETITION_CLOCK = Object.freeze({id:'action-gravity/v1',fixedStepMs:50,maxActionsPerPlacement:20,barrier:'equal-placement',waitingAdvancesSimulation:false});
+export const MAX_VISUAL_MATCH_SECONDS=1800;
+export const DEFAULT_VISUAL_MATCH_SECONDS=1200;
 export const COMPETITOR_KINDS = Object.freeze({human:{ready:true},'local-ai':{ready:true},'external-ai':{ready:true},'remote-human':{ready:false,reason:'Requires an authenticated action transport; existing normal rooms remain separate.'}});
 export function competitorKind(provider) {
   if(provider==='human')return 'human';

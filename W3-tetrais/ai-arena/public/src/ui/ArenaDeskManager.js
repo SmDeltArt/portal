@@ -35,7 +35,6 @@ export function initializeArenaDesk({get,transport,onRecordingStart,onRecordingM
       <details class="arena-settings-group" data-group="match"><summary>Match</summary><div data-slot="mode"></div><div data-slot="match"></div></details>
       <details class="arena-settings-group" data-group="replay" open><summary>Replay</summary>
         <button type="button" data-action="sound-start">Start replay with sound</button>
-        <div class="arena-replay-actions" data-slot="replay-actions"></div>
         <div data-slot="replay"></div><label>Playback<select id="arenaDeskPacing" data-action="pacing"><option value="normal">Normal replay</option><option value="recording">Recording · wait for commentary</option></select></label>
       </details>
       <details class="arena-settings-group" data-group="presentation"><summary>Display and Camera</summary>
@@ -45,7 +44,7 @@ export function initializeArenaDesk({get,transport,onRecordingStart,onRecordingM
       <div data-slot="diagnostics"></div>
     </section>
     <section class="score-graph-card" id="scoreGraphPanel" aria-label="Arena Score" hidden>
-      <header><h2>Arena Score</h2><span data-help-for="scoreGraphPanel"></span></header>
+      <header><h2>Arena Score</h2><span data-help-for="scoreGraphPanel"></span><button type="button" id="arenaHighScores">High Scores</button></header>
       <div class="score-log-options"><label>Metric<select id="scoreLogMetric"><option value="score">Score</option><option value="lines">Clear units</option><option value="pieces">Placements</option></select></label><button id="scoreLogMotion" type="button" aria-label="Toggle chart animation" aria-pressed="true" title="Toggle chart animation">◉</button></div>
       <div id="scoreLogTotals"></div><svg id="scoreLogChart" viewBox="0 0 360 190" role="img" aria-label="Arena score history"></svg>
       <label class="score-log-scrub">Inspect<input id="scoreLogScrub" type="range" min="0" max="0" value="0"></label>
@@ -55,16 +54,11 @@ export function initializeArenaDesk({get,transport,onRecordingStart,onRecordingM
   panel.querySelector('.arena-panel-heading').append(header.querySelector('.arena-brand'));
   main.append(panel);
   const move=(slot,node)=>{if(node)panel.querySelector('[data-slot="'+slot+'"]').append(node);};
-  move('mode',get('mode').parentElement);move('stop',get('stop'));move('status',get('status'));
+  move('mode',get('mode').parentElement);move('stop',get('stop'));move('status',get('status'));move('status',get('authorizeContinuation'));
   for(const id of ['practiceChoice','liveChoice','configSummary','settingsLink'])move('match',get(id));
-  const playReplay=get('playReplay'),pauseReplay=get('pauseReplay');
-  playReplay.textContent='Play replay';
-  pauseReplay.textContent='Pause replay';
-  move('replay-actions',playReplay);
-  move('replay-actions',pauseReplay);
   move('replay',get('replayRound').closest('.replay-timeline'));
   for(const id of ['importReplay','replayPace'])move('replay',get(id).parentElement);
-  for(const id of ['export','exportMatchReport'])move('replay',get(id));
+  for(const id of ['export','exportMatchReport','openSavedCheckpoint'])move('replay',get(id));
   move('presentation',get('presentationEffects').parentElement);
   const lighting=document.createElement('label');lighting.className='arena-toggle';lighting.innerHTML='<input type="checkbox" id="standaloneModelLighting" checked> Model lighting';move('presentation',lighting);
   move('commentary',get('presentationCommentary').parentElement);
@@ -78,7 +72,7 @@ export function initializeArenaDesk({get,transport,onRecordingStart,onRecordingM
     saveConfiguration(next);onMatchSettings();
   });}
   const legacy=panel.querySelector('.arena-legacy-actions');
-  for(const id of ['start','pauseMatch','resumeMatch','restartMatch','restartReplay','fullscreen'])legacy.append(get(id));
+  for(const id of ['start','pauseMatch','resumeMatch','restartMatch','playReplay','pauseReplay','restartReplay','fullscreen'])legacy.append(get(id));
   for(const node of main.querySelectorAll(':scope>.arena-toolbar,:scope>.replay-timeline,:scope>footer'))node.remove();
   const pinned = document.createElement('div');
   pinned.className = 'arena-panel-pinned';
@@ -138,7 +132,7 @@ export function initializeArenaDesk({get,transport,onRecordingStart,onRecordingM
   display();
 
   const help = [
-    ['mode','Mode',get('settingsLink')?'Choose offline practice, a configured live match, or replay.':'Choose offline practice or replay.'],
+    ['mode','Mode','Choose offline practice, a configured live match, or replay.'],
     ['liveKind','Live match','Choose human or local pilot controls for the live side.'],
     ['practiceStrategy','Local opponents','Select the local pilot pairing.'],
     ['replayRound','Round','Seek to a validated round. Seeking pauses commentary.'],
@@ -233,10 +227,6 @@ export function initializeArenaDesk({get,transport,onRecordingStart,onRecordingM
   panel.querySelector('[data-action="pacing"]').addEventListener('change',event=>onRecordingMode(event.target.value==='recording'));
   return {
     panel,view,mountHelp,
-    openRecordingScore(){
-      view.set(true);
-      selectPage(true);
-    },
     musicControls:{picker:mobileAction('track'),previous:mobileAction('previous-track'),following:mobileAction('next-track')},
     connectMusic(controller){
       music=controller;
@@ -247,12 +237,12 @@ export function initializeArenaDesk({get,transport,onRecordingStart,onRecordingM
       control.value=String(depth);
       control.hidden=false;
     },
-    update({replay,playing,ready,running,paused,live,round,rounds,commentaryAudible}){
+    update({replay,playing,ready,running,paused,suspended,canContinue,live,round,rounds,commentaryAudible}){
       music?.setCommentaryActive(commentaryAudible);
       for(const field of matchInputs)field.disabled=replay||running;
-      const label=replay?(playing?'Pause replay':'Play replay'):(running?(paused?'Resume match':'Pause match'):'Start');
+      const label=suspended?'Play / Continue':replay?(playing?'Pause replay':'Play replay'):(running?(paused?'Resume match':'Pause match'):'Start');
       for(const button of playButtons){
-        button.disabled=replay&&!ready;
+        button.disabled=(replay&&!ready)||(suspended&&!canContinue);
         if(button.title!==label){
           button.title=label;
           button.setAttribute('aria-label',label);
@@ -262,8 +252,6 @@ export function initializeArenaDesk({get,transport,onRecordingStart,onRecordingM
       panel.querySelector('[data-action="restart"]').disabled=replay&&!ready;
       get('stop').hidden=!live||!running;
       panel.querySelector('[data-action="sound-start"]').disabled=!ready||running;
-      playReplay.disabled=!ready||running||playing;
-      pauseReplay.disabled=!playing;
       mobileAction('previous').disabled=!replay||!ready||!round;
       mobileAction('next').disabled=!replay||!ready||round>=rounds;
       mobile.querySelector('.arena-mobile-round').textContent=replay&&ready?round+' / '+rounds:'Arena';

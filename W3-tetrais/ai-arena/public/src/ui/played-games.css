@@ -1,0 +1,23 @@
+.arena-played-games{box-sizing:border-box;width:min(760px,calc(100% - 24px));max-height:88dvh;overflow:auto;padding:20px;border:1px solid #406580;border-radius:12px;background:#101c2a;color:#ecf6ff;font:15px/1.45 system-ui,sans-serif;text-align:left}
+.arena-played-games::backdrop{background:#050a12b8}
+.arena-played-games [hidden]{display:none!important}
+.arena-played-games header,.played-games-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.arena-played-games h2,.arena-played-games h3,.arena-played-games h4,.arena-played-games p{margin:0 0 8px}
+.arena-played-games details{margin:0 0 16px}
+.arena-played-games summary{cursor:pointer}
+.arena-played-games button,.arena-played-games select{border:1px solid #597c96;border-radius:6px;padding:5px 9px;color:inherit;background:#20374c;cursor:pointer}
+.arena-played-games label{display:grid;gap:4px}
+.arena-played-games input{max-width:100%;font:inherit}
+.arena-played-games [data-status]:empty{display:none}
+.arena-played-games [data-status]{margin-top:8px}
+.played-games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,264px),1fr));gap:12px;margin-top:12px}
+.played-games-card{min-width:0;padding:12px;background:#17293a;border:1px solid #3c5971;border-radius:8px;overflow-wrap:anywhere}
+.played-games-card time,.played-games-card p{color:#c3d7e8}
+.arena-played-games svg{display:block;width:100%;max-height:220px}
+.played-games-scores{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.played-games-scores div{border-inline-start:3px solid var(--played-color);padding-inline-start:6px;min-width:0;flex:1}
+.played-games-scores span,.played-games-scores strong{display:block;overflow-wrap:anywhere}
+.played-games-scores strong{color:var(--played-color);font-variant-numeric:tabular-nums;font-size:1.25em}
+.played-games-reward{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.played-games-reward img{width:72px;height:56px;object-fit:contain}
+.arena-played-games pre{max-height:52dvh;overflow:auto;padding:10px;background:#0a1320;white-space:pre}

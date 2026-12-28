@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SmΔrt Animated Favicon - Official Delta Triangle
+  Version: 1.3.0
+  
+  Matches loading page animation rules:
+  - Stroke only (no fill), official delta points
+  - 120° rotation steps with 8% pauses
+  - <g> group opacity cycling: blue → green → yellow
+  - Stops after 2.5 rotations (random color on stop)
+  
+  Usage: <link rel="icon" type="image/svg+xml" href="smart-favicon-animated.svg">
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <style>
+    /* Rotation: 120° steps with 8% pauses */
+    @keyframes deltaRotate {
+      0%, 8% { transform: rotate(0deg); }
+      33.33%, 41.33% { transform: rotate(120deg); }
+      66.66%, 74.66% { transform: rotate(240deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Blue group: visible 0% - 33.33% */
+    @keyframes deltaShowBlue {
+      0%, 32% { opacity: 1; }
+      33.33%, 99% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    
+    /* Green group: visible 33.33% - 66.66% */
+    @keyframes deltaShowGreen {
+      0%, 32% { opacity: 0; }
+      33.33%, 65% { opacity: 1; }
+      66.66%, 100% { opacity: 0; }
+    }
+    
+    /* Yellow group: visible 66.66% - 100% */
+    @keyframes deltaShowYellow {
+      0%, 65% { opacity: 0; }
+      66.66%, 99% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    
+    .delta-container {
+      transform-origin: 16px 16px;
+      /* 2.5 rotations in 3s, then stops - lands on random color */
+      animation: deltaRotate 1.2s linear 2.5 forwards;
+    }
+    
+    #blue { animation: deltaShowBlue 1.2s linear infinite; }
+    #green { animation: deltaShowGreen 1.2s linear infinite; }
+    #yellow { animation: deltaShowYellow 1.2s linear infinite; }
+  </style>
+  
+  <g class="delta-container">
+    <!-- Official SmDeltArt delta - STROKE ONLY, no fill -->
+    <polygon id="blue" points="16,5.33 26.67,24 5.33,24" fill="none" stroke="#00ffff" stroke-width="2.5"/>
+    <polygon id="green" points="16,5.33 26.67,24 5.33,24" fill="none" stroke="#1dff00" stroke-width="2.5"/>
+    <polygon id="yellow" points="16,5.33 26.67,24 5.33,24" fill="none" stroke="#fcf20a" stroke-width="2.5"/>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+#si-assets { display:flex;flex-direction:column;gap:6px;max-height:240px;overflow:auto; }
+#si-assets .si-asset-row { display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:8px;border:1px solid #ffffff22;border-radius:4px; }
+#si-assets .si-focused { border-color:#19e6ff77; }
+#si-assets .si-select-label { display:flex;gap:8px;align-items:center;flex:1 1 180px;min-width:0;font-size:11px;cursor:pointer; }
+#si-assets .si-select-label span { overflow-wrap:anywhere; }
+#si-assets input[type=checkbox] { accent-color:#19e6ff;flex-shrink:0; }
+.si-row-actions { display:flex;gap:4px;flex-wrap:wrap; }
+.si-empty { padding:8px;color:#8ca4af;font-size:11px; }
+#si-selection-count { font-size:11px;color:#19e6ff; }
+#si-overlay .si-queue-footer { display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end; }
+#si-overlay .si-package-tools { flex-wrap:wrap; }
+#si-overlay :focus-visible { outline:2px solid #19e6ff;outline-offset:2px; }

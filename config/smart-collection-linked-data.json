@@ -4,25 +4,43 @@
       "note": "Version progression strategy for SmΔrt Collection",
       "private_testing": "v1g, v2g, v3g... (github.com/SmDeltArt/private)",
       "public_release": "v1.0, v1.1, v2.0... (github.com/SmDeltArt/portal)",
-      "current_version": "v1g",
-      "status": "Private testing - iterate on v1g until ready for public v1.0",
-      "texture_swap": "Future: GLB texture swap from version data"
+      "current_version": "v2g",
+      "status": "Tutorial release candidate; verify locally before publication",
+      "texture_swap": "GLB V003 static thumbnails with configured 512/1024 media"
     },
     "_wheel_thumbs": {
-      "schema": "smart-wheel-thumbs/1",
-      "note": "Wheel_1-1..Wheel_3-9 (3x3). Per wheel item: thumb-webm-512 (loop, always), thumb-webm-1024 (shown when zoomed in), optional thumb-offset (seconds, added to the pattern) and thumb-hires-zoom (camera z override). Wheels without thumb-webm-512 keep the static GLB thumbnail. Live tuning: Ctrl+Shift+D > Wheel Thumbs.",
+      "schema": "smart-wheel-thumbs/2",
+      "note": "Use thumb-512 and thumb-1024 with MP4, WebM or WebP sources. Tune sources and zoom in Ctrl+Shift+D under Wheel Media.",
       "enabled": true,
-      "thumb": { "size": 512, "format": "webm", "loop": true, "muted": true },
-      "hires": { "size": 1024, "format": "webm", "note": "1080-class source" },
+      "thumb": {
+        "size": 512,
+        "loop": true,
+        "muted": true
+      },
+      "hires": {
+        "size": 1024,
+        "note": "1080-class source"
+      },
       "swap": {
         "zoom-z-threshold": 2.2,
-        "release": "click",
-        "release-options": ["click", "auto"],
+        "release": "auto",
+        "release-options": [
+          "click",
+          "auto"
+        ],
         "max-concurrent": 2
       },
       "animation": {
         "pattern": "diagonal",
-        "pattern-options": ["none", "row", "column", "diagonal", "ring", "snake", "index"],
+        "pattern-options": [
+          "none",
+          "row",
+          "column",
+          "diagonal",
+          "ring",
+          "snake",
+          "index"
+        ],
         "offset-step": 0.25,
         "playback-rate": 1
       }
@@ -30,7 +48,7 @@
   },
   {
     "id": "00-collections-title",
-    "glb-layer": "smdeltart_title",
+    "glb-layer": "title",
     "icon": "0️⃣0️⃣",
     "title": "SmΔrt Collections Portal",
     "websim": "",
@@ -53,7 +71,7 @@
   },
   {
     "id": "00-collections-logo",
-    "glb-layer": "smdeltart_logo",
+    "glb-layer": "SmArt_Delta_Anchor",
     "icon": "0️⃣0️⃣",
     "title": "SmΔrt Collections logo",
     "websim": "",
@@ -77,11 +95,11 @@
     "title": "SmΔrt Streaming Studio",
     "short-title": "Streaming Studio",
     "glb-object": "Wheel_1-1",
-    "glb-object-1-1-btn1": "Wheel_1-1_btn1",
-    "display-btn1": "true",
+    "glb-object-1-1-btn1": "Wheel_1-1_btn_websim",
+    "display-btn1": "false",
     "websim-version": "v1w",
-    "websim": "https://studio.caddeltai.com/app/index.html",
-    "glb-object-1-1-btn2": "Wheel_1-1_btn2",
+    "websim": "",
+    "glb-object-1-1-btn2": "Wheel_1-1_btn_vercel",
     "display-btn2": "true",
     "github-version": "v1g",
     "github": "https://studio.caddeltai.com/app/index.html",
@@ -90,44 +108,85 @@
     "glb-object-1-1-btn-video1": "Wheel_1-1_btn_video1",
     "display-btn-video1": "true",
     "video": "https://res.cloudinary.com/dses6pw9b/video/upload/v1764691101/01-streaming-studio-demo_h86nap.mp4",
-    "video-local": "assets/videos/01-streaming-studio-demo.mp4",
+    "video-local": "assets/wheel/01-studio/Wheel_1-1-studio-video-63s-high-en-1080.mp4",
     "video-panel": "Left_info_panel1",
-    "thumb-webm-512": "assets/thumbs/smrt-portal-studio-thumb-512.webm",
-    "thumb-webm-1024": "assets/thumbs/smrt-portal-studio-thumb-1024.webm",
     "glb-object-1-1-btn-info1": "Wheel_1-1_btn_info1",
     "display-btn-info1": "true",
     "info": "https://studio.caddeltai.com/app/index.html",
-    "info-panel": "Bottom_info_panel1"
+    "info-panel": "Bottom_info_panel1",
+    "thumb-512": "assets/wheel/01-studio/Wheel_1-1-thumb-512.webm",
+    "thumb-1024": "assets/wheel/01-studio/Wheel_1-1-thumb-1024.webm",
+    "tutorial": {
+      "status": "available",
+      "src": "assets/wheel/01-studio/Wheel_1-1-studio-video-63s-high-en-1080.mp4"
+    },
+    "websim-open-new-tab": true,
+    "btn1-presentation": false,
+    "button-actions": {
+      "Wheel_1-1_btn_video1": {
+        "mode": "presentation",
+        "url": "/assets/wheel/01-studio/Wheel_1-1-studio-video-63s-high-en-1080.mp4"
+      },
+      "Wheel_1-1_btn_studio": {
+        "mode": "presentation",
+        "url": "/assets/wheel/01-studio/Wheel_1-1-studio-video-63s-high-en-1080.mp4"
+      },
+      "Wheel_1-1_btn_vercel": {
+        "mode": "new-tab",
+        "url": "https://studio.caddeltai.com/app/index.html"
+      }
+    },
+    "glb-object-1-1-btn-studio": "Wheel_1-1_btn_studio",
+    "display-btn-studio": "true"
   },
   {
-    "id": "02-widgets-hub",
+    "id": "02-media-forge",
     "icon": "0️⃣2️⃣",
-    "title": "SmΔrt Widgets Hub",
-    "short-title": "Widgets Hub",
+    "title": "SmΔrt Media Forge",
+    "short-title": "Media Forge",
     "glb-object": "Wheel_1-2",
-    "glb-object-1-2-btn1": "Wheel_1-2_btn1",
-    "display-btn1": "true",
-    "websim": "/widgets/",
-    "github": "/widgets/",
+    "glb-object-1-2-btn1": "Wheel_1-2_btn_websim",
+    "display-btn1": "false",
+    "websim": "",
+    "github": "",
     "open-new-tab": true,
-    "glb-object-1-2-btn2": "Wheel_1-2_btn2",
+    "glb-object-1-2-btn2": "Wheel_1-2_btn_vercel",
     "display-btn2": "false",
     "glb-object-1-2-btn-video2": "Wheel_1-2_btn_video2",
-    "display-btn-video2": "false",
+    "display-btn-video2": "true",
     "video": "",
     "glb-object-1-2-btn-info2": "Wheel_1-2_btn_info2",
     "display-btn-info2": "false",
-    "info": ""
+    "info": "",
+    "thumb-1024": "assets/wheel/02-media/Wheel_1-2-thumb-1024.webm",
+    "tutorial": {
+      "status": "coming-next",
+      "src": "assets/wheel/02-media/ElevenLabs_media-cyborg_project_Composition_1.mp4",
+      "chroma": {
+        "enabled": true,
+        "tolerance": 0.14,
+        "softness": 0.12,
+        "spill": 0.6
+      }
+    },
+    "thumb-512": "assets/wheel/02-media/Wheel_1-2-thumb-512.webm",
+    "btn1-presentation": false,
+    "button-actions": {
+      "Wheel_1-2_btn_video2": {
+        "mode": "presentation",
+        "url": "/assets/wheel/02-media/ElevenLabs_media-cyborg_project_Composition_1.mp4"
+      }
+    }
   },
   {
     "id": "03-documentation-generator",
     "icon": "0️⃣3️⃣",
     "title": "SmΔrt Doc Forge",
     "glb-object": "Wheel_1-3",
-    "glb-object-1-3-btn1": "Wheel_1-3_btn1",
+    "glb-object-1-3-btn1": "Wheel_1-3_btn_websim",
     "display-btn1": "false",
     "websim": "",
-    "glb-object-1-3-btn2": "Wheel_1-3_btn2",
+    "glb-object-1-3-btn2": "Wheel_1-3_btn_vercel",
     "display-btn2": "false",
     "github": "",
     "glb-object-1-3-btn-video3": "Wheel_1-3_btn_video3",
@@ -135,17 +194,22 @@
     "video": "",
     "glb-object-1-3-btn-info3": "Wheel_1-3_btn_info3",
     "display-btn-info3": "false",
-    "info": ""
+    "info": "",
+    "tutorial": {
+      "status": "coming-soon"
+    },
+    "thumb-512": "assets/wheel/03-doc/Wheel_1-3-thumb-512.webm",
+    "thumb-1024": "assets/wheel/03-doc/Wheel_1-3-thumb-1024.webm"
   },
   {
     "id": "04-svg-managment-tools",
     "icon": "0️⃣4️⃣",
-    "title": "SmΔrt SVG Managment Tools",
+    "title": "SmΔrt SVG Studio / SMIL Forge",
     "glb-object": "Wheel_2-4",
-    "glb-object-2-4-btn1": "Wheel_2-4_btn1",
+    "glb-object-2-4-btn1": "Wheel_2-4_btn_websim",
     "display-btn1": "false",
     "websim": "",
-    "glb-object-2-4-btn2": "Wheel_2-4_btn2",
+    "glb-object-2-4-btn2": "Wheel_2-4_btn_vercel",
     "display-btn2": "false",
     "github": "",
     "glb-object-2-4-btn-video4": "Wheel_2-4_btn_video4",
@@ -153,17 +217,22 @@
     "video": "",
     "glb-object-2-4-btn-info4": "Wheel_2-4_btn_info4",
     "display-btn-info4": "false",
-    "info": ""
+    "info": "",
+    "tutorial": {
+      "status": "coming-soon"
+    },
+    "thumb-512": "assets/wheel/04-svg/Wheel_2-4-thumb-512.webm",
+    "thumb-1024": "assets/wheel/04-svg/Wheel_2-4-thumb-1024.webm"
   },
   {
     "id": "05-glb-demo-recorder",
     "icon": "0️⃣5️⃣",
-    "title": "SmΔrt GLB Demo Recorder",
+    "title": "SmΔrt GLB Scene",
     "glb-object": "Wheel_2-5",
-    "glb-object-2-5-btn1": "Wheel_2-5_btn1",
+    "glb-object-2-5-btn1": "Wheel_2-5_btn_websim",
     "display-btn1": "false",
     "websim": "",
-    "glb-object-2-5-btn2": "Wheel_2-5_btn2",
+    "glb-object-2-5-btn2": "Wheel_2-5_btn_vercel",
     "display-btn2": "false",
     "github": "",
     "glb-object-2-5-btn-video5": "Wheel_2-5_btn_video5",
@@ -171,17 +240,22 @@
     "video": "",
     "glb-object-2-5-btn-info5": "Wheel_2-5_btn_info5",
     "display-btn-info5": "false",
-    "info": ""
+    "info": "",
+    "tutorial": {
+      "status": "coming-soon"
+    },
+    "thumb-512": "assets/wheel/05-glb/Wheel_2-5-thumb-512.webm",
+    "thumb-1024": "assets/wheel/05-glb/Wheel_2-5-thumb-1024.webm"
   },
   {
     "id": "06-glb-managment-tools",
     "icon": "0️⃣6️⃣",
-    "title": "SmΔrt GLB Managment Tools",
+    "title": "SmΔrt GLB Studio",
     "glb-object": "Wheel_2-6",
-    "glb-object-2-6-btn1": "Wheel_2-6_btn1",
+    "glb-object-2-6-btn1": "Wheel_2-6_btn_websim",
     "display-btn1": "false",
     "websim": "",
-    "glb-object-2-6-btn2": "Wheel_2-6_btn2",
+    "glb-object-2-6-btn2": "Wheel_2-6_btn_vercel",
     "display-btn2": "false",
     "github": "",
     "glb-object-2-6-btn-video6": "Wheel_2-6_btn_video6",
@@ -189,7 +263,12 @@
     "video": "",
     "glb-object-2-6-btn-info6": "Wheel_2-6_btn_info6",
     "display-btn-info6": "false",
-    "info": ""
+    "info": "",
+    "tutorial": {
+      "status": "coming-soon"
+    },
+    "thumb-512": "assets/wheel/06-glb/Wheel_2-6-thumb-512.webm",
+    "thumb-1024": "assets/wheel/06-glb/Wheel_2-6-thumb-1024.webm"
   },
   {
     "id": "w1-clipboard-manager",
@@ -198,7 +277,7 @@
     "title": "SmΔrt Clipboard Manager",
     "short-title": "Clipboard",
     "widget-key": "clipboard",
-    "widget-path": "/widgets/clipboard/",
+    "widget-path": "/W1-widgets/clipboard/",
     "widget-panel": "Right_info_panel1",
     "github": "",
     "glb-object-3-7-btn-video7": "Wheel_3-7_btn_video7",
@@ -209,13 +288,25 @@
     "info": ""
   },
   {
+    "id": "w1-smart-svg-editor",
+    "title": "Smart SVG Editor",
+    "widget-key": "svg",
+    "widget-path": "/W1-widgets/clipboard/smart-svg-editor.html"
+  },
+  {
+    "id": "w1-cloudinary-manager",
+    "title": "Cloudinary Manager",
+    "widget-key": "cloudinary",
+    "widget-path": "/W1-widgets/cloudinary-manager/"
+  },
+  {
     "id": "Media-Player",
     "glb-object": "Wheel_3-8",
     "icon": "#️⃣2️⃣",
-    "title": "SmΔrt Websim player widget",
+    "title": "SmΔrt Player Widget",
     "short-title": "Smart Player",
     "widget-key": "player",
-    "widget-path": "/widgets/player_widget.html",
+    "widget-path": "/W2-player-widget/player_widget.html",
     "widget-panel": "Right_info_panel1",
     "github": "",
     "glb-object-3-8-btn-video8": "Wheel_3-8_btn_video8",
@@ -233,13 +324,24 @@
     "short-title": "TetrAIs 3D",
     "widget-key": "tetrais-3d",
     "widget-path": "/W3-tetrais/ai-arena/public/arena/battle/index.html",
-
-    "glb-object-3-9-btn-video9": "Wheel_3-9_bnt_video9",
+    "widget-panel": "Right_Perpendicular_modal_panel1",
+    "glb-object-3-9-btn-video9": "Wheel_3-9_btn_video9",
     "display-btn-video9": "false",
     "video": "",
-    "glb-object-3-9-btn-info9": "Wheel_3-9_bnt_info9",
+    "glb-object-3-9-btn-info9": "Wheel_3-9_btn_info9",
     "display-btn-info9": "false",
-    "info": ""
+    "info": "",
+    "glb-object-3-9-btn1": "Wheel_3-9_btn_tetraAIs",
+    "display-btn1": "true",
+    "websim": "/W3-tetrais/ai-arena/public/arena/battle/index.html",
+    "websim-open-new-tab": false,
+    "button-actions": {
+      "Wheel_3-9_btn_tetraAIs": {
+        "mode": "panel",
+        "url": "/W3-tetrais/ai-arena/public/arena/battle/index.html",
+        "panel": "Right_Perpendicular_modal_panel1"
+      }
+    }
   },
   {
     "id": "video-demo-panel",

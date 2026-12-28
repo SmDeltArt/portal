@@ -417,10 +417,10 @@ export class TetraisAIEnvironment {
     return buildAgentTurn(this.engine);
   }
 
-  step(action) {
+  step(action, options) {
     const acceptedAction = validateAgentAction(action, this.engine.getLegalActions());
     const previousScore = this.engine.score;
-    const result = this.engine.step(acceptedAction);
+    const result = this.engine.step(acceptedAction,options);
     return {
       action: acceptedAction,
       actionSucceeded: result.result,

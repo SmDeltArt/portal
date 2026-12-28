@@ -4,5 +4,117 @@
   "outputDirectory": ".",
   "framework": null,
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/api-settings",
+      "destination": "/00-api-settings",
+      "permanent": false
+    },
+    {
+      "source": "/api-settings/:path*",
+      "destination": "/00-api-settings/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/widgets",
+      "destination": "/W1-widgets",
+      "permanent": false
+    },
+    {
+      "source": "/widgets/clipboard",
+      "destination": "/W1-widgets/clipboard",
+      "permanent": false
+    },
+    {
+      "source": "/widgets/clipboard/:path*",
+      "destination": "/W1-widgets/clipboard/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/widgets/cloudinary-manager",
+      "destination": "/W1-widgets/cloudinary-manager",
+      "permanent": false
+    },
+    {
+      "source": "/widgets/cloudinary-manager/:path*",
+      "destination": "/W1-widgets/cloudinary-manager/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/widgets/tetrais/ai-arena",
+      "destination": "/W3-tetrais/ai-arena/public/arena/battle/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/tetrais/ai-arena",
+      "destination": "/W3-tetrais/ai-arena/public/arena/battle/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/smart-color-picker",
+      "destination": "/W1-widgets/clipboard/color/smart-color-picker.html",
+      "permanent": false
+    },
+    {
+      "source": "/W1-widgets/clipboard-manager",
+      "destination": "/W1-widgets/clipboard",
+      "permanent": false
+    },
+    {
+      "source": "/W1-widgets/clipboard-manager.html",
+      "destination": "/W1-widgets/clipboard",
+      "permanent": false
+    },
+    {
+      "source": "/W1-widgets/smart-svg-editor",
+      "destination": "/W1-widgets/clipboard/smart-svg-editor",
+      "permanent": false
+    },
+    {
+      "source": "/W1-widgets/smart-svg-editor.html",
+      "destination": "/W1-widgets/clipboard/smart-svg-editor",
+      "permanent": false
+    },
+    {
+      "source": "/W1-widgets/api-settings",
+      "destination": "/00-api-settings",
+      "permanent": false
+    },
+    {
+      "source": "/W1-widgets/api-settings.html",
+      "destination": "/00-api-settings",
+      "permanent": false
+    },
+    {
+      "source": "/widgets/api-settings",
+      "destination": "/00-api-settings",
+      "permanent": false
+    },
+    {
+      "source": "/widgets/api-settings.html",
+      "destination": "/00-api-settings",
+      "permanent": false
+    },
+    {
+      "source": "/widgets/player_widget",
+      "destination": "/W2-player-widget/player_widget",
+      "permanent": false
+    },
+    {
+      "source": "/widgets/player_widget.html",
+      "destination": "/W2-player-widget/player_widget",
+      "permanent": false
+    },
+    {
+      "source": "/smart-color-picker/smart-color-picker",
+      "destination": "/W1-widgets/clipboard/color/smart-color-picker",
+      "permanent": false
+    },
+    {
+      "source": "/smart-color-picker/smart-color-picker.html",
+      "destination": "/W1-widgets/clipboard/color/smart-color-picker",
+      "permanent": false
+    }
+  ]
 }

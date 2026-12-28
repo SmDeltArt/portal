@@ -1,111 +1,93 @@
-﻿# SmΔrt Portal - 3D Interactive Hub
+# SmΔrt Collection Portal
 
-**Version:** v3.9vs  
-**Updated:** February 13, 2026  
-**Developer:** BenDes | SmΔrt Coding  
+**BenDes | SmΔrt Coding** · Self-made Δ in real time
 
----
+Interactive 3D application launcher and tutorial hub for the SmΔrt Collection. The Portal uses browser-native JavaScript, Three.js, a Blender-authored GLB and modular web applications.
 
-## Overview
+**Snapshot:** v2g, V003 scene, 27 December 2026. This is a cleaned local tutorial candidate, not a published production release.
 
-**SmΔrt Portal** is the flagship project of the SmΔrt Coding channel - an interactive 3D hub built with Three.js.
+- Website: [smdeltart.com](https://smdeltart.com/)
+- Repository: [SmDeltArt/portal](https://github.com/SmDeltArt/portal)
 
-### Key Features:
+## Run locally
 
-- 3D GLB Model - Interactive with orbit controls
-- Mobile Tilt Controls - Device orientation API
-- SmΔrt Brand Colors - Cyan/Yellow/Green
-- Minimalist Control Bar - Responsive layout
-- Spatial Audio - Immersive sound
-- Widget System - CSS3D embedded SPAs
-- Browser Compatibility - Firefox/Safari optimized
-
----
-
-## Project Structure
-
-```
-portal/
-├── index.html                   # Main Portal
-├── api-settings/                # Limited BYOK and local-model edition
-├── player-widget/               # W2 entry
-└── widgets/
-    ├── index.html               # W1 coming-soon page and widget navigation
-    ├── player_widget.html       # W2 player and adjacent playlist
-    └── tetrais/ai-arena/         # W3 WebSim launcher
-```
-
----
-
-## Quick Start
+From the extracted Portal folder (the folder containing `index.html`):
 
 ```powershell
-# Run from this Portal folder
 python -m http.server 5510 --bind 127.0.0.1
 ```
 
-Open http://localhost:5510/ to test the Portal with these routes at the web root.
+Open [http://127.0.0.1:5510/](http://127.0.0.1:5510/). Serve the Portal at the web root; do not open it with `file://` or nest it beneath an extra URL path when testing.
 
----
+Use the numbered paths locally. Only Vercel applies the legacy redirects in `vercel.json`. This light package omits the full 01 and 02 apps. Keep your local copies and Git history.
 
-## Browser Compatibility
 
-| Browser     | Status     | Notes                         |
-| ----------- | ---------- | ----------------------------- |
-| Chrome/Edge | ✅ Full    | Best experience               |
-| Firefox     | ⚠️ Limited | 3D games auto-open in new tab |
-| Safari      | ⚠️ Limited | Same as Firefox               |
+The 3D core vendors Three.js r160 and GSAP 3.12.2. No npm dependency installation is required for the base Portal. Some embedded widgets use external CDN scripts; internet access may be needed for those widgets. External services and AI APIs remain optional and require the user's own credentials.
 
-### Firefox/Safari Optimizations:
+For development checks with Node.js 24:
 
-- WebGL: Solid dark background (no alpha)
-- CSS3D panels: No border-radius, solid backgrounds
-- Header buttons: Rectangular (4px radius)
-- TetrAIs: Auto-opens in popup window
-- New Tab button 🔗: Pulsing highlight
+```powershell
+npm test
+npm run lint
+```
 
----
+## What is included
 
-## Brand Style Guideline
+| Entry | Purpose |
+|---|---|
+| `/` | 3D Portal and application-list fallback |
+| `/W1-widgets/` | Direct navigation to available tools |
+| `/00-api-settings/` | Restricted personal-key (BYOK) and local-model settings |
+| `/W1-widgets/clipboard/` | Reviewed public Clipboard Manager bundle |
+| `/W1-widgets/clipboard/smart-svg-editor.html` | Smart SVG Editor |
+| `/W1-widgets/cloudinary-manager/` | Cloudinary Manager |
+| `/W2-player-widget/player_widget.html` | Smart Player, with a local tutorial sample playlist |
+| `/W2-player-widget/tutorials.html` | Video tutorial library |
+| `/W3-tetrais/ai-arena/public/arena/battle/index.html` | Public TetrAIs practice/replay Arena |
 
-- Shared CSS tokens live in `assets/style/smart-brand.css`. Add `<link rel="stylesheet" href="/assets/style/smart-brand.css">` to inherit fonts, gradients, and button styles.
-- Centralized metadata (logos, slogan, canonical URLs, formatting preferences) is stored in `assets/style/smart-brand-config.json` and can be overridden from the portal’s “Brand Controls” panel (meta sidebar).
-- Full instructions plus snippets for agent prompts are documented in `docs/SMART_BRAND_STYLE_GUIDE.md`.
+**Streaming Studio and Media Forge application directories are deliberately absent in this lightweight snapshot.** Studio's existing professional link is external; its local tutorial is included. Media Forge has a local presentation, not a bundled application. No professional or non-profit project is merged into this collection.
 
----
+## Start the tutorial
 
-## Mobile Controls
+- Use the primary thumbnail to focus the camera; available thumbnail videos run at 512 and swap to 1024 on zoom with the existing Wheel Media policy.
+- Camera icons open configured extended presentations; question-mark icons open the configured information target.
+- Platform icons are shown only when their destinations are configured and activated.
+- The single TetrAIs rectangle opens its configured Arena panel.
+- **Ctrl+Shift+D** opens the Portal debug/control panel; **Ctrl+Shift+A** opens API Settings.
+- If 3D cannot start, the Portal offers a direct app-list fallback.
 
-| Control         | Action                   |
-| --------------- | ------------------------ |
-| Tilt left/right | Rotate model             |
-| Tilt forward    | Zoom in                  |
-| Tilt back       | Zoom out                 |
-| Touch drag      | Rotate/Pan               |
-| Pinch           | Zoom (toggle via icon)   |
-| Zoom slider     | Inverted: 9=close, 1=far |
+See [the user guide](doc/README.md) for controls and content conventions.
 
----
+## Project structure
 
-## Version History
+```text
+portal/
+├── index.html                 # Portal entry
+├── style.css
+├── src/                       # Portal scene, controls, media and navigation
+├── lib/                       # Shared adapters and version-pinned vendor modules
+├── config/
+│   └── smart-collection-linked-data.json  # Single application/media registry
+├── assets/
+│   ├── smrt-panels-support-v003.glb       # Single active 3D scene
+│   ├── wheel/                 # Static 512, looping 512 and zoom 1024 assets
+│   └── style/                 # Shared brand tokens
+├── 00-api-settings/           # Restricted local API Settings app
+├── W1-widgets/                # Tools hub
+│   ├── clipboard/             # Clipboard Manager, SVG Editor and Color Picker
+│   └── cloudinary-manager/    # Cloudinary Manager
+├── W2-player-widget/          # Player and tutorial library
+├── W3-tetrais/                # Public practice/replay edition
+├── doc/                       # User documentation
+├── .doc/                      # Development audit, local review
+├── tests/                     # Node checks
+└── tools/                     # Reviewed W1 bundle-generation tool
+```
 
-| Version  | Date         | Changes                                        |
-| -------- | ------------ | ---------------------------------------------- |
-| v3.9vs   | Feb 13, 2026 | Firefox/Safari CSS3D fixes, TetrAIs auto-popup |
-| v3.8.2vs | Feb 13, 2026 | Zoom inversion (9=close), max zoom 9.0         |
-| v3.8.1vs | Dec 4, 2025  | Fix tilt zoom                                  |
-| v3.8vs   | Dec 4, 2025  | Control bar + tilt                             |
+The canonical registry controls exact GLB object names, button visibility, media URLs and app routes. Modify the registry instead of adding duplicate configuration files. The generated W1 bundle and its integrity manifest should be updated through the official Widgets source/build workflow, not by copying another full Widgets tree into the Portal.
 
----
+## Licensing and contributions
 
-## SmΔrt Coding Channel
+See [NOTICE.md](NOTICE.md) for ownership, third-party notices and distribution considerations. No new license for BenDes's own source code or media has been selected by this cleanup. Review rights to all media before public distribution.
 
-Portal is the primary showcase for SmΔrt Coding YouTube channel.
-
-- AI-assisted development tutorials
-- Environmental technology tools
-- Open-source collaboration
-
----
-
-**BenDes | SmΔrt Coding**
+Local validation results and the cleanup inventory are in [.doc/RELEASE-AUDIT.md](.doc/RELEASE-AUDIT.md). Keep production unchanged until tested and approved.

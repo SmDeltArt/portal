@@ -1468,19 +1468,9 @@ body::before {
 /* @tweakable loading logo container size in pixels */
 :root {
   --loading-logo-size: 120px;
-  --loading-logo-a-opacity: 1;
-  --loading-logo-b-opacity: 1;
-  --loading-logo-a-scale: 1;
-  --loading-logo-b-scale: 1;
-  --loading-logo-a-z-index: 1;
-  --loading-logo-b-z-index: 2;
-  /* @tweakable delta rotation animation duration in seconds */
-  --delta-rotation-duration: 4s;
-  /* @tweakable delta rotation pause duration as percentage of cycle */
-  --delta-rotation-pause: 8%;
 }
 
-/* Title row: Sm + [logos] + rt */
+/* Loading wordmark */
 .loading-title-row {
   display: flex;
   align-items: center;
@@ -1505,12 +1495,6 @@ body::before {
   user-select: none;
 }
 
-.loading-logos-wrapper {
-  position: relative;
-  width: var(--loading-logo-size);
-  height: var(--loading-logo-size);
-}
-
 .loading-logo-container {
   position: relative;
   display: flex;
@@ -1518,179 +1502,12 @@ body::before {
   align-items: center;
 }
 
-.loading-logo {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+.loading-delta,
+.loading-delta img {
+  display: block;
+  width: var(--loading-logo-size);
+  height: var(--loading-logo-size);
 }
-
-.loading-logo-a {
-  /* @tweakable first logo opacity */
-  opacity: var(--loading-logo-a-opacity);
-  /* @tweakable first logo scale */
-  transform: scale(var(--loading-logo-a-scale));
-  z-index: var(--loading-logo-a-z-index);
-  /* @tweakable apply color cycle shadow animation - synced with logo-b */
-  animation: deltaColorCycle var(--delta-rotation-duration) linear infinite;
-}
-
-.loading-logo-b {
-  /* @tweakable second logo opacity */
-  opacity: var(--loading-logo-b-opacity);
-  /* @tweakable second logo scale */
-  transform: scale(var(--loading-logo-b-scale));
-  z-index: var(--loading-logo-b-z-index);
-  /* @tweakable apply delta rotation and color cycle animations */
-  animation:
-    deltaRotate var(--delta-rotation-duration) linear infinite,
-    deltaColorCycle var(--delta-rotation-duration) linear infinite;
-  transform-origin: center center;
-  pointer-events: none;
-}
-
-/* @tweakable delta rotation keyframes with pauses */
-@keyframes deltaRotate {
-  0% {
-    transform: rotate(0deg) scale(var(--loading-logo-b-scale));
-  }
-  8% {
-    transform: rotate(0deg) scale(var(--loading-logo-b-scale));
-  }
-  33.33% {
-    transform: rotate(120deg) scale(var(--loading-logo-b-scale));
-  }
-  41.33% {
-    transform: rotate(120deg) scale(var(--loading-logo-b-scale));
-  }
-  66.66% {
-    transform: rotate(240deg) scale(var(--loading-logo-b-scale));
-  }
-  74.66% {
-    transform: rotate(240deg) scale(var(--loading-logo-b-scale));
-  }
-  100% {
-    transform: rotate(360deg) scale(var(--loading-logo-b-scale));
-  }
-}
-
-/* @tweakable delta color cycle with drop shadow matching SVG group colors */
-/* blue=#00ffff (cyan), green=#1dff00 (lime), yellow=#fcf20a */
-/* Includes animated white glow layer that pulses every 12s (synced with 3x color cycle) */
-@keyframes deltaColorCycle {
-  /* Blue phase: 0% - 33.33% - white glow starts dim */
-  0% {
-    filter: drop-shadow(0 0 35px rgba(0, 255, 255, 0.9))
-      drop-shadow(0 0 60px rgba(0, 255, 255, 0.5))
-      drop-shadow(0 0 20px rgba(255, 255, 255, 0.1));
-  }
-  8% {
-    filter: drop-shadow(0 0 35px rgba(0, 255, 255, 0.9))
-      drop-shadow(0 0 60px rgba(0, 255, 255, 0.5))
-      drop-shadow(0 0 25px rgba(255, 255, 255, 0.3));
-  }
-  16% {
-    filter: drop-shadow(0 0 35px rgba(0, 255, 255, 0.9))
-      drop-shadow(0 0 60px rgba(0, 255, 255, 0.5))
-      drop-shadow(0 0 30px rgba(255, 255, 255, 0.5));
-  }
-  24% {
-    filter: drop-shadow(0 0 35px rgba(0, 255, 255, 0.9))
-      drop-shadow(0 0 60px rgba(0, 255, 255, 0.5))
-      drop-shadow(0 0 25px rgba(255, 255, 255, 0.3));
-  }
-  32% {
-    filter: drop-shadow(0 0 35px rgba(0, 255, 255, 0.9))
-      drop-shadow(0 0 60px rgba(0, 255, 255, 0.5))
-      drop-shadow(0 0 20px rgba(255, 255, 255, 0.15));
-  }
-  /* Transition to Green - white glow builds */
-  33.33% {
-    filter: drop-shadow(0 0 35px rgba(29, 255, 0, 0.9))
-      drop-shadow(0 0 60px rgba(29, 255, 0, 0.5))
-      drop-shadow(0 0 22px rgba(255, 255, 255, 0.2));
-  }
-  /* Green phase: 33.33% - 66.66% - white glow peaks */
-  41.33% {
-    filter: drop-shadow(0 0 35px rgba(29, 255, 0, 0.9))
-      drop-shadow(0 0 60px rgba(29, 255, 0, 0.5))
-      drop-shadow(0 0 28px rgba(255, 255, 255, 0.4));
-  }
-  50% {
-    filter: drop-shadow(0 0 35px rgba(29, 255, 0, 0.9))
-      drop-shadow(0 0 60px rgba(29, 255, 0, 0.5))
-      drop-shadow(0 0 35px rgba(255, 255, 255, 0.6));
-  }
-  58% {
-    filter: drop-shadow(0 0 35px rgba(29, 255, 0, 0.9))
-      drop-shadow(0 0 60px rgba(29, 255, 0, 0.5))
-      drop-shadow(0 0 28px rgba(255, 255, 255, 0.4));
-  }
-  65% {
-    filter: drop-shadow(0 0 35px rgba(29, 255, 0, 0.9))
-      drop-shadow(0 0 60px rgba(29, 255, 0, 0.5))
-      drop-shadow(0 0 22px rgba(255, 255, 255, 0.2));
-  }
-  /* Transition to Yellow - white glow dims */
-  66.66% {
-    filter: drop-shadow(0 0 35px rgba(252, 242, 10, 0.9))
-      drop-shadow(0 0 60px rgba(252, 242, 10, 0.5))
-      drop-shadow(0 0 20px rgba(255, 255, 255, 0.15));
-  }
-  /* Yellow phase: 66.66% - 100% - white glow subtle pulse */
-  74.66% {
-    filter: drop-shadow(0 0 35px rgba(252, 242, 10, 0.9))
-      drop-shadow(0 0 60px rgba(252, 242, 10, 0.5))
-      drop-shadow(0 0 25px rgba(255, 255, 255, 0.25));
-  }
-  83% {
-    filter: drop-shadow(0 0 35px rgba(252, 242, 10, 0.9))
-      drop-shadow(0 0 60px rgba(252, 242, 10, 0.5))
-      drop-shadow(0 0 30px rgba(255, 255, 255, 0.4));
-  }
-  91% {
-    filter: drop-shadow(0 0 35px rgba(252, 242, 10, 0.9))
-      drop-shadow(0 0 60px rgba(252, 242, 10, 0.5))
-      drop-shadow(0 0 25px rgba(255, 255, 255, 0.2));
-  }
-  99% {
-    filter: drop-shadow(0 0 35px rgba(252, 242, 10, 0.9))
-      drop-shadow(0 0 60px rgba(252, 242, 10, 0.5))
-      drop-shadow(0 0 20px rgba(255, 255, 255, 0.1));
-  }
-  /* Back to Blue */
-  100% {
-    filter: drop-shadow(0 0 35px rgba(0, 255, 255, 0.9))
-      drop-shadow(0 0 60px rgba(0, 255, 255, 0.5))
-      drop-shadow(0 0 20px rgba(255, 255, 255, 0.1));
-  }
-}
-
-/* === DELTA SVG GROUP VISIBILITY - JS CONTROLLED === */
-/* Colors are now controlled by JavaScript for precise sync */
-.loading-logo-b #blue,
-.loading-logo-b #green,
-.loading-logo-b #yellow {
-  /* No CSS animation - JS handles opacity directly */
-  animation: none !important;
-  transition: none !important;
-}
-
-/* Initial states - JS will override these immediately */
-.loading-logo-b #blue {
-  opacity: 1;
-}
-
-.loading-logo-b #green {
-  opacity: 0;
-}
-
-.loading-logo-b #yellow {
-  opacity: 0;
-}
-
-/* Remove old keyframes - no longer needed */
 
 .loading-subtitle {
   margin-top: 2rem;
@@ -2230,3 +2047,159 @@ body::before {
     transform: scale(1.1);
   }
 }
+
+.portal-settings-header {
+  position: fixed;
+  inset-block-start: max(.75rem, env(safe-area-inset-top));
+  inset-inline-start: max(.75rem, env(safe-area-inset-left));
+  z-index: 1998;
+}
+
+.portal-settings-header button[hidden], .portal-debug-heading button[hidden] { display: none; }
+.portal-settings-header button {
+  display: inline-block;
+  padding: .5rem .75rem;
+  cursor: pointer;
+  color: #fff;
+  background: #101724;
+  border: 1px solid #536a82;
+  border-radius: .35rem;
+}
+
+.portal-settings-header { display:flex; gap:.35rem; }
+.portal-debug-heading { display:flex; align-items:start; justify-content:space-between; gap:1rem; }
+.portal-debug-heading > div { flex:1; text-align:left !important; }
+.portal-debug-heading button {
+  color:#e0e0e0;
+  background:#24354a;
+  border:1px solid #536a82;
+  border-radius:.25rem;
+  cursor:pointer;
+}
+
+#loading-overlay[hidden], #portal-startup-status[hidden] { display: none; }
+#portal-startup-status {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  box-sizing: border-box;
+  overflow: auto;
+  color: #eef4ff;
+  background: #101724;
+}
+#portal-startup-status a { color: #8be5ff; margin-inline-end: 1rem; }
+
+#canvas-container[hidden], .portal-settings-header[hidden] { display: none; }
+.portal-fallback-content { max-width: 62rem; margin-inline: auto; }
+.portal-fallback-content h1 { margin: 0; font-size: clamp(1.45rem, 4vw, 2.4rem); }
+.portal-fallback-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.portal-fallback-actions button {
+  padding: .5rem .75rem;
+  color: #eef4ff;
+  background: #24354a;
+  border: 1px solid #536a82;
+  border-radius: .35rem;
+  cursor: pointer;
+}
+#portal-fallback-wheels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  margin-block: 1rem;
+  gap: .75rem;
+}
+#portal-fallback-wheels article {
+  display: grid;
+  align-content: start;
+  gap: .35rem;
+  padding: .75rem;
+  background: #18253a;
+  border: 1px solid #30425d;
+  border-radius: .4rem;
+}
+#portal-fallback-wheels h2 { margin: 0; font-size: 1rem; }
+#portal-fallback-wheels p { margin: 0; }
+
+#debug-panel .wheel-editor {
+  display: grid;
+  min-width: 0;
+  gap: .75rem;
+  margin: 0;
+  padding: .85rem;
+  border: 1px solid #3c5378;
+  border-radius: .65rem;
+  background: #10192a;
+  color-scheme: dark;
+}
+
+.wheel-editor legend {
+  padding-inline: .4rem;
+  color: #a4d8ff;
+  font-weight: 700;
+}
+
+.wheel-editor label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .4rem .65rem;
+  color: #d3deef;
+}
+
+.wheel-editor input:not([type="checkbox"]),
+.wheel-editor select,
+.wheel-editor-actions button {
+  box-sizing: border-box;
+  min-height: 2rem;
+  border: 1px solid #4d658a;
+  border-radius: .4rem;
+  background: #1a2840;
+  color: #f0f5ff;
+  font: inherit;
+}
+
+.wheel-editor input:not([type="checkbox"]),
+.wheel-editor select { padding: .35rem .5rem; }
+.wheel-editor input[type="text"] { flex: 1 1 100%; width: 100%; min-width: 0; }
+.wheel-editor input[type="number"] { width: 8.5rem; max-width: 100%; }
+.wheel-editor input[type="checkbox"] { accent-color: #51dce8; }
+.wheel-editor input:disabled { opacity: .6; }
+.wheel-editor input::placeholder { color: #a6b5ce; }
+.wheel-editor p { margin: 0; color: #a8bbd7; }
+.wheel-editor p:empty { display: none; }
+
+.wheel-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  padding-top: .7rem;
+  border-top: 1px solid #30425d;
+}
+
+.wheel-editor-actions button {
+  flex: 1 1 auto;
+  min-height: 2.45rem;
+  padding: .45rem .7rem;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.wheel-editor-actions [data-apply] {
+  border-color: #68e1ee;
+  background: #69dce9;
+  color: #091b2b;
+}
+
+.wheel-editor-actions [data-test-action] {
+  border-color: #7195f0;
+  background: #243963;
+}
+
+.wheel-editor-actions button:hover { filter: brightness(1.2); }
+.wheel-editor-actions button:active { filter: brightness(.9); }
+.wheel-editor :is(input, select, button):focus-visible {
+  outline: 2px solid #76eaff;
+  outline-offset: 2px;
+}
+
+.wheel-editor [data-panel-field][hidden] { display: none; }

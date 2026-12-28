@@ -1,9 +1,11 @@
 import { publicDecisionTelemetry } from './MatchTelemetry.js';
+import { isRecoverableTurnError } from './request-status.js';
 export const ARENA_FRAME_PROTOCOL = 'tetrais-arena-frame/v1';
 const codes = new Set(['OPERATOR_SESSION_REQUIRED','OPERATOR_SESSION_EXPIRED','OPERATOR_SESSION_REVOKED','OPERATOR_AUTHORIZATION_REQUIRED','OPERATOR_NOT_CONFIGURED','OPERATOR_STORE_UNAVAILABLE','OPERATOR_STORE_BUSY','MODEL_UNTESTED','MATCH_ACTIVE','RATE_LIMITED','FRAME_ERROR','BAD_PAYLOAD','NOT_READY','STALE_MATCH','CANCELLED','PUBLIC_DISABLED','AUTH_REQUIRED_IN_SETTINGS','BILLABLE_CONSENT_REQUIRED_IN_SETTINGS','SAVE_SETTINGS_BEFORE_START','UNSUPPORTED_ADAPTER','AUTH_REJECTED','MODEL_NOT_ALLOWED','REQUEST_REJECTED','UPSTREAM_REJECTED','RELAY_UNAVAILABLE','DECISION_TIMEOUT','UPSTREAM_TIMEOUT','INVALID_RESPONSE','BUDGET_STOP']);
 export function frameError(value) {
   const candidate=value?.code || value?.message;
-  return Object.assign(new Error(codes.has(candidate)?candidate:'FRAME_ERROR'),{code:codes.has(candidate)?candidate:'FRAME_ERROR',...(value?.telemetry?{telemetry:publicDecisionTelemetry(value.telemetry)}:{})});
+  const code=codes.has(candidate)||['DECISION_UNRECOVERABLE','MATCH_TIME_CAP'].includes(candidate)||isRecoverableTurnError({code:candidate})?candidate:'FRAME_ERROR';
+  return Object.assign(new Error(code),{code,...(value?.telemetry?{telemetry:publicDecisionTelemetry(value.telemetry)}:{})});
 }
 export function publicFramePayload(value, maximum = 20_100_000) {
   let text;

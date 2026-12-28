@@ -1,0 +1,16 @@
+{
+  "name": "SmΔrt Streaming Studio",
+  "short_name": "Studio",
+  "description": "Professional streaming and recording studio for content creators",
+  "start_url": "/studio",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#00d4ff",
+  "icons": [
+    {
+      "src": "/assets/favicon_4_annimation24pxtroke2.5px.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

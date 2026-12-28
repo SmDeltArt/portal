@@ -1,0 +1,54 @@
+/* Essentials-only presentation. All tools retains its original layout. */
+#tools-view { background:#0f1f34;color:#fff;border:1px solid #f59e0b66;border-radius:4px;font:11px monospace;padding:5px; }
+#essentials-toolbar { display:flex;align-items:center;gap:12px;padding:8px 12px;background:#0b1523;border-bottom:1px solid #f59e0b44;position:sticky;top:0;z-index:61;flex-shrink:0; }
+#essentials-toolbar[hidden], #essentials-export-drawer[hidden] { display:none; }
+#essentials-toolbar [data-playback] { flex:1;min-width:0; }
+#essentials-toolbar [data-playback] > div { gap:6px !important; }
+#essentials-toolbar #tl-frame-display { width:auto !important;margin-right:8px; }
+#essentials-toolbar .repeat-select { flex:0 0 54px !important; }
+#essentials-export-open { flex:0 0 auto; padding:9px 16px;font:12px monospace;white-space:nowrap; }
+#smil-studio-root[data-tools-view="essentials"] #global-export-control,
+#smil-studio-root[data-tools-view="essentials"] #inspector-panel .export-control { display:none; }
+#smil-studio-root[data-tools-view="essentials"] #dd-file button[onclick*="export"],
+#smil-studio-root[data-tools-view="essentials"] #dd-file button[onclick*="saveAllSVG"],
+#smil-studio-root[data-tools-view="essentials"] .ptb-save { display:none; }
+#essentials-export-drawer { position:fixed;right:0;bottom:0;width:400px;max-width:100%;z-index:60;display:flex;flex-direction:column;background:#0b1523;border-left:1px solid #f59e0b66;box-shadow:-12px 0 40px #0008;font:13px/1.5 monospace; }
+.essentials-drawer-header { display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #ffffff22;flex-shrink:0; }
+.essentials-drawer-header h2 { font-size:17px;letter-spacing:1px; }
+#essentials-export-close { flex:0 0 auto; font-size:18px;padding:4px 12px; }
+.essentials-drawer-body { overflow-y:auto;min-height:0;padding:18px;flex:1; }
+.essentials-drawer-body > label { display:block;margin-bottom:8px; }
+#essentials-export-target { display:block;width:100%;background:#0f1f34;color:#fff;border:1px solid #f59e0b66;padding:10px;font:13px monospace;border-radius:4px; }
+#essentials-export-info { display:block;margin:14px 0;color:#fbbf24;overflow-wrap:anywhere; }
+#essentials-selection-hint { color:#a8b8c9;font-size:11px;margin:8px 0; }
+#essentials-export-controls .export-control { display:flex;gap:12px; }
+#essentials-export-controls .export-name { height:38px;font-size:13px; }
+#essentials-export-controls select { flex:1 0 100%;height:40px;font-size:13px; }
+#essentials-export-controls .export-save { order:5;flex:1 0 100%;height:42px;font-size:13px;background:#f59e0b;color:#0b1523;font-weight:bold; }
+#essentials-export-controls .export-save:disabled { opacity:.45;cursor:not-allowed; }
+#essentials-export-controls .export-batch-picker { display:none; }
+.essentials-batch { width:100%;border:1px solid #ffffff26;border-radius:4px;padding:10px; }
+.essentials-batch summary { cursor:pointer; }
+#essentials-export-controls .export-batch { margin:10px 0;font-size:12px;height:34px; }
+#essentials-export-controls .export-batch-menu { width:100%;max-height:none;box-shadow:none;border:0;padding:0;background:transparent; }
+#essentials-export-controls .export-batch-menu label { min-height:32px;font-size:12px; }
+#essentials-export-controls .export-batch-menu label[hidden] { display:none; }
+.essentials-format-options { width:100%;font-size:12px;color:#a8b8c9; }
+.essentials-format-options .export-size { margin-top:10px; }
+.essentials-format-options .export-size input { height:34px;font-size:13px;width:90px; }
+#essentials-export-activity { flex-shrink:0;max-height:42%;overflow-y:auto;border-top:1px solid #ffffff26;padding:12px 18px;background:#080e18; }
+#essentials-export-activity .export-resources { margin:0; }
+#essentials-export-activity button { min-height:34px;font-size:11px;padding:6px 8px; }
+#essentials-export-activity output, #essentials-export-activity [data-formats], #essentials-export-activity #webm-status { font-size:11px !important;line-height:1.5; }
+#essentials-export-activity [data-offers] { display:flex;gap:6px;flex-wrap:wrap;margin-top:6px; }
+#essentials-export-drawer :focus-visible, #essentials-toolbar :focus-visible, #tools-view:focus-visible { outline:2px solid #19e6ff;outline-offset:3px; }
+@media(max-width:640px) {
+  #smil-studio-root[data-tools-view="essentials"] #menubar { flex-wrap:wrap;height:auto;min-height:34px; }
+  #essentials-toolbar { padding:8px;gap:8px; }
+  #essentials-toolbar [data-playback] > div { gap:4px !important; }
+  #essentials-toolbar #tl-frame-display { font-size:9px !important; }
+  #essentials-toolbar [data-playback] label { font-size:9px !important; }
+  #essentials-export-open { padding:10px 8px;font-size:11px; }
+  #essentials-export-drawer { width:100%; }
+  .essentials-drawer-body { padding:14px; }
+}

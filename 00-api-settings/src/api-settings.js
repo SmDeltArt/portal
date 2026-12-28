@@ -1,4 +1,4 @@
-﻿// Domain and CDN guard for production and shared embeds.
+// Domain and CDN guard for production and shared embeds.
 const API_PRIVACY_RESET_VERSION = 1;
 const API_PRIVACY_STORAGE_KEYS = [
   "smart_api_settings", "smartApiSettings", "smdeltartApiSettings",
@@ -95,7 +95,7 @@ function enforceDomainAndCdnPolicy() {
     allowedHosts: ["portal.smdeltart.com","portal.vercel.app","localhost","127.0.0.1"],
     allowSubdomains: true,
     allowFileProtocol: true,
-    officialUrl: "https://portal.smdeltart.com/api-settings/",
+    officialUrl: "https://portal.smdeltart.com/00-api-settings/",
   };
 
   const cdnConfig = window.SMART_CDN_POLICY || {
@@ -1342,7 +1342,7 @@ const PRICE_DATA_AS_OF = "2026-07-29";
 const PRICE_COMPARISON_BUDGET_USD = 5;
 const TEXT_USAGE_MIX = { input: 0.8, output: 0.2 };
 const HISTORICAL_PRICING_DATA_URL =
-  "api-settings/data/old-eu-june2026-price-2-Now.json";
+  "/00-api-settings/data/old-eu-june2026-price-2-Now.json";
 
 const apiList = [
   {
@@ -2222,7 +2222,7 @@ function openLlamaQuickSetup() {
     ) {
       const llamaUrl =
         window.parent.SMART_WIDGET_PATHS?.getWidgetUrl("llama-guide") ||
-        "../widgets/llama31-install-guide.html";
+        "../W1-widgets/llama31-install-guide.html";
       console.log("📍 Llama URL:", llamaUrl);
       console.log("✅ Portal context detected");
       window.parent.SmartPopup.widget({

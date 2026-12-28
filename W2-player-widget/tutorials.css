@@ -1,0 +1,16 @@
+.portal-tutorial { width:min(94vw, 680px); max-height:94vh; padding:1rem; border:1px solid #536a82; border-radius:.75rem; background:#101724; color:#f0f6fc; }
+.portal-tutorial::backdrop { background:#08101bcc; }
+.portal-tutorial header { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:.75rem; }
+.portal-tutorial button, .tutorial-library button { font:inherit; color:inherit; background:#24354a; border:1px solid #536a82; border-radius:.35rem; padding:.35rem .7rem; }
+.tutorial-picture { display:grid; background:#172a38; }
+.tutorial-picture > * { grid-area:1/1; width:100%; max-height:70vh; object-fit:contain; }
+.tutorial-picture canvas { pointer-events:none; align-self:center; }
+.tutorial-picture video.keyed { visibility:hidden; }
+.tutorial-controls:not([hidden]) { display:flex; align-items:center; gap:1rem; padding:.75rem 0 0; }
+.tutorial-library { color-scheme:dark; background:#101724; color:#f0f6fc; font:16px/1.5 system-ui,sans-serif; margin:1.25rem; }
+.tutorial-library li { margin:.6rem 0; }
+.tutorial-library a { color:#80e7d3; }
+
+.wheel-presentation { margin:0; background:#101724; color:#f0f6fc; }
+.wheel-presentation .portal-tutorial { width:calc(100% - 2rem); box-sizing:border-box; }
+.wheel-presentation .portal-tutorial::backdrop { background:#101724; }

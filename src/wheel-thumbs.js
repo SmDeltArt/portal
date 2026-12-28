@@ -1,7 +1,7 @@
-// 🎞️ Wheel thumbnails: 512 webm loops on the 3×3 wheel, swapped to 1024 webm when zoomed in.
+// 🎞️ Wheel thumbnails: 512 video loops on the 3×3 wheel, swapped to 1024 video when zoomed in.
 // Settings live in the first entry of config/smart-collection-linked-data.json (`_wheel_thumbs`),
 // are mirrored on window.WHEEL_THUMB_* so the debug panel (Ctrl+Shift+D) can change them live,
-// and every wheel without a configured webm keeps its static GLB thumbnail.
+// and every wheel without a configured video keeps its static GLB thumbnail.
 
 export const PATTERNS = ["none", "row", "column", "diagonal", "ring", "snake", "index"];
 export const RELEASE_MODES = ["click", "auto"];
@@ -84,6 +84,10 @@ export function planHires(wheels, mode, max) {
   return out;
 }
 
+export function previewSource(item, size) {
+  return item[`thumb-${size}`] ?? item[`thumb-webm-${size}`] ?? "";
+}
+
 function makeVideo(url, THREE_) {
   const video = document.createElement("video");
   video.crossOrigin = "anonymous";
@@ -103,9 +107,9 @@ function makeVideo(url, THREE_) {
 
 function disposeVideo(handle) {
   if (!handle) return;
-  handle.video.pause();
-  handle.video.removeAttribute("src");
-  handle.video.load();
+  handle.video?.pause();
+  handle.video?.removeAttribute("src");
+  handle.video?.load();
   handle.texture.dispose();
 }
 
@@ -164,15 +168,16 @@ export class WheelThumbs {
     for (const item of linkData) {
       const name = item?.["glb-object"];
       const mesh = byName.get(name);
-      const lo = item?.["thumb-webm-512"];
-      if (!mesh || !lo || !mesh.material?.map) continue;
+      
+      if (!mesh || !mesh.material?.map) continue;
+      mesh.material = mesh.material.clone();
       this.wheels.push({
         key: name,
         item,
         mesh,
         cell: wheelCell(name),
-        loUrl: lo,
-        hiUrl: item["thumb-webm-1024"] || "",
+        loUrl: previewSource(item, 512),
+        hiUrl: previewSource(item, 1024),
         originalMap: mesh.material.map,
         lo: null,
         hi: null,
@@ -184,16 +189,32 @@ export class WheelThumbs {
     for (const wheel of this.wheels) this.ensureLo(wheel);
   }
 
+  setSource(wheel, size, source) {
+    this.setWanted(wheel, false);
+    const level = size === 512 ? "lo" : "hi";
+    const field = `thumb-${size}`;
+    wheel.item[field] = source;
+    wheel[`${level}Url`] = source;
+    const previous = wheel[level];
+    wheel[level] = null;
+    this.show(wheel);
+    disposeVideo(previous);
+    if (level === "lo") this.ensureLo(wheel);
+  }
+
   ensureLo(wheel) {
-    if (wheel.lo) return;
-    wheel.lo = makeVideo(wheel.loUrl, this.THREE);
+    if (wheel.lo || !wheel.loUrl) return;
+    if (this.loadWebp(wheel, "lo")) return;
+    const handle = wheel.lo = makeVideo(wheel.loUrl, this.THREE);
     wheel.lo.video.addEventListener("loadeddata", () => {
+      if (wheel.lo !== handle) return;
       wheel.lo.ready = true;
       this.seek(wheel, wheel.lo);
       this.play(wheel.lo);
       this.show(wheel);
     });
     wheel.lo.video.addEventListener("error", () => {
+      if (wheel.lo !== handle) return;
       wheel.lo.failed = true;
       console.warn("⚠️ Wheel thumb 512 failed, keeping static thumbnail:", wheel.loUrl);
       this.show(wheel);
@@ -202,9 +223,10 @@ export class WheelThumbs {
 
   ensureHi(wheel) {
     if (wheel.hi || !wheel.hiUrl) return;
-    wheel.hi = makeVideo(wheel.hiUrl, this.THREE);
+    if (this.loadWebp(wheel, "hi")) return;
+    const handle = wheel.hi = makeVideo(wheel.hiUrl, this.THREE);
     wheel.hi.video.addEventListener("loadeddata", () => {
-      const handle = wheel.hi;
+      if (wheel.hi !== handle) return;
       let done = false;
       const ready = () => {
         if (done || wheel.hi !== handle) return;
@@ -219,10 +241,31 @@ export class WheelThumbs {
       setTimeout(() => handle.video.readyState >= 2 && ready(), 400);
     });
     wheel.hi.video.addEventListener("error", () => {
+      if (wheel.hi !== handle) return;
       wheel.hi.failed = true;
       console.warn("⚠️ Wheel thumb 1024 failed, staying on 512:", wheel.hiUrl);
       this.show(wheel);
     });
+  }
+
+  loadWebp(wheel, level) {
+    const source = wheel[`${level}Url`];
+    if (!/\.webp$/i.test(new URL(source, location.href).pathname)) return false;
+    const loader = new this.THREE.TextureLoader();
+    const handle = { video: null, texture: null, ready: false, failed: false };
+    wheel[level] = handle;
+    handle.texture = loader.load(source, (texture) => {
+      if (wheel[level] !== handle) return;
+      texture.flipY = false;
+      texture.colorSpace = this.THREE.SRGBColorSpace;
+      handle.ready = true;
+      this.show(wheel);
+    }, undefined, () => {
+      if (wheel[level] !== handle) return;
+      handle.failed = true;
+      this.show(wheel);
+    });
+    return true;
   }
 
   offsetFor(wheel, settings) {
@@ -233,18 +276,19 @@ export class WheelThumbs {
   seek(wheel, handle) {
     const settings = this.settings();
     const video = handle.video;
-    if (!(Number.isFinite(video.duration) && video.duration > 0)) return;
+    if (!video || !(Number.isFinite(video.duration) && video.duration > 0)) return;
     video.playbackRate = settings.rate;
     video.currentTime = targetTime((performance.now() - this.epoch) / 1000, settings.rate, this.offsetFor(wheel, settings), video.duration);
   }
 
   play(handle) {
-    if (this.reducedMotion || document.hidden) return;
-    handle.video.play().catch(() => {});
+    if (this.disabled || this.reducedMotion || document.hidden) return;
+    handle.video?.play().catch(() => {});
   }
 
   /** Put the right texture on the wheel according to what is wanted and ready. */
   show(wheel) {
+    if (this.disabled) return;
     const material = wheel.mesh.material;
     let next = "static";
     if (wheel.wantHi && wheel.hi?.ready && !wheel.hi.failed) next = "hi";
@@ -254,7 +298,7 @@ export class WheelThumbs {
     wheel.shown = next;
     material.map = next === "hi" ? wheel.hi.texture : next === "lo" ? wheel.lo.texture : wheel.originalMap;
     material.needsUpdate = true;
-    if (next === "hi" && wheel.lo?.ready) wheel.lo.video.pause();
+    if (next === "hi" && wheel.lo?.ready) wheel.lo.video?.pause();
     if (prev === "hi" && next !== "hi") {
       if (wheel.lo?.ready) {
         this.seek(wheel, wheel.lo);
@@ -300,7 +344,7 @@ export class WheelThumbs {
       const visible = ndc.z < 1 && Math.abs(ndc.x) <= 1.1 && Math.abs(ndc.y) <= 1.1;
       const threshold = Number(wheel.item["thumb-hires-zoom"]);
       const limit = (Number.isFinite(threshold) ? threshold : settings.hiresZoomZ) + (settings.release === "auto" && wheel.wantHi ? HYSTERESIS_Z : 0);
-      const qualifies = visible && z <= limit;
+      const qualifies = Boolean(wheel.hiUrl) && visible && z <= limit;
       if (!qualifies) wheel.blocked = false;
       return { wheel, key: wheel.key, qualifies, dist: Math.hypot(ndc.x, ndc.y), hold: settings.release === "click" && wheel.wantHi, blocked: wheel.blocked };
     });
@@ -335,7 +379,7 @@ export class WheelThumbs {
     const settings = this.settings();
     for (const wheel of this.wheels) {
       for (const handle of [wheel.lo, wheel.hi]) {
-        if (handle?.ready) {
+        if (handle?.ready && handle.video) {
           this.seek(wheel, handle);
           handle.video.playbackRate = settings.rate;
         }
@@ -344,7 +388,7 @@ export class WheelThumbs {
   }
 
   correctDrift(settings) {
-    if (this.reducedMotion || document.hidden) return;
+    if (this.disabled || this.reducedMotion || document.hidden) return;
     const elapsed = (performance.now() - this.epoch) / 1000;
     for (const wheel of this.wheels) {
       const handle = wheel.shown === "hi" ? wheel.hi : wheel.shown === "lo" ? wheel.lo : null;
@@ -359,7 +403,7 @@ export class WheelThumbs {
     for (const wheel of this.wheels) {
       const handle = wheel.shown === "hi" ? wheel.hi : wheel.shown === "lo" ? wheel.lo : null;
       if (!handle?.ready) continue;
-      if (document.hidden) handle.video.pause();
+      if (document.hidden) handle.video?.pause();
       else this.play(handle);
     }
   }
@@ -380,7 +424,7 @@ export class WheelThumbs {
       wheel.wantHi = false;
       disposeVideo(wheel.hi);
       wheel.hi = null;
-      if (wheel.lo?.ready) wheel.lo.video.pause();
+      if (wheel.lo?.ready) wheel.lo.video?.pause();
       if (wheel.shown !== "static") {
         wheel.mesh.material.map = wheel.originalMap;
         wheel.mesh.material.needsUpdate = true;

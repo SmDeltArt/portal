@@ -175,6 +175,8 @@
       const RECOMMENDED_MODELS = [
         { name: "Llama 3.2 1B", tag: "llama3.2:1b", group: "Lightweight", size: "1.3 GB", params: "1.24B", quant: "Q8_0", minRam: 4, ram: 8, vram: 2, use: "Lightweight text", usages: ["general"], execution: "LOCAL" },
         { name: "Gemma 3 1B", tag: "gemma3:1b", group: "Lightweight", size: "806 MB", params: "1B", quant: "Q4_K_M", minRam: 4, ram: 8, vram: 2, use: "Lightweight text", usages: ["general"], execution: "LOCAL" },
+        { name: "Qwen 3.5 4B", tag: "qwen3.5:4b", group: "General-purpose", size: "4.0 GB", params: "4.21B", quant: "Q4_K_M", minRam: 8, ram: 12, vram: 6, use: "Compact text, reasoning and vision", usages: ["general", "reasoning"], execution: "LOCAL" },
+        { name: "Gemma 3 4B", tag: "gemma3:4b", group: "General-purpose", size: "3.4 GB", params: "3.88B", quant: "Q4_K_M", minRam: 8, ram: 12, vram: 6, use: "Compact text and vision", usages: ["general"], execution: "LOCAL" },
         { name: "Ministral 3 3B", tag: "ministral-3:3b", group: "Lightweight", size: "3.0 GB", params: "3.85B", quant: "Q4_K_M", minRam: 8, ram: 12, vram: 6, use: "General text and vision", usages: ["general"], execution: "LOCAL" },
         { name: "Llama 3.1 8B", tag: "llama3.1:8b", group: "General-purpose", size: "4.9 GB", params: "8.03B", quant: "Q4_K_M", minRam: 8, ram: 16, vram: 8, use: "General text", usages: ["general"], execution: "LOCAL" },
         { name: "Ministral 3 8B", tag: "ministral-3:8b", group: "General-purpose", size: "6.0 GB", params: "8.92B", quant: "Q4_K_M", minRam: 12, ram: 16, vram: 10, use: "General text and vision", usages: ["general"], execution: "LOCAL" },

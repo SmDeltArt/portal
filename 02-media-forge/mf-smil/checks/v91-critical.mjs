@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import {parseCaptions,serializeCaptions} from '../src/srt-captions.js';
+import {validateCaptionResponse} from '../src/caption-review.js';
+import {framePackageFiles} from '../src/frame-package.js';
+import {audioTrack,audioFilter} from '../src/export-audio.js';
+import {mediaTimeFor,speedRatio,retimeAnimation,layerSpeedRatio} from '../src/animation-speed.js';
+import {attachLayerDragScroll} from '../src/layer-drag-scroll.js';
+import {studioConfig} from '../src/state.js';
+import {beginExport,cancelExport,checkExport,cleanExportResources,isExporting,onExportCancel,trackExportResource} from '../src/export-activity.js';
+import {exportCapturedFormats,stillTime} from '../src/captured-formats.js';
+const summary=[];
+const source=await fs.readFile(new URL('../uploads/ElevenLabs_portal-stremaing-studio_Composition.srt',import.meta.url),'utf8');
+const sample=parseCaptions(source,'srt');assert.equal(sample.cues.length,5);assert.equal(sample.errors.length,0);
+const compare=cues=>cues.map(({start,end,text,settings})=>({start,end,text,settings}));
+for(const format of ['srt','vtt'])assert.deepEqual(compare(parseCaptions(serializeCaptions(sample.cues,format),format).cues),compare(sample.cues));
+const vtt='WEBVTT Test\n\nNOTE preserved note\n\nREGION\nid:lower\nwidth:80%\n\nvoice-1\n00:01.620 --> 00:03.040 align:start position:20%\n<v Cyborg>Hello</v>\nsecond line  \n';
+const parsed=parseCaptions(vtt,'vtt'),round=parseCaptions(serializeCaptions(parsed.cues,'vtt',parsed.metadata),'vtt');
+assert.deepEqual(round,parsed);summary.push('SRT five-cue SRT/VTT round-trips; VTT IDs, markup, line breaks, settings, NOTE/REGION metadata preserved');
+const input=[{id:'a',text:'Hello',start:1,end:2}],style={...input[0],colors:['#ffffff','#19e6ff'],in:'up',out:'fade',effect:'drift',fontWeight:800};
+assert.equal(validateCaptionResponse({cues:[style]},input,'visual')[0].id,'a');
+for(const bad of [{...style,id:'wrong'},{...style,text:'changed'},{...style,start:0},{...style,colors:['red','#000000']},{...style,effect:'script'}])assert.throws(()=>validateCaptionResponse({cues:[bad]},input,'visual'));
+assert.throws(()=>validateCaptionResponse({cues:[style,style]},input,'visual'));summary.push('AI rejects wrong/duplicate IDs, protected text/time changes, invalid colors/effects');
+assert.equal(stillTime(8,true,2.125,30),2.125);assert.equal(stillTime(8,false,2.125,30),2.125);
+const track=audioTrack({timing:{placementVersion:2,startTime:1,endTime:7,speed:.5,trimStart:.4,trimEnd:2.4,loop:false}},{el:{volume:.6,muted:false}},8,'audio-track-0.mp4');
+const filter=audioFilter(track,8);assert.match(filter,/atrim=start=0.4:end=2.4/);assert.match(filter,/atempo=0.5/);assert.match(filter,/adelay=1000/);assert.doesNotMatch(filter,/aloop/);assert.match(audioFilter({...track,loop:true},8),/aloop/);
+assert.equal(mediaTimeFor({startTime:1,placementVersion:2,speed:.5,trimStart:.4},3,8),1.4);summary.push('Selected still time and source audio/video trim, speed, delay, explicit-only loop mapping');
+const files=framePackageFiles({fps:23.976,duration:8,width:1080,height:1080,frameCount:192,audioTracks:[track]});
+for(const file of ['manifest.json','README.txt','make-webm.cmd','make-mp4.cmd','make-webp.cmd','make-gif.cmd','make-audio.cmd','make-all.cmd'])assert.ok(files[file],file);
+assert.equal(JSON.parse(files['manifest.json']).fps,23.976);assert.match(files['make-webm.cmd'],/libvpx-vp9/);assert.match(files['make-webm.cmd'],/yuva420p/);assert.match(files['make-mp4.cmd'],/color=black/);
+for(const f of ['webm','mp4','webp','gif']){assert.match(files['make-'+f+'.cmd'],/pushd "%~dp0"/);assert.match(files['make-'+f+'.cmd'],/%FPS%/);assert.match(files['make-'+f+'.cmd'],/%DURATION%/);assert.match(files['make-'+f+'.cmd'],/%WIDTH%/);}
+assert.equal(studioConfig.ffmpegPath,String.raw`C:\ffmpeg\bin\ffmpeg.exe`);summary.push('Frame manifest and required CMD contents: preferred path, relative working directory, actual FPS/duration/size, VP9 alpha, opaque MP4');
+// Minimal DOM/canvas/ZIP stubs: logic checks only, NOT browser or encoder tests.
+const downloads=[],archives=[];
+globalThis.document={querySelectorAll:()=>[],createElement:()=>({click(){downloads.push(this.download);},remove(){}}),body:{appendChild(){}}};
+let cleanup=0,aborted=0;const finish=beginExport();assert.ok(finish);assert.equal(beginExport(),null);onExportCancel(()=>aborted++);trackExportResource(()=>cleanup++);assert.equal(cleanExportResources(),false);cancelExport();assert.equal(aborted,1);assert.throws(checkExport,{name:'AbortError'});finish();assert.equal(isExporting(),false);assert.equal(cleanExportResources(),true);assert.equal(cleanup,1);summary.push('Exclusive export session, cooperative cancellation hook, active-clean refusal, temporary cleanup');
+class Zip {constructor(){this.entries=new Map();archives.push(this);}file(name,value){this.entries.set(name,value);return this;}async generateAsync(options,progress){progress?.({percent:100});return new Blob(['mock ZIP']);}}
+const times=[];let t=0;const canvas={width:512,height:512,toBlob(done){done(new Blob([String(t)]));}};
+const start=beginExport();await exportCapturedFormats({formats:['png','frames'],batch:true,canvas,draw:async time=>{t=time;times.push(time);},duration:.125,playing:true,oldTime:.075,name:'check',selected:[],videoOverlays:{},documents:[],getJSZip:async()=>Zip,update(){},fps:24});start();
+assert.equal(times[0],.075);assert.deepEqual(times.slice(1),[0,1/24,2/24]);const batch=archives.find(z=>z.entries.has('check.png'));assert.ok(batch);assert.equal(await batch.entries.get('check.png').text(),'0.075');assert.ok(batch.entries.has('frames/check.zip'));summary.push('Mock batch captures selected PNG before animated sequence and includes PNG + frame package');
+const before=downloads.length;let captures=0;const stop=beginExport();await exportCapturedFormats({formats:['frames'],batch:true,canvas,draw:async()=>{captures++;cancelExport();},duration:8,playing:false,oldTime:2,name:'cancel',selected:[],videoOverlays:{},documents:[],getJSZip:async()=>Zip,update(){},fps:30});stop();assert.equal(captures,1);assert.equal(downloads.length,before);cleanExportResources();summary.push('Cancellation during mock capture stops after first draw and does not download an incomplete ZIP');
+globalThis.window={addEventListener(){}};
+const {rangeFor}=await import('../src/text-timeline.js');
+const animation={attrs:new Map([['dur','8s'],['begin','0s'],['end','8s']]),hasAttribute(k){return this.attrs.has(k);},getAttribute(k){return this.attrs.get(k)??null;},setAttribute(k,v){this.attrs.set(k,String(v));},removeAttribute(k){this.attrs.delete(k);}};
+for(const speed of [.2,.5,1,2,5,1]){const timing={speed,startTime:1,placementVersion:2};retimeAnimation(animation,timing);assert.equal(parseFloat(animation.getAttribute('dur')),8/speed);assert.equal(mediaTimeFor(timing,2,8),speed);for(const horizon of [4,8,16])assert.equal(audioTrack({timing:{...timing,endTime:horizon}},{el:{duration:8,volume:1,muted:false}},horizon,'source.mp4').speed,speedRatio(timing));}
+const media={getAttribute:k=>({'data-mf-speed':'2','data-mf-speed-start':'1','data-mf-media-trim-start':'0'})[k]},caption={ownerSVGElement:{getElementById:()=>media},getAttribute:k=>({'data-mf-caption-time-mode':'relative','data-mf-caption-source':'media','data-mf-speed':'1'})[k],closest(){return this;}};
+const captionLayer={el:caption,timing:{startTime:0,endTime:8,placementVersion:2,speed:1}};
+assert.equal(layerSpeedRatio(captionLayer),2);assert.deepEqual(rangeFor(captionLayer,{getAttribute:()=>JSON.stringify([2,4])},8),[2,3]);captionLayer.timing.speed=.5;assert.equal(layerSpeedRatio(captionLayer),1);assert.deepEqual(rangeFor(captionLayer,{getAttribute:()=>JSON.stringify([2,4])},8),[3,5]);summary.push('Speed .2x–5x stays source-based across project horizons; repeated SMIL retiming is reversible; relative captions apply each source/layer ratio once');
+const listeners=new Map(),treeListeners=new Map(),rafs=new Map();let nextRAF=0;
+globalThis.requestAnimationFrame=fn=>{const id=++nextRAF;rafs.set(id,fn);return id;};globalThis.cancelAnimationFrame=id=>rafs.delete(id);
+document.addEventListener=(type,fn)=>{if(!listeners.has(type))listeners.set(type,[]);listeners.get(type).push(fn);};globalThis.window={addEventListener(){}};
+const sourceWrap={dataset:{id:'layer'},classList:{remove(){}}};const handle={closest:()=>sourceWrap};
+const tree={scrollTop:100,getBoundingClientRect:()=>({top:0,bottom:100,left:0,right:100}),addEventListener:(type,fn)=>treeListeners.set(type,fn),querySelectorAll:()=>[],contains:()=>true};document.elementFromPoint=()=>null;
+attachLayerDragScroll(tree);treeListeners.get('pointerdown')({target:{closest:()=>handle},pointerId:1,clientY:50});
+const move=y=>listeners.get('pointermove').forEach(fn=>fn({pointerId:1,clientX:50,clientY:y}));const tick=stamp=>{const [id,fn]=[...rafs.entries()][0];rafs.delete(id);fn(stamp);};move(95);tick(100);assert.ok(tree.scrollTop>100);move(5);tick(117);assert.ok(tree.scrollTop<100.1);listeners.get('pointercancel').forEach(fn=>fn({pointerId:1}));assert.equal(rafs.size,0);summary.push('Pointer-drag edge auto-scroll moves both ways and cancels its RAF (logic stub, not browser gesture)');
+console.log(summary.map((s,i)=>(i+1)+'. PASS '+s).join('\n'));
+process.exit(0);

@@ -1,4 +1,5 @@
-import { bindApiSettingsPopupClose } from "./portal-settings-popup.js";
+import { panelSeconds, readWheelAction, wheelForMesh, wheelButtonBindings, wheelButtonRole } from "./wheel-actions.js";
+import { isApiSettingsCloseMessage } from "./portal-settings-popup.js";
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import {
@@ -7,7 +8,7 @@ import {
 } from "three/addons/renderers/CSS3DRenderer.js";
 import { gsap } from "gsap";
 import { initThemeTransform } from "./theme/transform.js";
-import { initDebugPanel } from "./debug-panel.js";
+import { initDebugPanel } from "./debug-panel.js?v=panel-picker";
 import {
   initWheelThumbs,
   updateWheelThumbs,
@@ -191,12 +192,14 @@ const LOADING_GROUPS_SHOW_TIME = 0.0;
 
 // Global state
 let scene, camera, renderer, model, raycaster, mouse;
+let startupZoom;
 let rendererCSS3D = null; // CSS3D renderer for HTML-in-3D panels
 let css3DContainer = null; // Container for CSS3D renderer
 let activeCSS3DObject = null; // Current CSS3D object in scene
 let isModelLoaded = false;
 // GLB Animation Mixer for baked animations (logo color cycling)
 let mixer = null;
+let deltaAnchor = null;
 const clock = new THREE.Clock();
 let originalCameraPosition = { x: 0, y: 0, z: 5.5 };
 let isZoomedIn = false;
@@ -233,7 +236,7 @@ function initSpatialAudio() {
 
     // Check if audio should play (not paused for iframe)
     canPlay: function () {
-      return !spatialAudioPaused;
+      return !spatialAudioPaused && !window.isSpatialAudioMuted;
     },
 
     // Initialize synthesized sounds with reverb
@@ -243,7 +246,7 @@ function initSpatialAudio() {
 
         // Create master gain
         this.masterGain = this.ctx.createGain();
-        this.masterGain.gain.value = SPATIAL_AUDIO_VOLUME;
+        this.masterGain.gain.value = window.isSpatialAudioMuted ? 0 : SPATIAL_AUDIO_VOLUME;
         this.masterGain.connect(this.ctx.destination);
 
         // Create convolver for reverb effect
@@ -598,147 +601,13 @@ function initSpatialAudio() {
       osc2.stop(this.ctx.currentTime + 0.15);
     },
 
-    // === AMBIENT WIND SOUND ===
-    windNoiseNode: null,
-    windGain: null,
-    windFilter: null,
-    windLFO: null,
-    windLFOGain: null,
-    isWindPlaying: false,
-
-    // Start ambient wind sound - sfffouuuufff... sfffffoouuffff...
-    startWindAmbient: function () {
-      if (this.isWindPlaying) return;
-      if (!this.ctx) this.initSynthSounds();
-      if (!this.ctx) return;
-
-      // Create white noise source
-      const bufferSize = this.ctx.sampleRate * 2;
-      const noiseBuffer = this.ctx.createBuffer(
-        1,
-        bufferSize,
-        this.ctx.sampleRate,
-      );
-      const output = noiseBuffer.getChannelData(0);
-      for (let i = 0; i < bufferSize; i++) {
-        output[i] = Math.random() * 2 - 1;
-      }
-
-      this.windNoiseNode = this.ctx.createBufferSource();
-      this.windNoiseNode.buffer = noiseBuffer;
-      this.windNoiseNode.loop = true;
-
-      // Bandpass filter to shape wind sound
-      this.windFilter = this.ctx.createBiquadFilter();
-      this.windFilter.type = "bandpass";
-      this.windFilter.frequency.value = 400;
-      this.windFilter.Q.value = 0.5;
-
-      // Second filter for more shaping
-      const windFilter2 = this.ctx.createBiquadFilter();
-      windFilter2.type = "lowpass";
-      windFilter2.frequency.value = 800;
-
-      // Main gain for wind volume
-      this.windGain = this.ctx.createGain();
-      this.windGain.gain.value = 0.08; // Subtle background
-
-      // LFO for wind gusts (sfffouuuufff... sfffffoouuffff...)
-      this.windLFO = this.ctx.createOscillator();
-      this.windLFO.type = "sine";
-      this.windLFO.frequency.value = 0.15; // Slow breathing rhythm
-
-      this.windLFOGain = this.ctx.createGain();
-      this.windLFOGain.gain.value = 0.06; // Modulation depth
-
-      // Second LFO for variation
-      const windLFO2 = this.ctx.createOscillator();
-      windLFO2.type = "sine";
-      windLFO2.frequency.value = 0.08; // Even slower wave
-
-      const windLFO2Gain = this.ctx.createGain();
-      windLFO2Gain.gain.value = 150; // Modulates filter frequency
-
-      // Connect LFO to gain (volume modulation)
-      this.windLFO.connect(this.windLFOGain);
-      this.windLFOGain.connect(this.windGain.gain);
-
-      // Connect LFO2 to filter frequency (tone modulation)
-      windLFO2.connect(windLFO2Gain);
-      windLFO2Gain.connect(this.windFilter.frequency);
-
-      // Main signal path
-      this.windNoiseNode.connect(this.windFilter);
-      this.windFilter.connect(windFilter2);
-      windFilter2.connect(this.windGain);
-      this.windGain.connect(this.convolver); // Through reverb
-      this.windGain.connect(this.masterGain); // Direct too
-
-      // Start everything
-      this.windNoiseNode.start();
-      this.windLFO.start();
-      windLFO2.start();
-      this.isWindPlaying = true;
-    },
-
-    // Stop wind ambient
-    stopWindAmbient: function () {
-      if (!this.isWindPlaying) return;
-
-      try {
-        if (this.windNoiseNode) {
-          this.windNoiseNode.stop();
-          this.windNoiseNode = null;
-        }
-        if (this.windLFO) {
-          this.windLFO.stop();
-          this.windLFO = null;
-        }
-      } catch (e) {}
-
-      this.isWindPlaying = false;
-    },
-
-    // Pause/resume audio (for iframe content)
-    pause: function () {
+    pause() {
       spatialAudioPaused = true;
-      // Fade out wind to very low volume (not zero - keeps audio context alive)
-      if (this.windGain && this.isWindPlaying && this.ctx) {
-        // Cancel any scheduled changes first
-        this.windGain.gain.cancelScheduledValues(this.ctx.currentTime);
-        // Set current value, then ramp down
-        this.windGain.gain.setValueAtTime(
-          this.windGain.gain.value,
-          this.ctx.currentTime,
-        );
-        this.windGain.gain.linearRampToValueAtTime(
-          0.001,
-          this.ctx.currentTime + 0.3,
-        );
-      }
     },
-
-    resume: function () {
+    resume() {
       spatialAudioPaused = false;
-      // Fade in wind back to normal volume
-      if (this.windGain && this.isWindPlaying && this.ctx) {
-        // Cancel any scheduled changes first
-        this.windGain.gain.cancelScheduledValues(this.ctx.currentTime);
-        // Set current value, then ramp up
-        this.windGain.gain.setValueAtTime(
-          this.windGain.gain.value,
-          this.ctx.currentTime,
-        );
-        this.windGain.gain.linearRampToValueAtTime(
-          0.08,
-          this.ctx.currentTime + 0.5,
-        );
-      }
     },
   };
-
-  // Audio initialization is now handled by initWelcomeSystem() on first user interaction
-  // This avoids duplicate listeners and ensures TTS + Wind start together
 }
 
 // ============================================
@@ -779,9 +648,9 @@ const SmartBrowserDetect = {
   // Browser compatibility warnings (English only)
   browserWarnings: {
     firefox:
-      "🦊 Firefox detected • 3D games (TetrAIs) will auto-open in new tab. Other widgets: use 🔗 button for best experience.",
+      "🦊 Firefox detected • 3D games (TetrAIs) will auto-open in new tab.",
     safari:
-      "🧭 Safari detected • 3D games (TetrAIs) will auto-open in new tab. Other widgets: use 🔗 button for best experience.",
+      "🧭 Safari detected • 3D games (TetrAIs) will auto-open in new tab.",
     opera:
       "🎭 Opera detected • Generally compatible, but Chrome or Edge offer optimal 3D performance.",
     unknown:
@@ -859,7 +728,6 @@ window.SmartBrowserDetect = SmartBrowserDetect;
 let welcomeShown = false;
 let welcomeTTSUtterance = null;
 let ttsWithEchoContext = null;
-let welcomeTTSTriggered = false; // Track if TTS already triggered
 
 // Force reset TTS on page load (Chrome bug workaround)
 if ("speechSynthesis" in window) {
@@ -876,7 +744,6 @@ if ("speechSynthesis" in window) {
 
 function initWelcomeSystem() {
   // Reset TTS triggered flag on each init (handles page refresh)
-  welcomeTTSTriggered = false;
 
   const welcomeText = document.getElementById("welcome-text-loading");
   const bottomArrow = document.getElementById("bottom-arrow-loading");
@@ -897,88 +764,6 @@ function initWelcomeSystem() {
   setTimeout(() => {
     SmartBrowserDetect.showBrowserWarning();
   }, 4000);
-
-  // === SPLIT AUDIO TRIGGERS ===
-  // Wind: starts on mousemove (more permissive in Chrome)
-  // TTS: requires REAL click/tap (Chrome autoplay policy)
-
-  let windStarted = false;
-  let ttsSpoken = false;
-
-  // Wind trigger - mousemove is usually allowed
-  const triggerWind = (event) => {
-    if (windStarted) return;
-    windStarted = true;
-
-    // Remove wind listeners
-    document.removeEventListener("mousemove", triggerWind);
-    document.removeEventListener("pointermove", triggerWind);
-
-    // Initialize spatial audio context
-    if (spatialAudioSystem) {
-      spatialAudioSystem.initSynthSounds();
-    }
-
-    // Start wind ambient after short delay
-    setTimeout(() => {
-      if (spatialAudioSystem && !spatialAudioPaused) {
-        spatialAudioSystem.startWindAmbient();
-      }
-    }, 200);
-  };
-
-  // TTS trigger - MUST be real click (Chrome policy)
-  const triggerTTS = (event) => {
-    if (ttsSpoken) return;
-
-    // Check if this is a REAL user gesture (isTrusted = true)
-    if (!event.isTrusted) {
-      return;
-    }
-
-    ttsSpoken = true;
-    welcomeTTSTriggered = true;
-
-    // Remove TTS listeners
-    document.removeEventListener("click", triggerTTS);
-    document.removeEventListener("mousedown", triggerTTS);
-    document.removeEventListener("keydown", triggerTTS);
-    document.removeEventListener("touchstart", triggerTTS);
-
-    // Also start wind if not started yet
-    if (!windStarted) {
-      windStarted = true;
-      document.removeEventListener("mousemove", triggerWind);
-      document.removeEventListener("pointermove", triggerWind);
-
-      if (spatialAudioSystem) {
-        spatialAudioSystem.initSynthSounds();
-        spatialAudioSystem.startWindAmbient();
-      }
-    }
-
-    // TTS removed - no more voice announcements
-  };
-
-  // Wind listeners (mousemove is often allowed without strict gesture)
-  document.addEventListener("mousemove", triggerWind, {
-    once: true,
-    passive: true,
-  });
-  document.addEventListener("pointermove", triggerWind, {
-    once: true,
-    passive: true,
-  });
-
-  // Also trigger wind on click/touch (for mobile)
-  document.addEventListener("click", triggerWind, {
-    once: true,
-    passive: true,
-  });
-  document.addEventListener("touchstart", triggerWind, {
-    once: true,
-    passive: true,
-  });
 
   // Pulse effect after animation
   setTimeout(() => {
@@ -1282,56 +1067,51 @@ window.addEventListener("message", (event) => {
   }
 });
 
-// Toggle spatial audio on/off (for Header_btn_sound)
 window.isSpatialAudioMuted = false;
-window.toggleSpatialAudio = () => {
-  if (window.isSpatialAudioMuted) {
-    if (spatialAudioSystem) spatialAudioSystem.resume();
-    window.isSpatialAudioMuted = false;
-  } else {
-    if (spatialAudioSystem) spatialAudioSystem.pause();
-    window.isSpatialAudioMuted = true;
-  }
+window.isWindMuted = true;
+window.toggleAllSounds = () => {
+  const muted = !window.isSpatialAudioMuted;
+  window.isSpatialAudioMuted = muted;
+  const gain = spatialAudioSystem?.masterGain?.gain;
+  if (gain) gain.setValueAtTime(muted ? 0 : SPATIAL_AUDIO_VOLUME, spatialAudioSystem.ctx.currentTime);
+  document.getElementById("portal-sound-on").hidden = !muted;
+  document.getElementById("portal-sound-off").hidden = muted;
+  if (muted && sceneDebugIsOpen?.()) toggleSceneDebug();
 };
+window.toggleSpatialAudio = window.toggleAllSounds;
+window.toggleWindSound = window.toggleAllSounds;
 
 // ============================================
 // BUTTON TEXTURE SWAPPING (runtime)
 // ============================================
 const buttonTextures = {
-  sound_on: null,
-  sound_off: null,
   fullscreen: null,
   smallscreen: null,
 };
 
 // Preload button textures
 function preloadButtonTextures() {
-  const textureLoader = new THREE.TextureLoader();
-  const basePath = "./assets/textures/btns/";
-
-  textureLoader.load(basePath + "btn_sound_on.png", (tex) => {
-    tex.flipY = false;
-    tex.colorSpace = THREE.SRGBColorSpace;
-    buttonTextures.sound_on = tex;
-  });
-
-  textureLoader.load(basePath + "btn_sound_off.png", (tex) => {
-    tex.flipY = false;
-    tex.colorSpace = THREE.SRGBColorSpace;
-    buttonTextures.sound_off = tex;
-  });
-
-  textureLoader.load(basePath + "btn_fullscreen_blue.png", (tex) => {
-    tex.flipY = false;
-    tex.colorSpace = THREE.SRGBColorSpace;
-    buttonTextures.fullscreen = tex;
-  });
-
-  textureLoader.load(basePath + "btn_smallscreen.png", (tex) => {
-    tex.flipY = false;
-    tex.colorSpace = THREE.SRGBColorSpace;
-    buttonTextures.smallscreen = tex;
-  });
+  const header = model?.getObjectByName("Header_btn2");
+  buttonTextures.fullscreen = header?.material?.map || null;
+  // The source GLB already carries the fullscreen texture. Draw the complementary
+  // exit icon locally; the removed legacy PNG directory is not required.
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 128;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.fillStyle = "#76d7dc";
+  ctx.beginPath(); ctx.arc(64, 64, 62, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "#142537"; ctx.lineWidth = 7; ctx.lineJoin = "round";
+  for (const [x, y, dx, dy] of [[28,28,1,1],[100,28,-1,1],[28,100,1,-1],[100,100,-1,-1]]) {
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x+18*dx, y+18*dy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x+18*dx,y+5*dy); ctx.lineTo(x+18*dx,y+18*dy);
+    ctx.lineTo(x+5*dx,y+18*dy); ctx.stroke();
+  }
+  ctx.fillStyle = "#142537"; ctx.fillRect(53,53,22,22);
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.flipY = false;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  buttonTextures.smallscreen = tex;
 }
 
 // Swap texture on a mesh by name
@@ -1347,128 +1127,6 @@ function swapButtonTexture(meshName, newTexture) {
     }
   });
 }
-
-// Toggle WIND ONLY on/off (for Header_btn_sound)
-window.isWindMuted = false;
-window.toggleWindSound = () => {
-  if (!spatialAudioSystem) return;
-
-  if (window.isWindMuted) {
-    // Turn wind back ON - restart if needed
-    if (
-      spatialAudioSystem.isWindPlaying &&
-      spatialAudioSystem.windGain &&
-      spatialAudioSystem.ctx
-    ) {
-      spatialAudioSystem.windGain.gain.cancelScheduledValues(
-        spatialAudioSystem.ctx.currentTime,
-      );
-      spatialAudioSystem.windGain.gain.setValueAtTime(
-        0.001,
-        spatialAudioSystem.ctx.currentTime,
-      );
-      spatialAudioSystem.windGain.gain.linearRampToValueAtTime(
-        0.08,
-        spatialAudioSystem.ctx.currentTime + 0.5,
-      );
-    }
-    window.isWindMuted = false;
-    spatialAudioPaused = false; // Also enable spatial sounds
-  } else {
-    // Turn wind OFF completely - set to 0 and stop spatial sounds
-    if (spatialAudioSystem.windGain && spatialAudioSystem.ctx) {
-      spatialAudioSystem.windGain.gain.cancelScheduledValues(
-        spatialAudioSystem.ctx.currentTime,
-      );
-      spatialAudioSystem.windGain.gain.setValueAtTime(
-        spatialAudioSystem.windGain.gain.value,
-        spatialAudioSystem.ctx.currentTime,
-      );
-      spatialAudioSystem.windGain.gain.linearRampToValueAtTime(
-        0,
-        spatialAudioSystem.ctx.currentTime + 0.3,
-      );
-    }
-    window.isWindMuted = true;
-    spatialAudioPaused = true; // Also disable spatial sounds (click, zoom, etc.)
-  }
-};
-
-// Toggle ALL sounds on/off with TTS announcement (for Header_btn1)
-window.toggleAllSounds = () => {
-  if (!spatialAudioSystem) return;
-
-  if (window.isWindMuted) {
-    // Turn ALL sounds back ON
-    if (
-      spatialAudioSystem.isWindPlaying &&
-      spatialAudioSystem.windGain &&
-      spatialAudioSystem.ctx
-    ) {
-      spatialAudioSystem.windGain.gain.cancelScheduledValues(
-        spatialAudioSystem.ctx.currentTime,
-      );
-      spatialAudioSystem.windGain.gain.setValueAtTime(
-        0.001,
-        spatialAudioSystem.ctx.currentTime,
-      );
-      spatialAudioSystem.windGain.gain.linearRampToValueAtTime(
-        0.08,
-        spatialAudioSystem.ctx.currentTime + 0.5,
-      );
-    }
-    window.isWindMuted = false;
-    spatialAudioPaused = false;
-
-    // Swap to sound ON texture
-    swapButtonTexture("Header_btn1", buttonTextures.sound_on);
-
-    // TTS: "sound on"
-    if ("speechSynthesis" in window) {
-      const msg = new SpeechSynthesisUtterance("sound on");
-      msg.rate = 0.9;
-      msg.pitch = 0.8;
-      msg.volume = 0.7;
-      window.speechSynthesis.speak(msg);
-    }
-  } else {
-    // TTS removed - silent sound off transition
-
-    // Swap to sound OFF texture
-    swapButtonTexture("Header_btn1", buttonTextures.sound_off);
-
-    // Turn ALL sounds OFF - wind + spatial + master gain
-    if (spatialAudioSystem.windGain && spatialAudioSystem.ctx) {
-      spatialAudioSystem.windGain.gain.cancelScheduledValues(
-        spatialAudioSystem.ctx.currentTime,
-      );
-      spatialAudioSystem.windGain.gain.setValueAtTime(
-        spatialAudioSystem.windGain.gain.value,
-        spatialAudioSystem.ctx.currentTime,
-      );
-      spatialAudioSystem.windGain.gain.linearRampToValueAtTime(
-        0,
-        spatialAudioSystem.ctx.currentTime + 0.3,
-      );
-    }
-    // Also mute master gain if exists
-    if (spatialAudioSystem.masterGain && spatialAudioSystem.ctx) {
-      spatialAudioSystem.masterGain.gain.cancelScheduledValues(
-        spatialAudioSystem.ctx.currentTime,
-      );
-      spatialAudioSystem.masterGain.gain.setValueAtTime(
-        spatialAudioSystem.masterGain.gain.value,
-        spatialAudioSystem.ctx.currentTime,
-      );
-      spatialAudioSystem.masterGain.gain.linearRampToValueAtTime(
-        0,
-        spatialAudioSystem.ctx.currentTime + 0.3,
-      );
-    }
-    window.isWindMuted = true;
-    spatialAudioPaused = true;
-  }
-};
 
 // Reusable THREE.js objects (Swiss efficiency - avoid repeated allocations)
 const _box3 = new THREE.Box3();
@@ -1516,6 +1174,7 @@ export async function loadCollectionData() {
 
   window.linkData = items;
   window.linkMap = Object.fromEntries(items.map((o) => [o.id, o]));
+  if (model) applyButtonVisibility(model, items);
   startWheelThumbs();
 
   // Create glob rules from the data based on mesh names
@@ -1561,12 +1220,29 @@ export function initThreeJS() {
   const isFirefoxOrSafari =
     browserType === "firefox" || browserType === "safari";
 
-  renderer = new THREE.WebGLRenderer({
-    canvas: canvas,
-    alpha: !isFirefoxOrSafari, // Disable alpha on Firefox/Safari for better compatibility
-    antialias: !isMobile, // Disable antialiasing on mobile for performance
-    powerPreference: "high-performance", // Request high-performance GPU
-    stencil: false, // Disable stencil buffer if not needed
+  const attributes = {
+    alpha: !isFirefoxOrSafari,
+    antialias: !isMobile,
+    powerPreference: "default",
+    failIfMajorPerformanceCaveat: false,
+    stencil: false,
+  };
+  const compatibility = { ...attributes, antialias: false, powerPreference: "low-power" };
+  let context;
+  try {
+    context = canvas.getContext("webgl2", attributes)
+      || canvas.getContext("webgl2", compatibility)
+      || canvas.getContext("webgl", compatibility);
+  } catch (error) {
+    throw new Error("Could not initialize a WebGL context.", { cause: error });
+  }
+  if (!context) throw new Error("This browser could not provide a WebGL context.");
+  renderer = new THREE.WebGLRenderer({ canvas, context });
+  canvas.addEventListener("webglcontextlost", () => {
+    reportPortalStartupError(new Error("The browser lost the WebGL context."));
+  });
+  canvas.addEventListener("webglcontextrestored", () => {
+    if (isModelLoaded) signalModelReady();
   });
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // Limit pixel ratio for performance
@@ -1631,10 +1307,15 @@ export function initThreeJS() {
   initializeCursorGlow();
 
   // Add mouse button listeners for orbit/pan/dolly controls
-  renderer.domElement.addEventListener("mousedown", onMouseDown);
-  renderer.domElement.addEventListener("mouseup", onMouseUp);
-  document.addEventListener("mouseup", onMouseUp); // Catch mouseup outside canvas
-  document.addEventListener("mousemove", onMouseDrag); // Drag handling
+  canvas.addEventListener("pointerdown", onMouseDown);
+  canvas.addEventListener("pointermove", onMouseDrag);
+  canvas.addEventListener("lostpointercapture", onMouseUp);
+  document.addEventListener("pointerup", onMouseUp, true);
+  document.addEventListener("pointercancel", onMouseUp, true);
+  document.addEventListener("pointerdown", (event) => {
+    if (event.target !== canvas) cancelSceneGesture();
+  }, true);
+  window.addEventListener("blur", cancelSceneGesture);
   renderer.domElement.addEventListener("contextmenu", onContextMenu); // Prevent right-click menu
 
   window.addEventListener("resize", onWindowResize);
@@ -1643,7 +1324,12 @@ export function initThreeJS() {
   renderer.domElement.addEventListener("mousemove", onMouseMove);
 
   // 🎛️ Debug panel
-  initDebugPanel();
+  const debugPanel = initDebugPanel();
+  document.getElementById("portal-sound-on").addEventListener("click", window.toggleAllSounds);
+  document.getElementById("portal-debug-toggle")?.addEventListener("click", () => debugPanel.toggle());
+  toggleSceneDebug = () => debugPanel.toggle();
+  sceneDebugIsOpen = () => debugPanel.isOpen();
+  selectDebugWheel = (wheel, meshName) => debugPanel.selectWheel(wheel, meshName);
 
   // ⌨️ API Settings keyboard shortcut (Ctrl+Shift+A)
   setupAPISettingsShortcut();
@@ -1652,7 +1338,13 @@ export function initThreeJS() {
 }
 
 // ⌨️ Setup API Settings keyboard shortcut
+let toggleSceneDebug = null;
+let selectDebugWheel = null;
+let sceneDebugIsOpen = () => false;
+let scheduledWheelFocus;
+
 function setupAPISettingsShortcut() {
+  document.getElementById("portal-settings-key")?.addEventListener("click", openAPISettingsWidget);
   document.addEventListener("keydown", (e) => {
     if (e.ctrlKey && e.shiftKey && e.key === "A") {
       e.preventDefault();
@@ -1661,39 +1353,156 @@ function setupAPISettingsShortcut() {
   });
 }
 
-// 🔧 Open API Settings in Widget Modal
-function openAPISettingsWidget() {
-  // Open API Settings in Widget Modal (keeping other widgets open)
-  if (window.SmartPopup) {
-    const apiSettingsUrl = "/api-settings/";
-    console.log("📍 API Settings URL:", apiSettingsUrl);
+const LEFT_PANEL = "Left_info_panel1";
+const RIGHT_PANEL = "Right_info_panel1";
+const CLIPBOARD_PATH = "/W1-widgets/clipboard/";
+const CLOUDINARY_PATH = "/W1-widgets/cloudinary-manager/";
+let scenePanelView = null;
 
-    let unbindSettingsClose = () => {};
-    const settingsPopup = window.SmartPopup.widget({
-      title: "API Settings",
-      icon: "🔧",
-      url: apiSettingsUrl,
-      width: "35vw", // Viewport-relative for zoom responsiveness
-      height: "75vh", // Auto-scales with browser zoom
-      minWidth: "400px", // Minimum usable size
-      maxWidth: "600px", // Maximum size constraint
-      minHeight: "600px", // Prevent too small
-      maxHeight: "85vh", // Prevent overflow
-      keepOthersOpen: true, // Keep clipboard manager open underneath
-      onClose: () => {
-        unbindSettingsClose();
-        // 🔊 Resume spatial audio
-        if (window.resumeSpatialAudio) window.resumeSpatialAudio();
-      },
-    });
-    unbindSettingsClose = bindApiSettingsPopupClose(settingsPopup);
-  } else {
-    window.location.assign("/api-settings/");
-  }
+function isScenePanelActive() {
+  return scenePanelView && activeCSS3DObject?.element === scenePanelView.element;
 }
 
-// Make openAPISettingsWidget globally accessible for clipboard manager
+function openAPISettingsWidget() {
+  if (isScenePanelActive() && new URL(scenePanelView.pages.at(-1).frame.src).pathname === "/00-api-settings/") {
+    closeScenePanelPage();
+    return true;
+  }
+  return openRightPanel("/00-api-settings/?embed=true", "API Settings", "🗝️", { keep: true });
+}
+
 window.openAPISettingsWidget = openAPISettingsWidget;
+
+window.openPortalSvgEditor = (source) => {
+  const iframe = isScenePanelActive() && scenePanelView.pages.at(-1)?.frame;
+  if (!iframe || iframe.contentWindow !== source ||
+      new URL(iframe.src).pathname !== "/W1-widgets/clipboard/") return false;
+  return openRightPanel("/W1-widgets/clipboard/smart-svg-editor.html?embed=true", "Smart SVG Editor", "🎨", { keep: true });
+};
+
+window.closePortalSvgEditor = (source) => {
+  const iframe = isScenePanelActive() && scenePanelView.pages.at(-1)?.frame;
+  if (!iframe || iframe.contentWindow !== source ||
+      new URL(iframe.src).pathname !== "/W1-widgets/clipboard/smart-svg-editor.html") return false;
+  closeScenePanelPage();
+  return true;
+};
+
+function openPortalCloudinaryManager(search = "") {
+  const params = new URLSearchParams(search);
+  params.set("embed", "true");
+  return openRightPanel(`${CLOUDINARY_PATH}?${params}`, "Cloudinary Manager", "☁️", { keep: true });
+}
+
+function isActiveSceneFrame(source, path) {
+  const frame = isScenePanelActive() && scenePanelView.pages.at(-1)?.frame;
+  return Boolean(frame && frame.contentWindow === source && new URL(frame.src).pathname === path);
+}
+
+window.openPortalCloudinaryManager = (source, search) =>
+  isActiveSceneFrame(source, CLIPBOARD_PATH) && openPortalCloudinaryManager(search);
+
+window.closePortalCloudinaryManager = (source) =>
+  isActiveSceneFrame(source, CLOUDINARY_PATH) && backToSceneClipboard();
+
+function updateScenePanelToolbar(view) {
+  const page = view.pages.at(-1);
+  view.titleElement.textContent = page.title;
+  const path = new URL(page.frame.src).pathname;
+  view.backButton.hidden = !["/00-api-settings/", "/W1-widgets/clipboard/smart-svg-editor.html", CLOUDINARY_PATH].includes(path);
+}
+
+function backToSceneClipboard() {
+  if (!isScenePanelActive()) return false;
+  const { pages } = scenePanelView;
+  const clipboard = pages.findIndex(page => new URL(page.frame.src).pathname === CLIPBOARD_PATH);
+  if (clipboard === -1) return openRightPanel(CLIPBOARD_PATH, "Clipboard Manager", "📋");
+  while (pages.length - 1 > clipboard) pages.pop().frame.remove();
+  restoreScenePanelPage();
+  return true;
+}
+
+function restoreScenePanelPage() {
+  const page = scenePanelView.pages.at(-1);
+  page.frame.style.display = "block";
+  updateScenePanelToolbar(scenePanelView);
+  page.frame.focus();
+}
+
+window.closePortalClipboard = (source) => {
+  const iframe = isScenePanelActive() && scenePanelView.pages.at(-1)?.frame;
+  if (!iframe || iframe.contentWindow !== source ||
+      new URL(iframe.src).pathname !== "/W1-widgets/clipboard/") return false;
+  closeScenePanelPage();
+  return true;
+};
+
+function closeScenePanelPage() {
+  if (!isScenePanelActive()) return;
+  const { pages } = scenePanelView;
+  if (pages.length === 1) {
+    closeWidgetPanel(window.activeWidgetMesh);
+    return;
+  }
+  pages.pop().frame.remove();
+  restoreScenePanelPage();
+}
+
+window.addEventListener("message", (event) => {
+  if (event.origin !== location.origin || !isScenePanelActive()) return;
+  const page = scenePanelView.pages.at(-1);
+  if (event.source !== page.frame.contentWindow) return;
+  const path = new URL(page.frame.src).pathname;
+  const data = event.data;
+  if (
+    isApiSettingsCloseMessage(page.frame, event, location) ||
+    (path === "/W1-widgets/clipboard/smart-svg-editor.html" && data?.type === "CLOSE_EDITOR") ||
+    (path === "/W2-player-widget/tutorials.html" && data?.type === "portal-tutorial-close")
+  ) closeScenePanelPage();
+});
+
+function openRightPanel(url, title, icon, options) {
+  return openScenePanel(RIGHT_PANEL, url, title, icon, options);
+}
+
+function openLeftPanel(url, title, icon, options) {
+  return openScenePanel(LEFT_PANEL, url, title, icon, options);
+}
+
+function openScenePanel(panelName, url, title, icon, { keep = false, seconds } = {}) {
+  const mesh = model?.getObjectByName(panelName);
+  if (!mesh) return false;
+  if (keep && isScenePanelActive() && window.activeWidgetMesh === mesh) {
+    const { pages, frameHost } = scenePanelView;
+    const previous = pages.at(-1);
+    if (new URL(url, location.href).href === previous.frame.src) return true;
+    const frame = createWidgetFrame(url, title);
+    previous.frame.style.display = "none";
+    pages.push({ frame, title });
+    frameHost.appendChild(frame);
+    updateScenePanelToolbar(scenePanelView);
+    frame.focus();
+    return true;
+  }
+  const center = mountWidgetPanel(mesh, url, title, icon, 0, {
+    onClose: closeScenePanelPage,
+  });
+  if (seconds > 0) {
+    const view = scenePanelView;
+    const frame = view.pages[0].frame;
+    frame.addEventListener("load", () => {
+      setTimeout(() => {
+        if (isScenePanelActive() && scenePanelView === view && view.pages.at(-1)?.frame === frame) {
+          closeScenePanelPage();
+        }
+      }, seconds * 1000);
+    }, { once: true });
+  }
+  if (panelName === LEFT_PANEL) focusLeftVideoPanel(mesh);
+  else if (panelName.includes("_Perpendicular_")) focusPerpendicularPanel(mesh, center);
+  else focusWidgetPanel(center);
+  return true;
+}
 
 // Helper: Create circular texture for smooth star points
 function createCircleTexture() {
@@ -2279,6 +2088,10 @@ function onDeviceOrientation(event) {
 
 // 🎮 Mouse control state for orbit/pan/dolly
 let mouseControlState = {
+  pointerId: null,
+  startX: 0,
+  startY: 0,
+  dragged: false,
   isLeftDragging: false,
   isRightDragging: false,
   isMiddleDragging: false,
@@ -2303,7 +2116,16 @@ let initialModelRotationY = 0;
 // Mouse button handlers for scene interactions (orbit, pan, dolly)
 function onMouseDown(event) {
   // Don't start drag if clicking on UI elements
-  if (event.target !== renderer.domElement) return;
+  if (event.pointerType === "touch" || window.sceneInteractionLocked ||
+      event.button < 0 || event.button > 2) return;
+
+  // An iframe does not bubble releases to the Portal document.
+  onMouseUp();
+  renderer.domElement.setPointerCapture(event.pointerId);
+  mouseControlState.pointerId = event.pointerId;
+  mouseControlState.startX = event.clientX;
+  mouseControlState.startY = event.clientY;
+  mouseControlState.dragged = false;
 
   mouseControlState.lastX = event.clientX;
   mouseControlState.lastY = event.clientY;
@@ -2325,14 +2147,31 @@ function onMouseDown(event) {
 }
 
 function onMouseUp(event) {
-  if (event.button === 0) mouseControlState.isLeftDragging = false;
-  if (event.button === 1) mouseControlState.isMiddleDragging = false;
-  if (event.button === 2) mouseControlState.isRightDragging = false;
+  const { pointerId } = mouseControlState;
+  if (pointerId === null || (event && event.pointerId !== pointerId)) return;
+  mouseControlState.pointerId = null;
+  mouseControlState.isLeftDragging = false;
+  mouseControlState.isMiddleDragging = false;
+  mouseControlState.isRightDragging = false;
+  if (renderer.domElement.hasPointerCapture(pointerId)) {
+    renderer.domElement.releasePointerCapture(pointerId);
+  }
+}
+
+function cancelSceneGesture() {
+  onMouseUp();
+  touchControlState.isTouching = false;
+  touchControlState.touchCount = 0;
+  touchControlState.isTap = false;
 }
 
 function onMouseDrag(event) {
-  // 🔒 Check if scene interaction is locked
-  if (window.sceneInteractionLocked) return;
+  if (event.pointerId !== mouseControlState.pointerId) return;
+  const button = mouseControlState.isLeftDragging ? 1 : mouseControlState.isRightDragging ? 2 : 4;
+  if (!(event.buttons & button) || window.sceneInteractionLocked) return onMouseUp(event);
+  if (Math.hypot(event.clientX - mouseControlState.startX, event.clientY - mouseControlState.startY) > 4) {
+    mouseControlState.dragged = true;
+  }
 
   const deltaX = event.clientX - mouseControlState.lastX;
   const deltaY = event.clientY - mouseControlState.lastY;
@@ -2367,6 +2206,7 @@ function onMouseDrag(event) {
 
   // Middle drag: Dolly (zoom in/out based on vertical movement)
   if (mouseControlState.isMiddleDragging && camera) {
+    startupZoom?.kill();
     const dolly = deltaY * DOLLY_DRAG_SPEED;
     const newZ = camera.position.z + dolly;
     camera.position.z = Math.max(1.0, Math.min(9.0, newZ));
@@ -2973,7 +2813,7 @@ function onTouchStart(event) {
 // Touch move handler
 function onTouchMove(event) {
   // 🔒 Check if scene interaction is locked
-  if (window.sceneInteractionLocked) return;
+  if (window.sceneInteractionLocked || !touchControlState.touchCount) return;
 
   if (event.touches.length === 1 && touchControlState.isTouching && model) {
     // Track movement for tap detection
@@ -3030,6 +2870,7 @@ function onTouchMove(event) {
       event.touches[1],
     );
     const pinchDelta = currentDistance - touchControlState.lastPinchDistance;
+    startupZoom?.kill();
     touchControlState.lastPinchDistance = currentDistance;
 
     // Zoom in/out based on pinch
@@ -3045,6 +2886,7 @@ function onTouchMove(event) {
 
 // Touch end handler
 function onTouchEnd(event) {
+  if (!touchControlState.touchCount) return;
   const touchDuration = Date.now() - touchControlState.touchStartTime;
 
   // 👆 Check if this was a tap (quick touch with minimal movement)
@@ -3157,272 +2999,185 @@ export function animateDynamicLights() {
 
 export function loadPanelsModel() {
   const loader = new GLTFLoader();
+  // The GLB uses embedded WebP textures. Decode them through the browser's
+  // image element so drawing the scene does not depend on ImageBitmap support.
+  loader.register(parser => {
+    parser.textureLoader = new THREE.TextureLoader(parser.options.manager);
+    parser.textureLoader.setCrossOrigin(parser.options.crossOrigin);
+    return { name: "PortalEmbeddedTextures" };
+  });
   loader.load(
-    "assets/Panels-support.glb",
+    "assets/smrt-panels-support-v003.glb",
     (gltf) => {
-      model = gltf.scene;
-      scene.add(model);
-
-      // 🎬 Setup GLB Animation Mixer for baked animations (logo color cycling)
-      if (gltf.animations && gltf.animations.length > 0) {
-        mixer = new THREE.AnimationMixer(model);
-        gltf.animations.forEach((clip) => {
-          const action = mixer.clipAction(clip);
-          action.play();
-        });
-      }
-
-      // Ensure Header_Material is visible and hide specific panels by default
-      model.traverse((mesh) => {
-        if (mesh.isMesh) {
-          if (mesh.material && mesh.material.name === "Header_Material") {
-            mesh.visible = true;
-          }
-
-          // 🙈 Panels hidden by default
-          if (
-            mesh.name === "Bottom_info_panel1" ||
-            mesh.name === "Left_info_panel1" ||
-            mesh.name === "Right_info_panel1" ||
-            mesh.name === "Right_Perpendicular_modal_panel1" ||
-            mesh.name === "Left_Perpendicular_modal_panel1"
-          ) {
-            mesh.visible = false;
-          }
-
-          // 🙈 Close button hidden by default
-          if (mesh.name === "Left_info_panel1_btn_close") {
-            mesh.visible = false;
-          }
-        }
-      });
-
-      // 🔘 Apply button visibility from JSON display-btn* fields
-      if (window.linkData) {
-        applyButtonVisibility(model, window.linkData);
-      }
-
-      startWheelThumbs();
-      // Find the Wheel_2-5 mesh for centering
-      let targetMesh = null;
-      model.traverse((mesh) => {
-        if (mesh.name === "Wheel_2-5") {
-          targetMesh = mesh;
-        }
-      });
-
-      // Scale based on overall model size
-      const box = new THREE.Box3().setFromObject(model);
-      const size = box.getSize(new THREE.Vector3());
-      const maxDim = Math.max(size.x, size.y, size.z);
-      /* @tweakable GLB model scale multiplier */
-      const scale = 4.0 / maxDim;
-      model.scale.setScalar(scale);
-
-      // Center the model based on Wheel_2-5 if found, otherwise use overall center
-      if (targetMesh) {
-        const targetBox = new THREE.Box3().setFromObject(targetMesh);
-        const targetCenter = targetBox.getCenter(new THREE.Vector3());
-        /* @tweakable horizontal centering offset for Wheel_2-5 */
-        const horizontalOffset = 0.0;
-        /* @tweakable vertical centering offset for Wheel_2-5 */
-        const verticalOffset = 0.0;
-        targetCenter.x += horizontalOffset;
-        targetCenter.y += verticalOffset;
-        model.position.copy(targetCenter.multiplyScalar(-scale));
-      } else {
-        // Fallback to overall center if Wheel_2-5 not found
-        const center = box.getCenter(new THREE.Vector3());
-        model.position.copy(center.multiplyScalar(-scale));
-      }
-
-      // Zoom transition from far away (20 → 3.5)
-      gsap.to(camera.position, {
-        duration: window.ZOOM_TRANSITION_DURATION,
-        z: window.INITIAL_CAMERA_DISTANCE,
-        ease: "power2.out",
-        onComplete: () => {
-          signalModelReady();
-        },
-      });
-
-      isModelLoaded = true;
-
-      // Store model reference globally for texture swapping
-      window.panelModel = model;
-
-      // Capture initial model rotation for orbit limits
-      initialModelRotationY = model.rotation.y;
-
-      // Capture initial model position for pan limits
-      initialModelPositionX = model.position.x;
-      initialModelPositionY = model.position.y;
-
-      // Preload button textures for runtime swapping
-      preloadButtonTextures();
-
-      // Listen for fullscreen changes to swap button texture
-      document.addEventListener("fullscreenchange", () => {
-        if (document.fullscreenElement) {
-          swapButtonTexture("Header_btn2", buttonTextures.smallscreen);
-        } else {
-          swapButtonTexture("Header_btn2", buttonTextures.fullscreen);
-        }
-      });
-
-      // Add click listener after model loads
-      renderer.domElement.addEventListener("click", onCanvasClick);
-
-      // Add mouse wheel zoom (limited 2 to 6)
-      renderer.domElement.addEventListener("wheel", onMouseWheel, {
-        passive: false,
-      });
-
-      // 📱 Add touch controls for mobile
-      if (isMobile || "ontouchstart" in window) {
-        renderer.domElement.addEventListener("touchstart", onTouchStart, {
-          passive: false,
-        });
-        renderer.domElement.addEventListener("touchmove", onTouchMove, {
-          passive: false,
-        });
-        renderer.domElement.addEventListener("touchend", onTouchEnd, {
-          passive: false,
-        });
-        renderer.domElement.addEventListener("touchcancel", onTouchEnd, {
-          passive: false,
-        });
-
-        console.log("📱 Touch controls enabled");
-      }
-
-      // 🎮 Create control bar (works on mobile + desktop)
-      createControlBar();
-
-      // 📱 Also create toggle button as fallback (hidden when control bar visible)
-      createMobileTouchModeToggle();
-
-      // 📱 Initialize device orientation controls (tilt to rotate)
-      initDeviceOrientationControls();
-
-      // 🎨 Start 3D logo color cycling animation (blue → green → yellow)
-      init3DLogoColorCycling(model);
+      try { initializePanelsModel(gltf); } catch (error) { reportPortalStartupError(error); }
     },
     undefined,
-    (error) => {
-      console.error("Error loading panels model:", error);
-      signalModelReady(); // Still hide loading on error
-    },
+    reportPortalStartupError,
   );
 }
 
-// 🎨 3D Logo Color Cycling Animation
-// Cycles visibility of blue_74, green_74, yellow_74 meshes in the GLB (1.5s per color, 4.5s cycle)
-// These are the panel logo color variants from Blender
-let logoColorGroups = { blue: [], green: [], yellow: [] };
-let logoColorCycleInterval = null;
+function initializePanelsModel(gltf) {
+  model = gltf.scene;
+  scene.add(model);
 
-function init3DLogoColorCycling(model) {
-  // Reset groups (in case of re-init)
-  logoColorGroups = { blue: [], green: [], yellow: [] };
+  deltaAnchor = model.getObjectByName("SmArt_Delta_Anchor");
+  mixer = new THREE.AnimationMixer(model);
+  // V003 exports each Delta animation track as a separate clip.
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  for (const clip of gltf.animations) {
+    if (clip.name.startsWith("earth_lowpoly")) mixer.clipAction(clip).play();
+    if (!reduceMotion && clip.name.startsWith("SmArt_Delta_Loop")) {
+      mixer.clipAction(clip).setLoop(THREE.LoopRepeat, Infinity).play();
+    }
+  }
+  mixer.update(0);
 
-  // Find meshes specifically for logo color cycling
-  // Target: blue_74, green_74, yellow_74 (Blender naming convention)
-  model.traverse((obj) => {
-    if (obj.isMesh || obj.isGroup) {
-      const nameLower = obj.name.toLowerCase();
+  // Ensure Header_Material is visible and hide specific panels by default
+  model.traverse((mesh) => {
+    if (mesh.isMesh) {
+      if (mesh.material && mesh.material.name === "Header_Material") {
+        mesh.visible = true;
+      }
 
-      // Match blue_*, green_*, yellow_* patterns (the _74 is Blender's suffix)
-      if (nameLower.startsWith("blue_") || nameLower === "blue") {
-        logoColorGroups.blue.push(obj);
-        console.log("🎨 Logo color mesh (blue):", obj.name);
-      } else if (nameLower.startsWith("green_") || nameLower === "green") {
-        logoColorGroups.green.push(obj);
-        console.log("🎨 Logo color mesh (green):", obj.name);
-      } else if (nameLower.startsWith("yellow_") || nameLower === "yellow") {
-        logoColorGroups.yellow.push(obj);
-        console.log("🎨 Logo color mesh (yellow):", obj.name);
+      // 🙈 Panels hidden by default
+      if (
+        mesh.name === "Bottom_info_panel1" ||
+        mesh.name === "Left_info_panel1" ||
+        mesh.name === "Right_info_panel1" ||
+        mesh.name === "Right_Perpendicular_modal_panel1" ||
+        mesh.name === "Left_Perpendicular_modal_panel1"
+      ) {
+        mesh.visible = false;
+      }
+
+      // 🙈 Close button hidden by default
+      if (mesh.name === "Left_info_panel1_btn_close") {
+        mesh.visible = false;
       }
     }
   });
 
-  const blueCount = logoColorGroups.blue.length;
-  const greenCount = logoColorGroups.green.length;
-  const yellowCount = logoColorGroups.yellow.length;
-  const totalCount = blueCount + greenCount + yellowCount;
-
-  console.log(
-    `🎨 Logo color groups: blue=${blueCount}, green=${greenCount}, yellow=${yellowCount}`,
-  );
-
-  if (totalCount === 0) {
-    console.log("🎨 No logo color meshes found - skipping color cycling");
-    return;
+  // 🔘 Apply button visibility from JSON display-btn* fields
+  if (window.linkData) {
+    applyButtonVisibility(model, window.linkData);
   }
 
-  // Initial state: blue visible, others hidden
-  setLogoColorVisibility("blue");
-
-  // Cycle colors every 1.5 seconds (matches SVG loading animation)
-  let colorIndex = 0;
-  const colors = ["blue", "green", "yellow"];
-
-  // Clear any existing interval
-  if (logoColorCycleInterval) {
-    clearInterval(logoColorCycleInterval);
-  }
-
-  logoColorCycleInterval = setInterval(() => {
-    colorIndex = (colorIndex + 1) % 3;
-    setLogoColorVisibility(colors[colorIndex]);
-  }, 1500);
-}
-
-function setLogoColorVisibility(activeColor) {
-  const colors = ["blue", "green", "yellow"];
-  colors.forEach((color) => {
-    const isActive = color === activeColor;
-    logoColorGroups[color].forEach((obj) => {
-      obj.visible = isActive;
-    });
+  startWheelThumbs();
+  // Find the Wheel_2-5 mesh for centering
+  let targetMesh = null;
+  model.traverse((mesh) => {
+    if (mesh.name === "Wheel_2-5") {
+      targetMesh = mesh;
+    }
   });
-}
 
-// Hide loading overlay
-let modelReadyToHide = false;
-let animationComplete = false;
+  // Scale based on overall model size
+  const box = new THREE.Box3().setFromObject(model);
+  const size = box.getSize(new THREE.Vector3());
+  const maxDim = Math.max(size.x, size.y, size.z);
+  /* @tweakable GLB model scale multiplier */
+  const scale = 4.0 / maxDim;
+  model.scale.setScalar(scale);
 
-function checkAndHideLoadingOverlay() {
-  if (modelReadyToHide && animationComplete) {
-    hideLoadingOverlay();
+  // Center the model based on Wheel_2-5 if found, otherwise use overall center
+  if (targetMesh) {
+    const targetBox = new THREE.Box3().setFromObject(targetMesh);
+    const targetCenter = targetBox.getCenter(new THREE.Vector3());
+    /* @tweakable horizontal centering offset for Wheel_2-5 */
+    const horizontalOffset = 0.0;
+    /* @tweakable vertical centering offset for Wheel_2-5 */
+    const verticalOffset = 0.0;
+    targetCenter.x += horizontalOffset;
+    targetCenter.y += verticalOffset;
+    model.position.copy(targetCenter.multiplyScalar(-scale));
+  } else {
+    // Fallback to overall center if Wheel_2-5 not found
+    const center = box.getCenter(new THREE.Vector3());
+    model.position.copy(center.multiplyScalar(-scale));
   }
-}
 
-function hideLoadingOverlay() {
-  const loadingOverlay = document.getElementById("loading-overlay");
-  if (loadingOverlay) {
-    loadingOverlay.classList.add("hidden");
-    setTimeout(() => {
-      loadingOverlay.style.display = "none";
-      // Stop the group animation when overlay is hidden
-      if (window.loadingGroupAnimationInterval) {
-        clearInterval(window.loadingGroupAnimationInterval);
-        window.loadingGroupAnimationInterval = null;
-      }
-    }, 1000);
+  // Zoom transition from far away (20 → 3.5)
+  startupZoom = gsap.to(camera.position, {
+    duration: window.ZOOM_TRANSITION_DURATION,
+    z: window.INITIAL_CAMERA_DISTANCE,
+    ease: "power2.out",
+  });
+
+  isModelLoaded = true;
+
+  // Store model reference globally for texture swapping
+  window.panelModel = model;
+
+  // Capture initial model rotation for orbit limits
+  initialModelRotationY = model.rotation.y;
+
+  // Capture initial model position for pan limits
+  initialModelPositionX = model.position.x;
+  initialModelPositionY = model.position.y;
+
+  // Preload button textures for runtime swapping
+  preloadButtonTextures();
+
+  // Listen for fullscreen changes to swap button texture
+  document.addEventListener("fullscreenchange", () => {
+    if (document.fullscreenElement) {
+      swapButtonTexture("Header_btn2", buttonTextures.smallscreen);
+    } else {
+      swapButtonTexture("Header_btn2", buttonTextures.fullscreen);
+    }
+  });
+
+  // Add click listener after model loads
+  renderer.domElement.addEventListener("click", onCanvasClick);
+
+  // Add mouse wheel zoom (limited 2 to 6)
+  renderer.domElement.addEventListener("wheel", onMouseWheel, {
+    passive: false,
+  });
+
+  // 📱 Add touch controls for mobile
+  if (isMobile || "ontouchstart" in window) {
+    renderer.domElement.addEventListener("touchstart", onTouchStart, {
+      passive: false,
+    });
+    renderer.domElement.addEventListener("touchmove", onTouchMove, {
+      passive: false,
+    });
+    renderer.domElement.addEventListener("touchend", onTouchEnd, {
+      passive: false,
+    });
+    renderer.domElement.addEventListener("touchcancel", cancelSceneGesture, {
+      passive: false,
+    });
+
+    console.log("📱 Touch controls enabled");
   }
+
+  // 🎮 Create control bar (works on mobile + desktop)
+  createControlBar();
+
+  // 📱 Also create toggle button as fallback (hidden when control bar visible)
+  createMobileTouchModeToggle();
+
+  // 📱 Initialize device orientation controls (tilt to rotate)
+  initDeviceOrientationControls();
+  signalModelReady();
 }
 
-// Listen for loading animation complete event
-window.addEventListener("loadingAnimationComplete", () => {
-  animationComplete = true;
-  checkAndHideLoadingOverlay();
-});
+function reportPortalStartupError(error) {
+  document.documentElement.dataset.portalState = "failed";
+  console.error("Portal startup failed:", error);
+  window.dispatchEvent(new CustomEvent("portal-startup-error", { detail: error?.message || String(error || "") }));
+}
 
-// Helper to signal model is ready
 function signalModelReady() {
-  modelReadyToHide = true;
-  checkAndHideLoadingOverlay();
+  const overlay = document.getElementById("loading-overlay");
+  document.documentElement.dataset.portalState = "ready";
+  window.dispatchEvent(new CustomEvent("portal-model-ready"));
+  if (!overlay || overlay.classList.contains("hidden")) return;
+  window.dispatchEvent(new CustomEvent("loadingAnimationComplete"));
+  overlay.classList.add("hidden");
+  setTimeout(() => { overlay.style.display = "none"; }, 1000);
 }
 
 // Window resize handler with responsive adjustments
@@ -3456,7 +3211,7 @@ function animate() {
   requestAnimationFrame(animate);
   frameCount++;
 
-  // 🎬 Update GLB Animation Mixer (for logo color cycling etc.)
+  // Both GLB clips advance on the scene's existing frame clock.
   if (mixer) {
     const delta = clock.getDelta();
     mixer.update(delta);
@@ -3526,7 +3281,7 @@ export async function initializeApp() {
     // Load collection data
     await loadCollectionData();
   } catch (error) {
-    console.error("Error initializing app:", error);
+    reportPortalStartupError(error);
   }
 }
 
@@ -3534,20 +3289,21 @@ export async function initializeApp() {
 window.closeModal = closeModal;
 
 // Auto-initialize when module loads
-document.addEventListener("DOMContentLoaded", () => {
-  // Apply theme transformations first
-  initThemeTransform();
+function startPortal() {
+  try {
+    initThemeTransform();
+    setupTitleClickHandler();
+    initializeApp();
+  } catch (error) {
+    reportPortalStartupError(error);
+  }
+}
 
-  // NOTE: Loading logo animation is now handled by the inline script in index.html <head>
-  // It controls both logo-a and logo-b in sync with favicon and title text
-  // initLoadingLogoGroupAnimation(); // DISABLED - duplicate, causes extra color flash
-
-  // Setup title click handler for active app display
-  setupTitleClickHandler();
-
-  // Then initialize app
-  initializeApp();
-});
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", startPortal, { once: true });
+} else {
+  startPortal();
+}
 
 // Setup click handler on header title to show active app
 function setupTitleClickHandler() {
@@ -3585,62 +3341,6 @@ function setupTitleClickHandler() {
       }
     });
   }
-}
-
-// Initialize loading logo group visibility animation - cycles through 3 color groups
-function initLoadingLogoGroupAnimation() {
-  // Get the inline SVG element
-  const logoBSvg = document.querySelector(".loading-logo-b");
-
-  if (!logoBSvg) {
-    console.warn("Loading logo B SVG not found for group animation");
-    return;
-  }
-
-  // Get the 3 color groups from the inline SVG
-  const blueGroup = logoBSvg.querySelector("#blue");
-  const greenGroup = logoBSvg.querySelector("#green");
-  const yellowGroup = logoBSvg.querySelector("#yellow");
-
-  if (!blueGroup || !greenGroup || !yellowGroup) {
-    console.warn("Color groups not found in loading logo SVG");
-    return;
-  }
-
-  // Animation settings: 3 colors, 1.5s each = 4.5s total cycle
-  const cycleDuration = 4500; // 4.5 seconds total
-  const colorDuration = cycleDuration / 3; // 1.5s per color
-
-  // Initial state: show blue, hide others
-  blueGroup.style.opacity = "1";
-  greenGroup.style.opacity = "0";
-  yellowGroup.style.opacity = "0";
-
-  // Start animation cycle
-  const startTime = Date.now();
-
-  window.loadingColorCycleInterval = setInterval(() => {
-    const elapsed = Date.now() - startTime;
-    const cycleProgress = (elapsed % cycleDuration) / cycleDuration;
-
-    // Determine which color to show based on cycle progress
-    if (cycleProgress < 0.333) {
-      // First third: show blue (cyan)
-      blueGroup.style.opacity = "1";
-      greenGroup.style.opacity = "0";
-      yellowGroup.style.opacity = "0";
-    } else if (cycleProgress < 0.666) {
-      // Second third: show green (lime)
-      blueGroup.style.opacity = "0";
-      greenGroup.style.opacity = "1";
-      yellowGroup.style.opacity = "0";
-    } else {
-      // Last third: show yellow
-      blueGroup.style.opacity = "0";
-      greenGroup.style.opacity = "0";
-      yellowGroup.style.opacity = "1";
-    }
-  }, 50); // Check every 50ms for smooth transitions
 }
 
 // Focus camera on a specific mesh
@@ -3696,6 +3396,7 @@ function onMouseWheel(e) {
   // if (window.isZoomedIn) return; // ✅ Removed - allow zoom during video
 
   const zoomSpeed = 0.1;
+  startupZoom?.kill();
   const minZoom = 1.0;
   const maxZoom = 9.0;
 
@@ -3729,7 +3430,10 @@ function onMouseWheel(e) {
 
 // Canvas click handler using mesh names only
 function onCanvasClick(e) {
+  // Capture can retarget the click after an iframe-crossing drag to the canvas.
+  if (mouseControlState.dragged && e.pointerType && e.pointerType !== "touch") return;
   releaseWheelThumbsOnClick();
+  clearTimeout(scheduledWheelFocus);
   const rect = renderer.domElement.getBoundingClientRect();
   const mouse = new THREE.Vector2(
     ((e.clientX - rect.left) / rect.width) * 2 - 1,
@@ -3762,6 +3466,10 @@ function onCanvasClick(e) {
   const hit = hits[0];
   const mesh = hit.object;
 
+  for (let node = mesh; node; node = node.parent) {
+    if (node === deltaAnchor) return;
+  }
+
   // 🔊 Play click sound with spatial positioning
   if (window.playSpatialSound) {
     window.playSpatialSound("click", mouse.x, mouse.y);
@@ -3779,9 +3487,7 @@ function onCanvasClick(e) {
     return;
   }
 
-  // 🔷 Logo mesh - open Pipeline Assistant on Bottom panel
-  // Logo uses color cycling animation with blue_*, green_*, yellow_* meshes
-  // In GLB export, these become Mesh009, Mesh010, Mesh011
+  // Preserve the Pipeline Assistant shortcut on the original logo targets.
   const meshNameLower = mesh.name.toLowerCase();
   const isLogoMesh =
     meshNameLower.includes("smdeltart") ||
@@ -3827,29 +3533,13 @@ function onCanvasClick(e) {
   ) {
     glowCyanHalo(mesh);
 
-    setTimeout(() => {
-      showPerpendicularPanel(
-        "Right_Perpendicular_modal_panel1",
-        "../widgets/earth-s-fever.html",
-        "Earth's Fever",
-      );
-    }, window.ACTION_DELAY * 1000);
+    window.open("https://www.topic.earth/", "_blank", "noopener");
     return;
   }
 
-  // 🔊 Header sound button - toggle ALL sounds (wind + spatial)
   if (mesh.name === "Header_btn1") {
     glowCyanHalo(mesh);
-
-    // Auto un-zoom if zoomed
-    if (window.isZoomed) {
-      window.resetCameraToDefault?.();
-    }
-
-    // Toggle ALL sounds
-    if (window.toggleAllSounds) {
-      window.toggleAllSounds();
-    }
+    toggleSceneDebug?.();
     return;
   }
 
@@ -3860,15 +3550,6 @@ function onCanvasClick(e) {
     // Auto un-zoom if zoomed
     if (window.isZoomed) {
       window.resetCameraToDefault?.();
-    }
-
-    // TTS announcement
-    if ("speechSynthesis" in window && !window.isWindMuted) {
-      const msg = new SpeechSynthesisUtterance("fullscreen");
-      msg.rate = 0.9;
-      msg.pitch = 0.8;
-      msg.volume = 0.7;
-      window.speechSynthesis.speak(msg);
     }
 
     setTimeout(() => {
@@ -3924,12 +3605,35 @@ function onCanvasClick(e) {
     }
   }
 
+  const selectedWheel = wheelForMesh(mesh.name);
+  if (selectedWheel && sceneDebugIsOpen()) {
+    selectDebugWheel?.(selectedWheel, mesh.name);
+    glowCyanHalo(mesh);
+    return;
+  }
+  if (selectedWheel && runWheelAction(selectedWheel, mesh.name)) {
+    glowCyanHalo(mesh);
+    return;
+  }
+
+  // W1 focuses the right-hand panel directly, without a separate wheel tween.
+  if (mesh.name === "Wheel_3-7") {
+    const rule = findMatchingRule(mesh.name);
+    if (rule) {
+      glowCyanHalo(mesh);
+      showWidgetOnRightPanel(rule.item, 0);
+    }
+    return;
+  }
+
   // Always focus on the clicked mesh first (unless auto-unfocused)
   if (!isAutoUnfocused && ENABLE_FOCUS_ON_CLICK) {
     focusMesh(mesh);
   }
 
   const meshName = mesh.name;
+  const registeredItem = selectedWheel && findMatchingRule(selectedWheel)?.item;
+  const buttonRole = wheelButtonRole(registeredItem, meshName);
 
   // 🎨 Widget wheels (Wheel_3-*)
   if (WIDGET_WHEEL_NAMES.includes(meshName)) {
@@ -3940,13 +3644,6 @@ function onCanvasClick(e) {
 
     // Determine widget index (W1, W2, W3) from wheel name
     const widgetIndex = WIDGET_WHEEL_NAMES.indexOf(meshName); // 0=W1, 1=W2, 2=W3
-
-    // Keep the new window tied to the user's click so popup blockers allow it.
-    if (rule.item.id === "tetrAIs-3d" && rule.item["widget-path"]) {
-      showWidgetOnRightPanel(rule.item, widgetIndex);
-      return;
-    }
-
 
     setTimeout(() => {
       if (rule.item["widget-path"]) {
@@ -3959,8 +3656,8 @@ function onCanvasClick(e) {
   }
 
   // 🔵 Info button mesh (_btn_info)
-  if (meshName.endsWith("_btn_info1") || meshName.endsWith("_btn_info")) {
-    const rule = findMatchingRule(meshName.replace(/_btn_info1?$/, ""));
+  if (buttonRole?.startsWith("btn-info")) {
+    const rule = findMatchingRule(selectedWheel);
     if (!rule) return;
 
     glowCyanHalo(mesh);
@@ -3990,8 +3687,8 @@ function onCanvasClick(e) {
   }
 
   // Check if this is a video button mesh (_btn_video1 or _btn_Info2)
-  if (meshName.endsWith("_btn_video1") || meshName.endsWith("_btn_Info2")) {
-    const rule = findMatchingRule(meshName.replace(/_btn_(video1|Info2)$/, ""));
+  if (buttonRole?.startsWith("btn-video") || /_btn_Info2$/.test(meshName)) {
+    const rule = findMatchingRule(selectedWheel);
     if (!rule) return;
 
     // Flash cyan halo for video buttons
@@ -4009,6 +3706,11 @@ function onCanvasClick(e) {
     // Flash red halo for close button
     glowRedHalo(mesh);
 
+    if (isScenePanelActive() && window.activeWidgetMesh?.name === LEFT_PANEL) {
+      closeScenePanelPage();
+      return;
+    }
+
     // Find the Left_info_panel1 mesh and close it
     if (model) {
       model.traverse((panelMesh) => {
@@ -4023,16 +3725,26 @@ function onCanvasClick(e) {
   }
 
   // Check if this is a button mesh (_btn1 or _btn2)
-  if (meshName.endsWith("_btn1") || meshName.endsWith("_btn2")) {
-    const rule = findMatchingRule(meshName.replace(/_btn[12]$/, ""));
+  if (buttonRole === "btn1" || buttonRole === "btn2") {
+    const rule = findMatchingRule(selectedWheel);
     if (!rule) return;
 
     // Flash cyan halo for buttons only
     glowCyanHalo(mesh);
 
+    if (buttonRole === "btn1" && rule.item["btn1-presentation"] && rule.item.tutorial?.src) {
+      showVideoOnLeftPanel(rule.item);
+      return;
+    }
+
+    if (buttonRole === "btn1" && rule.item["websim-open-new-tab"] && rule.item.websim) {
+      window.open(rule.item.websim, "_blank", "noopener");
+      return;
+    }
+
     // Execute action after delay
     setTimeout(() => {
-      if (meshName.endsWith("_btn2")) {
+      if (buttonRole === "btn2") {
         // _btn2: open GitHub version (or Vercel fallback)
         const githubUrl = rule.item.github || rule.item.vercel || rule.target;
         if (githubUrl) {
@@ -4057,14 +3769,36 @@ function onCanvasClick(e) {
   } else {
     // Non-button mesh: just focus, hold, then return
     if (ENABLE_FOCUS_ON_CLICK) {
-      setTimeout(() => {
-        if (!isAutoUnfocused) {
-          returnCameraToOriginal();
-        }
-      }, window.FOCUS_HOLD_DURATION * 1000);
+      const item = selectedWheel && findMatchingRule(selectedWheel)?.item;
+      const seconds = panelSeconds(item?.["focus-hold-seconds"]) ?? window.FOCUS_HOLD_DURATION;
+      if (seconds > 0) scheduledWheelFocus = setTimeout(() => {
+        if (!isAutoUnfocused) returnCameraToOriginal();
+      }, seconds * 1000);
     }
   }
 }
+
+function runWheelAction(wheel, meshName, fallback = false) {
+  const item = findMatchingRule(wheel)?.item;
+  const action = readWheelAction(item, meshName, location.href);
+  if (!action) {
+    if (fallback && item?.tutorial?.src) {
+      showVideoOnLeftPanel(item);
+      return true;
+    }
+    return false;
+  }
+  if (action.mode === "new-tab") {
+    window.open(action.url, "_blank", "noopener");
+  } else if (action.mode === "presentation") {
+    showVideoOnLeftPanel(item, action);
+  } else {
+    openScenePanel(action.panel, action.url, item.title, item.icon, { seconds: action.seconds });
+  }
+  return true;
+}
+
+window.testPortalWheelAction = (wheel, meshName) => runWheelAction(wheel, meshName, true);
 
 // Create enhanced title tourbillion effect for title
 function createTitleTourbillionEffect(mesh) {
@@ -4601,7 +4335,7 @@ function showDraggableWidget(item, url) {
   // Create content
   const content = document.createElement("div");
   content.className = "clipboard-widget-content";
-  content.innerHTML = `<iframe src="${modifiedUrl}" title="${item.title}" ${new URL(modifiedUrl, location.href).pathname === "/widgets/clipboard/" ? `allow="clipboard-read 'self'; clipboard-write 'self'"` : ""}></iframe>`;
+  content.innerHTML = `<iframe src="${modifiedUrl}" title="${item.title}" ${new URL(modifiedUrl, location.href).pathname === "/W1-widgets/clipboard/" ? `allow="clipboard-read 'self'; clipboard-write 'self'"` : ""}></iframe>`;
 
   // Create resize handle
   const resizeHandle = document.createElement("div");
@@ -5151,7 +4885,7 @@ function focusRightHtmlPanel(mesh) {
 
 // 📱 Show widget on right panel using CSS3D (matches 3D panel mesh)
 function showWidgetOnRightPanel(item, widgetIndex = 2) {
-  // W1/W2 open in the panel. TetrAIs opens its launcher in a new tab.
+  // W1/W2 use the right panel. W3 uses the perpendicular panel.
   const widgetPath = item["widget-path"] || "";
 
   if (!widgetPath || widgetPath.trim() === "") {
@@ -5159,36 +4893,9 @@ function showWidgetOnRightPanel(item, widgetIndex = 2) {
     return;
   }
 
-  // 🎮 TetrAIs: always open in new tab (all browsers)
-  // ⚠️ WebGL2 conflict: portal (Three.js) + TetrAIs (Three.js/WebGL2) inside a CSS3D iframe
-  //    compete for GPU contexts → rendering bugs, context loss, black screens on ALL browsers.
-  //    Solution: new tab = separate WebGL2 context, isolated localStorage, no CSS3D interference.
-  const isTetrAIs =
-    item.id === "tetrAIs-3d" || widgetPath.toLowerCase().includes("tetrais");
-
-  if (isTetrAIs) {
-    const tetraisUrl = item.vercel || widgetPath;
-    console.log(
-      `🎮 TetrAIs: opening in new tab (WebGL2 isolation) → ${tetraisUrl}`,
-    );
-
-    // 🗣️ TTS: Announce opening
-    speakShort("Opening TetrAIs in new window");
-
-    // 🔊 Play sound
-    if (window.playSpatialSound) window.playSpatialSound("panelOpen");
-
-    // Open in optimized popup window
-    const popupWidth = 900;
-    const popupHeight = 700;
-    const left = (screen.width - popupWidth) / 2;
-    const top = (screen.height - popupHeight) / 2;
-    window.open(
-      tetraisUrl,
-      "_blank",
-      `width=${popupWidth},height=${popupHeight},left=${left},top=${top},menubar=no,toolbar=no,location=no,status=no,resizable=yes`,
-    );
-    return; // Don't create CSS3D panel
+  if (item["widget-panel"] === "Right_Perpendicular_modal_panel1") {
+    openScenePanel(item["widget-panel"], widgetPath, item.title, item.icon);
+    return;
   }
 
   // 🗣️ TTS: Speak the widget name on open
@@ -5207,54 +4914,35 @@ function showWidgetOnRightPanel(item, widgetIndex = 2) {
     window.playSpatialSound("panelOpen");
   }
 
-  // 👁️ Find right panel mesh
-  let rightPanelMesh = null;
-  if (model) {
-    model.traverse((mesh) => {
-      if (mesh.name === "Right_info_panel1") {
-        rightPanelMesh = mesh;
-      }
-    });
-  }
-
-  if (!rightPanelMesh) {
-    console.warn("❌ Right_info_panel1 not found");
+  const mesh = model?.getObjectByName(RIGHT_PANEL);
+  if (!mesh) {
     showDraggableWidget(item, widgetPath);
     return;
   }
-
-  // Show the mesh
-  rightPanelMesh.visible = true;
-
-  // Get mesh world position and size
-  const box = new THREE.Box3().setFromObject(rightPanelMesh);
-  const size = box.getSize(new THREE.Vector3());
-  const center = box.getCenter(new THREE.Vector3());
-
-  // Store original camera state
-  if (!window.originalCameraState) {
-    window.originalCameraState = {
-      position: camera.position.clone(),
-      target: new THREE.Vector3(0, 0, 0),
-    };
-  }
-
-  // Store reference to active widget mesh
-  window.activeWidgetMesh = rightPanelMesh;
-
-  // Create CSS3D widget panel on the mesh (pass widgetIndex for color coding)
-  createCSS3DWidgetPanel(
-    widgetPath,
-    item.title,
-    item.icon,
-    rightPanelMesh,
-    center,
-    size,
-    widgetIndex,
-  );
-
-  // Focus camera on the widget panel
+  const center = mountWidgetPanel(mesh, widgetPath, item.title, item.icon, widgetIndex, { onClose: closeScenePanelPage });
   focusWidgetPanel(center);
+}
+
+function mountWidgetPanel(mesh, url, title, icon, widgetIndex, options = {}) {
+  if (window.activeWidgetMesh && window.activeWidgetMesh !== mesh) {
+    window.activeWidgetMesh.visible = false;
+  }
+  window.sceneInteractionLocked = false;
+  window.activeWidgetIsChat = false;
+  window.activeChatCSS3D = null;
+  window.activeChatCenter = null;
+  window.activeChatMeshInitQuatInv = null;
+  if (window.activePerpendicularMesh) window.activePerpendicularMesh.visible = false;
+  window.activePerpendicularMesh = null;
+  mesh.visible = true;
+  const box = new THREE.Box3().setFromObject(mesh);
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+  window.activeWidgetMesh = mesh;
+  const view = createCSS3DWidgetPanel(url, title, icon, mesh, center, size, widgetIndex, options);
+  scenePanelView = view;
+  updateScenePanelToolbar(view);
+  return center;
 }
 
 // 📷 Focus camera on widget panel
@@ -5294,6 +4982,7 @@ function createCSS3DWidgetPanel(
   center,
   size,
   widgetIndex = 2,
+  { onClose = () => closeWidgetPanel(panelMesh) } = {},
 ) {
   // Remove existing CSS3D object if any
   if (activeCSS3DObject) {
@@ -5316,13 +5005,15 @@ function createCSS3DWidgetPanel(
   const btnBg = isFirefoxOrSafari ? "rgba(15, 20, 30, 0.9)" : "transparent";
 
   /* @tweakable CSS3D widget panel pixel dimensions (matches 5:7 Blender panel ratio) */
-  const panelWidth = 500;
-  const panelHeight = 700;
+  const landscape = panelMesh.name.includes("_Perpendicular_") || panelMesh.name === "Bottom_info_panel1";
+  const panelWidth = landscape ? 1200 : 500;
+  const panelHeight = landscape ? 900 : 700;
 
   // Create container div - clean design matching portal theme
   // Firefox/Safari: remove border-radius & backface-visibility (causes 3D transform artifacts)
   const container = document.createElement("div");
   container.id = "css3d-widget-container";
+  container.dataset.panel = panelMesh.name;
   container.style.cssText = `
         width: ${panelWidth}px;
         height: ${panelHeight}px;
@@ -5402,16 +5093,10 @@ function createCSS3DWidgetPanel(
       : btnBg;
   };
 
-  // 🆕 New Tab button (prominent on Firefox/Safari - better widget viewing option)
-  const newTabBtn = document.createElement("button");
-  newTabBtn.textContent = "🔗";
-  newTabBtn.title = isFirefoxOrSafari
-    ? "Open in New Tab (Recommended for Firefox/Safari)"
-    : "Open in New Tab";
-  newTabBtn.style.cssText = `
-        background: ${isFirefoxOrSafari ? colorScheme.primary : btnBg};
+  const shortcutStyle = `
+        background: ${btnBg};
         border: 2px solid ${colorScheme.primary};
-        color: ${isFirefoxOrSafari ? "#000" : colorScheme.primary};
+        color: ${colorScheme.primary};
         width: ${btnSize};
         height: ${btnSize};
         border-radius: ${btnRadius};
@@ -5419,30 +5104,7 @@ function createCSS3DWidgetPanel(
         cursor: pointer;
         transition: all 0.2s;
         pointer-events: auto;
-        ${isFirefoxOrSafari ? "animation: pulse-glow 2s infinite;" : ""}
     `;
-  newTabBtn.onmouseenter = () => {
-    newTabBtn.style.background = colorScheme.primary;
-    newTabBtn.style.color = "#000";
-  };
-  newTabBtn.onmouseleave = () => {
-    newTabBtn.style.background = isFirefoxOrSafari
-      ? colorScheme.primary
-      : btnBg;
-    newTabBtn.style.color = isFirefoxOrSafari ? "#000" : colorScheme.primary;
-  };
-  newTabBtn.onclick = () => {
-    // Open in minimal popup window
-    const popupWidth = 520;
-    const popupHeight = 720;
-    const left = (screen.width - popupWidth) / 2;
-    const top = (screen.height - popupHeight) / 2;
-    window.open(
-      htmlUrl,
-      "_blank",
-      `width=${popupWidth},height=${popupHeight},left=${left},top=${top},menubar=no,toolbar=no,location=no,status=no,resizable=yes`,
-    );
-  };
 
   // ❌ Close button
   const closeBtn = document.createElement("button");
@@ -5468,10 +5130,34 @@ function createCSS3DWidgetPanel(
     closeBtn.style.background = btnBg;
     closeBtn.style.color = colorScheme.primary;
   };
-  closeBtn.onclick = () => closeWidgetPanel(panelMesh);
+  closeBtn.onclick = onClose;
 
+  const backButton = document.createElement("button");
+  backButton.type = "button";
+  backButton.textContent = "↶";
+  backButton.title = "Back to Clipboard";
+  backButton.setAttribute("aria-label", backButton.title);
+  backButton.hidden = true;
+  backButton.style.cssText = shortcutStyle;
+  backButton.onclick = backToSceneClipboard;
+  btnContainer.appendChild(backButton);
+  if (htmlUrl === CLIPBOARD_PATH) {
+    for (const [label, icon, invoke] of [
+      ["Open Smart SVG Editor", "🎨", () =>
+        openRightPanel("/W1-widgets/clipboard/smart-svg-editor.html?embed=true", "Smart SVG Editor", "🎨", { keep: true })],
+      ["Open Cloudinary Manager", "☁️", () => openPortalCloudinaryManager()],
+    ]) {
+      const shortcut = document.createElement("button");
+      shortcut.type = "button";
+      shortcut.textContent = icon;
+      shortcut.title = label;
+      shortcut.setAttribute("aria-label", label);
+      shortcut.style.cssText = shortcutStyle;
+      shortcut.onclick = invoke;
+      btnContainer.appendChild(shortcut);
+    }
+  }
   btnContainer.appendChild(lockBtn);
-  btnContainer.appendChild(newTabBtn);
   btnContainer.appendChild(closeBtn);
 
   header.appendChild(titleEl);
@@ -5486,17 +5172,7 @@ function createCSS3DWidgetPanel(
         pointer-events: auto;
     `;
 
-  const iframe = document.createElement("iframe");
-  iframe.src = htmlUrl;
-  if (new URL(htmlUrl, location.href).pathname === "/widgets/clipboard/") {
-    iframe.allow = "clipboard-read 'self'; clipboard-write 'self'";
-  }
-  iframe.style.cssText = `
-        width: 100%;
-        height: 100%;
-        border: none;
-        background: #0a1420;
-    `;
+  const iframe = createWidgetFrame(htmlUrl, title);
 
   iframeContainer.appendChild(iframe);
   container.appendChild(header);
@@ -5510,7 +5186,7 @@ function createCSS3DWidgetPanel(
 
   // Slight Y rotation for 3D look
   /* @tweakable CSS3D widget panel Y rotation */
-  const panelYRotation = -0.2;
+  const panelYRotation = panelMesh.name === LEFT_PANEL ? 0 : -0.2;
   css3DObject.rotation.set(0, panelYRotation, 0);
 
   // Scale to fit mesh (fill to edges)
@@ -5528,10 +5204,35 @@ function createCSS3DWidgetPanel(
   // Store for sync
   window.activeWidgetCSS3D = css3DObject;
   window.activeWidgetBaseRotation = panelYRotation;
+  return { element: container, frameHost: iframeContainer, titleElement: titleEl, backButton, pages: [{ frame: iframe, title }] };
+}
+
+function createWidgetFrame(url, title) {
+  const frame = document.createElement("iframe");
+  frame.src = url;
+  frame.title = title;
+  const path = new URL(url, location.href).pathname;
+  if (path.startsWith("/W1-widgets/clipboard/")) {
+    frame.allow = "clipboard-read 'self'; clipboard-write 'self'";
+  }
+  frame.style.cssText = "display:block;width:100%;height:100%;border:0;background:#0a1420";
+  frame.addEventListener("load", () => {
+    try {
+      if (frame.contentWindow.location.origin !== location.origin) return;
+      frame.contentDocument.addEventListener("keydown", (event) => {
+        if (event.ctrlKey && event.shiftKey && event.code === "KeyD" && !event.repeat) {
+          event.preventDefault();
+          toggleSceneDebug?.();
+        }
+      });
+    } catch (_) {}
+  });
+  return frame;
 }
 
 // ❌ Close widget panel
 function closeWidgetPanel(panelMesh) {
+  scenePanelView = null;
   // 🔊 Play close sound
   if (window.playSpatialSound) {
     window.playSpatialSound("panelClose");
@@ -5585,7 +5286,18 @@ function closeWidgetPanel(panelMesh) {
 }
 
 // 🎬 Show video left panel
-function showVideoOnLeftPanel(item) {
+function showVideoOnLeftPanel(item, action) {
+  if (item.tutorial?.src || action?.url) {
+    const params = new URLSearchParams({ wheel: item["glb-object"] });
+    if (action?.url) params.set("source", action.url);
+    if (action?.seconds > 0) params.set("seconds", action.seconds);
+    const url = `/W2-player-widget/tutorials.html?${params}`;
+    if (openScenePanel(action?.panel ?? LEFT_PANEL, url, item.title, "🎬")) {
+      window.pauseSpatialAudio?.();
+    }
+    return;
+  }
+
   const videoUrl = item.video || "";
 
   if (!videoUrl || videoUrl.trim() === "") {
@@ -5745,98 +5457,14 @@ function applyButtonVisibility(model, linkData) {
   activeGlowMeshes = [];
 
   linkData.forEach((item) => {
-    // Check all possible button fields
-    const buttonFields = [
-      {
-        display: "display-btn1",
-        name:
-          item["glb-object-1-1-btn1"] ||
-          item["glb-object-1-2-btn1"] ||
-          item["glb-object-1-3-btn1"] ||
-          item["glb-object-2-4-btn1"] ||
-          item["glb-object-2-5-btn1"] ||
-          item["glb-object-2-6-btn1"],
-        isMainBtn: true,
-      },
-      {
-        display: "display-btn2",
-        name:
-          item["glb-object-1-1-btn2"] ||
-          item["glb-object-1-2-btn2"] ||
-          item["glb-object-1-3-btn2"] ||
-          item["glb-object-2-4-btn2"] ||
-          item["glb-object-2-5-btn2"] ||
-          item["glb-object-2-6-btn2"],
-        isMainBtn: true,
-      },
-      {
-        display: "display-btn-video1",
-        name: item["glb-object-1-1-btn-video1"],
-      },
-      {
-        display: "display-btn-video2",
-        name: item["glb-object-1-2-btn-video2"],
-      },
-      {
-        display: "display-btn-video3",
-        name: item["glb-object-1-3-btn-video3"],
-      },
-      {
-        display: "display-btn-video4",
-        name: item["glb-object-2-4-btn-video4"],
-      },
-      {
-        display: "display-btn-video5",
-        name: item["glb-object-2-5-btn-video5"],
-      },
-      {
-        display: "display-btn-video6",
-        name: item["glb-object-2-6-btn-video6"],
-      },
-      {
-        display: "display-btn-video7",
-        name: item["glb-object-3-7-btn-video7"],
-      },
-      {
-        display: "display-btn-video8",
-        name: item["glb-object-3-8-btn-video8"],
-      },
-      {
-        display: "display-btn-video9",
-        name: item["glb-object-3-9-btn-video9"],
-      },
-      { display: "display-btn-info1", name: item["glb-object-1-1-btn-info1"] },
-      { display: "display-btn-info2", name: item["glb-object-1-2-btn-info2"] },
-      { display: "display-btn-info3", name: item["glb-object-1-3-btn-info3"] },
-      { display: "display-btn-info4", name: item["glb-object-2-4-btn-info4"] },
-      { display: "display-btn-info5", name: item["glb-object-2-5-btn-info5"] },
-      { display: "display-btn-info6", name: item["glb-object-2-6-btn-info6"] },
-      { display: "display-btn-info7", name: item["glb-object-3-7-btn-info7"] },
-      { display: "display-btn-info8", name: item["glb-object-3-8-btn-info8"] },
-      { display: "display-btn-info9", name: item["glb-object-3-9-btn-info9"] },
-    ];
-
-    buttonFields.forEach((field) => {
-      if (field.name && item[field.display] !== undefined) {
-        const shouldDisplay =
-          item[field.display] === "true" || item[field.display] === true;
-
-        model.traverse((mesh) => {
-          if (mesh.name === field.name) {
-            mesh.visible = shouldDisplay;
-
-            // Add glow effect to visible main buttons (btn1/btn2)
-            if (shouldDisplay && field.isMainBtn && mesh.material) {
-              applyActiveGlow(
-                mesh,
-                ACTIVE_BUTTON_GLOW_COLOR,
-                ACTIVE_BUTTON_GLOW_INTENSITY,
-              );
-            }
-          }
-        });
+    for (const binding of wheelButtonBindings(item)) {
+      const mesh = model.getObjectByName(binding.name);
+      if (!mesh) continue;
+      mesh.visible = binding.visible;
+      if (binding.visible && ["btn1", "btn2"].includes(binding.role)) {
+        applyActiveGlow(mesh, ACTIVE_BUTTON_GLOW_COLOR, ACTIVE_BUTTON_GLOW_INTENSITY);
       }
-    });
+    }
 
     // Add glow to widget wheels (Wheel_3-7, 3-8, 3-9) if they have widget-path
     if (item["widget-path"] && item["glb-object"]) {
@@ -5988,7 +5616,7 @@ function syncCSS3DWithMesh() {
     } else {
       window.activeWidgetCSS3D.position.copy(center);
       if (model) {
-        const baseYRotation = window.activeWidgetBaseRotation || -0.2;
+        const baseYRotation = window.activeWidgetBaseRotation ?? -0.2;
         window.activeWidgetCSS3D.rotation.set(
           0,
           baseYRotation + model.rotation.y,
@@ -6035,6 +5663,21 @@ function showPerpendicularPanel(meshName, htmlUrl, title = "") {
     window.playSpatialSound("panelOpen");
   }
 
+  if (window.activeWidgetMesh) {
+    window.activeWidgetMesh.visible = false;
+    window.activeWidgetMesh = null;
+    window.resumeSpatialAudio?.();
+  }
+  window.activeWidgetCSS3D = null;
+  window.activeWidgetIsChat = false;
+  window.activeChatCSS3D = null;
+  window.activeChatCenter = null;
+  window.activeChatMeshInitQuatInv = null;
+  window.sceneInteractionLocked = false;
+  if (window.activePerpendicularMesh && window.activePerpendicularMesh !== targetMesh) {
+    window.activePerpendicularMesh.visible = false;
+  }
+  scenePanelView = null;
   // 👁️ Make mesh VISIBLE - show it during the whole interaction!
   targetMesh.visible = true;
 
@@ -6134,6 +5777,7 @@ function createCSS3DPanel(htmlUrl, title, panelMesh, center, size, meshQuat) {
   // Firefox/Safari: remove border-radius & backface-visibility (causes 3D transform artifacts)
   const container = document.createElement("div");
   container.id = "css3d-panel-container";
+  container.dataset.panel = panelMesh.name;
   container.style.cssText = `
         width: ${panelWidth}px;
         height: ${panelHeight}px;
@@ -6175,45 +5819,6 @@ function createCSS3DPanel(htmlUrl, title, panelMesh, center, size, meshQuat) {
   const btnRadiusPerp = isFirefoxOrSafari ? "4px" : "50%";
   const btnSizePerp = isFirefoxOrSafari ? "26px" : "24px";
 
-  // 🔗 New Tab button (prominent on Firefox/Safari)
-  const newTabBtnPerp = document.createElement("button");
-  newTabBtnPerp.textContent = "🔗";
-  newTabBtnPerp.title = isFirefoxOrSafari
-    ? "Open in New Tab (Recommended)"
-    : "Open in New Tab";
-  newTabBtnPerp.style.cssText = `
-        background: ${isFirefoxOrSafari ? "#e6c832" : btnBgPerp};
-        border: 2px solid #e6c832;
-        color: ${isFirefoxOrSafari ? "#000" : "#e6c832"};
-        width: ${btnSizePerp};
-        height: ${btnSizePerp};
-        border-radius: ${btnRadiusPerp};
-        font-size: 12px;
-        cursor: pointer;
-        transition: all 0.2s;
-        pointer-events: auto;
-        ${isFirefoxOrSafari ? "animation: pulse-glow 2s infinite;" : ""}
-    `;
-  newTabBtnPerp.onmouseenter = () => {
-    newTabBtnPerp.style.background = "#e6c832";
-    newTabBtnPerp.style.color = "#000";
-  };
-  newTabBtnPerp.onmouseleave = () => {
-    newTabBtnPerp.style.background = isFirefoxOrSafari ? "#e6c832" : btnBgPerp;
-    newTabBtnPerp.style.color = isFirefoxOrSafari ? "#000" : "#e6c832";
-  };
-  newTabBtnPerp.onclick = () => {
-    const popupWidth = 1220;
-    const popupHeight = 920;
-    const left = (screen.width - popupWidth) / 2;
-    const top = (screen.height - popupHeight) / 2;
-    window.open(
-      htmlUrl,
-      "_blank",
-      `width=${popupWidth},height=${popupHeight},left=${left},top=${top},menubar=no,toolbar=no,location=no,status=no,resizable=yes`,
-    );
-  };
-
   const closeBtn = document.createElement("button");
   closeBtn.textContent = "✕";
   closeBtn.style.cssText = `
@@ -6238,7 +5843,6 @@ function createCSS3DPanel(htmlUrl, title, panelMesh, center, size, meshQuat) {
   };
   closeBtn.onclick = () => closePerpendicularPanel(panelMesh);
 
-  btnContainerPerp.appendChild(newTabBtnPerp);
   btnContainerPerp.appendChild(closeBtn);
 
   header.appendChild(titleEl);
@@ -6255,7 +5859,7 @@ function createCSS3DPanel(htmlUrl, title, panelMesh, center, size, meshQuat) {
 
   const iframe = document.createElement("iframe");
   iframe.src = htmlUrl;
-  if (new URL(htmlUrl, location.href).pathname === "/widgets/clipboard/") {
+  if (new URL(htmlUrl, location.href).pathname === "/W1-widgets/clipboard/") {
     iframe.allow = "clipboard-read 'self'; clipboard-write 'self'";
   }
   iframe.style.cssText = `

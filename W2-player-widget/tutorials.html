@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmΔrt Tutorial Library</title>
+<link rel="stylesheet" href="/W2-player-widget/tutorials.css">
+<main class="tutorial-library">
+  <h1>Tutorial Library</h1>
+  <ul id="tutorials"></ul>
+  <a href="/W2-player-widget/player_widget.html">Open media player</a>
+</main>
+<script type="module">
+  import { renderTutorialCatalogue, openTutorial } from "./tutorials.js";
+  import { panelSeconds, safeActionUrl } from "/src/wheel-actions.js";
+  const list = document.querySelector("#tutorials");
+  const params = new URLSearchParams(location.search);
+  const wheel = params.get("wheel");
+  if (wheel) {
+    document.body.classList.add("wheel-presentation");
+    let item;
+    try {
+      const result = await fetch("/config/smart-collection-linked-data.json");
+      if (result.ok) item = (await result.json()).find(entry => entry["glb-object"] === wheel);
+    } catch (error) {
+      console.error("Could not load presentation metadata:", error);
+    }
+    const source = safeActionUrl(params.get("source") || item?.tutorial?.src, location.origin);
+    if (/^Wheel_[1-3]-[1-9]$/.test(wheel) && source?.origin === location.origin && /\.(mp4|webm)$/i.test(source.pathname)) {
+      const tutorial = { ...item?.tutorial, src: source.href };
+      openTutorial({ title: item?.title || wheel, tutorial }, {
+        limitSeconds: panelSeconds(params.get("seconds")),
+        onDismiss: () => {
+          if (window.parent !== window) window.parent.postMessage({ type: "portal-tutorial-close" }, location.origin);
+        },
+      });
+    } else {
+      document.querySelector("main").textContent = "This presentation is unavailable.";
+    }
+  } else {
+    renderTutorialCatalogue(list);
+  }
+</script>
+</html>

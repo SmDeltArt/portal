@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmΔrt Streaming Studio</title>
+    <!-- Animated S Logo Favicon - draw effect + gradient cycling (Blue → Purple → Fuchsia) -->
+    <link rel="icon" id="favicon" type="image/svg+xml" href="assets/favicon_4_annimation24pxtroke2.5px.svg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/iframe-recorder.css">
+    <link rel="stylesheet" href="css/counter-zoom-ui.css">
+    <link rel="stylesheet" href="css/document-reader.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- SmΔrt Shared Animation Library - delta favicon & title sync, stops at 4/3, 5/3, or 6/3 -->
+    <script src="src/shared/smart-favicon.js"></script>
+    <script src="src/shared/smart-title-animation.js"></script>
+    
+    <!-- FFmpeg.wasm Multi-CDN Fallback Loader with Auto Version Detection -->
+    <script>
+        // Smart FFmpeg.wasm loader with multiple CDN fallbacks and version testing
+        (function() {
+            const FFMPEG_VERSIONS = ['0.12.15', '0.12.10', '0.11.6', '0.10.1'];
+            const CDN_PROVIDERS = [
+                { name: 'unpkg', url: (v) => `https://unpkg.com/@ffmpeg/ffmpeg@${v}/dist/umd/ffmpeg.js` },
+                { name: 'jsdelivr', url: (v) => `https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@${v}/dist/umd/ffmpeg.js` },
+                { name: 'jsdelivr-min', url: (v) => `https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@${v}/dist/ffmpeg.min.js` }
+            ];
+            
+            let loadedVersion = null;
+            let loadedCDN = null;
+            
+            // Try loading from CDN with timeout
+            function loadScript(url, timeout = 5000) {
+                return new Promise((resolve, reject) => {
+                    const script = document.createElement('script');
+                    const timer = setTimeout(() => {
+                        script.remove();
+                        reject(new Error('Timeout'));
+                    }, timeout);
+                    
+                    script.onload = () => {
+                        clearTimeout(timer);
+                        resolve(true);
+                    };
+                    
+                    script.onerror = () => {
+                        clearTimeout(timer);
+                        script.remove();
+                        reject(new Error('Load failed'));
+                    };
+                    
+                    script.src = url;
+                    document.head.appendChild(script);
+                });
+            }
+            
+            // Test if FFmpeg loaded correctly
+            function testFFmpeg() {
+                return typeof FFmpeg !== 'undefined' || 
+                       (window.FFmpeg && typeof window.FFmpeg === 'function');
+            }
+            
+            // Try loading from multiple sources
+            async function loadFFmpegWithFallback() {
+                console.log('🔄 Starting FFmpeg.wasm smart loader...');
+                
+                // Try each version with each CDN
+                for (const version of FFMPEG_VERSIONS) {
+                    for (const cdn of CDN_PROVIDERS) {
+                        const url = cdn.url(version);
+                        console.log(`⏳ Trying ${cdn.name} v${version}...`);
+                        
+                        try {
+                            await loadScript(url);
+                            
+                            // Verify it loaded
+                            if (testFFmpeg()) {
+                                loadedVersion = version;
+                                loadedCDN = cdn.name;
+                                console.log(`✅ FFmpeg.wasm v${version} loaded from ${cdn.name}`);
+                                
+                                // Store successful config for future use
+                                localStorage.setItem('ffmpeg_cdn_success', JSON.stringify({
+                                    version: version,
+                                    cdn: cdn.name,
+                                    url: url,
+                                    timestamp: Date.now()
+                                }));
+                                
+                                return true;
+                            }
+                        } catch (error) {
+                            console.warn(`⚠️ Failed to load from ${cdn.name} v${version}:`, error.message);
+                        }
+                    }
+                }
+                
+                console.error('❌ All FFmpeg.wasm CDN sources failed');
+                return false;
+            }
+            
+            // Check if we have a successful config from before
+            const savedConfig = localStorage.getItem('ffmpeg_cdn_success');
+            if (savedConfig) {
+                try {
+                    const config = JSON.parse(savedConfig);
+                    const hoursSinceSuccess = (Date.now() - config.timestamp) / (1000 * 60 * 60);
+                    
+                    // If successful within last 24 hours, try that first
+                    if (hoursSinceSuccess < 24) {
+                        console.log(`🎯 Trying previously successful config: ${config.cdn} v${config.version}`);
+                        loadScript(config.url, 3000)
+                            .then(() => {
+                                if (testFFmpeg()) {
+                                    loadedVersion = config.version;
+                                    loadedCDN = config.cdn;
+                                    console.log(`✅ FFmpeg.wasm loaded from cached config`);
+                                } else {
+                                    loadFFmpegWithFallback();
+                                }
+                            })
+                            .catch(() => loadFFmpegWithFallback());
+                    } else {
+                        loadFFmpegWithFallback();
+                    }
+                } catch (e) {
+                    loadFFmpegWithFallback();
+                }
+            } else {
+                loadFFmpegWithFallback();
+            }
+            
+            // Expose loaded info globally
+            window.getFFmpegLoadInfo = () => ({
+                version: loadedVersion,
+                cdn: loadedCDN,
+                loaded: testFFmpeg()
+            });
+        })();
+    </script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="controls-content">
+                <div class="panel-header">
+                    <h1>
+                        <div class="header-top">
+                            <span class="delta-label">Sm<svg class="delta-animation delta-clickable" id="headerDeltaLogo" width="30" height="30" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" title="Open API Settings" style="cursor: pointer;">
+                                <polygon points="12,4 20,18 4,18" fill="none" stroke="currentColor" stroke-width="3"/>
+                            </svg>rt</span>
+                            <span class="delta-only"><svg class="delta-animation delta-clickable" width="30" height="30" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" title="Open API Settings" style="cursor: pointer;">
+                                <polygon points="12,4 20,18 4,18" fill="none" stroke="currentColor" stroke-width="3"/>
+                            </svg></span>
+                        </div>
+                        <div class="header-bottom">
+                            <i class="fas fa-broadcast-tower"></i> 
+                            <span class="studio-label">Streaming Studio</span>
+                        </div>
+                    </h1>
+                </div>
+
+                
+                <div class="control-section">
+                    <div class="url-playlist-manager">
+                        <div class="playlist-header">
+                            <div class="playlist-title">
+                                <span class="collapse-show-icon">📋</span>
+                                <span class="collapse-hide">📋 Playlist</span>
+                            </div>
+                            <div class="playlist-controls collapse-hide">
+                                <button class="playlist-btn add-media-btn" id="addMediaBtn" title="Add Media File">
+                                    <span class="icon">🎬</span>
+                                </button>
+                                <button class="playlist-btn add-url-btn" id="addUrlBtn" title="Add URL">
+                                    <span class="icon">🔗</span>
+                                </button>
+                                <button class="playlist-btn clear-btn" id="clearPlaylistBtn" title="Clear All">
+                                    <span class="icon">🗑️</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="playlist-navigation">
+                            <button class="nav-btn prev-btn" id="prevUrlBtn" title="Previous Item (←)">
+                                <span class="icon">⬅️</span>
+                            </button>
+                            <div class="current-position collapse-hide">
+                                <span id="currentIndex">0</span>/<span id="totalUrls">0</span>
+                            </div>
+                            <button class="nav-btn next-btn" id="nextUrlBtn" title="Next Item (→)">
+                                <span class="icon">➡️</span>
+                            </button>
+                        </div>
+                        
+                        <div class="playlist-container" id="playlistContainer">
+                            <div class="playlist-empty" id="playlistEmpty">
+                                <div class="empty-icon">🎵</div>
+                                <div class="empty-text">No items in playlist</div>
+                                <div class="empty-hint">Click 🎬 for media or 🔗 for URL</div>
+                            </div>
+                            <div class="playlist-items" id="playlistItems">
+                                <!-- Playlist items will be dynamically added here -->
+                            </div>
+                        </div>
+                        
+                        <!-- Media Options (shown when media is loaded) -->
+                        <div class="playlist-media-options" id="playlistMediaOptions" style="display: none;">
+                            <div class="toggle-setting">
+                                <label>
+                                    <input type="checkbox" id="maintainAspectRatio" checked>
+                                    <span class="toggle-label">Maintain Aspect Ratio</span>
+                                </label>
+                            </div>
+                            <div class="toggle-setting">
+                                <label>
+                                    <input type="checkbox" id="hideMediaControls">
+                                    <span class="toggle-label">Hide Player Bar</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Enhanced Media/URL Add Form -->
+                        <div class="playlist-add-form" id="playlistAddForm" style="display: none;">
+                            <!-- URL Input Form -->
+                            <div class="form-row">
+                                <input type="text" id="playlistUrlInput" placeholder="Enter hosted video URL (direct link to .mp4/.webm file)..." class="url-input">
+                                <input type="text" id="playlistEmojiInput" placeholder="🔗" class="emoji-input" maxlength="2">
+                            </div>
+                            <div class="form-row">
+                                <input type="text" id="playlistTitleInput" placeholder="Optional title..." class="title-input">
+                            </div>
+                            <div class="form-hint">💡 Use direct links to YOUR hosted video files (.mp4, .webm, etc.)</div>
+                            
+                            <div class="form-actions">
+                                <button class="form-btn save-btn" id="saveUrlBtn">Add to Playlist</button>
+                                <button class="form-btn cancel-btn" id="cancelUrlBtn">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hidden inputs -->
+                    <input type="file" id="mediaUploadInput" accept="video/*,audio/*,.mkv,.avi,.mov,.wmv,.flv,.webm,.ogv,.mp4,.m4v" style="display: none;">
+                    <input type="url" id="urlInput" style="display: none;">
+                    <button id="loadBtn" style="display: none;"></button>
+                    <button id="browseMediaBtn" style="display: none;"></button>
+                    <button id="stopAndCloseMediaBtn" style="display: none;"></button>
+                </div>
+
+                <div class="control-section">
+                    <h3>Content Actions</h3>
+                
+                    <button id="smartRedactorBtn" class="btn smart-redactor-btn" title="AI Smart Redactor (Shift+T)">
+                        <span class="icon">🤖</span>
+                        <span class="label">+ AI Redactor <span class="shortcut" data-shortcut="toggleRedactor"><small>⇧</small>T</span></span>
+                    </button>                                     
+                                             
+                    <button id="voiceRecorderBtn" class="btn voice-recorder-btn" title="AI Voice Recorder (Shift+V) - Records microphone + optionally tab audio">
+                        <span class="icon">🎙️</span>
+                        <span class="label">Voice <span class="shortcut" data-shortcut="toggleVoicePanel"><small>⇧</small>V</span></span>
+                    </button>
+                    
+                    <button id="imageBtn" class="btn image-btn" title="Toggle Effect Panel (Shift+G)">
+                        <span class="icon">🖼️</span>
+                        <span class="label">Effect <span class="shortcut" data-shortcut="toggleEffectPanel"><small>⇧</small>G</span></span>
+                    </button>
+                    
+                    <button id="textBtn" class="btn text-btn" title="Add Text Display (Shift+T)">
+                        <span class="icon">📝</span>
+                        <span class="label">+ Text <span class="shortcut" data-shortcut="toggleRedactor"><small>⇧</small>T</span></span>
+                    </button>
+                    
+                    <button id="documentReaderBtn" class="btn document-reader-btn" title="Document Reader - PDF, DOCX, PPTX, Google Drive, OneDrive (Shift+D)">
+                        <span class="icon">📄</span>
+                        <span class="label">+ Document <span class="shortcut" data-shortcut="toggleDocumentReader"><small>⇧</small>D</span></span>
+                    </button>
+                    
+                    <button id="fullscreenBtn" class="btn fullscreen-btn" title="Full Screen Mode (F11)">
+                        <span class="icon">🔲</span>
+                        <span class="label">Full Screen <span class="shortcut" data-shortcut="toggleFullscreen">F11</span></span>
+                    </button>
+                </div>
+
+                <div class="control-section">
+                    <div class="media-controls">
+                        <button id="cameraBtn" class="btn secondary" title="Toggle Camera (Shift+C)">
+                            <span class="icon">📹</span>
+                            <span class="label">Camera</span>
+                            <span class="shortcut" data-shortcut="toggleCamera"><small>⇧</small>C</span>
+                        </button>
+                        <button id="micBtn" class="btn secondary" title="Toggle Microphone (Shift+M)">
+                            <span class="icon">🎤</span>
+                            <span class="label">Mic</span>
+                            <span class="shortcut" data-shortcut="toggleMicrophone"><small>⇧</small>M</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="control-section collapsible collapsed">
+                    <h3 class="section-header" data-section="camera">
+                        <span class="section-title">📹 Camera & Audio</span>
+                        <span class="collapse-icon">▼</span>
+                    </h3>
+                    <div class="section-content" id="cameraSection">
+                        <label>Camera Position:</label>
+                        <div style="display: flex; justify-content: center; margin-bottom: 8px;">
+                            <div class="camera-position-selector" id="cameraPositionSelector">
+                                <div class="position-grid-9">
+                                    <div class="position-point active" data-position="top-left" title="Top Left"></div>
+                                    <div class="position-point" data-position="top-center" title="Top Center"></div>
+                                    <div class="position-point" data-position="top-right" title="Top Right"></div>
+                                    <div class="position-point" data-position="middle-left" title="Middle Left"></div>
+                                    <div class="position-point" data-position="center" title="Center"></div>
+                                    <div class="position-point" data-position="middle-right" title="Middle Right"></div>
+                                    <div class="position-point" data-position="bottom-left" title="Bottom Left"></div>
+                                    <div class="position-point" data-position="bottom-center" title="Bottom Center"></div>
+                                    <div class="position-point" data-position="bottom-right" title="Bottom Right"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <select id="cameraPosition" style="display: none;">
+                            <option value="top-left" selected>Top Left</option>
+                            <option value="top-center">Top Center</option>
+                            <option value="top-right">Top Right</option>
+                            <option value="middle-left">Middle Left</option>
+                            <option value="center">Center</option>
+                            <option value="middle-right">Middle Right</option>
+                            <option value="bottom-left">Bottom Left</option>
+                            <option value="bottom-center">Bottom Center</option>
+                            <option value="bottom-right">Bottom Right</option>
+                        </select>
+                        
+                        <div class="precise-position-controls" style="display: none;">
+                            <label>X Offset:</label>
+                            <input type="range" id="cameraXPosition" min="-100" max="100" value="0" step="1">
+                            <span id="cameraXValue">0px</span>
+                            
+                            <label>Y Offset:</label>
+                            <input type="range" id="cameraYPosition" min="-100" max="100" value="0" step="1">
+                            <span id="cameraYValue">0px</span>
+                        </div>
+                        
+                        <label>Camera Size:</label>
+                        <input type="range" id="cameraSize" min="150" max="400" value="250">
+                        <span id="cameraSizeValue">250px</span>
+                        
+                        <label>Camera Zoom:</label>
+                        <input type="range" id="cameraZoom" min="50" max="200" value="100">
+                        <span id="cameraZoomValue">100%</span>
+                        
+                        <label>Crop Pan X:</label>
+                        <input type="range" id="cameraCropX" min="-50" max="50" value="0">
+                        <span id="cameraCropXValue">0%</span>
+                        
+                        <label>Crop Pan Y:</label>
+                        <input type="range" id="cameraCropY" min="-50" max="50" value="0">
+                        <span id="cameraCropYValue">0%</span>
+                        
+                        <div class="toggle-setting">
+                            <label>
+                                <input type="checkbox" id="cameraMirror">
+                                <span class="toggle-label">Mirror Horizontally</span>
+                            </label>
+                        </div>
+                        
+                        <label>Frame Shape:</label>
+                        <select id="frameShape">
+                            <option value="rectangle">Rectangle</option>
+                            <option value="circle">Circle</option>
+                            <option value="rounded">Rounded Square</option>
+                            <option value="star">Star</option>
+                            <option value="diamond">Diamond</option>
+                            <option value="triangle">△ Delta Triangle</option>
+                        </select>
+                        
+                        <label>Border Style:</label>
+                        <select id="borderStyle">
+                            <option value="none">None</option>
+                            <option value="solid">Solid</option>
+                            <option value="glowing">Glowing</option>
+                            <option value="animated">Animated</option>
+                            <option value="neon">Neon</option>
+                        </select>
+                        
+                        <label>Visual Effects:</label>
+                        <select id="visualEffects">
+                            <option value="none">None</option>
+                            <option value="blur-bg">Blur Background</option>
+                            <option value="vignette-blur">Vignette Focus</option>
+                            <option value="vintage">Vintage</option>
+                            <option value="sepia">Sepia</option>
+                            <option value="grayscale">Grayscale</option>
+                            <option value="high-contrast">High Contrast</option>
+                        </select>
+                        
+                        <div class="toggle-setting">
+                            <label>
+                                <input type="checkbox" id="autoFocus" checked>
+                                <span class="toggle-label">Smart Auto Focus</span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-setting">
+                            <label>
+                                <input type="checkbox" id="hoverScale" checked>
+                                <span class="toggle-label">Hover Scale Effect</span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-setting">
+                            <label>
+                                <input type="checkbox" id="showAudioVisualizer" checked>
+                                <span class="toggle-label">Audio Visualizer</span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-setting">
+                            <label>
+                                <input type="checkbox" id="restrictCameraToRecording">
+                                <span class="toggle-label">Restrict to Recording Area</span>
+                            </label>
+                        </div>
+                        
+                        <label>Audio Visualizer Border:</label>
+                        <input type="range" id="audioBorderIntensity" min="0" max="100" value="30">
+                        <span id="audioBorderValue">30%</span>
+                        
+                        <label>Camera Border:</label>
+                        <input type="range" id="cameraBorderIntensity" min="0" max="100" value="30">
+                        <span id="cameraBorderValue">30%</span>
+                        <input type="color" id="cameraBorderColor" value="#ffffff" title="Border Color">
+                    </div>
+                </div>
+
+                <div class="control-section collapsible collapsed">
+                    <h3 class="section-header" data-section="cursor">
+                        <span class="section-title">🖱️ Cursor Settings</span>
+                        <span class="collapse-icon">▼</span>
+                    </h3>
+                    <div class="section-content" id="cursorSection">
+                        <div class="toggle-setting">
+                            <label>
+                                <input type="checkbox" id="enableLaserTrail">
+                                <span class="toggle-label">Laser Trail Effect</span>
+                            </label>
+                        </div>
+                        
+                        <label>Trail Color:</label>
+                        <select id="trailColor">
+                            <option value="cyan">Cyan</option>
+                            <option value="purple">Purple</option>
+                            <option value="green">Green</option>
+                            <option value="red">Red</option>
+                            <option value="yellow">Yellow</option>
+                            <option value="rainbow">Rainbow</option>
+                        </select>
+                        
+                        <label>Trail Intensity:</label>
+                        <input type="range" id="trailIntensity" min="1" max="10" value="5">
+                        <span id="trailIntensityValue">5</span>
+                        
+                        <label>Trail Length:</label>
+                        <input type="range" id="trailLength" min="5" max="50" value="20">
+                        <span id="trailLengthValue">20</span>
+                        
+                        <div class="toggle-setting">
+                            <label>
+                                <input type="checkbox" id="enableClickEffects">
+                                <span class="toggle-label">Click Visual Effects</span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-setting">
+                            <label>
+                                <input type="checkbox" id="enableClickSounds">
+                                <span class="toggle-label">Click Sound Effects</span>
+                            </label>
+                        </div>
+                        
+                        <label>Click Effect Style:</label>
+                        <select id="clickEffectStyle">
+                            <option value="ripple">Ripple</option>
+                            <option value="explosion">Explosion</option>
+                            <option value="sparkle">Sparkle</option>
+                            <option value="pulse">Pulse</option>
+                        </select>
+                        
+                        <label>Sound Volume:</label>
+                        <input type="range" id="soundVolume" min="0" max="100" value="30">
+                        <span id="soundVolumeValue">30%</span>
+                    </div>
+                </div>
+
+                <div class="control-section collapsible collapsed">
+                    <h3 class="section-header" data-section="recording">
+                        <span class="section-title">⚙️ Recording Settings</span>
+                        <span class="collapse-icon">▼</span>
+                    </h3>
+                    <div class="section-content" id="recordingSection">
+                        <label>Frame Rate:</label>
+                        <select id="frameRateSelect">
+                            <option value="24">24 FPS</option>
+                            <option value="30" selected>30 FPS</option>
+                            <option value="60">60 FPS</option>
+                            <option value="120">120 FPS</option>
+                        </select>
+                        
+                        <label>Recording Format:</label>
+                        <select id="recordingFormat">
+                            <option value="webm" selected>WebM</option>
+                            <option value="mp4">MP4</option>
+                        </select>
+                        
+                        <div class="toggle-setting">
+                            <label>
+                                <input type="checkbox" id="showCountdown" checked>
+                                <span class="toggle-label">Show Countdown</span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-setting">
+                            <label>
+                                <input type="checkbox" id="pauseOnStart" checked>
+                                <span class="toggle-label">Pause on Start</span>
+                            </label>
+                        </div>
+                        
+                        <div class="toggle-setting">
+                            <label>
+                                <input type="checkbox" id="showToastsToggle" checked>
+                                <span class="toggle-label">Show Notifications</span>
+                            </label>
+                        </div>
+                        
+                        <label>Mic Volume:</label>
+                        <input type="range" id="microphoneVolume" min="0" max="300" value="100" step="5">
+                        <span id="microphoneVolumeValue">100%</span>
+                        
+                        <label>Tab Audio Volume:</label>
+                        <input type="range" id="tabAudioVolume" min="0" max="300" value="200" step="5">
+                        <span id="tabAudioVolumeValue">200%</span>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>Quick Access</h3>
+                    
+                    <!-- Camera Position Grid (shown when panel collapsed) -->
+                    <div class="quick-camera-position" id="quickCameraPosition" style="display: none;">
+                        <div class="quick-camera-header">
+                            <span>📹 Camera Position</span>
+                        </div>
+                        <div style="display: flex; justify-content: center; margin: 8px 0;">
+                            <div class="camera-position-selector" id="quickCameraPositionSelector">
+                                <div class="position-grid-9">
+                                    <div class="position-point active" data-position="top-left" title="Top Left"></div>
+                                    <div class="position-point" data-position="top-center" title="Top Center"></div>
+                                    <div class="position-point" data-position="top-right" title="Top Right"></div>
+                                    <div class="position-point" data-position="middle-left" title="Middle Left"></div>
+                                    <div class="position-point" data-position="center" title="Center"></div>
+                                    <div class="position-point" data-position="middle-right" title="Middle Right"></div>
+                                    <div class="position-point" data-position="bottom-left" title="Bottom Left"></div>
+                                    <div class="position-point" data-position="bottom-center" title="Bottom Center"></div>
+                                    <div class="position-point" data-position="bottom-right" title="Bottom Right"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-access-controls">
+                        <div class="theme-toggle-compact">
+                            <div class="theme-switch" id="themeToggleSwitch">
+                                <div class="theme-slider"></div>
+                            </div>
+                            <span class="theme-label">🌓</span>
+                        </div>
+                    </div>
+                    
+                    <div class="active-items-section" id="activeItemsSection">
+                        <div class="active-items-header">
+                            <span>Active Displays</span>
+                            <span class="active-count" id="activeCount">0</span>
+                        </div>
+                        <div class="active-items-list" id="activeItemsList">
+                            <!-- Active items will be populated here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Compact Recording Section -->
+                    <div class="compact-recording-section" id="compactRecordingSection" style="display: none;">
+                        <div class="compact-recording-header">
+                            <span>Recordings</span>
+                            <span class="recording-count" id="recordingCount">0</span>
+                        </div>
+                        <div class="compact-recording-grid" id="compactRecordingGrid">
+                            <!-- Recording items will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FFmpeg Configuration Section (Compact) -->
+                <div class="control-section collapsible collapsed">
+                    <h3 class="section-header" data-section="ffmpeg">
+                        <span class="section-title">⚙️ Config</span>
+                        <span class="collapse-icon">▼</span>
+                    </h3>
+                    <div class="section-content" id="ffmpegSection">
+                        <!-- Quick Tools - Widget Launchers -->
+                        <div class="config-quick-tools" style="display: flex; gap: 8px; margin-bottom: 12px;">
+                            <button id="sidebarApiSettingsBtn" class="btn-mini btn-widget" style="flex: 1; background: linear-gradient(135deg, rgba(102, 126, 234, 0.6), rgba(118, 75, 162, 0.6)); border: 1px solid rgba(102, 126, 234, 0.8); padding: 8px 10px; border-radius: 6px; color: #fff; font-size: 12px; cursor: pointer; transition: all 0.2s ease;" title="Open API Settings">🗝️ API</button>
+                            <button id="sidebarClipboardBtn" class="btn-mini btn-widget" style="flex: 1; background: linear-gradient(135deg, rgba(46, 204, 113, 0.6), rgba(39, 174, 96, 0.6)); border: 1px solid rgba(46, 204, 113, 0.8); padding: 8px 10px; border-radius: 6px; color: #fff; font-size: 12px; cursor: pointer; transition: all 0.2s ease;" title="Open Clipboard Manager">📋 Clip</button>
+                        </div>
+                        
+                        <!-- FFmpeg.wasm Status - Compact Inline -->
+                        <div class="config-compact-status">
+                            <span id="ffmpegWasmStatusIcon" class="config-mini-icon">⏳</span>
+                            <span id="ffmpegWasmStatusText" class="config-mini-text">FFmpeg.wasm: Checking...</span>
+                            <button id="refreshFFmpegWasmBtn" class="btn-mini" title="Refresh">🔄</button>
+                        </div>
+                        <div id="ffmpegWasmStatusDetail" class="config-status-log">Requires HTTPS</div>
+                        
+                        <!-- FFmpeg Native Path (Local .exe) -->
+                        <div class="config-path-section">
+                            <label class="config-label-compact">💻 FFmpeg.exe Path:</label>
+                            <input type="text" id="ffmpegPathInput" class="config-input-compact" placeholder="C:\ffmpeg\bin\ffmpeg.exe">
+                        </div>
+                        
+                        <!-- Auto-Save Settings -->
+                        <div class="config-path-section">
+                            <label class="config-label-compact">💾 Auto-Save Interval:</label>
+                            <div class="config-autosave-row">
+                                <select id="autosaveIntervalSelect" class="config-select-compact">
+                                    <option value="0">Disabled</option>
+                                    <option value="60">1 minute</option>
+                                    <option value="120">2 minutes</option>
+                                    <option value="300" selected>5 minutes</option>
+                                    <option value="600">10 minutes</option>
+                                    <option value="900">15 minutes</option>
+                                </select>
+                                <span id="autosaveStatus" class="config-mini-status">Off</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Max Chunk Size -->
+                        <div class="config-path-section">
+                            <label class="config-label-compact">📦 Max Chunk Size:</label>
+                            <select id="maxChunkSizeSelect" class="config-select-compact">
+                                <option value="500">500 MB</option>
+                                <option value="1000" selected>1 GB</option>
+                                <option value="2000">2 GB</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Mobile Mode Toggle -->
+                        <div class="config-path-section">
+                            <label class="config-checkbox-row">
+                                <input type="checkbox" id="mobileModeEnabledCheckbox" checked>
+                                <span class="config-label-compact">📱 Mobile UI on small screens</span>
+                            </label>
+                        </div>
+                        
+                        <!-- Save Button -->
+                        <button id="saveConfigurationBtn" class="btn-mini btn-save">✅ Save Config</button>
+                    </div>
+                </div>
+
+                <!-- Keyboard Shortcuts Section (Collapsed by default) -->
+                <div class="control-section collapsible collapsed">
+                    <h3 class="section-header" data-section="shortcuts">
+                        <span class="section-title">⌨️ Shortcuts</span>
+                        <span class="collapse-icon">▼</span>
+                    </h3>
+                    <div class="section-content" id="shortcutsSection">
+                        <div class="shortcuts-info" style="font-size: 11px; color: #888; margin-bottom: 8px;">
+                            Click any shortcut to edit • <kbd style="background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 3px; font-size: 10px;">Shift+?</kbd> full list
+                        </div>
+                        
+                        <!-- Editable Quick Reference -->
+                        <div class="shortcuts-grid" id="shortcutsQuickRef" style="display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 11px;">
+                            <span style="color: #ccc;">Toggle Panel</span>
+                            <button class="shortcut-edit-btn" data-shortcut="togglePanel" title="Click to change">Tab</button>
+                            
+                            <span style="color: #ccc;">Camera</span>
+                            <button class="shortcut-edit-btn" data-shortcut="toggleCamera" title="Click to change">Shift+C</button>
+                            
+                            <span style="color: #ccc;">Microphone</span>
+                            <button class="shortcut-edit-btn" data-shortcut="toggleMicrophone" title="Click to change">Shift+M</button>
+                            
+                            <span style="color: #ccc;">Screen Record</span>
+                            <button class="shortcut-edit-btn" data-shortcut="toggleScreenRecording" title="Click to change">Shift+R</button>
+                            
+                            <span style="color: #ccc;">Pause/Resume</span>
+                            <button class="shortcut-edit-btn" data-shortcut="pauseResume" title="Click to change">Space</button>
+                            
+                            <span style="color: #ccc;">API Settings</span>
+                            <button class="shortcut-edit-btn" data-shortcut="openAPISettings" title="Click to change">Shift+S</button>
+                            
+                            <span style="color: #ccc;">Help (?)</span>
+                            <button class="shortcut-edit-btn" data-shortcut="showInfo" title="Click to change">Shift+?</button>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="shortcuts-actions" style="display: flex; gap: 6px; margin-top: 10px;">
+                            <button id="showAllShortcutsBtn" class="btn-mini" style="flex: 1; font-size: 10px;" title="Show all shortcuts">📋 Edit All</button>
+                            <button id="resetShortcutsBtn" class="btn-mini" style="flex: 1; font-size: 10px;" title="Reset to defaults">🔄 Reset</button>
+                        </div>
+                        <input type="file" id="importShortcutsInput" accept=".json" style="display: none;">
+                        
+                        <!-- Tip -->
+                        <div style="font-size: 10px; color: #666; margin-top: 8px; padding: 6px; background: rgba(255,255,255,0.05); border-radius: 4px;">
+                            💡 <strong>Tip:</strong> Use simple keys (1-9, F1-F12) to avoid conflicts with browser/OS
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>Recording Size</h3>
+                    <div class="recording-size-controls">
+                        <select id="recordingSize">
+                            <option value="auto">Auto (Full Screen)</option>
+                            <option value="640x360">📺 640x360 (360p)</option>
+                            <option value="1280x720">📺 1280x720 (720p)</option>
+                            <option value="1920x1080">📺 1920x1080 (1080p)</option>
+                            <option value="1080x1350">1080×1350 (4:5)</option>
+                            <option value="256x256">🖼️ 256x256 (Small)</option>
+                            <option value="512x512">🖼️ 512x512 (Medium)</option>
+                            <option value="1024x1024">🖼️ 1024x1024 (Large)</option>
+                            <option value="540x960">📱 540x960 (Standard)</option>
+                            <option value="720x1280">📱 720x1280 (HD)</option>
+                            <option value="1080x1920">📱 1080x1920 (Full HD)</option>
+                        </select>
+                        <div class="size-display">
+                            <span id="currentSize">Auto</span>
+                            <div class="size-status" id="sizeStatus"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>Recording Controls</h3>
+                    <div class="recording-status" id="recordingStatus">
+                        <span class="status-indicator" id="recordingIndicator"></span>
+                        <span id="recordingStatusText">Ready to Record</span>
+                        <span id="recordingTimer" style="display: none;">00:00</span>
+                    </div>
+                    
+                    <button id="recordBtn" class="btn record-btn" title="Start Recording (Shift+R)" data-recording="false">
+                        <span class="icon">⏺️</span>
+                        <span class="label">Start Recording <span class="shortcut" data-shortcut="toggleScreenRecording"><small>⇧</small>R</span></span>
+                    </button>
+                    <button id="recordSoundBtn" class="btn record-sound-btn" title="Record Audio Only (Shift+A)" data-recording="false">
+                        <span class="icon">🎙️</span>
+                        <span class="label">Record Audio <span class="shortcut" data-shortcut="toggleAudioRecording"><small>⇧</small>A</span></span>
+                    </button>
+                    
+                    <button id="recordIframeBtn" class="btn record-iframe-btn" title="Record Content (Shift+I) - Works with URLs (iframes) and Media Files (video) - TIP: Use ESC to stop recording" data-recording="false">
+                        <span class="icon">🖼️</span>
+                        <span class="label">Record Content <span class="shortcut" data-shortcut="toggleIframeRecording"><small>⇧</small>I</span></span>
+                    </button>
+                    
+                    <button id="openMaskEditorBtn" class="btn mask-editor-btn" title="Toggle Mask Editor (Shift+E) - Load video/audio, crop, trim, merge">
+                        <span class="icon">🎭</span>
+                        <span class="label">Mask Editor <span class="shortcut" data-shortcut="toggleMaskEditor"><small>⇧</small>E</span></span>
+                    </button>
+                    
+                    <!-- Main recording controls now use the iframe popup system for pause/stop -->
+                    
+                </div>
+            </div>
+        </div>
+
+        <!-- Hidden Save/Load Settings (functionality preserved, UI removed) -->
+        <input type="file" id="loadSettingsInput" accept=".json" style="display: none;">
+
+        <div class="info-modal" id="audioConfigModal" style="display: none;">
+            <div class="info-modal-content">
+                <div class="info-modal-header">
+                    <h3>🎙️ Audio Recording Settings</h3>
+                    <button class="info-close-btn" id="audioConfigCloseBtn">✕</button>
+                </div>
+                <div class="info-modal-body">
+                    <div class="audio-config-content">
+                        <div class="audio-warning-box" style="background: linear-gradient(135deg, #ff6b6b, #ee5a52); color: white; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center;">
+                            <h4 style="margin: 0 0 10px 0;">⚠️ IMPORTANT AUDIO SETUP</h4>
+                            <p style="margin: 0; font-size: 14px;">Configure your audio sources here, then follow browser dialog instructions carefully</p>
+                        </div>
+                        
+                        <p style="margin-bottom: 20px; color: #666;">
+                            <i class="fas fa-info-circle"></i> <strong>Step 1:</strong> Choose your audio sources below:
+                        </p>
+                        
+                        <div class="audio-option-section">
+                            <div class="audio-toggle-control">
+                                <div class="audio-option">
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="includeTabAudio" checked>
+                                        <label for="includeTabAudio" class="toggle-slider">
+                                            <span class="slider-button"></span>
+                                        </label>
+                                    </div>
+                                    <div class="audio-option-info">
+                                        <h4>🔊 Include Tab Audio</h4>
+                                        <p>Capture audio from the webpage/iframe content</p>
+                                        <small style="color: #ff6b6b; font-weight: bold;">⚠️ In browser dialog: CHECK "Also allow tab audio"</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="audio-option">
+                                    <div class="toggle-switch">
+                                        <input type="checkbox" id="includeMicrophone" checked>
+                                        <label for="includeMicrophone" class="toggle-slider">
+                                            <span class="slider-button"></span>
+                                        </label>
+                                    </div>
+                                    <div class="audio-option-info">
+                                        <h4>🎤 Include Microphone</h4>
+                                        <p>Add your voice/microphone audio to the recording</p>
+                                        <small style="color: #28a745; font-weight: bold;">✅ Microphone permission will be requested separately</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="background: #e3f2fd; border: 1px solid #2196f3; border-radius: 8px; padding: 15px; margin: 20px 0;">
+                            <h4 style="color: #1976d2; margin: 0 0 10px 0;">📋 Step 2: Browser Dialog Instructions</h4>
+                            <ul style="margin: 0; padding-left: 20px; color: #333;">
+                                <li><strong>Select "This Tab"</strong> (not entire screen)</li>
+                                <li><strong>✅ CHECK "Also allow tab audio"</strong> if you enabled tab audio above</li>
+                                <li><strong>Click "Allow"</strong> to proceed</li>
+                                <li>🎤 <strong>Microphone permission will be requested separately</strong> if enabled</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="audio-config-actions">
+                            <button id="startRecordingWithConfig" class="btn primary-btn">
+                                <span class="icon">🎬</span>
+                                <span class="label">Start Recording</span>
+                            </button>
+                            <button id="audioConfigCancelBtn" class="btn secondary-btn">
+                                <span class="label">Cancel</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Smart Popup Library Container -->
+        <div class="smart-popup-container" id="smartPopupContainer">
+            <div class="smart-popup-frame">
+                <div class="smart-popup-header">
+                    <div class="smart-popup-title" id="smartPopupTitle">Smart Tool</div>
+                    <div class="smart-popup-controls">
+                        <button class="smart-popup-minimize" id="smartPopupMinimize" title="Minimize">−</button>
+                        <button class="smart-popup-maximize" id="smartPopupMaximize" title="Maximize">□</button>
+                        <button class="smart-popup-close" id="smartPopupClose" title="Close">✕</button>
+                    </div>
+                </div>
+                <div class="smart-popup-content" id="smartPopupContent">
+                    <div class="smart-popup-loading">
+                        <div class="loading-spinner"></div>
+                        <div class="loading-text">Loading Smart Tool...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Text Control Panel -->
+        <div class="text-display-panel" id="textDisplayPanel">
+            <div class="text-panel-header">
+                <div class="text-panel-title">📝 Text Display Manager</div>
+                <div class="text-header-controls">
+                    <button class="text-control-collapse" id="textPanelCollapse" title="Collapse">−</button>
+                    <button class="text-control-close" id="textPanelClose" title="Close">✕</button>
+                </div>
+            </div>
+            <div class="text-panel-content">
+                <div class="text-section">
+                    <h4>Text Content</h4>
+                    <textarea id="textContent" placeholder="Enter your text content here..." rows="3"></textarea>
+                    <div class="text-quick-presets">
+                        <button class="preset-text-btn" data-text="Welcome to my stream!">Welcome</button>
+                        <button class="preset-text-btn" data-text="Thanks for watching!">Thanks</button>
+                        <button class="preset-text-btn" data-text="Like & Subscribe!">Subscribe</button>
+                    </div>
+                </div>
+                
+                <div class="text-section">
+                    <h4>Display Settings</h4>
+                    <div class="text-property-row" style="align-items: flex-start;">
+                        <label>Position:</label>
+                        <div style="display: flex; gap: 12px; align-items: flex-start;">
+                            <div class="position-grid-9 text-position-selector" id="textPositionSelector">
+                                <div class="position-point" data-position="top-left" title="Top Left"></div>
+                                <div class="position-point active" data-position="top-center" title="Top Center"></div>
+                                <div class="position-point" data-position="top-right" title="Top Right"></div>
+                                <div class="position-point" data-position="middle-left" title="Middle Left"></div>
+                                <div class="position-point" data-position="center" title="Center"></div>
+                                <div class="position-point" data-position="middle-right" title="Middle Right"></div>
+                                <div class="position-point" data-position="bottom-left" title="Bottom Left"></div>
+                                <div class="position-point" data-position="bottom-center" title="Bottom Center"></div>
+                                <div class="position-point" data-position="bottom-right" title="Bottom Right"></div>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 4px; font-size: 11px;">
+                                <div style="display: flex; align-items: center; gap: 4px;">
+                                    <span style="width: 14px;">X</span>
+                                    <input type="range" id="textXOffset" min="-200" max="200" value="0" style="width: 60px;">
+                                    <span id="textXValue" style="width: 35px;">0px</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 4px;">
+                                    <span style="width: 14px;">Y</span>
+                                    <input type="range" id="textYOffset" min="-200" max="200" value="0" style="width: 60px;">
+                                    <span id="textYValue" style="width: 35px;">0px</span>
+                                </div>
+                                <label style="display: flex; align-items: center; gap: 4px; margin-top: 4px; cursor: pointer;">
+                                    <input type="checkbox" id="textRestrictToIframe">
+                                    <span>📺 Iframe</span>
+                                </label>
+                            </div>
+                        </div>
+                        <select id="textPosition" style="display: none;">
+                            <option value="top-left">Top Left</option>
+                            <option value="top-center" selected>Top Center</option>
+                            <option value="top-right">Top Right</option>
+                            <option value="middle-left">Middle Left</option>
+                            <option value="center">Center</option>
+                            <option value="middle-right">Middle Right</option>
+                            <option value="bottom-left">Bottom Left</option>
+                            <option value="bottom-center">Bottom Center</option>
+                            <option value="bottom-right">Bottom Right</option>
+                        </select>
+                    </div>
+                    <div class="text-property-row">
+                        <label>Font Size:</label>
+                        <input type="range" id="textFontSize" min="12" max="120" value="32">
+                        <span class="text-property-value" id="fontSizeValue">32px</span>
+                    </div>
+                    <div class="text-property-row">
+                        <label>Display Time:</label>
+                        <input type="range" id="textDisplayTime" min="1" max="30" value="5">
+                        <span class="text-property-value" id="displayTimeValue">5s</span>
+                    </div>
+                </div>
+
+                <div class="text-section">
+                    <h4>Text Effects</h4>
+                    <div class="text-property-row">
+                        <label>Animation:</label>
+                        <select id="textAnimation">
+                            <option value="none">None</option>
+                            <option value="fade">Fade In/Out</option>
+                            <option value="slide-up">Slide Up</option>
+                            <option value="slide-down">Slide Down</option>
+                            <option value="bounce">Bounce</option>
+                            <option value="typewriter">Typewriter</option>
+                            <option value="glow-pulse">Glow Pulse</option>
+                        </select>
+                    </div>
+                    <div class="text-property-row">
+                        <label>Shadow Blur:</label>
+                        <input type="range" id="textShadowBlur" min="0" max="20" value="4">
+                        <span class="text-property-value" id="shadowBlurValue">4px</span>
+                    </div>
+                    <div class="text-property-row">
+                        <label>Glow Intensity:</label>
+                        <input type="range" id="textGlowIntensity" min="0" max="50" value="10">
+                        <span class="text-property-value" id="glowIntensityValue">10px</span>
+                    </div>
+                </div>
+
+                <div class="text-section">
+                    <h4>Font & Style</h4>
+                    <div class="text-property-row">
+                        <label>Font Family:</label>
+                        <select id="textFontFamily">
+                            <option value="Inter">Inter</option>
+                            <option value="Arial">Arial</option>
+                            <option value="Georgia">Georgia</option>
+                            <option value="Times New Roman">Times New Roman</option>
+                            <option value="Courier New">Courier New</option>
+                            <option value="Impact">Impact</option>
+                        </select>
+                    </div>
+                    <div class="text-property-row">
+                        <label>Font Weight:</label>
+                        <select id="textFontWeight">
+                            <option value="300">Light</option>
+                            <option value="400">Normal</option>
+                            <option value="600">Semi-Bold</option>
+                            <option value="700">Bold</option>
+                            <option value="900">Black</option>
+                        </select>
+                    </div>
+                    <div class="text-property-row">
+                        <label>Text Color:</label>
+                        <input type="color" id="textColor" value="#ffffff">
+                    </div>
+                </div>
+
+                <div class="text-section">
+                    <h4>Color & Effects</h4>
+                    <div class="text-property-row">
+                        <label>Background:</label>
+                        <input type="color" id="textBackgroundColor" value="#000000">
+                    </div>
+                    <div class="text-property-row">
+                        <label>Background Opacity:</label>
+                        <input type="range" id="textBackgroundOpacity" min="0" max="100" value="50">
+                        <span class="text-property-value" id="bgOpacityValue">50%</span>
+                    </div>
+                    <div class="text-property-row">
+                        <label>Border Radius:</label>
+                        <input type="range" id="textBorderRadius" min="0" max="50" value="8">
+                        <span class="text-property-value" id="borderRadiusValue">8px</span>
+                    </div>
+                    <div class="text-property-row">
+                        <label>Stroke Width:</label>
+                        <input type="range" id="textStrokeWidth" min="0" max="10" value="0">
+                        <span class="text-property-value" id="strokeWidthValue">0px</span>
+                    </div>
+                    <div class="text-property-row">
+                        <label>Stroke Color:</label>
+                        <input type="color" id="textStrokeColor" value="#000000">
+                    </div>
+                </div>
+
+                <div class="text-section">
+                    <h4>Voice & Speech</h4>
+                    <div class="text-property-row">
+                        <label>Voice Type:</label>
+                        <select id="textVoice">
+                            <option value="user-clone">Your Voice (Clone)</option>
+                            <option value="robotic">Robotic Voice</option>
+                            <option value="cool-male">Cool Male</option>
+                            <option value="cool-female">Cool Female</option>
+                            <option value="narrator">Narrator</option>
+                            <option value="whisper">Whisper</option>
+                            <option value="echo">Echo Effect</option>
+                            <option value="en-male">English Male</option>
+                            <option value="en-female">English Female</option>
+                            <option value="es-male">Spanish Male</option>
+                            <option value="es-female">Spanish Female</option>
+                            <option value="fr-male">French Male</option>
+                            <option value="fr-female">French Female</option>
+                        </select>
+                    </div>
+                    <div class="text-property-row">
+                        <label>Speech Speed:</label>
+                        <input type="range" id="speechSpeed" min="0.5" max="2" step="0.1" value="1">
+                        <span class="text-property-value" id="speechSpeedValue">1x</span>
+                    </div>
+                    <div class="text-property-row">
+                        <label>Speech Volume:</label>
+                        <input type="range" id="speechVolume" min="0" max="100" value="70">
+                        <span class="text-property-value" id="speechVolumeValue">70%</span>
+                    </div>
+                    <div class="text-property-row">
+                        <label>Voice Pitch:</label>
+                        <input type="range" id="speechPitch" min="0.5" max="2" step="0.1" value="1">
+                        <span class="text-property-value" id="speechPitchValue">1x</span>
+                    </div>
+                    <div class="text-property-row">
+                        <label>
+                            <input type="checkbox" id="textSpeakWithDisplay"> Auto-speak when displaying text
+                        </label>
+                    </div>
+                </div>
+
+                <div class="text-section">
+                    <h4>Voice Effects</h4>
+                    <div class="text-property-row">
+                        <label>
+                            <input type="checkbox" id="textAddEcho"> Add Echo Effect
+                        </label>
+                    </div>
+                    <div class="text-property-row">
+                        <label>
+                            <input type="checkbox" id="textAddReverb"> Add Reverb
+                        </label>
+                    </div>
+                    <div class="text-property-row">
+                        <label>
+                            <input type="checkbox" id="textEnhanceClarity"> Enhance Clarity
+                        </label>
+                    </div>
+                </div>
+
+                <div class="text-section">
+                    <h4>Preview</h4>
+                    <div class="text-preview" id="textPreview">Your text will appear here</div>
+                </div>
+            </div>
+            <div class="text-panel-actions">
+                <button class="text-action-btn primary" id="showTextBtn">Show Text</button>
+                <button class="text-action-btn secondary" id="speakTextBtn">🔊 Speak</button>
+                <button class="text-action-btn" id="previewTextBtn">👁 Preview</button>
+                <button class="text-action-btn" id="saveTextBtn">💾 Save</button>
+                <button class="text-action-btn" id="loadTextBtn">📁 Load</button>
+            </div>
+        </div>
+
+        <!-- Image Control Panel -->
+        <div class="image-display-panel" id="imageDisplayPanel">
+            <div class="image-panel-header">
+                <div class="image-panel-title">🖼️ Effect Display</div>
+                <div class="image-header-controls">
+                    <button class="image-control-collapse" id="imagePanelCollapse" title="Collapse">−</button>
+                    <button class="image-control-close" id="imagePanelClose" title="Close">✕</button>
+                </div>
+            </div>
+            <div class="image-panel-content">
+                <div class="image-section">
+                    <h4>Image Source</h4>
+                    <div class="image-source-controls">
+                        <input type="file" id="imageFileInput" accept="image/*,video/*,audio/*" style="display: none;">
+                        <button class="image-source-btn" id="imageFileBrowse">📁 Browse Files</button>
+                        <input type="url" id="imageUrlInput" placeholder="Or enter image URL..." />
+                        <button class="image-source-btn" id="aiGenerateBtn">✨ AI Generate</button>
+                    </div>
+                    <div class="image-preview-container">
+                        <div class="image-preview" id="imagePreview">No image selected</div>
+                    </div>
+                </div>
+
+                <div class="image-section" id="aiGeneratorSection" style="display: none;">
+                    <h4>🤖 AI Image Generator</h4>
+                    <div class="ai-generator-content">
+                        <div class="ai-preset-section">
+                            <label>Streaming Effects Presets:</label>
+                            <div class="ai-preset-grid">
+                                <button class="ai-preset-btn" data-effect="explosion">💥 Explosion</button>
+                                <button class="ai-preset-btn" data-effect="boom">💢 Boom</button>
+                                <button class="ai-preset-btn" data-effect="sparkle">✨ Sparkle</button>
+                                <button class="ai-preset-btn" data-effect="fire">🔥 Fire</button>
+                                <button class="ai-preset-btn" data-effect="lightning">⚡ Lightning</button>
+                                <button class="ai-preset-btn" data-effect="smoke">💨 Smoke</button>
+                                <button class="ai-preset-btn" data-effect="confetti">🎊 Confetti</button>
+                                <button class="ai-preset-btn" data-effect="hearts">💕 Hearts</button>
+                            </div>
+                        </div>
+                        
+                        <div class="ai-custom-section">
+                            <label>Custom Prompt:</label>
+                            <textarea id="aiCustomPrompt" placeholder="Describe your streaming effect or image..."></textarea>
+                        </div>
+                        
+                        <div class="ai-settings-section">
+                            <div class="ai-property-row">
+                                <label>Animation Type:</label>
+                                <select id="aiAnimationType">
+                                    <option value="static">Static Image</option>
+                                    <option value="animated">Animated</option>
+                                </select>
+                            </div>
+                            <div class="ai-property-row">
+                                <label>Style:</label>
+                                <select id="aiStyle">
+                                    <option value="cartoon">Cartoon</option>
+                                    <option value="realistic">Realistic</option>
+                                    <option value="neon">Neon</option>
+                                    <option value="minimal">Minimal</option>
+                                    <option value="glitch">Glitch</option>
+                                    <option value="retro">Retro Gaming</option>
+                                </select>
+                            </div>
+                            <div class="ai-property-row">
+                                <label>Size:</label>
+                                <select id="aiImageSize">
+                                    <option value="256x256">256×256 (Small)</option>
+                                    <option value="512x512" selected>512×512 (Medium)</option>
+                                    <option value="768x768">768×768 (Large)</option>
+                                    <option value="1024x1024">1024×1024 (XL)</option>
+                                </select>
+                            </div>
+                            <div class="ai-property-row" id="animationDurationRow" style="display: none;">
+                                <label>Duration:</label>
+                                <input type="range" id="aiAnimationDuration" min="0.5" max="5" step="0.5" value="2">
+                                <span class="ai-property-value" id="animationDurationValue">2s</span>
+                            </div>
+                            <div class="ai-property-row">
+                                <label>Transparency:</label>
+                                <input type="checkbox" id="aiTransparency" checked>
+                            </div>
+                        </div>
+                        
+                        <div class="ai-generation-controls">
+                            <button class="ai-action-btn primary" id="generateImageBtn">🎨 Generate</button>
+                            <button class="ai-action-btn secondary" id="regenerateBtn" style="display: none;">🔄 Regenerate</button>
+                            <button class="ai-action-btn" id="saveGeneratedBtn" style="display: none;">💾 Save As...</button>
+                        </div>
+                        
+                        <div class="ai-generation-status" id="aiGenerationStatus" style="display: none;">
+                            <div class="generation-progress"></div>
+                            <span class="generation-text">Generating your streaming effect...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="image-section">
+                    <h4>Size & Position</h4>
+                    <div class="image-property-row" style="align-items: flex-start;">
+                        <label>Position:</label>
+                        <div style="display: flex; gap: 12px; align-items: flex-start;">
+                            <div class="position-grid-9 image-position-selector" id="imagePositionSelector">
+                                <div class="position-point active" data-position="top-left" title="Top Left"></div>
+                                <div class="position-point" data-position="top-center" title="Top Center"></div>
+                                <div class="position-point" data-position="top-right" title="Top Right"></div>
+                                <div class="position-point" data-position="middle-left" title="Middle Left"></div>
+                                <div class="position-point" data-position="center" title="Center"></div>
+                                <div class="position-point" data-position="middle-right" title="Middle Right"></div>
+                                <div class="position-point" data-position="bottom-left" title="Bottom Left"></div>
+                                <div class="position-point" data-position="bottom-center" title="Bottom Center"></div>
+                                <div class="position-point" data-position="bottom-right" title="Bottom Right"></div>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 4px; font-size: 11px;">
+                                <div style="display: flex; align-items: center; gap: 4px;">
+                                    <span style="width: 14px;">X</span>
+                                    <input type="range" id="imageXOffset" min="-200" max="200" value="0" style="width: 60px;">
+                                    <span id="imageXValue" style="width: 35px;">0px</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 4px;">
+                                    <span style="width: 14px;">Y</span>
+                                    <input type="range" id="imageYOffset" min="-200" max="200" value="0" style="width: 60px;">
+                                    <span id="imageYValue" style="width: 35px;">0px</span>
+                                </div>
+                                <label style="display: flex; align-items: center; gap: 4px; margin-top: 4px; cursor: pointer;">
+                                    <input type="checkbox" id="imageRestrictToIframe">
+                                    <span>📺 Iframe</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="image-property-row">
+                        <label>Size:</label>
+                        <input type="range" id="imageScale" min="10" max="300" value="100">
+                        <span class="image-property-value" id="scaleValue">100%</span>
+                    </div>
+                    <div class="image-property-row">
+                        <label>Display Time:</label>
+                        <input type="range" id="imageDisplayTime" min="1" max="30" value="5">
+                        <span class="image-property-value" id="imageDisplayTimeValue">5s</span>
+                    </div>
+                </div>
+
+                <div class="image-section collapsible-section collapsed">
+                    <h4 class="section-toggle">⚙️ Advanced Size <span class="toggle-icon">▶</span></h4>
+                    <div class="section-body">
+                        <div class="image-property-row">
+                            <label>Width:</label>
+                            <input type="range" id="imageWidth" min="50" max="800" value="300">
+                            <span class="image-property-value" id="widthValue">300px</span>
+                        </div>
+                        <div class="image-property-row">
+                            <label>Height:</label>
+                            <input type="range" id="imageHeight" min="50" max="600" value="200">
+                            <span class="image-property-value" id="heightValue">200px</span>
+                        </div>
+                        <div class="image-property-row">
+                            <label>Rotation:</label>
+                            <input type="range" id="imageRotation" min="-180" max="180" value="0">
+                            <span class="image-property-value" id="rotationValue">0°</span>
+                        </div>
+                    </div>
+                    <select id="imagePosition" style="display: none;">
+                        <option value="top-left">Top Left</option>
+                        <option value="center">Center</option>
+                        <option value="top-right">Top Right</option>
+                        <option value="bottom-left">Bottom Left</option>
+                        <option value="bottom-right">Bottom Right</option>
+                    </select>
+                </div>
+
+                <div class="image-section collapsible-section collapsed">
+                    <h4 class="section-toggle">🎨 Appearance <span class="toggle-icon">▶</span></h4>
+                    <div class="section-body">
+                    <div class="image-property-row">
+                        <label>Opacity:</label>
+                        <input type="range" id="imageOpacity" min="10" max="100" value="100">
+                        <span class="image-property-value" id="opacityValue">100%</span>
+                    </div>
+                    <div class="image-property-row">
+                        <label>Border Radius:</label>
+                        <input type="range" id="imageBorderRadius" min="0" max="50" value="8">
+                        <span class="image-property-value" id="imageBorderRadiusValue">8px</span>
+                    </div>
+                    <div class="image-property-row">
+                        <label>Shadow Blur:</label>
+                        <input type="range" id="imageShadowBlur" min="0" max="30" value="10">
+                        <span class="image-property-value" id="imageShadowBlurValue">10px</span>
+                    </div>
+                    <div class="image-property-row">
+                        <label>Border Width:</label>
+                        <input type="range" id="imageBorderWidth" min="0" max="20" value="0">
+                        <span class="image-property-value" id="imageBorderWidthValue">0px</span>
+                    </div>
+                    <div class="image-property-row">
+                        <label>Border Color:</label>
+                        <input type="color" id="imageBorderColor" value="#ffffff">
+                    </div>
+                    </div>
+                </div>
+
+                <div class="image-section collapsible-section collapsed">
+                    <h4 class="section-toggle">✨ Effects <span class="toggle-icon">▶</span></h4>
+                    <div class="section-body">
+                    <div class="image-property-row">
+                        <label>Blur:</label>
+                        <input type="range" id="imageBlur" min="0" max="20" value="0">
+                        <span class="image-property-value" id="imageBlurValue">0px</span>
+                    </div>
+                    <div class="image-property-row">
+                        <label>Brightness:</label>
+                        <input type="range" id="imageBrightness" min="0" max="200" value="100">
+                        <span class="image-property-value" id="imageBrightnessValue">100%</span>
+                    </div>
+                    <div class="image-property-row">
+                        <label>Contrast:</label>
+                        <input type="range" id="imageContrast" min="0" max="200" value="100">
+                        <span class="image-property-value" id="imageContrastValue">100%</span>
+                    </div>
+                    <div class="image-property-row">
+                        <label>Saturation:</label>
+                        <input type="range" id="imageSaturation" min="0" max="200" value="100">
+                        <span class="image-property-value" id="imageSaturationValue">100%</span>
+                    </div>
+                    <div class="image-property-row">
+                        <label>Hue Rotate:</label>
+                        <input type="range" id="imageHueRotate" min="0" max="360" value="0">
+                        <span class="image-property-value" id="imageHueRotateValue">0°</span>
+                    </div>
+                    <div class="image-property-row">
+                        <label>Grayscale:</label>
+                        <input type="range" id="imageGrayscale" min="0" max="100" value="0">
+                        <span class="image-property-value" id="imageGrayscaleValue">0%</span>
+                    </div>
+                    </div>
+                </div>
+
+                <div class="image-section">
+                    <h4>Animation</h4>
+                    <div class="image-property-row">
+                        <label>Animation:</label>
+                        <select id="imageAnimation">
+                            <option value="none">None</option>
+                            <option value="fade">Fade In/Out</option>
+                            <option value="slide-up">Slide Up</option>
+                            <option value="slide-down">Slide Down</option>
+                            <option value="zoom-in">Zoom In</option>
+                            <option value="spin">Spin</option>
+                            <option value="bounce">Bounce</option>
+                            <option value="pulse">Pulse</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="image-section">
+                    <h4>Sound</h4>
+                    <div class="image-sound-controls">
+                        <input type="file" id="imageSoundInput" accept="audio/*" style="display: none;">
+                        <button class="image-sound-btn" id="imageSoundBrowse">🔊 Browse Sound</button>
+                        <input type="url" id="imageSoundUrlInput" placeholder="Or enter sound URL..." />
+                        <div class="image-sound-info" id="imageSoundInfo">No sound selected</div>
+                    </div>
+                    <div class="image-property-row">
+                        <label>Progress:</label>
+                        <input type="range" id="imageSoundProgress" min="0" max="100" value="0">
+                        <span class="image-property-value" id="imageSoundDuration">0:00 / 0:00</span>
+                    </div>
+                    <div class="image-property-row">
+                        <label>Sound Volume:</label>
+                        <input type="range" id="imageSoundVolume" min="0" max="100" value="70">
+                        <span class="image-property-value" id="imageSoundVolumeValue">70%</span>
+                    </div>
+                    <div class="image-property-row">
+                        <label>
+                            <input type="checkbox" id="imageSoundLoop"> Loop Sound
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="image-panel-actions">
+                <button class="image-action-btn primary" id="showImageBtn">Show Image</button>
+                <button class="image-action-btn secondary" id="previewImageBtn">👁 Preview</button>
+                <button class="image-action-btn" id="saveImageBtn">💾 Save</button>
+                <button class="image-action-btn" id="loadImageBtn">📁 Load</button>
+                <button class="image-action-btn danger" id="removeImageBtn">🗑 Remove</button>
+            </div>
+        </div>
+
+        <!-- Voice Recorder Panel -->
+        <div class="voice-recorder-panel" id="voiceRecorderPanel">
+            <div class="voice-panel-header">
+                <div class="voice-panel-title">🎙️ AI Voice Recorder</div>
+                <div class="voice-header-controls">
+                    <button class="voice-control-collapse" id="voicePanelCollapse" title="Collapse">−</button>
+                    <button class="voice-control-close" id="voicePanelClose" title="Close">✕</button>
+                </div>
+            </div>
+            <div class="voice-panel-content">
+                <div class="voice-section">
+                    <h4>Recording</h4>
+                    <div class="voice-recording-controls">
+                        <button class="voice-record-btn" id="voiceRecordBtn">
+                            <span class="voice-btn-icon">🎙️</span>
+                            <span class="voice-btn-text">Start Recording</span>
+                        </button>
+                        <div class="voice-recording-status" id="voiceRecordingStatus">Ready to record</div>
+                        <div class="voice-recording-timer" id="voiceRecordingTimer" style="display: none;">00:00</div>
+                    </div>
+                    
+                    <!-- @tweakable voice cloning progress section to track recording quality -->
+                    <div class="voice-cloning-progress" id="voiceCloningProgress">
+                        <div class="cloning-progress-header">
+                            <span class="cloning-status" id="voiceCloningStatus">Voice Cloning: 0%</span>
+                            <span class="cloning-quality" id="voiceCloningQuality">Need more samples</span>
+                        </div>
+                        <div class="cloning-progress-bar-container">
+                            <div class="cloning-progress-bar" id="voiceCloningProgressBar"></div>
+                        </div>
+                        <div class="cloning-progress-info">
+                            <small>Record at least 30s across multiple samples for voice cloning</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="voice-section">
+                    <h4>Transcription</h4>
+                    <div class="voice-transcription-options" style="margin-bottom: 8px; display: flex; gap: 12px; flex-wrap: wrap;">
+                        <label style="display: flex; align-items: center; gap: 4px; font-size: 0.85em; cursor: pointer;">
+                            <input type="checkbox" id="voiceTransferToText" checked>
+                            <span>📝 Transfer to Text Modal</span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 4px; font-size: 0.85em; cursor: pointer;">
+                            <input type="checkbox" id="voiceRealTimeTranscript">
+                            <span>⚡ Real-time (live)</span>
+                        </label>
+                    </div>
+                    <textarea id="voiceTranscriptionText" placeholder="Transcribed text will appear here..." rows="4"></textarea>
+                    <div class="voice-transcription-controls">
+                        <button class="voice-action-btn secondary" id="voiceEditTextBtn">✏️ Edit Text</button>
+                        <button class="voice-action-btn secondary" id="voiceClearTextBtn">🗑️ Clear</button>
+                    </div>
+                </div>
+
+                <div class="voice-section">
+                    <h4>Voice Settings</h4>
+                    <div class="voice-property-row">
+                        <label>Voice Type:</label>
+                        <select id="voiceType">
+                            <option value="user-clone">Your Voice (Clone)</option>
+                            <option value="robotic">Robotic Voice</option>
+                            <option value="cool-male">Cool Male</option>
+                            <option value="cool-female">Cool Female</option>
+                            <option value="narrator">Narrator</option>
+                            <option value="whisper">Whisper</option>
+                            <option value="echo">Echo Effect</option>
+                        </select>
+                    </div>
+                    <div class="voice-property-row">
+                        <label>Voice Speed:</label>
+                        <input type="range" id="voiceSpeed" min="0.5" max="2" step="0.1" value="1">
+                        <span class="voice-property-value" id="voiceSpeedValue">1x</span>
+                    </div>
+                    <div class="voice-property-row">
+                        <label>Voice Volume:</label>
+                        <input type="range" id="voiceVolume" min="0" max="100" value="80">
+                        <span class="voice-property-value" id="voiceVolumeValue">80%</span>
+                    </div>
+                    <div class="voice-property-row">
+                        <label>Voice Pitch:</label>
+                        <input type="range" id="voicePitch" min="0.5" max="2" step="0.1" value="1">
+                        <span class="voice-property-value" id="voicePitchValue">1x</span>
+                    </div>
+                </div>
+
+                <div class="voice-section" w-tid="1151">
+                    <h4 w-tid="1153">Preview & Effects</h4>
+                    <div class="voice-preview-controls">
+                        <button class="voice-action-btn secondary" id="voicePreviewBtn">🎙️ Preview Recorded Voice</button>
+                        <button class="voice-action-btn secondary" id="voiceStopPreviewBtn" style="display: none;">⏹️ Stop</button>
+                    </div>
+                    <div class="voice-property-row">
+                        <label>
+                            <input type="checkbox" id="voiceAddEcho"> Add Echo Effect
+                        </label>
+                    </div>
+                    <div class="voice-property-row">
+                        <label>
+                            <input type="checkbox" id="voiceAddReverb"> Add Reverb
+                        </label>
+                    </div>
+                    <div class="voice-property-row">
+                        <label>
+                            <input type="checkbox" id="voiceEnhanceClarity"> Enhance Clarity
+                        </label>
+                    </div>
+                </div>
+
+                <div class="voice-section">
+                    <h4>Sound</h4>
+                    <div class="voice-sound-controls">
+                        <input type="file" id="voiceSoundInput" accept="audio/*" style="display: none;">
+                        <button class="voice-sound-btn" id="voiceSoundBrowse">🔊 Browse Sound</button>
+                        <div class="voice-sound-info" id="voiceSoundInfo">No sound selected</div>
+                    </div>
+                    <div class="voice-property-row">
+                        <label>Progress:</label>
+                        <input type="range" id="voiceSoundProgress" min="0" max="100" value="0">
+                        <span class="voice-property-value" id="voiceSoundDuration">0:00 / 0:00</span>
+                    </div>
+                    <div class="voice-property-row">
+                        <label>Sound Volume:</label>
+                        <input type="range" id="voiceSoundVolume" min="0" max="100" value="70">
+                        <span class="voice-property-value" id="voiceSoundVolumeValue">70%</span>
+                    </div>
+                    <div class="voice-property-row">
+                        <label>
+                            <input type="checkbox" id="voiceSoundLoop"> Loop Sound
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="voice-panel-actions">
+                <button class="voice-action-btn primary" id="voiceSaveToActiveBtn">💾 Save to Active</button>
+                <button class="voice-action-btn secondary" id="voiceExportBtn">📤 Export Audio</button>
+                <button class="voice-action-btn" id="voiceSettingsBtn">⚙️ Settings</button>
+            </div>
+        </div>
+          <!-- Smart Redactor Control Panel -->
+        <div class="smart-redactor-panel" id="smartRedactorPanel">
+            <div class="smart-redactor-header">
+                <div class="smart-redactor-title">🤖 AI Smart Redactor</div>
+                <div class="redactor-header-controls">
+                    <button class="redactor-control-collapse" id="redactorPanelCollapse" title="Collapse">−</button>
+                    <button class="redactor-control-close" id="redactorPanelClose" title="Close">✕</button>
+                </div>
+            </div>
+            <div class="smart-redactor-content">
+                <div class="redactor-section">
+                    <h4>Content Analysis</h4>
+                    <div class="analysis-controls">
+                        <button class="redactor-action-btn secondary" id="analyzeContentBtn">📊 Analyze Current Content</button>
+                        <button class="redactor-action-btn secondary" id="uploadFilesBtn">📁 Upload Files/Docs</button>
+                        <div class="analysis-status" id="analysisStatus">Ready to analyze</div>
+                    </div>
+                    <div class="content-summary" id="contentSummary"></div>
+                </div>
+                
+                <div class="redactor-section">
+                    <h4>AI Text Generation</h4>
+                    <div class="redactor-property-row">
+                        <label>Content Type:</label>
+                        <select id="contentType">
+                            <option value="presentation">Presentation Script</option>
+                            <option value="tutorial">Tutorial Guide</option>
+                            <option value="demo">Demo Narration</option>
+                            <option value="review">Review Commentary</option>
+                            <option value="stream">Stream Commentary</option>
+                            <option value="custom">Custom Content</option>
+                        </select>
+                    </div>
+                    <div class="redactor-property-row">
+                        <label>Tone:</label>
+                        <select id="contentTone">
+                            <option value="professional">Professional</option>
+                            <option value="casual">Casual</option>
+                            <option value="friendly">Friendly</option>
+                            <option value="enthusiastic">Enthusiastic</option>
+                            <option value="educational">Educational</option>
+                        </select>
+                    </div>
+                    <div class="redactor-property-row">
+                        <label>Length:</label>
+                        <select id="contentLength">
+                            <option value="brief">Brief (1-2 min)</option>
+                            <option value="medium">Medium (3-5 min)</option>
+                            <option value="detailed">Detailed (5+ min)</option>
+                        </select>
+                    </div>
+                    <textarea id="customPrompt" placeholder="Enter custom prompt or specific requirements..." rows="3"></textarea>
+                    <button class="redactor-action-btn primary" id="generateTextBtn">✨ Generate Content</button>
+                </div>
+                
+                <div class="redactor-section">
+                    <h4>Generated Content</h4>
+                    <div class="content-editor">
+                        <textarea id="generatedContent" placeholder="AI-generated content will appear here..." rows="8"></textarea>
+                        <div class="editor-tools">
+                            <button class="editor-btn" id="improveTextBtn" title="Improve Text">📝</button>
+                            <button class="editor-btn" id="shortenTextBtn" title="Shorten">✂️</button>
+                            <button class="editor-btn" id="expandTextBtn" title="Expand">➕</button>
+                            <button class="editor-btn" id="changeStyleBtn" title="Change Style">🎭</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="redactor-section">
+                    <h4>Streaming Tools</h4>
+                    <div class="streaming-tools">
+                        <button class="tool-btn" id="keyPointsBtn">🎯 Extract Key Points</button>
+                        <button class="tool-btn" id="timestampsBtn">⏰ Create Timestamps</button>
+                        <button class="tool-btn" id="callToActionBtn">📢 Add Call-to-Actions</button>
+                        <button class="tool-btn" id="transitionsBtn">🔄 Add Transitions</button>
+                    </div>
+                </div>
+            </div>
+            <div class="smart-redactor-actions">
+                <button class="redactor-action-btn primary" id="createVignetteBtn">📋 Create Reading Vignette</button>
+                <button class="redactor-action-btn secondary" id="saveRedactorBtn">💾 Save Content</button>
+                <button class="redactor-action-btn" id="loadRedactorBtn">📁 Load Content</button>
+                <button class="redactor-action-btn danger" id="removeContentBtn">🗑 Remove All</button>
+            </div>
+        </div>
+
+        <!-- Reading Vignette -->
+        <div class="reading-vignette" id="readingVignette" style="display: none;">
+            <div class="vignette-header">
+                <div class="vignette-title">📖 Reading Guide</div>
+                <div class="vignette-controls" w-tid="1257">
+                    <button class="vignette-btn" id="vignettePlay" title="Play Text-to-Speech">▶️</button>
+                    <button class="vignette-btn" id="vignetteStop" title="Stop Speaking">⏹️</button>
+                    <button class="vignette-btn" id="vignettePin" title="Pin/Unpin" w-tid="1259">📌</button>
+                    <button class="vignette-btn" id="vignetteCollapse" title="Collapse" w-tid="1261">−</button>
+                    <button class="vignette-btn" id="vignetteClose" title="Close" w-tid="1263">✕</button>
+                </div>
+            </div>
+            <div class="vignette-content" id="vignetteContent">
+                <div class="reading-text" id="readingText">Your generated content will appear here for easy reading while recording.</div>
+                <div class="reading-progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+        </div>
+        <!-- Main Content Area -->
+        <div class="content-area">
+            <div class="content-container" id="contentContainer">
+                <!-- Camera Overlay -->
+                <div class="camera-overlay" id="cameraOverlay">
+                    <video id="cameraVideo" autoplay muted playsinline></video>
+                    <div class="camera-controls-mini">
+                        <button id="toggleCamera" title="Toggle Camera">
+                            <i class="fas fa-video"></i>
+                        </button>
+                        <button id="toggleMic" title="Toggle Microphone">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <button id="dualCameraToggle" title="Dual Camera Mode (Front + Back)" class="dual-camera-btn">
+                            <i class="fas fa-clone"></i>
+                        </button>
+                        <button id="dragHandle" title="Drag to move" class="drag-handle">
+                            <i class="fas fa-arrows-alt"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Content Display -->
+                <div class="content-display" id="contentDisplay">
+                    <!-- Back Camera Video (for dual camera mode on mobile) -->
+                    <video id="backCameraVideo" class="back-camera-video" autoplay muted playsinline style="display: none;"></video>
+                    
+                    <div class="welcome-screen">
+                        <div class="welcome-content">
+                            <!-- Animated S Logo - uses actual complex path from logo_animated.svg -->
+                            <svg class="smart-logo-welcome" width="180" height="180" viewBox="-5 -5 77 77" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="welcomeLogoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#00d4ff">
+                                            <animate attributeName="stop-color" values="#00d4ff;#7c3aed;#a855f7;#00d4ff" dur="4s" repeatCount="indefinite"/>
+                                        </stop>
+                                        <stop offset="50%" stop-color="#7c3aed">
+                                            <animate attributeName="stop-color" values="#7c3aed;#a855f7;#00d4ff;#7c3aed" dur="4s" repeatCount="indefinite"/>
+                                        </stop>
+                                        <stop offset="100%" stop-color="#a855f7">
+                                            <animate attributeName="stop-color" values="#a855f7;#00d4ff;#7c3aed;#a855f7" dur="4s" repeatCount="indefinite"/>
+                                        </stop>
+                                    </linearGradient>
+                                    <filter id="welcomeLogoGlow" x="-20%" y="-20%" width="140%" height="140%">
+                                        <feGaussianBlur stdDeviation="0.5" result="coloredBlur"/>
+                                        <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                                    </filter>
+                                </defs>
+                                <path class="welcome-logo-path"
+                                    d="m 9.4447191,8.4886979 c 0.8430119,-0.77739 1.9967439,-1.63578 3.0889699,-2.17945 1.092225,-0.54368 1.711484,-0.85152 2.520636,-1.22307 0.809152,-0.37154 1.701646,-0.72743 4.535161,-0.8858 1.415559,-0.0791 11.276179,-0.18771 15.868178,-0.15906 7.54902,0.0473 8.34469,0.0405 9.04416,0.5475 0.56168,0.40714 0.31488,0.97843 0.43213,3.60609 0.0719,1.61138 0.13725,3.1333201 -0.16442,3.4974401 -0.47519,0.57358 -8.21423,0.26242 -13.702334,0.30014 -7.917995,0.0544 -7.921575,0.7185 -9.164915,1.287 -1.933198,0.88393 -1.642553,0.8686 -3.208957,2.30832 -0.858254,0.78882 -1.856885,2.7553 -1.897742,4.12412 -0.111376,3.7311 0.06564,4.26923 1.700291,6.55 0.730399,1.01913 2.112705,1.84247 3.541218,2.55033 1.374277,0.68098 2.168253,0.96648 4.055602,1.54329 1.382697,0.42256 2.775939,0.67139 7.127397,1.69999 5.19498,1.22798 9.10422,4.41933 11.1782,8.45673 1.92329,3.74406 2.05875,7.62687 0.67808,11.98132 -1.61952,5.10768 -4.90197,8.86056 -10.13075,11.30728 -1.95767,0.91605 -3.546356,1.92229 -5.829208,2.49423 -2.20196,0.55169 -4.852712,0.58219 -4.852712,0.70269 0,0.10352 1.536634,0.37046 2.317524,0.43509 l 2.077284,0.10556 c 0.825306,0.0683 3.282292,0.10061 4.192222,-0.0185 4.73102,-0.61918 8.71851,-2.01164 11.74428,-5.23093 7.66553,-8.1558 8.10405,-22.85616 -1.13038,-30.00136 -1.2296,-0.95141 -2.93795,-1.8455 -4.51865,-2.61248 -1.84067,-0.89313 -3.73614,-1.33035 -6.09195,-1.8367 -4.852495,-1.04301 -6.489341,-1.20945 -8.372601,-2.12735 -1.359979,-0.66286 -3.43199,-1.87726 -3.64168,-2.80052 -0.291492,-1.28339 -0.19883,-2.55115 0.411569,-3.49936 1.651373,-2.56535 3.747512,-3.31168 9.085393,-3.40415 3.548039,-0.0857 25.201899,-0.37606 27.197699,-0.23938 0.61769,0.0423 4.34603,-0.0167 5.14895,0.39367 1.134,0.57954 1.08699,0.82132 1.11095,2.91395 -0.0176,0.74101 0.0145,2.59843 -0.0395,12.9592 -0.0336,6.45926 -0.0134,11.7158 0.0227,12.31028 0.14288,2.36261 -0.29926,3.00483 -0.80657,3.33174 -0.68316,0.44019 -1.28936,0.48583 -4.86101,0.57125 -4.60612,0.11016 -4.65102,-0.28312 -4.94344,0.41177 -0.0857,0.20357 -0.16492,1.85507 -0.23122,2.39586 -0.23154,1.88902 -0.003,1.39398 3.75598,1.4895 6.00046,0.15247 7.7679,-0.53476 8.80565,-1.81087 1.08093,-1.32917 1.70297,-1.30637 2.0662,-5.23618 0.14357,-2.9275 -0.18314,-24.82787 -0.006,-26.80412 0.23067,-2.57816 -0.48438,-3.84803 -1.32573,-4.75104 -0.92116,-0.98866 -2.28217,-1.97895 -5.19745,-2.13119 -1.08566,-0.0568 -2.98939,0.0457 -4.16147,0.0435 -2.81309,-0.004 -6.7641,0.0739 -7.54111,-0.12706 -1.04193,-0.26946 -0.43663,-1.12997 -0.65632,-2.1220201 -0.0388,-2.56555 0.0248,-4.06362 -0.0873,-4.94448 -0.25883,-2.032742 -0.98565,-3.231359 -2.84164,-4.12323897 -0.77591,-0.372854 -2.76002,-0.151795 -3.79993,-0.236375 -2.37533,-0.192955 -20.972788,-0.23391 -23.497953,-0.04169 -1.73632,0.132159 -1.729865,0.147218 -3.167262,0.483749 -1.437387,0.33654097 -2.924766,1.21897497 -4.107559,1.73935797 -2.3655959,1.040757 -4.2663449,2.428667 -5.8796049,4.081597 -1.717204,1.75942 -1.479177,1.7302 -2.487322,3.39679 -1.008156,1.6665901 -1.717931,3.8507601 -2.16627897,5.8851301 -0.209515,0.95066 -0.505499,2.24523 -0.507777,4.26472 -0.0022,2.05388 0.02636,2.47479 0.244211,3.44046 0.70907097,3.1439 2.00582197,6.56418 4.16424497,9.04463 2.158424,2.48045 3.740048,4.28555 7.2564759,5.9976 2.222498,1.08207 5.622331,1.79768 8.470958,2.5811 3.270698,0.89951 6.162418,1.58737 7.297691,2.1393 1.298216,0.63113 2.194009,1.47901 2.554414,2.41779 0.339054,0.88318 0.257978,2.63795 0.0076,3.49807 -0.725929,2.49655 -2.92713,4.17555 -6.965754,5.49416 -3.449327,1.12623 -6.917022,1.56054 -12.590549,1.57699 -2.0062879,0.005 -3.0524479,0.061 -3.6849359,0.0275 -0.632487,-0.0335 -0.984472,-0.2087 -1.336056,-0.55776 -0.408466,-0.40553 -0.510805,-0.63541 -0.585403,-0.99184 -0.07464,-0.35641 0.06499,-1.20958 -0.01942,-4.44859 -0.115455,-4.42793 0.07529,-8.11279 -0.254626,-9.43874 -0.179887,-0.723 -0.504762,-0.99956 -0.951415,-1.26801 -0.446665,-0.26846 -1.61786,-0.34177 -2.134187,0.0151 -0.62359097,0.43087 -0.80447697,0.44382 -0.96656097,1.36886 -0.276346,1.57714 -0.05924,4.33488 -0.03428,7.22871 0.02495,2.89385 -0.104368,6.18559 0.207194,7.55899 0.47052197,2.07411 1.64629597,4.01554 4.84793997,4.82692 1.432602,0.36306 4.094539,0.16603 6.3848649,0.0529 2.290337,-0.1131 4.962505,-0.10492 6.867669,-0.4534 3.506154,-0.64143 5.316346,-1.05996 7.953254,-2.25673 2.636908,-1.19678 5.196407,-3.284 6.433947,-5.09338 1.36323,-1.99315 2.06744,-5.35061 1.65831,-7.09193 -0.21392,-0.9105 -0.67944,-1.84989 -1.38566,-2.98271 -0.70622,-1.13281 -2.745652,-2.27203 -3.922423,-2.90893 -1.98778,-1.07584 -4.897498,-1.46721 -8.877895,-2.5712 -7.586178,-2.10405 -9.099312,-3.18629 -11.7455939,-5.81385 -1.972504,-1.95853 -3.363446,-4.56538 -4.252969,-8.08022 l -0.276302,-2.75312 0.04394,-1.63099 0.455633,-2.91762 1.54859,-3.74625 c 1.290816,-2.34585 2.056962,-3.1092801 2.899986,-3.8866601 z"
+                                    fill="none" stroke="url(#welcomeLogoGradient)" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" filter="url(#welcomeLogoGlow)"
+                                />
+                            </svg>
+                            <h2>Welcome to Streaming Studio</h2>
+                            <p>Load a website or content link to begin</p>
+                            <div class="feature-list">
+                                <div class="feature">
+                                    <i class="fas fa-video"></i>
+                                    <span>Camera Overlay</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-microphone"></i>
+                                    <span>Audio Recording</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fas fa-desktop"></i>
+                                    <span>Screen Capture Ready</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <iframe id="contentFrame" 
+                        referrerpolicy="no-referrer-when-downgrade" 
+                        loading="lazy"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        style="display: none;"></iframe>
+                </div>
+
+                <!-- Audio Visualizer -->
+                <canvas id="audioVisualizer" class="audio-visualizer" title="Audio Visualizer - Drag to move"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="src/url-playlist-manager.js"></script>
+    <script src="src/document-reader-manager.js"></script>
+    <script src="src/ffmpeg-wasm-processor.js"></script>
+    <!-- SmΔrt Popup Library - Widget modal system for API Settings & Clipboard -->
+    <script src="src/portal-api-settings-bridge.js"></script>
+    <script src="src/smart-popup-library.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>

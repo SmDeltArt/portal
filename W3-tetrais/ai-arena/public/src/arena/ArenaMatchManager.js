@@ -4,6 +4,7 @@ import { TETROMINO_SHAPES } from '../game/constants.js';
 import { AI_RULES_VERSION, LEGACY_AI_RULES_VERSION, TetraisAIEnvironment, applyAgentPlan } from '../ai/environment.js';
 import { LocalHeuristicAgentAdapter } from './LocalHeuristicAgentAdapter.js';
 import { ArenaEventLog, immutable, replayHash, canonical } from './ArenaEventLog.js';
+import { MAX_VISUAL_MATCH_SECONDS } from './competition-contract.js';
 
 export const ARENA_SEEDS = Object.freeze(['A0-261026-01', 'A0-261026-02', 'A0-261026-03']);
 const BASE_SHAPES = TETROMINO_SHAPES.filter(shape => shape.active).map(shape => shape.name);
@@ -23,6 +24,8 @@ function sequence(seed, shapes, count) {
   });
 }
 
+const placementCap=mode=>mode==='race-1000'?500:mode==='fixed-placement'?25:12;
+
 export function createArenaChallenge(overrides = {}) {
   if (!overrides || typeof overrides !== 'object' || Array.isArray(overrides)) throw new TypeError('Invalid challenge');
   const challenge = {
@@ -32,7 +35,7 @@ export function createArenaChallenge(overrides = {}) {
     maxDecisionAttempts: 12, perDecisionDeadlineMs: 2000, totalRunTimeoutMs: 30000, maxSearchStates: 384,
     ...overrides,
   };
-  if (!seedOK(challenge.seed) || !Array.isArray(challenge.availableShapes) || !integer(challenge.piecesPerAgent, 1, challenge.mode === 'race-1000' ? 500 : 12)) throw new TypeError('Invalid seed, shape pool or placement cap');
+  if (!seedOK(challenge.seed) || !Array.isArray(challenge.availableShapes) || !integer(challenge.piecesPerAgent, 1, placementCap(challenge.mode))) throw new TypeError('Invalid seed, shape pool or placement cap');
   if (!Object.hasOwn(overrides, 'pieceStream')) challenge.pieceStream = sequence(challenge.seed, challenge.availableShapes, challenge.piecesPerAgent + 2);
   return validateArenaChallenge(challenge);
 }
@@ -43,7 +46,7 @@ export function validateArenaChallenge(input) {
   if (input.schema !== SCHEMA || ![AI_RULES_VERSION, LEGACY_AI_RULES_VERSION].includes(input.rulesVersion) || !['tactical', 'race-1000', 'fixed-placement'].includes(input.mode) || input.shapePolicy !== SHAPE_POLICY || input.clockPolicy !== CLOCK || input.fixedStepMs !== 50) throw new TypeError('Unsupported Arena rules or clock policy');
   for (const [key, min, max] of [['depth',1,10],['piecesPerAgent',1,12],['maxActionsPerPlan',1,20],['maxDecisionAttempts',1,12],['perDecisionDeadlineMs',1,5000],['totalRunTimeoutMs',1,60000],['maxSearchStates',1,512]]) {
     const visual = ['race-1000','fixed-placement'].includes(input.mode);
-    const maximum = key === 'piecesPerAgent' && input.mode === 'race-1000' ? 500 : key === 'perDecisionDeadlineMs' && visual ? 120000 : key === 'totalRunTimeoutMs' && visual ? 300000 : max;
+    const maximum = key === 'piecesPerAgent' ? placementCap(input.mode) : key === 'perDecisionDeadlineMs' && visual ? 120000 : key === 'totalRunTimeoutMs' && visual ? MAX_VISUAL_MATCH_SECONDS*1000 : max;
     if (!integer(input[key], min, maximum)) throw new RangeError('Invalid Arena ' + key);
   }
   if (!['easy','medium','hard'].includes(input.difficulty) || !seedOK(input.seed)) throw new TypeError('Invalid difficulty or seed');

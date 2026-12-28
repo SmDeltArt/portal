@@ -1,0 +1,992 @@
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .control-panel {
+        width: 100px;
+    }
+    
+    .control-panel:not(.collapsed) {
+        width: 280px;
+    }
+    
+    /* Match content area to control panel width + spacing */
+    .content-area {
+        right: 120px; /* 100px panel + 20px spacing */
+    }
+    
+    /* Adjust content area when panel is expanded */
+    .control-panel:not(.collapsed) ~ .content-area {
+        right: 300px; /* 280px panel + 20px spacing */
+    }
+    
+    /* Adjust sized content area for fixed recording formats */
+    .content-area.sized {
+        right: 120px;
+    }
+    
+    .control-panel:not(.collapsed) ~ .content-area.sized {
+        right: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .control-panel {
+        top: 60px;
+        right: 10px;
+        width: 80px;
+    }
+    
+    .control-panel:not(.collapsed) {
+        width: 260px;
+    }
+    
+    /* Match content area to control panel width + spacing */
+    .content-area {
+        right: 100px; /* 80px panel + 10px right offset + 10px spacing */
+    }
+    
+    /* Adjust content area when panel is expanded */
+    .control-panel:not(.collapsed) ~ .content-area {
+        right: 280px; /* 260px panel + 10px right offset + 10px spacing */
+    }
+    
+    /* Adjust sized content area for fixed recording formats */
+    .content-area.sized {
+        right: 100px;
+        left: 10px; /* Reduced left margin on mobile */
+    }
+    
+    .control-panel:not(.collapsed) ~ .content-area.sized {
+        right: 280px;
+    }
+    
+    .app-container {
+        padding: 10px;
+    }
+    
+    #controls-toggle {
+        left: -12px;
+        width: 24px;
+        height: 24px;
+        font-size: 14px;
+    }
+}
+/* ========================================
+   MOBILE PHONE (max-width: 610px OR max-height: 600px)
+   Includes landscape phone mode detection via height
+   TWO DISTINCT MODES:
+   1. HORIZONTAL (collapsed) = Bottom bar with URL + action buttons
+   2. VERTICAL (expanded) = Overlay sidebar on right
+   ======================================== */
+
+@media (max-width: 610px), (max-height: 600px) {
+    
+    /* ========================================
+       MOBILE FORMAT - Show mobile-friendly presets
+       Phone ratio (9:16), square, and auto only
+       Hide desktop widescreen formats
+       ======================================== */
+    
+    /* Enable mobile recording selector */
+    #recordingSize {
+        pointer-events: auto !important;
+        opacity: 1 !important;
+    }
+    
+    /* Show only mobile-friendly formats */
+    #recordingSize option[value="auto"],
+    #recordingSize option[value="720x1280"],
+    #recordingSize option[value="1080x1920"],
+    #recordingSize option[value="540x960"],
+    #recordingSize option[value="512x512"],
+    #recordingSize option[value="256x256"] {
+        display: block !important;
+    }
+    
+    /* Hide desktop widescreen formats on mobile */
+    #recordingSize option[value="640x360"],
+    #recordingSize option[value="1280x720"],
+    #recordingSize option[value="1920x1080"],
+    #recordingSize option[value="1024x1024"] {
+        display: none !important;
+    }
+    
+    /* ========================================
+       HIDE .BAT MODE ON MOBILE
+       Only WASM works on HTTPS/Vercel
+       Be specific - don't hide Merge/Process buttons!
+       ======================================== */
+    .sync-save-bat-btn,
+    .sync-save-both-bat-btn,
+    .save-bat-btn,
+    button.bat-btn,
+    .ffmpeg-bat-btn {
+        display: none !important;
+    }
+    
+    /* Also hide FFmpeg path config section on mobile */
+    #nativeFFmpegPath,
+    label[for="nativeFFmpegPath"],
+    .ffmpeg-path-config,
+    .native-ffmpeg-section {
+        display: none !important;
+    }
+    
+    /* ========================================
+       MOBILE MODE - Controlled by body class
+       When body.mobile-mode-enabled is set:
+       - Horizontal (collapsed) = Bottom bar
+       - Vertical (expanded) = Sidebar overlay
+       ======================================== */
+    
+    /* ========================================
+       MODE 1: HORIZONTAL BAR (collapsed)
+       Bottom bar with action buttons + active display
+       ======================================== */
+    body.mobile-mode-enabled .control-panel.collapsed {
+        position: fixed !important;
+        top: auto !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 70px !important;
+        min-height: 70px;
+        max-height: 70px;
+        border-radius: 12px 12px 0 0;
+        padding: 4px 8px;
+        padding-right: 50px; /* Space for toggle button */
+        padding-bottom: max(4px, env(safe-area-inset-bottom));
+        z-index: 10000;
+        background: rgba(15, 15, 28, 0.96);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-top: 1px solid rgba(102, 126, 234, 0.5);
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        justify-content: flex-start !important;
+    }
+    
+    /* Active display row in horizontal bar - compact inline display */
+    body.mobile-mode-enabled .control-panel.collapsed .active-items-section {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center;
+        gap: 4px;
+        padding: 0 4px;
+        height: auto;
+        flex-shrink: 0;
+        max-width: 100px;
+        overflow: hidden;
+    }
+    
+    body.mobile-mode-enabled .control-panel.collapsed .active-items-section .active-items-header {
+        display: none !important;
+    }
+    
+    body.mobile-mode-enabled .control-panel.collapsed .active-items-section .active-items-list {
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 3px;
+        font-size: 10px;
+    }
+    
+    body.mobile-mode-enabled .control-panel.collapsed .active-items-section .active-item {
+        padding: 2px 4px;
+        font-size: 9px;
+        border-radius: 4px;
+        background: rgba(102, 126, 234, 0.3);
+        white-space: nowrap;
+    }
+    
+    body.mobile-mode-enabled .control-panel.collapsed .controls-content {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        gap: 5px;
+        padding: 2px 0;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch;
+        align-items: center;
+        justify-content: flex-start;
+        height: 58px;
+        flex: 1;
+        /* Visible stylized scrollbar */
+        scrollbar-width: thin;
+        scrollbar-color: rgba(102, 126, 234, 0.6) rgba(255, 255, 255, 0.1);
+    }
+    
+    /* Webkit scrollbar - visible and styled */
+    body.mobile-mode-enabled .control-panel.collapsed .controls-content::-webkit-scrollbar {
+        display: block !important;
+        height: 6px;
+    }
+    
+    body.mobile-mode-enabled .control-panel.collapsed .controls-content::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 3px;
+        margin: 0 50px 0 5px;
+    }
+    
+    body.mobile-mode-enabled .control-panel.collapsed .controls-content::-webkit-scrollbar-thumb {
+        background: linear-gradient(90deg, rgba(102, 126, 234, 0.7), rgba(118, 75, 162, 0.7));
+        border-radius: 3px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    body.mobile-mode-enabled .control-panel.collapsed .controls-content::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(90deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9));
+    }
+    
+    /* Hide complex sections in collapsed mode (keep active-items visible) */
+    body.mobile-mode-enabled .control-panel.collapsed .control-section.collapsible,
+    body.mobile-mode-enabled .control-panel.collapsed .panel-header,
+    body.mobile-mode-enabled .control-panel.collapsed .compact-recording-section,
+    body.mobile-mode-enabled .control-panel.collapsed h3,
+    body.mobile-mode-enabled .control-panel.collapsed label,
+    body.mobile-mode-enabled .control-panel.collapsed select,
+    body.mobile-mode-enabled .control-panel.collapsed input,
+    body.mobile-mode-enabled .control-panel.collapsed .slider-container,
+    body.mobile-mode-enabled .control-panel.collapsed .toggle-setting,
+    body.mobile-mode-enabled .control-panel.collapsed .section-header,
+    body.mobile-mode-enabled .control-panel.collapsed .section-content {
+        display: none !important;
+    }
+    
+    /* Hide theme toggle and quick-access in horizontal collapsed bar */
+    body.mobile-mode-enabled .control-panel.collapsed .theme-toggle-compact,
+    body.mobile-mode-enabled .control-panel.collapsed .quick-access-controls,
+    body.mobile-mode-enabled .control-panel.collapsed #themeToggleSwitch,
+    body.mobile-mode-enabled .control-panel.collapsed .theme-switch,
+    body.mobile-mode-enabled .control-panel.collapsed .theme-label {
+        display: none !important;
+    }
+    
+    /* Hide 9-point position grids in horizontal collapsed bar */
+    body.mobile-mode-enabled .control-panel.collapsed .position-grid-9,
+    body.mobile-mode-enabled .control-panel.collapsed .camera-position-selector,
+    body.mobile-mode-enabled .control-panel.collapsed #cameraPositionSelector,
+    body.mobile-mode-enabled .control-panel.collapsed #quickCameraPosition,
+    body.mobile-mode-enabled .control-panel.collapsed .quick-camera-position,
+    body.mobile-mode-enabled .control-panel.collapsed #quickCameraPositionSelector {
+        display: none !important;
+    }
+    
+    /* Hide redactor, text, voice, effect (image), document buttons in horizontal collapsed bar */
+    body.mobile-mode-enabled .control-panel.collapsed .smart-redactor-btn,
+    body.mobile-mode-enabled .control-panel.collapsed #smartRedactorBtn,
+    body.mobile-mode-enabled .control-panel.collapsed .text-btn,
+    body.mobile-mode-enabled .control-panel.collapsed #textBtn,
+    body.mobile-mode-enabled .control-panel.collapsed .voice-recorder-btn,
+    body.mobile-mode-enabled .control-panel.collapsed #voiceRecorderBtn,
+    body.mobile-mode-enabled .control-panel.collapsed .image-btn,
+    body.mobile-mode-enabled .control-panel.collapsed #imageBtn,
+    body.mobile-mode-enabled .control-panel.collapsed .document-reader-btn,
+    body.mobile-mode-enabled .control-panel.collapsed #documentReaderBtn {
+        display: none !important;
+    }
+    
+    /* Show control sections as inline rows */
+    body.mobile-mode-enabled .control-panel.collapsed .control-section:not(.collapsible) {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        flex-shrink: 0;
+        gap: 6px;
+        padding: 0;
+        margin: 0;
+        border: none !important;
+        background: transparent !important;
+        align-items: center;
+    }
+    
+    /* Media controls - ensure Camera is left of Mic using flexbox order */
+    body.mobile-mode-enabled .control-panel.collapsed .media-controls {
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 6px;
+    }
+    
+    body.mobile-mode-enabled .control-panel.collapsed #cameraBtn {
+        order: 1;
+    }
+    
+    body.mobile-mode-enabled .control-panel.collapsed #micBtn {
+        order: 2;
+    }
+    
+    /* Action buttons - 40px squared (9-point style) in collapsed */
+    body.mobile-mode-enabled .control-panel.collapsed .btn {
+        display: flex !important;
+        flex-shrink: 0;
+        width: 40px !important;
+        height: 40px !important;
+        min-width: 40px !important;
+        max-width: 40px !important;
+        padding: 0 !important;
+        border-radius: 8px;
+        font-size: 16px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: white;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+    
+    body.mobile-mode-enabled .control-panel.collapsed .btn .icon {
+        display: flex !important;
+        font-size: 16px;
+    }
+    
+    body.mobile-mode-enabled .control-panel.collapsed .btn .label,
+    body.mobile-mode-enabled .control-panel.collapsed .btn .shortcut {
+        display: none !important;
+    }
+    
+    /* Record button special styling - visible in bar with recording indicator */
+    body.mobile-mode-enabled .control-panel.collapsed .record-btn,
+    body.mobile-mode-enabled .control-panel.collapsed #recordBtn,
+    body.mobile-mode-enabled .control-panel.collapsed #recordIframeBtn {
+        display: flex !important;
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px !important;
+        background: linear-gradient(135deg, rgba(239, 68, 68, 0.3), rgba(220, 38, 38, 0.3)) !important;
+        border: 2px solid rgba(239, 68, 68, 0.6) !important;
+        border-radius: 10px;
+    }
+    
+    /* Recording active state */
+    body.mobile-mode-enabled .control-panel.collapsed .record-btn[data-recording="true"],
+    body.mobile-mode-enabled .control-panel.collapsed #recordBtn[data-recording="true"],
+    body.mobile-mode-enabled .control-panel.collapsed #recordIframeBtn[data-recording="true"] {
+        background: linear-gradient(135deg, rgba(239, 68, 68, 0.8), rgba(220, 38, 38, 0.8)) !important;
+        animation: pulseRecord 1.2s ease-in-out infinite;
+    }
+    
+    @keyframes pulseRecord {
+        0%, 100% { box-shadow: 0 0 8px rgba(239, 68, 68, 0.5); }
+        50% { box-shadow: 0 0 16px rgba(239, 68, 68, 0.8); }
+    }
+    
+    /* URL Playlist simplified in collapsed */
+    body.mobile-mode-enabled .control-panel.collapsed .url-playlist-manager {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-shrink: 0;
+        align-items: center;
+        gap: 4px;
+        padding: 0;
+        background: transparent;
+        border: none;
+        max-width: 120px;
+    }
+    
+    body.mobile-mode-enabled .control-panel.collapsed .url-playlist-manager .playlist-header,
+    body.mobile-mode-enabled .control-panel.collapsed .url-playlist-manager .playlist-title,
+    body.mobile-mode-enabled .control-panel.collapsed .url-playlist-manager .playlist-controls,
+    body.mobile-mode-enabled .control-panel.collapsed .url-playlist-manager .playlist-add-form,
+    body.mobile-mode-enabled .control-panel.collapsed .url-playlist-manager .playlist-container,
+    body.mobile-mode-enabled .control-panel.collapsed .url-playlist-manager .playlist-empty {
+        display: none !important;
+    }
+    
+    body.mobile-mode-enabled .control-panel.collapsed .url-playlist-manager .playlist-navigation {
+        display: flex !important;
+        gap: 3px;
+        align-items: center;
+    }
+    
+    body.mobile-mode-enabled .control-panel.collapsed .url-playlist-manager .nav-btn {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        padding: 0 !important;
+        border-radius: 6px;
+        font-size: 12px;
+    }
+    
+    /* TOGGLE BUTTON INSIDE HORIZONTAL BAR */
+    body.mobile-mode-enabled .control-panel.collapsed #controls-toggle {
+        position: absolute !important;
+        right: 8px !important;
+        top: 50% !important;
+        transform: translateY(-50%) !important;
+        bottom: unset !important;
+        left: unset !important;
+        width: 40px !important;
+        height: 40px !important;
+        border-radius: 10px;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9));
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        color: white;
+        font-size: 16px;
+        z-index: 10;
+        cursor: pointer;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+    }
+    
+    /* ========================================
+       MODE 2: VERTICAL SIDEBAR (expanded)
+       90vh panel on right side
+       ======================================== */
+    body.mobile-mode-enabled .control-panel:not(.collapsed) {
+        position: fixed !important;
+        top: 5vh !important;
+        bottom: 5vh !important;
+        right: 10px !important;
+        left: auto !important;
+        width: 260px !important;
+        max-width: 75vw !important;
+        height: 90vh !important;
+        height: 90dvh !important;
+        border-radius: 16px;
+        padding: 0;
+        z-index: 10001;
+        background: rgba(15, 15, 25, 0.98);
+        backdrop-filter: blur(25px);
+        -webkit-backdrop-filter: blur(25px);
+        border: 1px solid rgba(102, 126, 234, 0.4);
+        overflow: hidden;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+        display: flex;
+        flex-direction: column;
+    }
+    
+    /* Panel header in expanded mode - contains toggle */
+    body.mobile-mode-enabled .control-panel:not(.collapsed) .panel-header {
+        display: flex !important;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 15px;
+        background: rgba(102, 126, 234, 0.15);
+        border-bottom: 1px solid rgba(102, 126, 234, 0.3);
+        flex-shrink: 0;
+    }
+    
+    body.mobile-mode-enabled .control-panel:not(.collapsed) .panel-header h1 {
+        font-size: 14px !important;
+        margin: 0;
+    }
+    
+    body.mobile-mode-enabled .control-panel:not(.collapsed) .controls-content {
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 15px;
+        padding-top: 10px;
+        gap: 12px;
+        overflow-y: auto;
+        flex: 1;
+    }
+    
+    body.mobile-mode-enabled .control-panel:not(.collapsed) .btn {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 44px;
+        padding: 10px 12px !important;
+        justify-content: flex-start;
+    }
+    
+    body.mobile-mode-enabled .control-panel:not(.collapsed) .btn .label {
+        display: inline !important;
+    }
+    
+    /* Hide shortcuts in expanded vertical panel on mobile - saves space */
+    body.mobile-mode-enabled .control-panel:not(.collapsed) .btn .shortcut {
+        display: none !important;
+    }
+    
+    /* Smaller checkboxes and inputs in vertical panel */
+    body.mobile-mode-enabled .control-panel:not(.collapsed) input[type="checkbox"],
+    body.mobile-mode-enabled .control-panel:not(.collapsed) input[type="radio"] {
+        width: 18px !important;
+        height: 18px !important;
+        min-width: 18px !important;
+        min-height: 18px !important;
+    }
+    
+    body.mobile-mode-enabled .control-panel:not(.collapsed) input[type="range"] {
+        height: 24px !important;
+    }
+    
+    body.mobile-mode-enabled .control-panel:not(.collapsed) select {
+        height: 36px !important;
+        min-height: 36px !important;
+        font-size: 13px !important;
+        padding: 4px 8px !important;
+    }
+    
+    body.mobile-mode-enabled .control-panel:not(.collapsed) label {
+        font-size: 13px !important;
+        gap: 6px !important;
+    }
+    
+    body.mobile-mode-enabled .control-panel:not(.collapsed) .checkbox-group,
+    body.mobile-mode-enabled .control-panel:not(.collapsed) .toggle-group {
+        gap: 8px !important;
+    }
+    
+    /* TOGGLE BUTTON INSIDE VERTICAL PANEL HEADER */
+    body.mobile-mode-enabled .control-panel:not(.collapsed) #controls-toggle {
+        position: absolute !important;
+        top: 12px !important;
+        right: 12px !important;
+        bottom: unset !important;
+        left: unset !important;
+        width: 36px !important;
+        height: 36px !important;
+        border-radius: 8px;
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9));
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        color: white;
+        font-size: 14px;
+        z-index: 10;
+        cursor: pointer;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+    }
+
+    /* ========================================
+       TOGGLE BUTTON - Base styles (overridden above)
+       ======================================== */
+    body.mobile-mode-enabled #controls-toggle {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        transition: background 0.2s ease, transform 0.2s ease;
+    }
+    
+    body.mobile-mode-enabled #controls-toggle:active {
+        transform: scale(0.9);
+    }
+    
+    /* ========================================
+       CONTENT AREA - Adjust for mobile modes
+       ======================================== */
+    body.mobile-mode-enabled .control-panel.collapsed ~ .content-area {
+        bottom: 70px !important;
+    }
+    
+    body.mobile-mode-enabled .control-panel:not(.collapsed) ~ .content-area {
+        bottom: 0 !important;
+    }
+    
+    body.mobile-mode-enabled .content-area {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Mobile sized content area - maintain phone ratio for video quality */
+    body.mobile-mode-enabled .content-area.sized {
+        width: var(--recording-width, 100%) !important;
+        height: var(--recording-height, auto) !important;
+        max-width: 100vw !important;
+        max-height: calc(100vh - 80px) !important; /* 70px bar + 10px margin */
+        /* Center horizontally using margin auto */
+        left: 0 !important;
+        right: 0 !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        transform: none;
+        aspect-ratio: unset !important;
+        border: 2px solid rgba(102, 126, 234, 0.3);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+    
+    body.mobile-mode-enabled .content-area iframe {
+        width: 100% !important;
+        height: 100% !important;
+        max-width: 100%;
+        max-height: 100%;
+        display: block;
+    }
+    
+    /* Camera 2x bigger on mobile (150px instead of 75px default) */
+    /* NOTE: No fixed width/height - let JS slider control size */
+    body.mobile-mode-enabled #cameraContainer,
+    body.mobile-mode-enabled .camera-overlay,
+    body.mobile-mode-enabled #cameraOverlay {
+        /* Default size set by JS, not CSS */
+        min-width: 80px;
+        min-height: 60px;
+        max-width: 300px;
+        max-height: 300px;
+        border-radius: 12px;
+        /* Mobile-specific positioning - bottom left, above bar (70px bar + 15px gap) */
+        /* NOTE: No !important on position props - allows JS drag to override */
+        position: fixed;
+        left: 15px;
+        bottom: 85px;
+        top: auto;
+        right: auto;
+        z-index: 9500;
+        /* Enable drag */
+        cursor: grab;
+        touch-action: none;
+        pointer-events: auto !important;
+        user-select: none;
+    }
+    
+    body.mobile-mode-enabled #cameraContainer:active,
+    body.mobile-mode-enabled .camera-overlay:active,
+    body.mobile-mode-enabled #cameraOverlay:active {
+        cursor: grabbing;
+    }
+    
+    /* Show dual camera button on mobile */
+    body.mobile-mode-enabled .dual-camera-btn {
+        display: inline-flex !important;
+    }
+    
+    /* Make camera controls always visible on mobile (touch devices can't hover) */
+    body.mobile-mode-enabled .camera-controls-mini {
+        opacity: 1 !important;
+    }
+    
+    /* Back camera video styling for dual camera mode */
+    body.mobile-mode-enabled .back-camera-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+        background: #000;
+    }
+    
+    /* Ensure content display can contain back camera video */
+    body.dual-camera-mode .content-display {
+        position: relative;
+        overflow: hidden;
+    }
+    
+    /* Audio visualizer smaller on mobile */
+    body.mobile-mode-enabled .audio-visualizer,
+    body.mobile-mode-enabled #audioVisualizer,
+    body.mobile-mode-enabled .visualizer-container {
+        width: 80px !important;
+        height: 40px !important;
+        min-width: 60px;
+        max-width: 100px;
+        /* NOTE: No !important on position props - allows JS drag to override */
+        position: fixed;
+        bottom: 85px;
+        right: 15px;
+        left: auto;
+        top: auto;
+        z-index: 9500;
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(10px);
+        /* Enable drag */
+        cursor: grab;
+        touch-action: none;
+        pointer-events: auto !important;
+        user-select: none;
+    }
+    
+    body.mobile-mode-enabled .audio-visualizer:active,
+    body.mobile-mode-enabled #audioVisualizer:active {
+        cursor: grabbing;
+    }
+    
+    /* Canvas inside audio visualizer should not block drag */
+    body.mobile-mode-enabled .audio-visualizer canvas,
+    body.mobile-mode-enabled #audioVisualizer canvas {
+        width: 100% !important;
+        height: 100% !important;
+        pointer-events: none;
+    }
+    
+    /* Hide desktop-only elements */
+    .desktop-only,
+    .control-panel-inner > .section-divider,
+    .panel-header .expand-btn {
+        display: none !important;
+    }
+    
+    /* Adjust modals for mobile - start from TOP for extend button usability */
+    /* z-index: 10500 to be above control panel (10001) */
+    .popup-modal,
+    .settings-modal,
+    .smart-popup-content,
+    .smart-widget-popup {
+        position: fixed !important;
+        top: 10px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        width: 95vw !important;
+        max-width: 100vw !important;
+        max-height: calc(100vh - 90px) !important; /* Room for bar + margins */
+        margin: 0 !important;
+        border-radius: 16px !important;
+        overflow-y: auto !important;
+        z-index: 10500 !important;
+    }
+    
+    /* Extended/fullscreen modal state */
+    .popup-modal.extended,
+    .smart-popup-content.extended,
+    .smart-widget-popup.extended {
+        top: 5px !important;
+        max-height: calc(100vh - 80px) !important;
+        height: calc(100vh - 80px) !important;
+    }
+    
+    /* Full-width panels on mobile - centered from top with high z-index */
+    /* z-index: 10500 to be above control panel (10001) */
+    .text-display-panel,
+    .image-display-panel,
+    .voice-recorder-panel,
+    .image-panel,
+    .text-panel,
+    .voice-panel,
+    #imageDisplayPanel,
+    #textDisplayPanel,
+    #voiceRecorderPanel {
+        position: fixed !important;
+        top: 10px !important;
+        left: 50% !important;
+        right: auto !important;
+        bottom: auto !important;
+        transform: translateX(-50%) !important;
+        width: 95vw !important;
+        max-width: 100vw !important;
+        max-height: calc(100vh - 90px) !important;
+        border-radius: 16px !important;
+        z-index: 10500 !important;
+        overflow-y: auto !important;
+    }
+    
+    /* Document Reader container - centered with high z-index */
+    .document-reader-container {
+        position: fixed !important;
+        top: 10px !important;
+        left: 50% !important;
+        right: auto !important;
+        bottom: auto !important;
+        transform: translateX(-50%) !important;
+        width: 95vw !important;
+        max-width: 100vw !important;
+        max-height: calc(100vh - 90px) !important;
+        border-radius: 16px !important;
+        z-index: 10500 !important;
+        overflow-y: auto !important;
+    }
+    
+    /* Mask Editor overlay - fullscreen backdrop on mobile */
+    /* Must be scoped to mobile-mode-enabled to not affect desktop */
+    /* z-index: 10700 to be above expanded control panel (10001) */
+    body.mobile-mode-enabled .mask-editor-overlay {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        transform: none !important;
+        z-index: 10700 !important;
+        display: flex !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        padding-top: 5px !important;
+    }
+    
+    /* Mask Editor container - the actual modal on mobile */
+    body.mobile-mode-enabled .mask-editor-container {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        transform: none !important;
+        width: 95vw !important;
+        min-width: 280px !important;
+        max-width: 95vw !important;
+        height: auto !important;
+        max-height: calc(100vh - 20px) !important;
+        border-radius: 12px !important;
+        overflow: auto !important;
+    }
+    
+    /* Info Modal - centered with high z-index */
+    .info-modal-content {
+        margin: 10px auto !important;
+        width: 95vw !important;
+        max-width: 100vw !important;
+        max-height: calc(100vh - 90px) !important;
+    }
+    
+    /* Mask Editor mobile simplifications */
+    /* Hide .BAT buttons - not useful on mobile */
+    body.mobile-mode-enabled .mask-generate-bat,
+    body.mobile-mode-enabled #maskGenerateBat,
+    body.mobile-mode-enabled .bat-editor-panel,
+    body.mobile-mode-enabled #batEditorPanel,
+    body.mobile-mode-enabled .btn-bat-action {
+        display: none !important;
+    }
+    
+    /* Show Process Online button prominently on mobile */
+    body.mobile-mode-enabled .mask-process-online,
+    body.mobile-mode-enabled #maskProcessOnline {
+        display: inline-flex !important;
+        background: linear-gradient(135deg, #00b4d8, #0077b6) !important;
+        color: white !important;
+        font-weight: bold !important;
+        order: -1 !important; /* Put first in row */
+    }
+    
+    /* Simplify mask actions for mobile */
+    body.mobile-mode-enabled .mask-actions {
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        padding: 10px !important;
+    }
+    
+    body.mobile-mode-enabled .mask-actions button {
+        flex: 1 1 45% !important;
+        min-width: 120px !important;
+        font-size: 12px !important;
+        padding: 10px 8px !important;
+    }
+    
+    /* Hide advanced mask editor features on mobile */
+    body.mobile-mode-enabled .mask-playlist-panel,
+    body.mobile-mode-enabled .clip-previews-panel {
+        display: none !important;
+    }
+    
+    /* Smart Redactor panel - ensure top positioning for extend */
+    /* z-index: 10600 to be above control panel (10001) and other popups */
+    #smartRedactorPanel,
+    .smart-redactor-panel,
+    .redactor-panel {
+        position: fixed !important;
+        top: 10px !important;
+        left: 50% !important;
+        right: auto !important;
+        bottom: auto !important;
+        transform: translateX(-50%) !important;
+        width: 95vw !important;
+        max-height: calc(100vh - 90px) !important;
+        border-radius: 16px !important;
+        z-index: 10600 !important;
+        overflow-y: auto !important;
+    }
+    
+    /* ========================================
+       RECORDING CONTROLS - Mobile positioning
+       Now integrated in the bar - hide separate floating controls
+       ======================================== */
+    body.mobile-mode-enabled #iframe-recording-controls,
+    body.mobile-mode-enabled .recording-control-panel,
+    body.mobile-mode-enabled #main-recording-controls {
+        /* Position at top center on mobile, not hidden */
+        display: flex !important;
+        position: fixed !important;
+        top: 10px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        bottom: auto !important;
+        right: auto !important;
+        z-index: 10700 !important;
+    }
+    
+    /* Hide timer on mobile - only show pause/stop buttons */
+    body.mobile-mode-enabled .recording-timer,
+    body.mobile-mode-enabled #iframe-recording-timer,
+    body.mobile-mode-enabled #recordingTimer {
+        display: none !important;
+    }
+    
+    /* Hide drag handle on mobile */
+    body.mobile-mode-enabled .recording-control-panel .drag-handle {
+        display: none !important;
+    }
+    
+    /* Legacy recording controls positioning */
+    #iframe-recording-controls,
+    #main-recording-controls,
+    .recording-control-panel {
+        z-index: 10005 !important;
+    }
+    
+    /* Reduce font sizes slightly */
+    body {
+        font-size: 14px;
+    }
+    
+    .panel-header h3 {
+        font-size: 1rem;
+    }
+    
+    /* Improve touch targets */
+    button, 
+    .btn,
+    select,
+    input[type="checkbox"],
+    input[type="radio"] {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    input[type="range"] {
+        height: 32px;
+    }
+    
+    input[type="range"]::-webkit-slider-thumb {
+        width: 24px;
+        height: 24px;
+    }
+    
+    /* Hide the separate mobile bar - we use transformed control panel instead */
+    .mobile-control-bar {
+        display: none !important;
+    }
+}
+
+/* Touch-friendly targets for all touch devices */
+@media (pointer: coarse) {
+    button, 
+    .btn,
+    input[type="range"],
+    select {
+        min-height: 44px;
+    }
+    
+    input[type="range"]::-webkit-slider-thumb {
+        width: 28px;
+        height: 28px;
+    }
+    
+    input[type="range"]::-moz-range-thumb {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+/* Ensure mobile bar is hidden on desktop - control panel handles everything */
+@media (min-width: 611px) {
+    .mobile-control-bar {
+        display: none !important;
+    }
+}

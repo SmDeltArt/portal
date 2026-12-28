@@ -1,6 +1,6 @@
 import {EDITION} from '../../src/config/edition.js';
 import {REQUEST_STATUSES} from '../../src/arena/request-status.js';
-import { importMatchExport, downloadMatchExport } from '../../src/arena/MatchRecording.js';
+import { importMatchExport, downloadMatchExport, hasMatchCheckpoint, saveMatchCheckpoint, readMatchCheckpoint, clearMatchCheckpoint } from '../../src/arena/MatchRecording.js';
 import { SharedBonusManager } from '../../src/game/SharedBonusManager.js';
 import { SharedBonusPresentationManager } from '../../src/ui/SharedBonusPresentationManager.js';
 import { arenaBonusDiagram } from '../../src/ui/arena-bonus-diagram.js';
@@ -9,13 +9,13 @@ import { ArenaBoardSizingManager } from '../../src/ui/ArenaSizingManager.js';
 import { initializeModelLighting } from '../../src/ui/ModelLightingManager.js';
 initializeModelLighting();
 import { CompetitorHUDManager } from '../../src/ui/CompetitorHUDManager.js';
-import { RenderManager } from '../../src/render/RenderManager.js?v=replay-board1';
+import { RenderManager } from '../../src/render/RenderManager.js';
 import { createArenaChallenge, createArenaEnvironment } from '../../src/arena/ArenaMatchManager.js';
 import { VisualArenaMatch } from '../../src/arena/VisualArenaMatch.js';
 import { replayRace } from '../../src/arena/RaceReplay.js';
 import { LocalHeuristicAgentAdapter } from '../../src/arena/LocalHeuristicAgentAdapter.js';
 import { HumanArenaAdapter } from '../../src/arena/HumanArenaAdapter.js';
-import { readSettings, snapshotMatch, immutableConfiguration } from '../settings/match-configuration.js';
+import { readSettings, snapshotMatch, immutableConfiguration, matchModeLabel, SETTINGS_KEY } from '../settings/match-configuration.js';
 import { StreamPreviewManager } from './stream-preview-manager.js';
 import { initializeEmbeddedArena } from './embedded-arena.js';
 import { CompetitionCameraManager } from '../../src/render/CompetitionCameraManager.js';
@@ -24,7 +24,9 @@ import { ArenaPresentationManager,readArenaPreferences,writeArenaPreferences } f
 import { createPanisCommentator } from '../../src/ui/panis-edition.js';
 import {ReplayMediaGate} from '../../src/ui/ArenaRecordingManager.js';
 import {setRecordingCursorTrail} from '../../src/ui/RecordingCursorTrail.js';
-import {initializeArenaDesk} from '../../src/ui/ArenaDeskManager.js?v=archive2';
+import {initializeArenaDesk} from '../../src/ui/ArenaDeskManager.js';
+import {initializePlayedGames} from '../../src/ui/PlayedGamesPanel.js';
+import {archivePlayedGame} from '../../src/arena/PlayedGames.js';
 import {initializeScoreLogPanel} from '../../src/ui/ScoreLogPanel.js';
 import {initMusicPlaylist} from '../../src/audio/MusicPlaylist.js';
 import { practiceMatch } from '../../src/arena/competition-configuration.js';
@@ -47,7 +49,22 @@ const mediaGate=new ReplayMediaGate();
 let presentationPreferences={effects:true,commentary:'off'};
 function configurePresentation(payload){presentationPreferences=payload;presentation.configure(payload);panis?.configure(payload);if(streamPreview){const video=payload.commentary==='video';streamPreview.panel.hidden=video;if(video){streamPreview.video.pause();streamPreview.stage.hidden=true;}}}
 function pauseMatch(){current?.pause();panis?.setPaused(true);syncMatchControls();}
-function resumeMatch(){current?.resume();panis?.setPaused(false);syncMatchControls();}
+function resumeMatch(){if(current?.resume())panis?.setPaused(false);syncMatchControls();}
+async function authorizeContinuation(){try{await current?.authorizeContinuation();}catch{/* Match cancellation interrupts authorization. */}syncMatchControls();}
+function liveMatchStatus(){
+  if(current.canContinue)return 'SUSPENDED · Connection restored. Choose Play / Continue.';
+  if(current.needsAuthorization)return 'SUSPENDED · Authorize continuation to use the existing match budget.';
+  if(current.suspended)return 'SUSPENDED · Waiting for the provider connection. Boards and moves are preserved. The match time cap still applies.';
+  return 'LIVE · Independent model decisions in progress.';
+}
+let savedCheckpoint=hasMatchCheckpoint();
+function saveGameplay(record){if(saveMatchCheckpoint(record))savedCheckpoint=true;}
+async function openSavedCheckpoint(){
+  if(current?.running)return;
+  const record=readMatchCheckpoint();
+  await importReplay({size:0,text:async()=>JSON.stringify(record)});
+  seek(record.rounds.length);
+}
 let current=null, report=null, views=[], previews=[], frame=0, seen=[0,0], human=null, streamPreview=null;
 let replayData=null, replayTimer=null, replayRound=0, pendingRound=null;
 const mode = () => $('mode').value;
@@ -70,6 +87,10 @@ function identities(players) {
   }
 }
 function practicePlayers() {return configuredSnapshot().players;}
+function describeMode(mode, { mode: format, targetScore = 1000, players = [] }) {
+  const challenge = format === 'fixed-placement' ? 'FIXED PLACEMENT' : 'RACE TO ' + targetScore.toLocaleString();
+  $('modeDescription').textContent = challenge + ' · ' + matchModeLabel(mode, players);
+}
 
 function updateMode() {
   if (current?.running) return;
@@ -80,20 +101,27 @@ function updateMode() {
   $('practiceChoice').hidden=mode()!=='practice'; $('liveChoice').hidden=!live;
   $('start').hidden=mode()==='replay'; $('start').textContent=live?'Start configured live match':'Start practice';
   $('humanControls').hidden=!((live&&$('liveKind').value==='human')||(mode()==='practice'&&$('practiceStrategy').value==='human'));
-  if (mode()==='replay') { if (report && replayData) seek(replayRound); else $('status').textContent='REPLAY · Import a recorded match to begin.'; return; }
+  if (mode()==='replay') {
+    if (report && replayData) seek(replayRound);
+    else {
+      describeMode('replay', configuredSnapshot());
+      $('status').textContent='REPLAY · Import a recorded match to begin.';
+    }
+    return;
+  }
   replayStates=[];
   const snapshot=configuredSnapshot($('liveKind').value);
-  $('modeDescription').textContent=(snapshot.mode==='fixed-placement'?'FIXED PLACEMENT':'RACE TO '+(snapshot.targetScore??1000).toLocaleString())+' · Local, unranked competition';
+  describeMode(mode(), snapshot);
   const players=live?snapshot.players:practicePlayers(); identities(players);
   $('configSummary').textContent=(snapshot.mode==='fixed-placement'?'Fixed-placement battle':'Race to '+(snapshot.targetScore??1000).toLocaleString())+' · Depth '+snapshot.depth+' · '+snapshot.pieces+' placements · Seed '+snapshot.seed+(live?' · Saved request cap':' · 0 external requests');
   current?.destroy(); current=null;
   const challenge=createArenaChallenge({seed:snapshot.seed,depth:snapshot.depth,mode:snapshot.mode,difficulty:snapshot.difficulty??'easy',piecesPerAgent:snapshot.pieces});
   const envs=players.map(()=>createArenaEnvironment(challenge)); envs.forEach(e=>e.engine.start());
   mount(envs.map(environment=>({environment})),snapshot.depth); previews=envs;
-  $('status').textContent=live?'UNTESTED · Start requires saved API Settings and explicit billable consent there.':'OFFLINE · '+($('practiceStrategy').value==='mirror'?'Mirror Test: identical deterministic strategy.':$('practiceStrategy').value==='human'?'You vs Local AI: equal action clock and placement barrier.':'Balanced vs Stack-safe: two deterministic strategies.');
+  $('status').textContent=live?'LIVE SETUP · Showing the saved matchup. Start when ready.':'OFFLINE · '+($('practiceStrategy').value==='mirror'?'Mirror Test: identical deterministic strategy.':$('practiceStrategy').value==='human'?'You vs Local AI: equal action clock and placement barrier.':'Balanced vs Stack-safe: two deterministic strategies.');
 }
 let sharedBonusView,replayBonuses;
-function draw(states, replayDrops = []) {
+function draw(states) {
   sharedBonusView??=new SharedBonusPresentationManager(document.querySelector('.boards'),{diagram:arenaBonusDiagram});
   const shared=current?.bonuses||replayBonuses;sharedBonusView.bind(shared);document.querySelector('.boards').dataset.sharedBonus=String(!!shared);
   states.forEach((state, index) => {
@@ -101,15 +129,7 @@ function draw(states, replayDrops = []) {
     if (!renderer) return;
     const grid=JSON.stringify(engine.grid);
     if(views[index].lastGrid!==grid){renderer.rebuildMergedGridMesh(engine.grid);views[index].lastGrid=grid;}
-    const view=views[index], drop=replayDrops[index];
-    const replay=mode()==='replay';
-    renderer.activePieceGroup.position.y=0;
-    view.replayDrop=drop&&!renderer.reducedMotion
-      ? {...drop,nextPiece:engine.currentPiece,startedAt:null,duration:Math.min(110,replayActionDelay()*.8)}
-      : null;
-    const visiblePiece=view.replayDrop?.piece??engine.currentPiece;
-    renderer.renderActivePiece(visiblePiece,replay?{opacity:.78}:undefined);
-    renderer.queueCameraRender();
+    renderer.renderActivePiece(engine.currentPiece);
     renderer.renderGhostPiece(engine.getObservation().projectedPiece, engine.currentPiece?.color);
     renderer.updateCameraPosition(engine.getHighestFilledY());
     renderer.updateBaseGridColor(engine.linesCleared);
@@ -130,6 +150,10 @@ function draw(states, replayDrops = []) {
     if($('nextName'+side))$('nextName'+side).textContent='Next '+(engine.nextPieceShape?.name||'—');
     $('latency'+side).textContent = state.latencyMs ? (state.latencyMs/1000).toFixed(1)+' s' : '—';
     $('tokens'+side).textContent = state.usageKnown === false ? 'Not reported' : state.tokens || 0;
+    const cost=current?.telemetry.cost(index)||report?.execution?.players[index]?.cost;
+    if($('cost'+side))$('cost'+side).textContent=cost?.usd!=null?'$'+cost.usd.toFixed(4)+' USD'+(cost.status==='partial'?' estimated subtotal':' estimated'):'—';
+    const history=current?.telemetry.connections[index]||report?.execution?.players[index]?.connections||[];
+    if($('connections'+side))$('connections'+side).textContent=history.slice(-6).map(event=>'Round '+event.round+' · '+event.event).join(' / ')||'—';
     for (const action of (state.actions || []).slice(seen[index])) {
       const li = document.createElement('li'); li.textContent = side + ' · ' + JSON.stringify(action);
       $('moves').append(li);
@@ -138,20 +162,6 @@ function draw(states, replayDrops = []) {
     while ($('moves').children.length > 120) $('moves').firstElementChild.remove();
   });
   if (current?.running) renderEvents(current.timeline.events);
-}
-function updateReplayDrop(view,time) {
-  const drop=view.replayDrop;
-  if(!drop)return;
-  drop.startedAt??=time;
-  const progress=Math.min(1,(time-drop.startedAt)/drop.duration);
-  const renderer=view.renderer;
-  if(progress<1){
-    renderer.activePieceGroup.position.y=-drop.cells*renderer.blockSize*progress**2;
-    return;
-  }
-  renderer.activePieceGroup.position.y=0;
-  renderer.renderActivePiece(drop.nextPiece,{opacity:.78});
-  view.replayDrop=null;
 }
 function destroyViews() {
   sharedBonusView?.bind(null);
@@ -189,8 +199,10 @@ function configuredSnapshot(kind) {
   if(typeof embeddedView!=='undefined' && embeddedView)return host?.configuration?.snapshot || (mode()==='practice'?practiceMatch({},$('practiceStrategy').value):snapshotMatch({},kind));
   return mode()==='practice'?practiceMatch(readSettings(),$('practiceStrategy').value):snapshotMatch(readSettings(),kind);
 }
+let starting = false;
 async function start() {
-  if (current?.running || mode()==='replay' || ((streamView || publicEdition) && mode()==='live')) return;
+  if (starting || current?.running || mode()==='replay' || ((streamView || publicEdition) && mode()==='live')) return;
+  starting = true;
   pauseReplay();
   try {
     let snapshot, adapters, ledger, owner, operatorMatchId;
@@ -201,7 +213,7 @@ async function start() {
         snapshot=host.configuration.snapshot;adapters=host.adapters();
       } else {
         owner=sessionOwner(); if(!owner) throw Error('OPEN_ARENA_FROM_API_SETTINGS');
-        const session=await owner.create({mode:$('liveKind').value});
+        const session=await owner.create({mode:$('liveKind').value},document);
         ({snapshot,adapters,ledger}=session);operatorMatchId=session.matchId;
       }
       adapters=adapters.map(a=>a || (human=new HumanArenaAdapter()));
@@ -211,11 +223,12 @@ async function start() {
       adapters=snapshot.players.map((player,index)=>player.provider==='human'?(human=new HumanArenaAdapter()):new PracticeAdapter(['A','B'][index],{strategy:!mirror&&index&&$('practiceStrategy').value!=='human'?'stack-safe':'balanced',evaluation:mirror?'legacy':'engine'}));
     }
     const players=live?snapshot.players:practicePlayers(); identities(players);
+    describeMode(mode(), snapshot);
     current?.destroy();
     current=new VisualArenaMatch({...((host?.configuration?.matchId||operatorMatchId)?{matchId:host?.configuration?.matchId||operatorMatchId}:{}),seed:snapshot.seed,depth:snapshot.depth,pieces:snapshot.pieces,mode:snapshot.mode,targetScore:snapshot.targetScore,difficulty:snapshot.difficulty,
-      timeLimitMs:snapshot.timeLimitMs,decisionDeadlineMs:snapshot.decisionDeadlineMs,players,adapters,
+      timeLimitMs:snapshot.timeLimitMs,decisionDeadlineMs:snapshot.decisionDeadlineMs,players,adapters,placementChoices:live,autoReconnect:live,onCheckpoint:live?saveGameplay:undefined,
       actionDelayMs:live && !matchMedia('(prefers-reduced-motion: reduce)').matches?100:0,
-      onUpdate:states=>{draw(states);if(owner) states.forEach((state,index)=>{
+      onUpdate:states=>{draw(states);syncMatchControls();if(live&&current?.running){$('status').textContent=liveMatchStatus();if(panis&&panis.paused!==current.paused)panis.setPaused(current.paused);}if(owner) states.forEach((state,index)=>{
         const badge=state.status.includes('MODEL READY')?'MODEL READY':state.status==='TIMEOUT'?'TIMEOUT':state.status==='ERROR'?'ERROR':null;
         try{if(badge && snapshot.players[index].sourceSide)owner.setStatus(snapshot.players[index].sourceSide,badge);}catch{/* Settings closed. */}
       });}});
@@ -227,27 +240,42 @@ async function start() {
     panis?.begin();
     runningMatch=current.run();
     const result=await runningMatch; report=immutableConfiguration(structuredClone(result));
+    let archiveFailed=false;
+    if(report.status==='completed'){
+      await archivePlayedGame(report,{playedHere:true,rewardsEnabled:EDITION.id==='full'}).catch(()=>{archiveFailed=true;});
+    }
+    if(live){
+      if(report.status==='completed'){clearMatchCheckpoint(report.matchId);savedCheckpoint=hasMatchCheckpoint();}
+      else saveGameplay(report);
+    }
     const calls=ledger?.snapshot().calls || 0;
-    $('status').textContent=describeResult(report)+' · '+(typeof embeddedView!=='undefined' && embeddedView && live?'Provider ledger held by parent':calls+' requests dispatched')+' · Local, unranked';
+    $('status').textContent=describeResult(report)+' · '+(typeof embeddedView!=='undefined' && embeddedView && live?'Provider ledger held by parent':calls+' requests dispatched')+' · '+matchModeLabel(mode(), players);
     if(owner && report.status!=='completed') for(const p of snapshot.players) if(p.sourceSide) {
       try { owner.setStatus(p.sourceSide,/timeout|time-cap/.test(report.reason)?'TIMEOUT':/relay|auth/.test(report.reason)?'OFFLINE':'ERROR'); } catch { /* Closing Settings must not change the result. */ }
     }
     renderEvents(report.events);
     prepareReplay(report);$('export').disabled=false;$('exportMatchReport').disabled=false;
+    if(archiveFailed)$('replayStatus').textContent+=' Played Games storage is unavailable. Export the match report to keep a copy.';
   } catch(error) {
+    if(error.message==='CLOUD_START_CANCELLED'){$('status').textContent='Cloud start cancelled. No provider request sent.';return;}
+    if(error.code==='MODEL_UNTESTED'){$('status').textContent='Verify the exact model for each cloud player in API Settings, then start again.';return;}
     const allowed=['OPEN_ARENA_FROM_API_SETTINGS','BILLABLE_CONSENT_REQUIRED_IN_SETTINGS','SAVE_SETTINGS_BEFORE_START','AUTH_REQUIRED_IN_SETTINGS','UNSUPPORTED_ADAPTER','PUBLIC_DISABLED'];
-    $('status').textContent='OFFLINE · '+(Object.hasOwn(REQUEST_STATUSES,error.code)?error.code:allowed.includes(error.message)?error.message:'MATCH_START_FAILED')+' · Configure API Settings to continue.';
-  } finally {runningMatch=null;human=null;$('start').disabled=false;$('mode').disabled=false;$('stop').disabled=true;}
+    $('status').textContent='OFFLINE · '+(['A','B'].includes(error.side)?'AI '+error.side+' verification · ':'')+(Object.hasOwn(REQUEST_STATUSES,error.code)?error.code:allowed.includes(error.message)?error.message:'MATCH_START_FAILED')+' · Check API Settings.';
+  } finally {starting=false;runningMatch=null;human=null;$('start').disabled=false;$('mode').disabled=false;$('stop').disabled=true;}
 }
 async function stopMatch(){panis?.clear();current?.cancel();pauseReplay();await runningMatch;syncMatchControls();}
 function syncMatchControls(){
   $('pauseMatch').disabled=!current?.running||!!current.paused;
-  $('resumeMatch').disabled=!current?.running||!current.paused;
+  $('resumeMatch').disabled=!current?.running||!current.paused||(current.suspended&&!current.canContinue);
+  $('authorizeContinuation').hidden=!current?.needsAuthorization;
+  if($('openSavedCheckpoint'))$('openSavedCheckpoint').disabled=!savedCheckpoint||starting||!!current?.running;
   $('restartMatch').disabled=mode()==='replay';
   for(const button of document.querySelectorAll('[data-move]'))button.disabled=!human?.submit||!!current?.paused;
 }
 function describeResult(value) {
   const actions=value.players.reduce((sum,p)=>sum+p.actions.length,0);
+  if(value.reason==='decision-unrecoverable')return 'MATCH FAILED · The interrupted decision could not be recovered safely · No winner';
+  if(value.reason==='time-cap')return 'MATCH STOPPED · Match time limit reached · No winner';
   if(value.status==='failed' && !actions) return 'MATCH FAILED — NO PLAYABLE ACTIONS RECORDED · '+(/timeout/.test(value.reason)?'TIMEOUT':/relay-unavailable/.test(value.reason)?'OFFLINE':'ERROR')+' · '+value.reason;
   if(value.status==='failed') return 'MATCH FAILED · '+value.reason+' · No winner';
   if(value.status==='stopped') return (value.reason==='cancelled'?'MATCH CANCELLED':'MATCH STOPPED')+' · '+value.reason+' · No winner';
@@ -258,7 +286,6 @@ function pauseReplay() { recordingPlaying=false;mediaGate.pause();panis?.setPaus
 function prepareReplay(value) {
   replayBonuses?.destroy();replayBonuses=null;
   replayStates=[];
-  const description=$('modeDescription');if(description)description.textContent=(value.challenge.mode==='fixed-placement'?'FIXED PLACEMENT':'RACE TO 1,000')+' · Local, unranked competition';
   try {
     replayData=replayRace(value,{collectFrames:true});
     const playable=value.players.some(p=>p.actions.length);
@@ -272,6 +299,7 @@ function seek(round) {
   if(!replayData || current?.running) return;
   recordingStarting++;mediaGate.cancel();recordingFinishing=false;pauseReplay();panis?.clear();current?.destroy();current=null;pendingRound=null;
   if(typeof cameraManager!=='undefined')cameraManager?.endClearShot();
+  describeMode('replay', {mode:report.challenge.mode,targetScore:report.target});
   replayRound=Math.max(0,Math.min(report.rounds.length,round));
   const states=replayData.frames[replayRound].map((snapshot,index)=>{
     const environment=createArenaEnvironment(report.challenge);environment.engine.deserialize(snapshot.board);
@@ -281,7 +309,7 @@ function seek(round) {
     environment.engine.on('clearGeometry',cells=>state.clearedCells.push(...cells));
     environment.engine.on('pieceLock',()=>state.pieces++);return state;
   });
-  replayBonuses?.destroy();replayBonuses=report.challenge.rulesVersion===AI_RULES_VERSION?new SharedBonusManager(states.map(s=>s.environment.engine),{seed:report.challenge.seed,round:replayRound}):null;
+  replayBonuses?.destroy();replayBonuses=report.challenge.rulesVersion===AI_RULES_VERSION?new SharedBonusManager(states.map(s=>s.environment.engine),{seed:report.challenge.seed,round:Math.min(replayRound,replayData.committedRounds??report.rounds.length)}):null;
   seen=[0,0];mount(states,report.depth);previews=states.map(s=>s.environment);replayStates=states;
   renderEvents.bonusSeen=new Set();identities(report.players);updateReplayPosition({effects:false});
   if(replayRound===0)panis?.reset();
@@ -312,22 +340,19 @@ function playbackStep() {
   replayTimer=null;
   if(!replayData || replayRound>=report.rounds.length) {pauseReplay();return;}
   if(!pendingRound) pendingRound={counts:report.rounds[replayRound],used:report.players.map(()=>0),offsets:report.players.map((_,side)=>report.rounds.slice(0,replayRound).reduce((sum,r)=>sum+r[side],0))};
-  const drops=[];
   for(const [side,state] of replayStates.entries()) {
     if(pendingRound.used[side]>=pendingRound.counts[side]) continue;
     const action=report.players[side].actions[pendingRound.offsets[side]+pendingRound.used[side]++];
-    const engine=state.environment.engine;
-    const piece=engine.currentPiece,landing=engine.projectedPiece[0];
-    if(action.type==='hardDrop'&&piece&&landing){
-      const cells=piece.blocks[0].y-landing.y;
-      if(cells>0)drops[side]={cells,piece:structuredClone(piece)};
-    }
     const result=state.environment.step(action);
     if(!result.actionSucceeded) {pauseReplay();throw Error('Validated replay action could not be reconstructed');}
     state.actions.push({...result.action});state.status='Replay · round '+(replayRound+1)+' · action '+pendingRound.used[side];
   }
-  draw(replayStates,drops);
-  if(pendingRound.used.every((count,side)=>count===pendingRound.counts[side])) {replayRound++;replayBonuses?.advanceRound();pendingRound=null;updateReplayPosition();}
+  draw(replayStates);
+  if(pendingRound.used.every((count,side)=>count===pendingRound.counts[side])) {
+    replayRound++;
+    if(replayRound<=(replayData.committedRounds??report.rounds.length))replayBonuses?.advanceRound();
+    pendingRound=null;updateReplayPosition();
+  }
   if(replayRound<report.rounds.length) {$('pauseReplay').disabled=false;schedulePlayback();}
   else {$('status').textContent=describeResult(report)+' · REPLAY · Recorded outcome';if(recordingMode)finishRecording();else pauseReplay();}
 }
@@ -357,9 +382,8 @@ function applyRecordingCamera(active){
   }else if(recordingCameraPrevious){cameraManager.restore(recordingCameraPrevious);recordingCameraPrevious=null;}
   cameraControls?.update(cameraManager.snapshot());
 }
-function replayActionDelay(){return Math.max(16,Number($('replayPace').value)/8);}
 function schedulePlayback(){
-  const next=()=>{if(recordingMode&&!recordingPlaying)return;replayTimer=setTimeout(playbackStep,replayActionDelay());};
+  const next=()=>{if(recordingMode&&!recordingPlaying)return;replayTimer=setTimeout(playbackStep,Math.max(16,Number($('replayPace').value)/8));};
   if(recordingMode){recordingPlaying=true;mediaGate.resume();mediaGate.hold(recordingBeat(),next);}else next();
 }
 function recordingBeat(){
@@ -391,16 +415,22 @@ async function startRecording(gesture,{restart=true}={}){
   if(version!==recordingStarting||!presentationActive)return;
   playReplay();
 }
-async function importReplay(file,{autoplay=true}={}) {
+async function importReplay(file) {
   if(current?.running) return;
-  pauseReplay();
   if(!file || file.size>20000000) throw Error('Choose a replay smaller than 20 MB');
-  const candidate=importMatchExport(JSON.parse(await file.text())).recording;
+  const input=JSON.parse(await file.text());
+  const candidate=importMatchExport(input).recording;
+  loadArchivedReplay(candidate,{autoplay:true});
+  await archivePlayedGame(input).catch(()=>{$('replayStatus').textContent='Replay loaded. Played Games storage is unavailable.';});
+}
+function loadArchivedReplay(candidate,{autoplay=false}={}) {
+  if(starting||current?.running)throw Error('Arena is busy');
+  pauseReplay();
   const verification=replayRace(candidate,{collectFrames:true});
   report=immutableConfiguration(candidate);replayData=verification;prepareReplay(report);
   $('mode').value='replay';updateMode();seek(0);$('export').disabled=false;$('exportMatchReport').disabled=false;
   $('status').textContent=replaySummary();
-  if(autoplay&&!recordingMode&&report.status==='completed' && report.players.some(p=>p.actions.length)) playReplay();
+  if(autoplay&&!recordingMode&&report.status==='completed'&&report.players.some(p=>p.actions.length))playReplay();
 }
 function renderEvents(events, {effects=true} = {}) {
   const bonusSeen=renderEvents.bonusSeen??=new Set();
@@ -475,6 +505,7 @@ try {
     else if(current?.running){if(current.paused)resumeMatch();else pauseMatch();}else void start();
   },onRecordingStart:EDITION.id==='full'?(gesture=>void startRecording(gesture)):null,onRecordingMode:setRecordingMode,onMatchSettings:updateMode,onRecordingView:applyRecordingCamera,
     onStep:seekScore,onDemoDepth:depth=>void loadDemo(depth)});
+  if(!embeddedView)initializePlayedGames($('arenaHighScores'), {openReplay:loadArchivedReplay});
   const controlsHost=embeddedView?window.parent.document.getElementById('arenaCommentatorDesk'):document.getElementById('commentatorDesk');
   panis=createPanisCommentator(document.querySelector('.boards'),{controlsHost});
   if(EDITION.id==='full')$('presentationCommentary').add(new Option('Panis & Ludi video','video'));
@@ -485,7 +516,7 @@ try {
     host=initializeEmbeddedArena({
       humanAction:(action,round)=>!!current?.running&&!current.paused&&round===current.timeline.round&&!!human?.submit?.(action),
       preferences:configurePresentation,recordingCamera:applyRecordingCamera,recordingMode:setRecordingMode,recordingStart:muted=>void startRecording(!muted),
-      pauseMatch,resumeMatch,
+      pauseMatch,resumeMatch,authorizeContinuation,openSavedCheckpoint,
       camera:payload=>{if(!cameraManager)throw Error('NOT_READY');return cameraManager.command(payload);},
       presentation:active=>{presentationActive=active;if(!active){recordingStarting++;pauseReplay();mediaGate.cancel();cameraManager?.endClearShot();}panis?.setVisible(active);if(active)for(const view of views)view.renderer.handleResize();},
       running:()=>!!current?.running,
@@ -493,25 +524,22 @@ try {
       start,stop:stopMatch,play:playReplay,pause:pauseReplay,
       restart:()=>{seek(0);playReplay();},seek:round=>{$('mode').value='replay';seek(round);},scoreSeek:direction=>seekScore(direction,true),
       pace:ms=>{$('replayPace').value=String(ms);},
-      load:record=>importReplay({size:JSON.stringify(record).length,text:async()=>JSON.stringify(record)}),
+      load:(record,{paused})=>loadArchivedReplay(record,{autoplay:!paused}),
       record:()=>report,
-      state:()=>({human:human&&current?.running?{side:'A',ready:!!human.submit&&!current.paused,round:current.timeline.round,turnLimitMs:current.challenge.perDecisionDeadlineMs,actionsLeft:Math.max(0,20-(human.actionsUsed||0))}:null,clock:COMPETITION_CLOCK,mode:mode(),running:!!current?.running,paused:!!current?.paused,preferences:presentationPreferences,replaying:replayTimer!==null||recordingPlaying,recordingMode,round:replayRound,rounds:report?.rounds.length||0,
+      state:()=>({human:human&&current?.running?{side:'A',ready:!!human.submit&&!current.paused,round:current.timeline.round,turnLimitMs:current.challenge.perDecisionDeadlineMs,actionsLeft:Math.max(0,20-(human.actionsUsed||0))}:null,clock:COMPETITION_CLOCK,mode:mode(),running:!!current?.running,paused:!!current?.paused,suspended:!!current?.suspended,canContinue:!!current?.canContinue,needsAuthorization:!!current?.needsAuthorization,preferences:presentationPreferences,replaying:replayTimer!==null||recordingPlaying,recordingMode,round:current?.running?current.timeline.round:replayRound,rounds:current?.running?current.challenge.piecesPerAgent:report?.rounds.length||0,
         recordedConfiguration:report?{targetScore:report.target,difficulty:report.challenge.difficulty,depth:report.depth,challenge:report.challenge.mode,pieces:report.challenge.piecesPerAgent,seed:report.seed}:null,
-        status:$('status').textContent,replayStatus:$('replayStatus').textContent,canReplay:!!replayData&&!!report?.players.some(p=>p.actions.length),canExport:!!report,
+        status:$('status').textContent,replayStatus:$('replayStatus').textContent,canReplay:!!replayData&&!!report?.players.some(p=>p.actions.length),canExport:!!report,savedCheckpoint,
         commentaryAudible:!!panis?.audible,boardRatio:boardSizing?.current??.5,
-        players:(current?.states||replayStates).map((s,index)=>({id:['A','B'][index],provider:s.provider||report?.players[index]?.provider||'',model:s.model||report?.players[index]?.model||'',name:views[index]?.hud?.subtitle?.textContent||'',score:s.environment.engine.score,pieces:s.pieces,lines:s.environment.engine.linesCleared,tokens:s.usageKnown?s.tokens:null})),camera:cameraManager?.snapshot()||null})
+        players:(current?.states||replayStates).map((s,index)=>({id:['A','B'][index],provider:s.provider||report?.players[index]?.provider||'',model:s.model||report?.players[index]?.model||'',name:views[index]?.hud?.subtitle?.textContent||'',score:s.environment.engine.score,pieces:s.pieces,lines:s.environment.engine.linesCleared,tokens:s.usageKnown?s.tokens:null,connections:(current?.telemetry.connections[index]||report?.execution?.players[index]?.connections||[]).slice(-6)})),camera:cameraManager?.snapshot()||null})
     });
   }
   if(!embeddedView){const panel=document.createElement('section');panel.setAttribute('aria-label','Arena camera controls');$('arenaCameraDesk').append(panel);cameraControls=initializeCameraControls(panel,{onCommand:payload=>cameraManager?.command(payload)});window.addEventListener('tetrais-camera-change',event=>{if(event.detail.id===cameraManager?.id)cameraControls.update(event.detail.state);});}
   const requested=query.get('mode');
   if(['live','battle','human','pilot'].includes(requested)) {$('mode').value='live';if(['human','pilot'].includes(requested))$('liveKind').value=requested;}
   if(requested==='replay')$('mode').value='replay';
-  if(streamView || publicEdition) {
-    if(requested!=='replay')$('mode').value='practice';
-    for(const option of [...$('mode').options])if(option.value==='live')option.remove();
-  }
+  if(streamView || publicEdition) {$('mode').value='practice';for(const option of [...$('mode').options])if(option.value==='live')option.remove();}
   if(streamView) {
-    document.body.classList.add('spectator-view');$('settingsLink')?.remove();
+    document.body.classList.add('spectator-view');$('settingsLink').remove();
     streamPreview=new StreamPreviewManager({});
     if(desk){document.querySelector('.arena-playfield').append(document.querySelector('.boards'));desk.panel.querySelector('[data-group="commentary"]').append(streamPreview.panel);desk.panel.querySelector('[data-slot="status"]').append(streamPreview.caption);}
   }
@@ -540,6 +568,8 @@ try {
   $('mode').addEventListener('change',updateMode);$('liveKind').addEventListener('change',updateMode);$('practiceStrategy').addEventListener('change',updateMode);
   $('start').addEventListener('click',start);$('stop').addEventListener('click',stopMatch);
   $('pauseMatch').addEventListener('click',pauseMatch);$('resumeMatch').addEventListener('click',resumeMatch);
+  $('authorizeContinuation').addEventListener('click',()=>void authorizeContinuation());
+  $('openSavedCheckpoint').addEventListener('click',()=>void openSavedCheckpoint().catch(()=>{$('replayStatus').textContent='Saved gameplay could not be opened.';}));
   $('restartMatch').addEventListener('click',async()=>{await stopMatch();await start();});
   for(const id of ['presentationEffects','presentationCommentary'])$(id).addEventListener('change',()=>{configurePresentation({effects:$('presentationEffects').checked,commentary:$('presentationCommentary').value});});
   $('playReplay').addEventListener('click',playReplay);$('pauseReplay').addEventListener('click',pauseReplay);
@@ -552,25 +582,10 @@ try {
   const moves={left:{type:'move',dx:-1,dy:0,dz:0},right:{type:'move',dx:1,dy:0,dz:0},back:{type:'move',dx:0,dy:0,dz:-1},front:{type:'move',dx:0,dy:0,dz:1},rotate:{type:'rotate',axis:'z'},drop:{type:'hardDrop'}};
   for(const button of document.querySelectorAll('[data-move]'))button.addEventListener('click',()=>human?.submit?.(moves[button.dataset.move]));
   document.addEventListener('keydown',e=>{if(!human || e.target.closest('input,select,textarea,button,[contenteditable="true"]') || e.ctrlKey || e.metaKey || e.altKey)return;const action=({arrowleft:moves.left,arrowright:moves.right,arrowup:moves.back,arrowdown:moves.front,' ':moves.drop,q:{type:'rotate',axis:'-z'},e:moves.rotate,w:{type:'rotate',axis:'x'},s:{type:'rotate',axis:'-x'},a:{type:'rotate',axis:'y'},d:{type:'rotate',axis:'-y'}})[e.key.toLowerCase()];if(action){e.preventDefault();human.submit(action);}});
-  window.addEventListener('storage',e=>{if(!embeddedView && e.key==='tetrais:ai-arena:text-settings:v4' && !current?.running && mode()!=='replay')updateMode();});
+  window.addEventListener('storage',e=>{if(!embeddedView && e.key===SETTINGS_KEY && !starting && !current?.running && mode()!=='replay')updateMode();});
   window.addEventListener('pagehide',()=>{recordingStarting++;mediaGate.cancel();recordingPlaying=false;presentationActive=false;layoutObserver?.disconnect();boardSizing?.destroy();cameraControls?.destroy();pauseReplay();current?.destroy();presentation?.destroy();panis?.destroy();desk?.destroy();soundtrack?.pause();streamPreview?.cleanup();destroyViews();cancelAnimationFrame(frame);});
   updateMode();
   if(requested==='demo')void loadDemo(EDITION.id==='full'&&query.get('depth')==='2'?2:1);
-  const archiveLink=$('matchArchiveLink'),archiveId=query.get('archive');
-  if(archiveLink&&archiveId&&!embeddedView) {
-    const base=new URL('./',archiveLink.href);
-    void import('../../src/arena/MatchArchive.js')
-      .then(({archiveReplay})=>archiveReplay(base,archiveId,query.get('source')))
-      .then(async bundle=>{
-        if(current?.running||!presentationActive||mode()!=='replay')return;
-        const text=JSON.stringify(bundle);
-        await importReplay({size:new TextEncoder().encode(text).byteLength,text:async()=>text},{autoplay:false});
-        desk.openRecordingScore();
-        setRecordingMode(true);
-        if(report.status==='completed')playReplay();
-      })
-      .catch(()=>{if(!current?.running)$('replayStatus').textContent='Archive replay unavailable. Return to the Match Archive or import the original export.';});
-  }
   cameraControls?.update(cameraManager.snapshot());
-  const animate=time=>{syncMatchControls();desk?.update({replay:mode()==='replay',playing:replayTimer!==null||recordingPlaying,ready:!!replayData&&!!report?.players.some(player=>player.actions.length),running:!!current?.running,paused:!!current?.paused,live:mode()==='live',round:replayRound,rounds:report?.rounds.length||0,commentaryAudible:!!panis?.audible});if(presentationActive && !document.hidden)for(const view of views)if(time-(view.lastRendered??-Infinity)>=view.renderer.frameInterval){view.lastRendered=time;updateReplayDrop(view,time);view.renderer.render(time);}frame=requestAnimationFrame(animate);};frame=requestAnimationFrame(animate);
+  const animate=time=>{syncMatchControls();desk?.update({replay:mode()==='replay',playing:replayTimer!==null||recordingPlaying,ready:!!replayData,running:!!current?.running,paused:!!current?.paused,suspended:!!current?.suspended,canContinue:!!current?.canContinue,live:mode()==='live',round:replayRound,rounds:report?.rounds.length||0,commentaryAudible:!!panis?.audible});if(presentationActive && !document.hidden)for(const view of views)if(time-(view.lastRendered??-Infinity)>=view.renderer.frameInterval){view.lastRendered=time;view.renderer.render(time);}frame=requestAnimationFrame(animate);};frame=requestAnimationFrame(animate);
 } catch {$('status').textContent='ERROR · Arena initialization failed. Check WebGL and required local assets.';$('start').disabled=true;}

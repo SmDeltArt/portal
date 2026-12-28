@@ -1,0 +1,415 @@
+/* Camera Overlay */
+.camera-overlay {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 250px;
+    height: 188px;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    border: 3px solid transparent; /* Default transparent border */
+    cursor: move;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    
+    /* CSS Variables for dynamic border intensity control */
+    --border-intensity: 0.3;
+    --border-opacity: 0.3;
+    --glow-intensity: 4.5px;
+    --border-width: 2px;
+    --border-color: #ffffff; /* Default white border color */
+    --border-color-rgb: 255, 255, 255; /* RGB values for rgba() */
+}
+
+.camera-overlay.shape-circle {
+    border-radius: 50%;
+    aspect-ratio: 1;
+    height: auto;
+}
+
+.camera-overlay.shape-rounded {
+    border-radius: 25px;
+}
+
+.camera-overlay.shape-hexagon {
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%) !important;
+    border-radius: 0 !important;
+    transform-origin: center center !important;
+}
+
+.camera-overlay.shape-star {
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%) !important;
+    border-radius: 0 !important;
+    transform-origin: center center !important;
+}
+
+.camera-overlay.shape-diamond {
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%) !important;
+    border-radius: 0 !important;
+    aspect-ratio: 1;
+    height: auto;
+    transform-origin: center center !important;
+}
+
+.camera-overlay.shape-triangle {
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%) !important;
+    border-radius: 0 !important;
+    aspect-ratio: 1;
+    height: auto;
+    transform-origin: center center !important;
+}
+
+/* SVG-based borders for complex shapes - offset by border width */
+.camera-overlay.shape-star.border-solid::before,
+.camera-overlay.shape-star.border-glowing::before,
+.camera-overlay.shape-star.border-animated::before,
+.camera-overlay.shape-star.border-neon::before,
+.camera-overlay.shape-diamond.border-solid::before,
+.camera-overlay.shape-diamond.border-glowing::before,
+.camera-overlay.shape-diamond.border-animated::before,
+.camera-overlay.shape-diamond.border-neon::before,
+.camera-overlay.shape-triangle.border-solid::before,
+.camera-overlay.shape-triangle.border-glowing::before,
+.camera-overlay.shape-triangle.border-animated::before,
+.camera-overlay.shape-triangle.border-neon::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background: var(--dynamic-svg-border);
+}
+
+/* Glowing effect filter */
+.camera-overlay.shape-star.border-glowing::before,
+.camera-overlay.shape-diamond.border-glowing::before,
+.camera-overlay.shape-triangle.border-glowing::before {
+    filter: drop-shadow(0 0 8px var(--border-color, #667eea)) drop-shadow(0 0 16px var(--border-color, #667eea));
+}
+
+/* Animated effect */
+.camera-overlay.shape-star.border-animated::before,
+.camera-overlay.shape-diamond.border-animated::before,
+.camera-overlay.shape-triangle.border-animated::before {
+    animation: borderPulse 3s ease-in-out infinite alternate;
+}
+
+/* Neon effect filter */
+.camera-overlay.shape-star.border-neon::before,
+.camera-overlay.shape-diamond.border-neon::before,
+.camera-overlay.shape-triangle.border-neon::before {
+    filter: drop-shadow(0 0 5px #00ff88) drop-shadow(0 0 10px #00ff88) drop-shadow(0 0 15px #00ff88);
+    animation: neonPulse 2s ease-in-out infinite alternate;
+}
+
+/* Hide regular borders for complex shapes with SVG borders */
+.camera-overlay.shape-star.border-solid,
+.camera-overlay.shape-diamond.border-solid,
+.camera-overlay.shape-triangle.border-solid,
+.camera-overlay.shape-star.border-glowing,
+.camera-overlay.shape-diamond.border-glowing,
+.camera-overlay.shape-triangle.border-glowing,
+.camera-overlay.shape-star.border-neon,
+.camera-overlay.shape-diamond.border-neon,
+.camera-overlay.shape-triangle.border-neon {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.camera-overlay.border-solid {
+    border: var(--border-width) solid rgba(var(--border-color-rgb), var(--border-opacity));
+    outline: none;
+}
+
+.camera-overlay.border-glowing {
+    border: var(--border-width) solid rgba(var(--border-color-rgb), var(--border-opacity));
+    outline: calc(var(--border-width) * 0.67) solid rgba(var(--border-color-rgb), calc(var(--border-opacity) * 0.3));
+    outline-offset: calc(var(--border-width) * 0.67);
+    box-shadow: 0 0 calc(var(--glow-intensity) * 2) rgba(var(--border-color-rgb), calc(var(--border-intensity) * 0.5)), 
+                0 0 calc(var(--glow-intensity) * 4) rgba(var(--border-color-rgb), calc(var(--border-intensity) * 0.3));
+}
+
+.camera-overlay.border-animated {
+    border: var(--border-width) solid rgba(102, 126, 234, var(--border-opacity));
+    outline: calc(var(--border-width) * 0.67) solid rgba(118, 75, 162, var(--border-opacity));
+    outline-offset: calc(var(--border-width) * 0.67);
+    animation: borderRotate 3s linear infinite;
+}
+
+@keyframes borderPulse {
+    0% { 
+        filter: drop-shadow(0 0 5px rgba(118, 75, 162, 0.6)) drop-shadow(0 0 10px rgba(102, 126, 234, 0.4));
+        opacity: 0.8;
+    }
+    100% { 
+        filter: drop-shadow(0 0 15px rgba(102, 126, 234, 0.8)) drop-shadow(0 0 25px rgba(118, 75, 162, 0.6));
+        opacity: 1;
+    }
+}
+
+@keyframes borderRotate {
+    0% { 
+        border-color: #667eea;
+        outline-color: #764ba2;
+    }
+    50% { 
+        border-color: #764ba2;
+        outline-color: #667eea;
+    }
+    100% { 
+        border-color: #667eea;
+        outline-color: #764ba2;
+    }
+}
+
+.camera-overlay.border-neon {
+    border: var(--border-width) solid rgba(0, 255, 136, var(--border-opacity));
+    outline: calc(var(--border-width) * 1.5) solid rgba(0, 255, 136, calc(var(--border-opacity) * 0.4));
+    outline-offset: calc(var(--border-width) * 1.5);
+    box-shadow: 0 0 var(--glow-intensity) rgba(0, 255, 136, var(--border-intensity)),
+                0 0 calc(var(--glow-intensity) * 2) rgba(0, 255, 136, calc(var(--border-intensity) * 0.7)),
+                0 0 calc(var(--glow-intensity) * 4) rgba(0, 255, 136, calc(var(--border-intensity) * 0.3));
+    animation: neonPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes neonPulse {
+    from { 
+        box-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88, 0 0 40px #00ff88;
+        outline-color: rgba(0, 255, 136, 0.4);
+    }
+    to { 
+        box-shadow: 0 0 20px #00ff88, 0 0 40px #00ff88, 0 0 60px #00ff88;
+        outline-color: rgba(0, 255, 136, 0.7);
+    }
+}
+
+/* Blur Background - Frosted glass effect around camera overlay */
+.camera-overlay.effect-blur-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: inherit;
+    filter: blur(10px);
+    z-index: -1;
+}
+
+/* Vignette Blur - Blurs edges of video, focus on center face */
+.camera-overlay.effect-vignette-blur #cameraVideo {
+    mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+}
+
+.camera-overlay.effect-vignette-blur::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    filter: blur(5px);
+    z-index: 1;
+    mask-image: radial-gradient(circle at center, transparent 35%, black 80%);
+    -webkit-mask-image: radial-gradient(circle at center, transparent 35%, black 80%);
+    pointer-events: none;
+}
+
+.camera-overlay.effect-vintage #cameraVideo {
+    filter: sepia(0.8) contrast(1.2) brightness(0.9) saturate(0.8);
+}
+
+.camera-overlay.effect-sepia #cameraVideo {
+    filter: sepia(1);
+}
+
+.camera-overlay.effect-grayscale #cameraVideo {
+    filter: grayscale(1);
+}
+
+.camera-overlay.effect-high-contrast #cameraVideo {
+    filter: contrast(1.5) brightness(1.1);
+}
+
+/* Auto Focus indicator - pulsing circle that tracks center */
+.camera-overlay.auto-focus::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgba(102, 126, 234, 0.9);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    animation: focusIndicator 4s ease-in-out infinite;
+    pointer-events: none;
+    box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+}
+
+/* Inner crosshair for auto-focus */
+.camera-overlay.auto-focus::before {
+    content: '+';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-size: 20px;
+    color: rgba(102, 126, 234, 0.8);
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    animation: focusCrosshair 4s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 5;
+    font-weight: 300;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes focusIndicator {
+    0%, 85%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+    5% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+    15%, 75% { opacity: 0.7; transform: translate(-50%, -50%) scale(1); }
+    40% { opacity: 0.4; transform: translate(-50%, -50%) scale(0.95); }
+}
+
+@keyframes focusCrosshair {
+    0%, 85%, 100% { opacity: 0; }
+    5%, 75% { opacity: 0.9; }
+    40% { opacity: 0.5; }
+}
+
+.camera-overlay.hover-scale-enabled:hover {
+    transform: scale(1.05);
+}
+
+.camera-overlay.hover-scale-disabled:hover {
+    transform: scale(1.02);
+}
+
+.camera-overlay:hover {
+    transform: scale(1.02);
+}
+
+.camera-overlay.dragging {
+    transform: scale(1.05);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.camera-overlay.dragging.shape-star {
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%) !important;
+    transform-origin: center center !important;
+}
+
+.camera-overlay.dragging.shape-hexagon {
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%) !important;
+    transform-origin: center center !important;
+}
+
+.camera-overlay.dragging.shape-diamond {
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%) !important;
+    transform-origin: center center !important;
+}
+
+.camera-overlay.shadow-0 { box-shadow: none; }
+.camera-overlay.shadow-20 { box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); }
+.camera-overlay.shadow-40 { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4); }
+.camera-overlay.shadow-60 { box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6); }
+.camera-overlay.shadow-80 { box-shadow: 0 8px 40px rgba(0, 0, 0, 0.8); }
+.camera-overlay.shadow-100 { box-shadow: 0 10px 50px rgba(0, 0, 0, 1); }
+
+#cameraVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #2d3748;
+    
+    /* Smooth transitions for zoom, crop, and mirror transformations */
+    transition: transform 0.3s ease, clip-path 0.3s ease, margin 0.3s ease;
+    transform-origin: center center;
+    
+    /* Ensure video stays centered during transformations */
+    display: block;
+}
+
+.camera-controls-mini {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 4px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 4px 8px;
+    border-radius: 20px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.camera-overlay:hover .camera-controls-mini {
+    opacity: 1;
+}
+
+.camera-controls-mini button {
+    background: none;
+    border: none;
+    color: white;
+    padding: 4px;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 12px;
+    transition: background 0.2s;
+}
+
+.camera-controls-mini button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Dual camera button - hidden by default (desktop) */
+.dual-camera-btn {
+    display: none !important;
+}
+
+/* Active state for dual camera button */
+.dual-camera-btn.active {
+    background: rgba(0, 200, 100, 0.5) !important;
+    color: #00ff88 !important;
+}
+
+.drag-handle {
+    cursor: move !important;
+}
+
+/* Audio Visualizer */
+.audio-visualizer {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    width: 200px;
+    height: 60px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    z-index: 998;
+    display: none;
+    transition: all 0.3s ease;
+    cursor: grab;
+    user-select: none;
+}
+
+.audio-visualizer:hover {
+    background: rgba(0, 0, 0, 0.9);
+}
+
+.audio-visualizer:active {
+    cursor: grabbing;
+}

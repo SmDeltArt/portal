@@ -1,0 +1,460 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:mf="https://smdeltart.com/ns/media-forge#"><metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="#cu-smai-studio-source"><dc:title xmlns:dc="http://purl.org/dc/elements/1.1/">API</dc:title><dc:description xmlns:dc="http://purl.org/dc/elements/1.1/">API-Settings branding by CAD-DELTAI widgets smart-brand-forge</dc:description><dc:language xmlns:dc="http://purl.org/dc/elements/1.1/">en</dc:language><dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Benoît Descy (BenDes)</dc:creator><dc:rights xmlns:dc="http://purl.org/dc/elements/1.1/">© 2026 Benoît Descy. All rights reserved.</dc:rights><dc:identifier xmlns:dc="http://purl.org/dc/elements/1.1/">cu-smai-studio-source</dc:identifier><mf:assetRole xmlns:mf="https://smdeltart.com/ns/media-forge#">source</mf:assetRole><mf:variant xmlns:mf="https://smdeltart.com/ns/media-forge#">animated</mf:variant><mf:brandDomain xmlns:mf="https://smdeltart.com/ns/media-forge#">studio.caddeltai.com</mf:brandDomain><mf:version xmlns:mf="https://smdeltart.com/ns/media-forge#">001</mf:version><dcterms:created xmlns:dcterms="http://purl.org/dc/terms/">2026-12-05T20:44:18.709Z</dcterms:created><mf:generator xmlns:mf="https://smdeltart.com/ns/media-forge#">MF-Branding</mf:generator><dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">https://caddeltai.com/</dc:creator><dc:subject xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Bag><rdf:li>api</rdf:li></rdf:Bag></dc:subject></rdf:Description></rdf:RDF></metadata><desc>API-Settings branding by CAD-DELTAI widgets smart-brand-forge</desc><title>API</title><rect x="0" y="0" width="1080" height="1080" fill="#030413" data-workflow-background="true"/><svg xmlns="http://www.w3.org/2000/svg" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:mf="https://smdeltart.com/ns/media-forge#" width="1080" height="1080" viewBox="0 0 1080 1080" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="square-1080x1080Title square-1080x1080Desc" x="0" y="0"><metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="https://studio.smdeltart.com/"><dc:title xmlns:dc="http://purl.org/dc/elements/1.1/">Streaming-Studio</dc:title><dc:description xmlns:dc="http://purl.org/dc/elements/1.1/">Live Streaming - direct video maker AI powerised</dc:description><dc:language xmlns:dc="http://purl.org/dc/elements/1.1/">en</dc:language><dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Benoît Descy (BenDes)</dc:creator><dc:rights xmlns:dc="http://purl.org/dc/elements/1.1/">© 2026 Benoît Descy. All rights reserved.</dc:rights><dc:identifier xmlns:dc="http://purl.org/dc/elements/1.1/">cu-smai-studio-streaming-studio</dc:identifier><mf:assetRole xmlns:mf="https://smdeltart.com/ns/media-forge#">source</mf:assetRole><mf:variant xmlns:mf="https://smdeltart.com/ns/media-forge#">animated</mf:variant><mf:version xmlns:mf="https://smdeltart.com/ns/media-forge#">001</mf:version><dcterms:created xmlns:dcterms="http://purl.org/dc/terms/">2026-08-08T08:38:07.583Z</dcterms:created><mf:generator xmlns:mf="https://smdeltart.com/ns/media-forge#">MF-Branding</mf:generator><dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">https://caddeltai.com/</dc:creator><dcterms:isReferencedBy xmlns:dcterms="http://purl.org/dc/terms/">https://studio.smdeltart.com/</dcterms:isReferencedBy><dc:subject xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Bag><rdf:li>ai-api</rdf:li><rdf:li>brand</rdf:li><rdf:li>caddeltai</rdf:li></rdf:Bag></dc:subject></rdf:Description></rdf:RDF></metadata>
+  <title id="square-1080x1080Title">Streaming-Studio</title>
+  <desc id="square-1080x1080Desc">Live Streaming - direct video maker AI powerised</desc>
+
+  <defs>
+    <linearGradient id="bgBase" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#202938"/>
+      <stop offset="52%" stop-color="#1c2432"/>
+      <stop offset="100%" stop-color="#151d29"/>
+    </linearGradient>
+    <radialGradient id="studioGlow" cx="46%" cy="43%" r="70%">
+      <stop offset="0%" stop-color="#00d4ff" stop-opacity=".14"/>
+      <stop offset="34%" stop-color="#7c3aed" stop-opacity=".08"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      <animate attributeName="cx" values="43%;56%;43%" dur="15s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="38%;50%;38%" dur="18s" repeatCount="indefinite"/>
+    </radialGradient>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#303030" stroke-width="1"/>
+      <path d="M40 0V80M0 40H80" fill="none" stroke="#00ffff" stroke-opacity=".028" stroke-width="1"/>
+      <animateTransform attributeName="patternTransform" type="translate" values="0 0;-80 0;0 0" dur="28s" repeatCount="indefinite"/>
+    </pattern>
+    <linearGradient id="gbar" x1="0%" x2="100%" y1="0%" y2="0%">
+      <stop offset="0%" stop-color="#222a38"/>
+      <stop offset="8%" stop-color="#00ffff"/>
+      <stop offset="35%" stop-color="#1dff00"/>
+      <stop offset="62%" stop-color="#fcf20a"/>
+      <stop offset="88%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#222a38"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-.18 0;.18 0;-.18 0" dur="7s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" x2="100%" y1="0%" y2="0%">
+      <stop offset="0%" stop-color="#f0f4f8"/>
+      <stop offset="30%" stop-color="#ffffff"/>
+      <stop offset="52%" stop-color="#00d4ff"/>
+      <stop offset="74%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#f0f4f8"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-.18 0;.18 0;-.18 0" dur="6.2s" repeatCount="indefinite"/>
+    </linearGradient>
+    <linearGradient id="studioStroke" x1="0%" x2="100%" y1="0%" y2="100%">
+      <stop offset="0%" stop-color="#00d4ff"/>
+      <stop offset="48%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="-.25 0;.25 0;-.25 0" dur="5.5s" repeatCount="indefinite"/>
+    </linearGradient>
+    <filter id="titleShadow" x="-10%" y="-20%" width="120%" height="145%">
+      <feDropShadow dx="0" dy="5" stdDeviation="0" flood-color="#1b2230" flood-opacity=".95"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#00d4ff" flood-opacity=".18"/>
+    </filter>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0  0 0 0 0 .78  0 0 0 0 1  0 0 0 .45 0" result="cyan"/>
+      <feMerge><feMergeNode in="cyan"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="badgeGlow" x="-35%" y="-35%" width="170%" height="170%">
+      <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#00d4ff" flood-opacity=".24"/>
+      <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#7c3aed" flood-opacity=".18"/>
+    </filter>
+    <symbol id="streamingLogoExact" viewBox="-5 -5 77 77">
+      <defs>
+    <!-- Animated gradient for stroke - cycles blue → purple → fuchsia -->
+    <linearGradient id="smartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00d4ff">
+        <animate attributeName="stop-color" values="#00d4ff;#7c3aed;#a855f7;#00d4ff" dur="4s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" stop-color="#7c3aed">
+        <animate attributeName="stop-color" values="#7c3aed;#a855f7;#00d4ff;#7c3aed" dur="4s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#a855f7">
+        <animate attributeName="stop-color" values="#a855f7;#00d4ff;#7c3aed;#a855f7" dur="4s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    
+    <!-- Subtle glow filter -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="0.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  
+    <symbol id="smartLogoCentered" viewBox="1060 250 512 136">
+      <defs>
+  <linearGradient id="gbar" x1="0%" x2="100%" y1="0%" y2="0%">
+    <stop offset="0%" stop-color="transparent"/>
+    <stop offset="10%" stop-color="#00ffff"/>
+    <stop offset="45%" stop-color="#1dff00"/>
+    <stop offset="90%" stop-color="#fcf20a"/>
+    <stop offset="100%" stop-color="transparent"/>
+  </linearGradient>
+  <filter id="tsf" x="-5%" y="-10%" width="115%" height="130%">
+    <feDropShadow dx="3" dy="3" stdDeviation="0" flood-opacity="1">
+      <animate attributeName="flood-color" values="#003535;#094400;#404100" keyTimes="0;0.333;0.667" calcMode="discrete" dur="3.78s" repeatCount="indefinite"/>
+    </feDropShadow>
+  </filter>
+</defs>
+<rect width="2560" height="1440" fill="none"/>
+<rect x="0" y="1364" width="2560" height="4" fill="url(#gbar)"/>
+<text x="1280" y="1404" text-anchor="middle" dominant-baseline="middle" fill="#3a5570" font-family="Segoe UI,Tahoma,Verdana,sans-serif" font-size="33" font-weight="300">SmΔrt Collection Widgets  ·  smdeltart.com  ·  @SmDeltArt</text>
+<g transform="translate(1319 317)">
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="0;120;120;240;240;360;360" keyTimes="0;0.254;0.333;0.587;0.667;0.921;1" dur="3.78s" repeatCount="indefinite" calcMode="linear"/>
+    <g transform="scale(4.0625)">
+      <g transform="translate(-16 -17.78)">
+        <polygon points="16,5.33 26.67,24 5.33,24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <animate attributeName="stroke" values="#00ffff;#1dff00;#fcf20a" keyTimes="0;0.333;0.667" calcMode="discrete" dur="3.78s" repeatCount="indefinite"/>
+        </polygon>
+      </g>
+    </g>
+  </g>
+</g>
+<text x="1073" y="355.5" text-anchor="start" font-family="Segoe UI,Tahoma,Geneva,Verdana,sans-serif" font-size="110" font-weight="450" fill="#f0f4f8" dominant-baseline="alphabetic" filter="url(#tsf)">Sm</text>
+<text x="1412.18359375" y="355.5" text-anchor="start" font-family="Segoe UI,Tahoma,Geneva,Verdana,sans-serif" font-size="110" font-weight="450" fill="#f0f4f8" dominant-baseline="alphabetic" filter="url(#tsf)">rt</text>
+<text x="1280" y="467.5" text-anchor="middle" dominant-baseline="alphabetic" font-family="Segoe UI,Tahoma,Geneva,Verdana,sans-serif" font-size="86" font-weight="450" fill="#f0f4f8" paint-order="stroke fill" stroke-width="6" stroke-linejoin="round">
+  Widgets
+  <animate attributeName="stroke" values="#00ffff;#1dff00;#fcf20a" keyTimes="0;0.333;0.667" calcMode="discrete" dur="3.78s" repeatCount="indefinite"/>
+</text>
+<text x="1280" y="535.5" text-anchor="middle" dominant-baseline="alphabetic" font-family="Segoe UI,Helvetica Neue,sans-serif" font-size="44" font-weight="300" fill="#00ffff" opacity="1">
+  Self-made Δ it real time
+  <animate attributeName="opacity" values="1;0;0" keyTimes="0;0.333;0.667" calcMode="discrete" dur="3.78s" repeatCount="indefinite"/>
+</text>
+<text x="1280" y="535.5" text-anchor="middle" dominant-baseline="alphabetic" font-family="Segoe UI,Helvetica Neue,sans-serif" font-size="44" font-weight="300" fill="#1dff00" opacity="0">
+  Self-made Widgets it real time
+  <animate attributeName="opacity" values="0;1;0" keyTimes="0;0.333;0.667" calcMode="discrete" dur="3.78s" repeatCount="indefinite"/>
+</text>
+<text x="1280" y="535.5" text-anchor="middle" dominant-baseline="alphabetic" font-family="Segoe UI,Helvetica Neue,sans-serif" font-size="44" font-weight="300" fill="#fcf20a" opacity="0">
+  Self-made SmDeltArt.com it real time
+  <animate attributeName="opacity" values="0;0;1" keyTimes="0;0.333;0.667" calcMode="discrete" dur="3.78s" repeatCount="indefinite"/>
+</text>
+<text x="1280" y="593.5" text-anchor="middle" dominant-baseline="alphabetic" font-family="Cascadia Code,JetBrains Mono,Fira Code,monospace" font-size="32" font-weight="300" fill="#486070">Clipboard  ·  Code  ·  3D  ·  IceOff  ·  SVG  ·  API</text>
+<svg x="305" y="717" width="150" height="150" viewBox="0 0 48 48" overflow="visible">
+
+  <path d="M16 10h16a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4Z" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M19 10.5V8.5A2.5 2.5 0 0 1 21.5 6h5A2.5 2.5 0 0 1 29 8.5v2" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M19 12h10" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M24 18v14l-5-8h10l-5 8" stroke="#facc15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="0 40">
+    <animate attributeName="stroke-dasharray" values="0 40;10 30;20 20;30 10;40 0" dur="0.9s" begin="0s;c1.end;c2.end;c3.end;c4.end;c5.end;c6.end;c7.end;c8.end" fill="freeze"/>
+    <animateTransform attributeName="transform" type="rotate" values="0 24 25;0 24 25;-24 24 25;-24 24 25" keyTimes="0;0.55;0.8;1" dur="0.9s" begin="0s;c1.end;c2.end;c3.end;c4.end;c5.end;c6.end;c7.end;c8.end" fill="freeze"/>
+    <animate id="c1" attributeName="stroke" values="#facc15;#facc15" dur="0.9s" begin="0s" fill="freeze"/>
+    <animate id="c2" attributeName="stroke" values="#facc15;#22d3ee" dur="0.9s" begin="c1.end" fill="freeze"/>
+    <animate id="c3" attributeName="stroke" values="#22d3ee;#16a34a" dur="0.9s" begin="c2.end" fill="freeze"/>
+    <animate id="c4" attributeName="stroke" values="#16a34a;#facc15" dur="0.9s" begin="c3.end" fill="freeze"/>
+    <animate id="c5" attributeName="stroke" values="#facc15;#22d3ee" dur="0.9s" begin="c4.end" fill="freeze"/>
+    <animate id="c6" attributeName="stroke" values="#22d3ee;#16a34a" dur="0.9s" begin="c5.end" fill="freeze"/>
+    <animate id="c7" attributeName="stroke" values="#16a34a;#16a34a" dur="0.9s" begin="c6.end" fill="freeze"/>
+    <animate id="c8" attributeName="stroke" values="#16a34a;#facc15" dur="0.9s" begin="c7.end" fill="freeze"/>
+    <animate id="c9" attributeName="stroke" values="#facc15;#22d3ee" dur="0.9s" begin="c8.end" fill="freeze"/>
+  </path>
+
+</svg>
+<text x="380" y="927" text-anchor="middle" fill="#1dff00" font-family="Segoe UI,sans-serif" font-size="46" font-weight="500">Clipboard</text>
+<text x="380" y="979" text-anchor="middle" opacity="0.58" fill="#1dff00" font-family="Segoe UI,sans-serif" font-size="30" font-weight="300">clipboard suite</text>
+<svg x="665" y="717" width="150" height="150" viewBox="0 0 24 24" overflow="visible">
+
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="50%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="4" width="18" height="16" rx="2.5" stroke="#ffffff" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+  <line x1="3" y1="8" x2="21" y2="8" stroke="#ffffff" stroke-width="1" stroke-linecap="round" fill="none"/>
+  <circle cx="6" cy="6" r="0.75" fill="#facc15"><animate attributeName="fill" values="#facc15;#22c55e;#06b6d4;#facc15" dur="1.8s" repeatCount="indefinite"/></circle>
+  <circle cx="8.5" cy="6" r="0.75" fill="#22c55e"><animate attributeName="fill" values="#22c55e;#06b6d4;#facc15;#22c55e" dur="1.8s" repeatCount="indefinite"/></circle>
+  <circle cx="11" cy="6" r="0.75" fill="#06b6d4"><animate attributeName="fill" values="#06b6d4;#facc15;#22c55e;#06b6d4" dur="1.8s" repeatCount="indefinite"/></circle>
+  <path d="M9 11.5 6.5 14 9 16.5" stroke="url(#g)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8" stroke-dashoffset="8"><animate attributeName="stroke-dashoffset" values="8;0" dur="1.2s" repeatCount="indefinite"/></path>
+  <path d="M15 11.5 17.5 14 15 16.5" stroke="url(#g)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8" stroke-dashoffset="8"><animate attributeName="stroke-dashoffset" values="8;0" dur="1.2s" begin="0.2s" repeatCount="indefinite"/></path>
+  <path d="M13 10.5 11 17.5" stroke="url(#g)" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="8" stroke-dashoffset="8"><animate attributeName="stroke-dashoffset" values="8;0" dur="1.2s" begin="0.4s" repeatCount="indefinite"/></path>
+
+</svg>
+<text x="740" y="927" text-anchor="middle" fill="#00ffff" font-family="Segoe UI,sans-serif" font-size="46" font-weight="500">Code Editor</text>
+<text x="740" y="979" text-anchor="middle" opacity="0.58" fill="#00ffff" font-family="Segoe UI,sans-serif" font-size="30" font-weight="300">code and preview</text>
+<svg x="1025" y="717" width="150" height="150" viewBox="0 0 24 24" overflow="visible">
+
+  <g stroke="#d0d0d0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path d="M12 3L19 7L12 11L5 7L12 3Z" fill="#60a5fa" fill-opacity="0">
+      <animate attributeName="fill-opacity" values="0;0;0;0.9;0.9" keyTimes="0;0.12;0.32;0.42;1" dur="3s" repeatCount="indefinite"/>
+    </path>
+    <path d="M5 7V15L12 19V11L5 7Z" fill="#34d399" fill-opacity="0">
+      <animate attributeName="fill-opacity" values="0;0;0;0;0.9;0.9" keyTimes="0;0.32;0.42;0.62;0.72;1" dur="3s" repeatCount="indefinite"/>
+    </path>
+    <path d="M19 7V15L12 19V11L19 7Z" fill="#f59e0b" fill-opacity="0">
+      <animate attributeName="fill-opacity" values="0;0;0;0;0;0.9;0.9" keyTimes="0;0.42;0.72;0.82;0.9;0.94;1" dur="3s" repeatCount="indefinite"/>
+    </path>
+    <path d="M12 3L19 7L12 11L5 7L12 3Z" stroke-dasharray="28" stroke-dashoffset="28">
+      <animate attributeName="stroke-dashoffset" values="28;28;0;0" keyTimes="0;0.12;0.32;1" dur="3s" repeatCount="indefinite"/>
+    </path>
+    <path d="M5 7V15L12 19V11L5 7Z" stroke-dasharray="26" stroke-dashoffset="26">
+      <animate attributeName="stroke-dashoffset" values="26;26;26;0;0" keyTimes="0;0.32;0.42;0.62;1" dur="3s" repeatCount="indefinite"/>
+    </path>
+    <path d="M19 7V15L12 19V11L19 7Z" stroke-dasharray="26" stroke-dashoffset="26">
+      <animate attributeName="stroke-dashoffset" values="26;26;26;26;0;0" keyTimes="0;0.42;0.72;0.82;0.94;1" dur="3s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+</svg>
+<text x="1100" y="927" text-anchor="middle" fill="#fcf20a" font-family="Segoe UI,sans-serif" font-size="46" font-weight="500">3D Editor</text>
+<text x="1100" y="979" text-anchor="middle" opacity="0.58" fill="#fcf20a" font-family="Segoe UI,sans-serif" font-size="30" font-weight="300">3d building software</text>
+<svg x="1385" y="717" width="150" height="150" viewBox="0 0 64 64" overflow="visible">
+
+  <defs>
+    <linearGradient id="ig" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+      <animate attributeName="x1" values="-100%;0%;-100%" dur="5s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0%;100%;0%" dur="5s" repeatCount="indefinite"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .fl { transform-origin:32px 32px; animation:spin24 24s linear infinite }
+    .sp { stroke:url(#ig); stroke-width:3; stroke-linecap:round; fill:none;
+          stroke-dasharray:10 50; animation:dash 2.6s linear infinite }
+    .co { fill:url(#ig); transform-origin:32px 32px; animation:pulse 2.4s ease-in-out infinite }
+    @keyframes dash   { from{stroke-dashoffset:0}   to{stroke-dashoffset:-60} }
+    @keyframes pulse  { 0%,100%{transform:scale(1);opacity:.95} 50%{transform:scale(1.18);opacity:1} }
+    @keyframes spin24 { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+  </style>
+  <g class="fl">
+    <g class="sp">
+      <line x1="32" y1="12" x2="32" y2="22"/>
+      <line x1="32" y1="42" x2="32" y2="52"/>
+      <line x1="12" y1="32" x2="22" y2="32"/>
+      <line x1="42" y1="32" x2="52" y2="32"/>
+      <line x1="18" y1="18" x2="25" y2="25"/>
+      <line x1="39" y1="39" x2="46" y2="46"/>
+      <line x1="46" y1="18" x2="39" y2="25"/>
+      <line x1="25" y1="39" x2="18" y2="46"/>
+    </g>
+  </g>
+  <circle class="co" cx="32" cy="32" r="5.5"/>
+
+</svg>
+<text x="1460" y="927" text-anchor="middle" fill="#1dff00" font-family="Segoe UI,sans-serif" font-size="46" font-weight="500">IceOff</text>
+<text x="1460" y="979" text-anchor="middle" opacity="0.58" fill="#1dff00" font-family="Segoe UI,sans-serif" font-size="30" font-weight="300">text &amp; table off-ice</text>
+<svg x="1745" y="717" width="150" height="150" viewBox="0 0 64 64" overflow="visible">
+
+  <path d="M18 14c-5 0-8 3-8 7 0 10 16 5 16 15 0 4-3 7-8 7-4 0-7-2-10-5" stroke="#facc15" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100">
+    <animate attributeName="stroke-dashoffset" from="100" to="0" dur="0.9s" begin="0s" fill="freeze"/>
+  </path>
+  <path d="M28 16l6 28 6-28" stroke="#22d3ee" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100">
+    <animate attributeName="stroke-dashoffset" from="100" to="0" dur="0.7s" begin="0.8s" fill="freeze"/>
+  </path>
+  <path d="M54 20c-2-3-5-4-8-4-6 0-10 6-10 14s4 14 10 14c4 0 8-2 8-7v-3h-7" stroke="#22c55e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100">
+    <animate attributeName="stroke-dashoffset" from="100" to="0" dur="0.9s" begin="1.4s" fill="freeze"/>
+  </path>
+
+</svg>
+<text x="1820" y="927" text-anchor="middle" fill="#00ffff" font-family="Segoe UI,sans-serif" font-size="46" font-weight="500">SVG Editor</text>
+<text x="1820" y="979" text-anchor="middle" opacity="0.58" fill="#00ffff" font-family="Segoe UI,sans-serif" font-size="30" font-weight="300">icon to animation</text>
+<svg x="2105" y="717" width="150" height="150" viewBox="0 0 32 32" overflow="visible">
+
+  <path d="M8 24 L16 8 L24 24 Z" fill="#262261" stroke="#2baae2" stroke-width="3.25" stroke-linecap="round" stroke-linejoin="round">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="1.6s" repeatCount="indefinite"/>
+  </path>
+  <line x1="27" y1="10" x2="27" y2="22" fill="none" stroke="#2baae2" stroke-width="3.25" stroke-linecap="round" stroke-linejoin="round">
+    <animate attributeName="y1" values="12;10;12" dur="1.6s" repeatCount="indefinite"/>
+    <animate attributeName="y2" values="20;22;20" dur="1.6s" repeatCount="indefinite"/>
+  </line>
+  <line x1="27" y1="8" x2="27" y2="8" fill="none" stroke="#2baae2" stroke-width="3.25" stroke-linecap="round" stroke-linejoin="round">
+    <animate attributeName="opacity" values="0;1;0" dur="1.6s" repeatCount="indefinite"/>
+  </line>
+
+</svg>
+<text x="2180" y="927" text-anchor="middle" fill="#fcf20a" font-family="Segoe UI,sans-serif" font-size="46" font-weight="500">API Settings</text>
+<text x="2180" y="979" text-anchor="middle" opacity="0.58" fill="#fcf20a" font-family="Segoe UI,sans-serif" font-size="30" font-weight="300">CAD-ΔI model bridge</text>
+    </symbol>
+  </defs>
+  
+  <!-- The S logo path with stroke draw animation -->
+  <path fill="none" stroke="url(#smartGradient)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" d="m 9.4447191,8.4886979 c 0.8430119,-0.77739 1.9967439,-1.63578 3.0889699,-2.17945 1.092225,-0.54368 1.711484,-0.85152 2.520636,-1.22307 0.809152,-0.37154 1.701646,-0.72743 4.535161,-0.8858 1.415559,-0.0791 11.276179,-0.18771 15.868178,-0.15906 7.54902,0.0473 8.34469,0.0405 9.04416,0.5475 0.56168,0.40714 0.31488,0.97843 0.43213,3.60609 0.0719,1.61138 0.13725,3.1333201 -0.16442,3.4974401 -0.47519,0.57358 -8.21423,0.26242 -13.702334,0.30014 -7.917995,0.0544 -7.921575,0.7185 -9.164915,1.287 -1.933198,0.88393 -1.642553,0.8686 -3.208957,2.30832 -0.858254,0.78882 -1.856885,2.7553 -1.897742,4.12412 -0.111376,3.7311 0.06564,4.26923 1.700291,6.55 0.730399,1.01913 2.112705,1.84247 3.541218,2.55033 1.374277,0.68098 2.168253,0.96648 4.055602,1.54329 1.382697,0.42256 2.775939,0.67139 7.127397,1.69999 5.19498,1.22798 9.10422,4.41933 11.1782,8.45673 1.92329,3.74406 2.05875,7.62687 0.67808,11.98132 -1.61952,5.10768 -4.90197,8.86056 -10.13075,11.30728 -1.95767,0.91605 -3.546356,1.92229 -5.829208,2.49423 -2.20196,0.55169 -4.852712,0.58219 -4.852712,0.70269 0,0.10352 1.536634,0.37046 2.317524,0.43509 l 2.077284,0.10556 c 0.825306,0.0683 3.282292,0.10061 4.192222,-0.0185 4.73102,-0.61918 8.71851,-2.01164 11.74428,-5.23093 7.66553,-8.1558 8.10405,-22.85616 -1.13038,-30.00136 -1.2296,-0.95141 -2.93795,-1.8455 -4.51865,-2.61248 -1.84067,-0.89313 -3.73614,-1.33035 -6.09195,-1.8367 -4.852495,-1.04301 -6.489341,-1.20945 -8.372601,-2.12735 -1.359979,-0.66286 -3.43199,-1.87726 -3.64168,-2.80052 -0.291492,-1.28339 -0.19883,-2.55115 0.411569,-3.49936 1.651373,-2.56535 3.747512,-3.31168 9.085393,-3.40415 3.548039,-0.0857 25.201899,-0.37606 27.197699,-0.23938 0.61769,0.0423 4.34603,-0.0167 5.14895,0.39367 1.134,0.57954 1.08699,0.82132 1.11095,2.91395 -0.0176,0.74101 0.0145,2.59843 -0.0395,12.9592 -0.0336,6.45926 -0.0134,11.7158 0.0227,12.31028 0.14288,2.36261 -0.29926,3.00483 -0.80657,3.33174 -0.68316,0.44019 -1.28936,0.48583 -4.86101,0.57125 -4.60612,0.11016 -4.65102,-0.28312 -4.94344,0.41177 -0.0857,0.20357 -0.16492,1.85507 -0.23122,2.39586 -0.23154,1.88902 -0.003,1.39398 3.75598,1.4895 6.00046,0.15247 7.7679,-0.53476 8.80565,-1.81087 1.08093,-1.32917 1.70297,-1.30637 2.0662,-5.23618 0.14357,-2.9275 -0.18314,-24.82787 -0.006,-26.80412 0.23067,-2.57816 -0.48438,-3.84803 -1.32573,-4.75104 -0.92116,-0.98866 -2.28217,-1.97895 -5.19745,-2.13119 -1.08566,-0.0568 -2.98939,0.0457 -4.16147,0.0435 -2.81309,-0.004 -6.7641,0.0739 -7.54111,-0.12706 -1.04193,-0.26946 -0.43663,-1.12997 -0.65632,-2.1220201 -0.0388,-2.56555 0.0248,-4.06362 -0.0873,-4.94448 -0.25883,-2.032742 -0.98565,-3.231359 -2.84164,-4.12323897 -0.77591,-0.372854 -2.76002,-0.151795 -3.79993,-0.236375 -2.37533,-0.192955 -20.972788,-0.23391 -23.497953,-0.04169 -1.73632,0.132159 -1.729865,0.147218 -3.167262,0.483749 -1.437387,0.33654097 -2.924766,1.21897497 -4.107559,1.73935797 -2.3655959,1.040757 -4.2663449,2.428667 -5.8796049,4.081597 -1.717204,1.75942 -1.479177,1.7302 -2.487322,3.39679 -1.008156,1.6665901 -1.717931,3.8507601 -2.16627897,5.8851301 -0.209515,0.95066 -0.505499,2.24523 -0.507777,4.26472 -0.0022,2.05388 0.02636,2.47479 0.244211,3.44046 0.70907097,3.1439 2.00582197,6.56418 4.16424497,9.04463 2.158424,2.48045 3.740048,4.28555 7.2564759,5.9976 2.222498,1.08207 5.622331,1.79768 8.470958,2.5811 3.270698,0.89951 6.162418,1.58737 7.297691,2.1393 1.298216,0.63113 2.194009,1.47901 2.554414,2.41779 0.339054,0.88318 0.257978,2.63795 0.0076,3.49807 -0.725929,2.49655 -2.92713,4.17555 -6.965754,5.49416 -3.449327,1.12623 -6.917022,1.56054 -12.590549,1.57699 -2.0062879,0.005 -3.0524479,0.061 -3.6849359,0.0275 -0.632487,-0.0335 -0.984472,-0.2087 -1.336056,-0.55776 -0.408466,-0.40553 -0.510805,-0.63541 -0.585403,-0.99184 -0.07464,-0.35641 0.06499,-1.20958 -0.01942,-4.44859 -0.115455,-4.42793 0.07529,-8.11279 -0.254626,-9.43874 -0.179887,-0.723 -0.504762,-0.99956 -0.951415,-1.26801 -0.446665,-0.26846 -1.61786,-0.34177 -2.134187,0.0151 -0.62359097,0.43087 -0.80447697,0.44382 -0.96656097,1.36886 -0.276346,1.57714 -0.05924,4.33488 -0.03428,7.22871 0.02495,2.89385 -0.104368,6.18559 0.207194,7.55899 0.47052197,2.07411 1.64629597,4.01554 4.84793997,4.82692 1.432602,0.36306 4.094539,0.16603 6.3848649,0.0529 2.290337,-0.1131 4.962505,-0.10492 6.867669,-0.4534 3.506154,-0.64143 5.316346,-1.05996 7.953254,-2.25673 2.636908,-1.19678 5.196407,-3.284 6.433947,-5.09338 1.36323,-1.99315 2.06744,-5.35061 1.65831,-7.09193 -0.21392,-0.9105 -0.67944,-1.84989 -1.38566,-2.98271 -0.70622,-1.13281 -2.745652,-2.27203 -3.922423,-2.90893 -1.98778,-1.07584 -4.897498,-1.46721 -8.877895,-2.5712 -7.586178,-2.10405 -9.099312,-3.18629 -11.7455939,-5.81385 -1.972504,-1.95853 -3.363446,-4.56538 -4.252969,-8.08022 l -0.276302,-2.75312 0.04394,-1.63099 0.455633,-2.91762 1.54859,-3.74625 c 1.290816,-2.34585 2.056962,-3.1092801 2.899986,-3.8866601 z">
+    
+    <!-- Stroke draw animation - draws the path over 6 seconds (slower) -->
+    <animate attributeName="stroke-dasharray" values="0 1000;1000 0" dur="6s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
+  </path>
+    </symbol>
+    <symbol id="smartDeltaTransparent" viewBox="0 0 32 32">
+      <style>
+    @keyframes r{0%,8%{transform:rotate(0)}33.33%,41.33%{transform:rotate(120deg)}66.66%,74.66%{transform:rotate(240deg)}100%{transform:rotate(360deg)}}
+    @keyframes b{0%,32%{opacity:1}33.33%,100%{opacity:0}}
+    @keyframes g{0%,33.32%{opacity:0}33.33%,65%{opacity:1}66.66%,100%{opacity:0}}
+    @keyframes y{0%,66.65%{opacity:0}66.66%,100%{opacity:1}}
+    .c{transform-origin:16px 16px;animation:r 4s linear infinite}
+    #b{animation:b 4s linear infinite}
+    #g{animation:g 4s linear infinite}
+    #y{animation:y 4s linear infinite}
+  </style>
+  <g class="c" id="G_01">
+    <polygon id="b" points="16,5.33 26.67,24 5.33,24" fill="none" stroke="#00ffff" stroke-width="2.5"/>
+    <polygon id="g" points="16,5.33 26.67,24 5.33,24" fill="none" stroke="#1dff00" stroke-width="2.5"/>
+    <polygon id="y" points="16,5.33 26.67,24 5.33,24" fill="none" stroke="#fcf20a" stroke-width="2.5"/>
+  </g>
+    </symbol>
+    <symbol id="os-apple" viewBox="0 0 256 256"><g fill="currentColor"><path d="M216 172.78c-16.79-11.53-24-30.87-24-52.78c0-18.3 11.68-34.81 24-46.48C204.53 62.66 185 56 168 56a63.72 63.72 0 0 0-40 14a63.7 63.7 0 0 0-39.12-14C52 55.5 23.06 86.3 24 123.19a119.62 119.62 0 0 0 37.65 84.12A32 32 0 0 0 83.6 216h87.7a31.75 31.75 0 0 0 23.26-10c15.85-17 21.44-33.2 21.44-33.2Z" opacity=".2"/><path d="M223.3 169.59a8.07 8.07 0 0 0-2.8-3.4C203.53 154.53 200 134.64 200 120c0-17.67 13.47-33.06 21.5-40.67a8 8 0 0 0 0-11.62C208.82 55.74 187.82 48 168 48a72.23 72.23 0 0 0-40 12.13a71.56 71.56 0 0 0-90.71 9.09A74.63 74.63 0 0 0 16 123.4a127 127 0 0 0 40.14 89.73A39.8 39.8 0 0 0 83.59 224h87.68a39.84 39.84 0 0 0 29.12-12.57a125 125 0 0 0 17.82-24.6c7.02-12.83 6.12-14.83 5.09-17.24m-34.63 30.94a23.76 23.76 0 0 1-17.4 7.47H83.59a23.82 23.82 0 0 1-16.44-6.51A111.14 111.14 0 0 1 32 123a58.5 58.5 0 0 1 16.65-42.53A54.8 54.8 0 0 1 88 64h.78A55.45 55.45 0 0 1 123 76.28a8 8 0 0 0 10 0A55.4 55.4 0 0 1 168 64a70.64 70.64 0 0 1 36 10.35c-13 14.52-20 30.47-20 45.65c0 23.77 7.64 42.73 22.18 55.3a105.5 105.5 0 0 1-17.51 25.23M128.23 30A40 40 0 0 1 167 0h1a8 8 0 0 1 0 16h-1a24 24 0 0 0-23.24 18a8 8 0 1 1-15.5-4Z"/></g></symbol>
+    <symbol id="os-chromium" viewBox="0 0 256 256"><g fill="currentColor"><path d="M168 128a40 40 0 1 1-40-40a40 40 0 0 1 40 40" opacity=".2"/><path d="M128 24a104 104 0 1 0 104 104A104.11 104.11 0 0 0 128 24m0 16a88 88 0 0 1 73.72 40H128a48.08 48.08 0 0 0-45.6 33L59.32 73A87.89 87.89 0 0 1 128 40m32 88a32 32 0 1 1-32-32a32 32 0 0 1 32 32m-45.28 87A88 88 0 0 1 49.56 88.14L86.43 152c.06.1.13.19.19.28a48 48 0 0 0 51.2 22.72Zm18 .87L169.57 152c.08-.14.14-.28.22-.42a47.88 47.88 0 0 0-6-55.58H210a88 88 0 0 1-77.29 119.87Z"/></g></symbol>
+    <symbol id="os-android" viewBox="0 0 256 256"><g fill="currentColor"><path d="M232 160v24a8 8 0 0 1-8 8H32a8 8 0 0 1-8-8v-22.87C24 103.65 70.15 56.2 127.63 56A104 104 0 0 1 232 160" opacity=".2"/><path d="M176 148a12 12 0 1 1-12-12a12 12 0 0 1 12 12m-84-12a12 12 0 1 0 12 12a12 12 0 0 0-12-12m148 24v24a16 16 0 0 1-16 16H32a16 16 0 0 1-16-16v-22.87a113.38 113.38 0 0 1 35.4-82.41L26.34 53.66a8 8 0 0 1 11.32-11.32L63.82 68.5a111.4 111.4 0 0 1 128.55-.18l26-26a8 8 0 0 1 11.32 11.32L204.82 78.5c.75.71 1.5 1.43 2.24 2.17A111.25 111.25 0 0 1 240 160m-16 0a96 96 0 0 0-96-96h-.34C74.91 64.18 32 107.75 32 161.13V184h192Z"/></g></symbol>
+    <symbol id="os-mobile" viewBox="0 0 256 256"><g fill="currentColor"><path d="M192 56v144H64V56Z" opacity=".2"/><path d="M176 16H80a24 24 0 0 0-24 24v176a24 24 0 0 0 24 24h96a24 24 0 0 0 24-24V40a24 24 0 0 0-24-24M72 64h112v128H72Zm8-32h96a8 8 0 0 1 8 8v8H72v-8a8 8 0 0 1 8-8m96 192H80a8 8 0 0 1-8-8v-8h112v8a8 8 0 0 1-8 8"/></g></symbol>
+    <symbol id="os-desktop" viewBox="0 0 256 256"><g fill="currentColor"><path d="M224 64v88H32V64a16 16 0 0 1 16-16h160a16 16 0 0 1 16 16" opacity=".2"/><path d="M208 40H48a24 24 0 0 0-24 24v112a24 24 0 0 0 24 24h72v16H96a8 8 0 0 0 0 16h64a8 8 0 0 0 0-16h-24v-16h72a24 24 0 0 0 24-24V64a24 24 0 0 0-24-24M48 56h160a8 8 0 0 1 8 8v80H40V64a8 8 0 0 1 8-8m160 128H48a8 8 0 0 1-8-8v-16h176v16a8 8 0 0 1-8 8"/></g></symbol>
+    <symbol id="os-linux" viewBox="0 0 256 256"><g fill="currentColor"><path d="M224 208h-56c-8-14.35-22.91-24-40-24s-32 9.65-40 24H32s32-40 32-120a64 64 0 0 1 128 0c0 80 32 120 32 120" opacity=".2"/><path d="M229 214.25a8 8 0 0 1-11.24-1.25C216.39 211.27 184 169.86 184 88a56 56 0 0 0-112 0c0 81.86-32.37 123.27-33.75 125a8 8 0 0 1-12.51-10c.15-.2 7.69-9.9 15.13-28.74C47.77 156.8 56 127.64 56 88a72 72 0 0 1 144 0c0 39.64 8.23 68.8 15.13 86.28c7.48 18.94 15.06 28.64 15.14 28.74a8 8 0 0 1-1.27 11.23M100 88a12 12 0 1 0 12 12a12 12 0 0 0-12-12m68 12a12 12 0 1 0-12 12a12 12 0 0 0 12-12m-68.42 28.84a8 8 0 0 0-7.15 14.31l32 16a7.94 7.94 0 0 0 7.15 0l32-16a8 8 0 0 0-7.16-14.31L128 143.05ZM128 176a54.07 54.07 0 0 0-47 28.11a8 8 0 1 0 14 7.78a37.35 37.35 0 0 1 66 0a8 8 0 0 0 14-7.78A54.07 54.07 0 0 0 128 176"/></g></symbol>
+    <symbol id="os-at" viewBox="0 0 256 256"><g fill="currentColor"><path d="M224 128a96 96 0 1 1-96-96a96 96 0 0 1 96 96" opacity=".2" data-original-stroke="" data-original-fill="" data-original-stroke-width="" data-path-index="0" data-path-length="603.2703857421875" style="cursor: pointer; pointer-events: all;"/><path d="M128 24a104 104 0 0 0 0 208c21.51 0 44.1-6.48 60.43-17.33a8 8 0 0 0-8.86-13.33C166 210.38 146.21 216 128 216a88 88 0 1 1 88-88c0 26.45-10.88 32-20 32s-20-5.55-20-32V88a8 8 0 0 0-16 0v4.26a48 48 0 1 0 5.93 65.1c6 12 16.35 18.64 30.07 18.64c22.54 0 36-17.94 36-48A104.11 104.11 0 0 0 128 24m0 136a32 32 0 1 1 32-32a32 32 0 0 1-32 32" data-original-stroke="" data-original-fill="" data-original-stroke-width="" data-path-index="1" data-path-length="1738.3172607421875" style="cursor: pointer; pointer-events: all;"/></g></symbol>
+    <symbol id="os-window" viewBox="0 0 256 256"><g fill="currentColor"><path d="M128 144h80v72l-80-14.55Zm-96 40l64 11.64V144H32Zm96-129.45V112h80V40ZM32 112h64V60.36L32 72Z" opacity=".2"/><path d="M208 136h-80a8 8 0 0 0-8 8v57.45a8 8 0 0 0 6.57 7.88l80 14.54a7.6 7.6 0 0 0 1.43.13a8 8 0 0 0 8-8v-72a8 8 0 0 0-8-8m-8 70.41l-64-11.63V152h64ZM96 136H32a8 8 0 0 0-8 8v40a8 8 0 0 0 6.57 7.87l64 11.64a8.5 8.5 0 0 0 1.43.13a8 8 0 0 0 8-8V144a8 8 0 0 0-8-8m-8 50.05l-48-8.73V152h48ZM213.13 33.86a8 8 0 0 0-6.56-1.73l-80 14.55a8 8 0 0 0-6.57 7.87V112a8 8 0 0 0 8 8h80a8 8 0 0 0 8-8V40a8 8 0 0 0-2.87-6.14M200 104h-64V61.22l64-11.63Zm-98.87-49.78a8 8 0 0 0-6.56-1.73l-64 11.64A8 8 0 0 0 24 72v40a8 8 0 0 0 8 8h64a8 8 0 0 0 8-8V60.36a8 8 0 0 0-2.87-6.14M88 104H40V78.68L88 70Z"/></g></symbol>
+    <style><![CDATA[
+      .ui{font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif}
+      .mono{font-family:"Cascadia Code",Consolas,monospace}
+      .draw{stroke-dasharray:100;stroke-dashoffset:100;animation:draw 2.8s ease-in-out infinite}
+      .pulse{animation:pulse 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+      .float{animation:float 5.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+      .scan{animation:scan 5.6s ease-in-out infinite}
+      .feature{color:var(--c1);animation:featureColor 5.8s ease-in-out infinite}
+      .feature text.main{fill:currentColor;text-shadow:0 0 12px currentColor,0 0 4px currentColor}
+      .feature text.sub{fill:currentColor;opacity:.50;text-shadow:0 0 8px currentColor}
+      .feature .icon{stroke:currentColor;filter:drop-shadow(0 0 10px currentColor)}
+      .feature .fillCurrent{fill:currentColor}
+      .cam{--c1:#00d4ff;--c2:#35ffed;--c3:#6d9eeb}
+      .mic{--c1:#7c3aed;--c2:#a855f7;--c3:#00d4ff}
+      .scr{--c1:#a855f7;--c2:#00d4ff;--c3:#7c3aed}
+      .api{--c1:#00d4ff;--c2:#fcf20a;--c3:#1dff00}
+      .sub1{animation:sub1 13.2s steps(1,end) infinite}
+      .sub2{animation:sub2 13.2s steps(1,end) infinite}
+      .sub3{animation:sub3 13.2s steps(1,end) infinite}
+      .sub4{animation:sub4 13.2s steps(1,end) infinite}
+      @keyframes featureColor{0%,100%{color:var(--c1)}50%{color:var(--c2)}75%{color:var(--c3)}}
+      @keyframes draw{0%{stroke-dashoffset:100}42%,68%{stroke-dashoffset:0}100%{stroke-dashoffset:-100}}
+      @keyframes pulse{0%,100%{opacity:.70;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}
+      @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+      @keyframes scan{0%,100%{opacity:.22}50%{opacity:.70}}
+      @keyframes sub1{0%,24%{opacity:1}25%,100%{opacity:0}}
+      @keyframes sub2{0%,24%{opacity:0}25%,49%{opacity:1}50%,100%{opacity:0}}
+      @keyframes sub3{0%,49%{opacity:0}50%,74%{opacity:1}75%,100%{opacity:0}}
+      @keyframes sub4{0%,74%{opacity:0}75%,100%{opacity:1}}
+    ]]></style>
+  </defs>
+
+  <rect width="1080" height="1080" fill="url(#bgBase)"/>
+  <rect width="1080" height="1080" fill="url(#studioGlow)"/>
+  <rect width="1080" height="1080" fill="url(#grid)"/>
+  <rect class="scan" x="-173" y="0" width="173" height="1080" fill="url(#gbar)" opacity=".12">
+    <animate attributeName="x" values="-173;1080;-173" dur="9s" repeatCount="indefinite"/>
+  </rect>
+  <path d="M60 62 L94 122 L26 122 Z" fill="none" stroke="#303030" stroke-width="2" opacity=".55"/>
+  <path d="M990 62 L1024 122 L956 122 Z" fill="none" stroke="#303030" stroke-width="2" opacity=".55"/>
+  <path d="M60 960 L94 1020 L26 1020 Z" fill="none" stroke="#303030" stroke-width="2" opacity=".55"/>
+  <path d="M990 960 L1024 1020 L956 1020 Z" fill="none" stroke="#303030" stroke-width="2" opacity=".55"/>
+  <rect x="0" y="1074" width="1080" height="6" fill="url(#gbar)"/>
+  <rect x="0" y="998" width="1080" height="82" fill="#222a38" opacity=".62"/>
+  <g id="smart-logo-centered" transform="translate(540.0 130.0)" filter="url(#softGlow)">
+    <use href="#smartLogoCentered" x="-130.0" y="-34.5" width="260.0" height="69.1" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+
+  <g transform="translate(540.0 230.0) scale(0.5600) translate(-203 0)" class="ui" filter="url(#badgeGlow)">
+    <rect x="-18" y="-18" width="454" height="78" rx="24" fill="rgba(32,41,56,.78)" stroke="url(#studioStroke)" stroke-width="2.2"/>
+    <g color="#dbeafe" opacity=".86">
+      <use href="#os-apple" x="0" y="-4" width="42" height="42"/>
+      <use href="#os-chromium" x="52" y="-4" width="42" height="42"/>
+      <use href="#os-android" x="104" y="-4" width="42" height="42"/>
+      <use href="#os-mobile" x="156" y="-4" width="42" height="42"/>
+      <use href="#os-desktop" x="208" y="-4" width="42" height="42"/>
+      <use href="#os-linux" x="260" y="-4" width="42" height="42"/>
+      <use href="#os-at" x="312" y="-4" width="42" height="42"/>
+      <use href="#os-window" x="364" y="-4" width="42" height="42"/>
+    </g>
+    <text x="203" y="70" text-anchor="middle" fill="#8aa5c2" font-size="24" font-weight="300">OS / WEB / MOBILE</text>
+  </g>
+
+  <g id="streaming-logo-title-lockup">
+    <g class="float" filter="url(#badgeGlow)">
+      <svg x="148.1" y="445.2" width="139.6" height="139.6" viewBox="-5 -5 77 77" overflow="visible">
+        <defs>
+    <!-- Animated gradient for stroke - cycles blue → purple → fuchsia -->
+    <linearGradient id="smartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00d4ff">
+        <animate attributeName="stop-color" values="#00d4ff;#7c3aed;#a855f7;#00d4ff" dur="4s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" stop-color="#7c3aed">
+        <animate attributeName="stop-color" values="#7c3aed;#a855f7;#00d4ff;#7c3aed" dur="4s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#a855f7">
+        <animate attributeName="stop-color" values="#a855f7;#00d4ff;#7c3aed;#a855f7" dur="4s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    
+    <!-- Subtle glow filter -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="0.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- The S logo path with stroke draw animation -->
+  <path fill="none" stroke="url(#smartGradient)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" d="m 9.4447191,8.4886979 c 0.8430119,-0.77739 1.9967439,-1.63578 3.0889699,-2.17945 1.092225,-0.54368 1.711484,-0.85152 2.520636,-1.22307 0.809152,-0.37154 1.701646,-0.72743 4.535161,-0.8858 1.415559,-0.0791 11.276179,-0.18771 15.868178,-0.15906 7.54902,0.0473 8.34469,0.0405 9.04416,0.5475 0.56168,0.40714 0.31488,0.97843 0.43213,3.60609 0.0719,1.61138 0.13725,3.1333201 -0.16442,3.4974401 -0.47519,0.57358 -8.21423,0.26242 -13.702334,0.30014 -7.917995,0.0544 -7.921575,0.7185 -9.164915,1.287 -1.933198,0.88393 -1.642553,0.8686 -3.208957,2.30832 -0.858254,0.78882 -1.856885,2.7553 -1.897742,4.12412 -0.111376,3.7311 0.06564,4.26923 1.700291,6.55 0.730399,1.01913 2.112705,1.84247 3.541218,2.55033 1.374277,0.68098 2.168253,0.96648 4.055602,1.54329 1.382697,0.42256 2.775939,0.67139 7.127397,1.69999 5.19498,1.22798 9.10422,4.41933 11.1782,8.45673 1.92329,3.74406 2.05875,7.62687 0.67808,11.98132 -1.61952,5.10768 -4.90197,8.86056 -10.13075,11.30728 -1.95767,0.91605 -3.546356,1.92229 -5.829208,2.49423 -2.20196,0.55169 -4.852712,0.58219 -4.852712,0.70269 0,0.10352 1.536634,0.37046 2.317524,0.43509 l 2.077284,0.10556 c 0.825306,0.0683 3.282292,0.10061 4.192222,-0.0185 4.73102,-0.61918 8.71851,-2.01164 11.74428,-5.23093 7.66553,-8.1558 8.10405,-22.85616 -1.13038,-30.00136 -1.2296,-0.95141 -2.93795,-1.8455 -4.51865,-2.61248 -1.84067,-0.89313 -3.73614,-1.33035 -6.09195,-1.8367 -4.852495,-1.04301 -6.489341,-1.20945 -8.372601,-2.12735 -1.359979,-0.66286 -3.43199,-1.87726 -3.64168,-2.80052 -0.291492,-1.28339 -0.19883,-2.55115 0.411569,-3.49936 1.651373,-2.56535 3.747512,-3.31168 9.085393,-3.40415 3.548039,-0.0857 25.201899,-0.37606 27.197699,-0.23938 0.61769,0.0423 4.34603,-0.0167 5.14895,0.39367 1.134,0.57954 1.08699,0.82132 1.11095,2.91395 -0.0176,0.74101 0.0145,2.59843 -0.0395,12.9592 -0.0336,6.45926 -0.0134,11.7158 0.0227,12.31028 0.14288,2.36261 -0.29926,3.00483 -0.80657,3.33174 -0.68316,0.44019 -1.28936,0.48583 -4.86101,0.57125 -4.60612,0.11016 -4.65102,-0.28312 -4.94344,0.41177 -0.0857,0.20357 -0.16492,1.85507 -0.23122,2.39586 -0.23154,1.88902 -0.003,1.39398 3.75598,1.4895 6.00046,0.15247 7.7679,-0.53476 8.80565,-1.81087 1.08093,-1.32917 1.70297,-1.30637 2.0662,-5.23618 0.14357,-2.9275 -0.18314,-24.82787 -0.006,-26.80412 0.23067,-2.57816 -0.48438,-3.84803 -1.32573,-4.75104 -0.92116,-0.98866 -2.28217,-1.97895 -5.19745,-2.13119 -1.08566,-0.0568 -2.98939,0.0457 -4.16147,0.0435 -2.81309,-0.004 -6.7641,0.0739 -7.54111,-0.12706 -1.04193,-0.26946 -0.43663,-1.12997 -0.65632,-2.1220201 -0.0388,-2.56555 0.0248,-4.06362 -0.0873,-4.94448 -0.25883,-2.032742 -0.98565,-3.231359 -2.84164,-4.12323897 -0.77591,-0.372854 -2.76002,-0.151795 -3.79993,-0.236375 -2.37533,-0.192955 -20.972788,-0.23391 -23.497953,-0.04169 -1.73632,0.132159 -1.729865,0.147218 -3.167262,0.483749 -1.437387,0.33654097 -2.924766,1.21897497 -4.107559,1.73935797 -2.3655959,1.040757 -4.2663449,2.428667 -5.8796049,4.081597 -1.717204,1.75942 -1.479177,1.7302 -2.487322,3.39679 -1.008156,1.6665901 -1.717931,3.8507601 -2.16627897,5.8851301 -0.209515,0.95066 -0.505499,2.24523 -0.507777,4.26472 -0.0022,2.05388 0.02636,2.47479 0.244211,3.44046 0.70907097,3.1439 2.00582197,6.56418 4.16424497,9.04463 2.158424,2.48045 3.740048,4.28555 7.2564759,5.9976 2.222498,1.08207 5.622331,1.79768 8.470958,2.5811 3.270698,0.89951 6.162418,1.58737 7.297691,2.1393 1.298216,0.63113 2.194009,1.47901 2.554414,2.41779 0.339054,0.88318 0.257978,2.63795 0.0076,3.49807 -0.725929,2.49655 -2.92713,4.17555 -6.965754,5.49416 -3.449327,1.12623 -6.917022,1.56054 -12.590549,1.57699 -2.0062879,0.005 -3.0524479,0.061 -3.6849359,0.0275 -0.632487,-0.0335 -0.984472,-0.2087 -1.336056,-0.55776 -0.408466,-0.40553 -0.510805,-0.63541 -0.585403,-0.99184 -0.07464,-0.35641 0.06499,-1.20958 -0.01942,-4.44859 -0.115455,-4.42793 0.07529,-8.11279 -0.254626,-9.43874 -0.179887,-0.723 -0.504762,-0.99956 -0.951415,-1.26801 -0.446665,-0.26846 -1.61786,-0.34177 -2.134187,0.0151 -0.62359097,0.43087 -0.80447697,0.44382 -0.96656097,1.36886 -0.276346,1.57714 -0.05924,4.33488 -0.03428,7.22871 0.02495,2.89385 -0.104368,6.18559 0.207194,7.55899 0.47052197,2.07411 1.64629597,4.01554 4.84793997,4.82692 1.432602,0.36306 4.094539,0.16603 6.3848649,0.0529 2.290337,-0.1131 4.962505,-0.10492 6.867669,-0.4534 3.506154,-0.64143 5.316346,-1.05996 7.953254,-2.25673 2.636908,-1.19678 5.196407,-3.284 6.433947,-5.09338 1.36323,-1.99315 2.06744,-5.35061 1.65831,-7.09193 -0.21392,-0.9105 -0.67944,-1.84989 -1.38566,-2.98271 -0.70622,-1.13281 -2.745652,-2.27203 -3.922423,-2.90893 -1.98778,-1.07584 -4.897498,-1.46721 -8.877895,-2.5712 -7.586178,-2.10405 -9.099312,-3.18629 -11.7455939,-5.81385 -1.972504,-1.95853 -3.363446,-4.56538 -4.252969,-8.08022 l -0.276302,-2.75312 0.04394,-1.63099 0.455633,-2.91762 1.54859,-3.74625 c 1.290816,-2.34585 2.056962,-3.1092801 2.899986,-3.8866601 z">
+    
+    <!-- Stroke draw animation - draws the path over 6 seconds (slower) -->
+    <animate attributeName="stroke-dasharray" values="0 1000;1000 0" dur="6s" fill="freeze" calcMode="spline" keySplines="0.4 0 0.2 1"/>
+  </path>
+      </svg>
+    </g>
+    <g class="ui" filter="url(#titleShadow)">
+      <text x="644.0" y="515.0" text-anchor="middle" dominant-baseline="middle" font-size="91.2" font-weight="760" fill="url(#titleGrad)" letter-spacing="-2">Streaming Studio</text>
+    </g>
+  </g>
+
+  <g class="ui feature cam">
+    
+    <g class="icon" transform="translate(157.5 730) scale(0.58)" fill="none" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="-45" y="-25" width="70" height="50" rx="8"/>
+      <circle cx="-10" cy="0" r="14"/>
+      <path class="pulse" d="M26 -10 L54 -25 V25 L26 10 Z"/>
+    </g>
+    <text class="main" x="157.5" y="779.9" text-anchor="middle" font-size="24.4" font-weight="580">Camera Overlay</text>
+    <text class="sub" x="157.5" y="803.1" text-anchor="middle" font-size="15.1" font-weight="320">live picture-in-scene</text>
+  </g>
+
+  <g class="ui feature mic">
+    
+    <g class="icon" transform="translate(412.5 730) scale(0.58)" fill="none" stroke-width="9" stroke-linecap="round">
+      <rect x="-16" y="-55" width="32" height="72" rx="16"/>
+      <path class="pulse" d="M-36 -5 C-36 38 36 38 36 -5"/>
+      <path d="M0 42 V66 M-28 66 H28"/>
+    </g>
+    <text class="main" x="412.5" y="779.9" text-anchor="middle" font-size="24.4" font-weight="580">Audio Recording</text>
+    <text class="sub" x="412.5" y="803.1" text-anchor="middle" font-size="15.1" font-weight="320">voice + studio tracks</text>
+  </g>
+
+  <g class="ui feature scr">
+    
+    <g class="icon" transform="translate(667.5 730) scale(0.58)" fill="none" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="-46" y="-40" width="92" height="62" rx="5"/>
+      <path d="M0 22 V50 M-32 50 H32"/>
+      <path class="draw" d="M-28 -12 H22 M-28 10 H12"/>
+    </g>
+    <text class="main" x="667.5" y="779.9" text-anchor="middle" font-size="24.4" font-weight="580">Screen Capture</text>
+    <text class="sub" x="667.5" y="803.1" text-anchor="middle" font-size="15.1" font-weight="320">window / tab recorder</text>
+  </g>
+
+  <g class="ui feature api">
+    
+    <g class="icon" transform="translate(922.5 730) scale(0.58)" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <path class="pulse" d="M-46 42 L0 -48 L46 42 Z"/>
+      <path class="pulse" d="M66 -46 V42"/>
+      <circle class="pulse fillCurrent" cx="66" cy="-62" r="5" stroke="none"/>
+    </g>
+    <text class="main" x="922.5" y="779.9" text-anchor="middle" font-size="24.4" font-weight="580">ΔI API Settings</text>
+    <text class="sub" x="922.5" y="803.1" text-anchor="middle" font-size="15.1" font-weight="320">CAD-DELTΔI API provider bridge</text>
+  </g>
+
+  <g class="ui" font-size="24.8" font-weight="300" text-anchor="middle">
+    <text class="sub1" x="540" y="925" fill="#00ffff">Create in real time</text>
+    <text class="sub2" x="540" y="925" fill="#1dff00">studio.caddeltai.com · live recorder </text>
+    <text class="sub3" x="540" y="925" fill="#fcf20a">camera · audio · screen · overlays</text>
+    <text class="sub4" x="540" y="925" fill="#a855f7">CAD-ΔI model bridge · API Settings</text>
+  </g>
+  <text x="540" y="969.6" text-anchor="middle" class="mono" font-size="19.8" font-weight="300" fill="#486070"/>
+
+  <text x="540.0" y="1038.0" text-anchor="middle" dominant-baseline="middle" class="ui" fill="#3a5570" font-size="18.0" font-weight="300">SmΔrt Streaming Studio · studio.smdeltart.com · @SmDeltArt · CAD-AI-Support</text>
+</svg></svg>

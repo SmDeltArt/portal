@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc" data-app="smrt-collection" data-mf-smil="1" data-animation-source="smil" data-duration="3.84">
+  <title id="title">SmΔrt Coding Channel – Delta</title>
+  <desc id="desc">Transparent, editable Delta ring; clockwise 120-degree steps in cyan, green and yellow.</desc>
+  <g id="smrt-delta-rotor">
+    <animateTransform attributeName="transform" type="rotate" values="0 32 32;120 32 32;120 32 32;240 32 32;240 32 32;360 32 32;360 32 32" keyTimes="0;0.25;0.333333333333;0.583333333333;0.666666666667;0.916666666667;1" calcMode="linear" dur="3.84s" repeatCount="indefinite"/>
+    <path id="smrt-delta" fill="#00ffff" fill-rule="evenodd" d="M 32.00000 5.00000 L 55.38269 45.50000 L 8.61731 45.50000 Z M 32.00000 12.02000 L 49.30319 41.99000 L 14.69681 41.99000 Z">
+      <animate attributeName="fill" values="#00ffff;#1dff00;#fcf20a;#00ffff;#00ffff" keyTimes="0;0.25;0.583333333333;0.916666666667;1" calcMode="discrete" dur="3.84s" repeatCount="indefinite"/>
+    </path>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+{
+  "groups": 10,
+  "passed": [
+    "Multiple files remain selected; upload area and Add actions remain visible",
+    "Multiselect appends to existing tree with unchanged keeper, canvas, name and paused playhead; records rather than resets history",
+    "Repeated additions generate unique resource/layer IDs without replacing the tree",
+    "Logo/favicon stay alongside other queued SVGs; multiselect saves complete resources/text/CSS/animation to IndexedDB without changing tree",
+    "Selected favicon adds one layer without restarting the current banner",
+    "Invalid file reports failure without hiding upload or valid selected Add action",
+    "Reopening restores action availability; Remove deletes only its queued entry",
+    "Project JSON and ZIP routes omit unadded temporary queue assets, retaining current tree",
+    "Actual blank-project handler clears queue, multiselection and tree",
+    "An in-flight file read cannot refill a queue cleared by a blank project"
+  ],
+  "historyRecords": 3,
+  "historyResets": 2,
+  "libraryAssets": 4,
+  "confirmations": 0,
+  "notTested": [
+    "browser/rendering/playback",
+    "signed-in cloud",
+    "Library drag-back",
+    "filesystem permissions"
+  ]
+}

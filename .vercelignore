@@ -1,0 +1,10 @@
+# Local development artifacts; verify Git-integrated publication independently.
+.doc/
+tests/
+tools/
+AGENTS.local.md
+.git/
+*.zip
+*.blend
+*.blend1
+.env*

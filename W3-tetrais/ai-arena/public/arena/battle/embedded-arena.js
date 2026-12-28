@@ -20,6 +20,8 @@ export function initializeEmbeddedArena(controller) {
     preferences(payload){controller.preferences(validateArenaPreferences(payload));publish();return null;},
     pauseMatch(payload){empty(payload);controller.pauseMatch();publish();return null;},
     resumeMatch(payload){empty(payload);controller.resumeMatch();publish();return null;},
+    authorizeContinuation(payload){empty(payload);void controller.authorizeContinuation();return null;},
+    async openSavedCheckpoint(payload){empty(payload);await controller.openSavedCheckpoint();publish();return null;},
     camera(payload){return controller.camera(validateCameraCommand(payload));},
     presentation(payload){if(!payload||Object.keys(payload).join(',')!=='active'||typeof payload.active!=='boolean')throw frameError({code:'BAD_PAYLOAD'});controller.presentation(payload.active);return null;},
     configure(payload){
@@ -51,7 +53,11 @@ export function initializeEmbeddedArena(controller) {
       controller.scoreSeek(payload.direction);publish();return null;
     },
     pace(payload){if(Object.keys(payload||{}).join(',')!=='milliseconds'||![250,1000,2000].includes(payload.milliseconds))throw frameError({code:'BAD_PAYLOAD'});controller.pace(payload.milliseconds);return null;},
-    async loadReplay(payload){if(controller.running()||Object.keys(payload||{}).join(',')!=='record')throw frameError({code:'BAD_PAYLOAD'});await controller.load(payload.record);finished=false;publish();return null;},
+    async loadReplay(payload){
+      const keys=Object.keys(payload||{}).sort().join(',');
+      if(controller.running()||(keys!=='record'&&(keys!=='paused,record'||payload.paused!==true)))throw frameError({code:'BAD_PAYLOAD'});
+      await controller.load(payload.record,{paused:payload.paused===true});finished=false;publish();return null;
+    },
     exportReplay(payload){empty(payload);if(controller.running())throw frameError({code:'NOT_READY'});return controller.record();}
   };
   const receive=event=>{
@@ -68,7 +74,8 @@ export function initializeEmbeddedArena(controller) {
     adapters(){
       if(!channel||configuration?.mode!=='live')throw frameError({code:'NOT_READY'});
       return configuration.snapshot.players.map((player,index)=>player.provider==='human'?null:{
-        plan:({turn,signal})=>channel.request('decision',{matchId:configuration.matchId,side:['A','B'][index],turn},{signal,timeoutMs:Math.min(configuration.snapshot.decisionDeadlineMs,...configuration.snapshot.players.map(p=>p.timeoutMs))+1000})
+        plan:({turn,signal})=>channel.request('decision',{matchId:configuration.matchId,side:['A','B'][index],turn},{signal,timeoutMs:Math.min(configuration.snapshot.decisionDeadlineMs,...configuration.snapshot.players.map(p=>p.timeoutMs))+1000}),
+        recover:({authorize,signal})=>channel.request('recoverDecision',{matchId:configuration.matchId,side:['A','B'][index],authorize},{signal,timeoutMs:authorize?310000:16000})
       });
     }
   });

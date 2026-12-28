@@ -1,4 +1,53 @@
-import { findBestPlacement } from '../ai/environment.js';
+import { findBestPlacement, validateAgentAction } from '../ai/environment.js';
+
+const MAX_PLACEMENT_CHOICES = 24;
+
+function withPlacementSimulation(engine, challenge, visit) {
+  const simulator=new engine.constructor(challenge);
+  const snapshot=JSON.parse(engine.serialize());
+  snapshot.state._replayActions=[];
+  const cursor=engine.streamCursor;
+  simulator.sharedBonusControl=engine.sharedBonusControl;
+  const simulate=actions=>{
+    simulator.deserialize(snapshot);
+    simulator.streamCursor=cursor;
+    simulator._isReplaying=true;
+    const piece=simulator.currentPiece?.pieceId,score=simulator.score,lines=simulator.linesCleared;
+    let landing;
+    try{
+      for(const action of actions){
+        if(simulator.isGameOver||simulator.currentPiece?.pieceId!==piece)return null;
+        const legal=validateAgentAction(action,simulator.getLegalActions());
+        if(legal.type==='hardDrop'){
+          simulator.updateProjectedPiece();
+          landing=simulator.projectedPiece.map(({x,y,z})=>[Math.round(x),Math.round(y),Math.round(z)]);
+        }
+        if(!simulator.step(legal).result)return null;
+      }
+    }catch{return null;}
+    if(!landing?.length||(!simulator.isGameOver&&simulator.currentPiece?.pieceId===piece))return null;
+    return {landing,points:simulator.score-score,clears:simulator.linesCleared-lines,topOut:simulator.isGameOver,metrics:placementMetrics(simulator)};
+  };
+  try{return visit(simulate);}finally{simulator.destroy();}
+}
+
+export function legalPlacementChoices(engine, challenge) {
+  return withPlacementSimulation(engine,challenge,simulate=>{
+    const candidates=new Map();
+    findBestPlacement(engine,challenge.maxSearchStates,'balanced',moves=>{
+      const actions=[...moves,{type:'hardDrop'}];
+      const result=simulate(actions);
+      if(!result)return null;
+      const {landing,points,clears,topOut,metrics}=result;
+      const key=landing.map(block=>block.join(',')).sort().join('|');
+      const score=points*1000+metrics.futureProgress*40-metrics.holes*125-metrics.height*50-metrics.roughness*5-(topOut?1e9:0);
+      if(!candidates.has(key))candidates.set(key,{actions,landing,points,clears,topOut,score});
+      return null;
+    });
+    return [...candidates.values()].sort((a,b)=>b.score-a.score).slice(0,MAX_PLACEMENT_CHOICES)
+      .map(({actions,score,...placement},index)=>({actions,placement:{id:index+1,...placement}}));
+  });
+}
 
 export function placementMetrics(engine) {
   const floor=-engine.height/2,columns=new Map(),rows=new Map(),lanes=new Map();let maximum=floor-1;

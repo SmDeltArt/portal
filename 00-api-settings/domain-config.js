@@ -8,7 +8,7 @@ window.SMART_DOMAIN_GUARD_CONFIG = {
   allowedHostPatterns: [],
   allowSubdomains: false,
   allowFileProtocol: false,
-  officialUrl: "https://portal.smdeltart.com/api-settings/",
+  officialUrl: "https://portal.smdeltart.com/00-api-settings/",
 };
 
 window.SMART_CDN_POLICY = {

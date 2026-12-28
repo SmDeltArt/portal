@@ -1,0 +1,1152 @@
+{
+  "version": "96.1",
+  "recordedAt": "2026-12-27T22:36:09.416044+00:00",
+  "browser": "156.0.8078.159",
+  "isolation": "Disposable Chromium contexts; random localhost origin; guarded mock room; no owner profile or real WebSim connection.",
+  "scope": "Aggregated executed cases from several targeted runs. The initial comprehensive run stopped on the now-corrected Player capture error; it was not one uninterrupted passing full run.",
+  "metrics": "512x512 RGB comparisons. changedFraction counts pixels with any channel delta >8; meanChannelError averages absolute RGB deltas on a 0\u2013255 scale. These are measurements, not universal acceptance thresholds.",
+  "importMatrix": [
+    {
+      "file": "references/W1-Smart-Widgets-512.smil.svg",
+      "mode": "auto",
+      "layers": [
+        "Grid and background",
+        "Collection",
+        "Title",
+        "Accent",
+        "Subtitle",
+        "API symbol",
+        "API Settings",
+        "Models",
+        "Keys",
+        "Privacy",
+        "Clipboard link",
+        "Clipboard icon",
+        "Clipboard",
+        "SVG Editor link",
+        "SVG Editor icon",
+        "SVG Editor"
+      ],
+      "uniqueIds": true,
+      "summary": "W1-Smart-Widgets-512.smil.svg \u00b7 512\u00d7512 \u00b7 viewBox 0 0 512 512\n40 groups \u2192 16 layers \u00b7 0 embedded \u00b7 12 SMIL \u00b7 0 CSS animations (0 keyframes)\n3 shared resources \u00b7 0 repaired IDs \u00b7 Project 9.033333s\nSource indefinite \u00b7 periods 9.033333s\nSaved MF layer metadata takes priority in this mode.\n",
+      "log": "\u26a1 Smart Import: W1-Smart-Widgets-512.smil.svg  Original source preserved \u00b7 no automatic CSS conversion  Canvas: 512\u00d7512 \u00b7 original paint order preserved  Saved MF layer metadata takes priority in this mode  [1] Grid and background  [2] Collection  [3] Title  [4] Accent  [5] Subtitle  [6] API symbol  [7] API Settings  [8] Models  [9] Keys  [10] Privacy  [11] Clipboard link  [12] Clipboard icon  [13] Clipboard  [14] SVG Editor link  [15] SVG Editor icon  [16] SVG Editor\u2713 16 layers ready \u00b7 gradients, symbols, filters and source styling retained"
+    },
+    {
+      "file": "references/W1-Smart-Widgets-512.smil.svg",
+      "mode": "editable",
+      "layers": [
+        "Grid and background",
+        "Collection",
+        "Title",
+        "Accent",
+        "Subtitle",
+        "API symbol",
+        "API Settings",
+        "Models",
+        "Keys",
+        "Privacy",
+        "Clipboard link",
+        "Clipboard icon",
+        "Clipboard",
+        "SVG Editor link",
+        "SVG Editor icon",
+        "SVG Editor"
+      ],
+      "uniqueIds": true,
+      "summary": "W1-Smart-Widgets-512.smil.svg \u00b7 512\u00d7512 \u00b7 viewBox 0 0 512 512\n40 groups \u2192 16 layers \u00b7 0 embedded \u00b7 12 SMIL \u00b7 0 CSS animations (0 keyframes)\n3 shared resources \u00b7 0 repaired IDs \u00b7 Project 9.033333s\nSource indefinite \u00b7 periods 9.033333s\nSaved MF layer metadata takes priority in this mode.\n",
+      "log": "\u26a1 Smart Import: W1-Smart-Widgets-512.smil.svg  Original source preserved \u00b7 no automatic CSS conversion  Canvas: 512\u00d7512 \u00b7 original paint order preserved  Saved MF layer metadata takes priority in this mode  [1] Grid and background  [2] Collection  [3] Title  [4] Accent  [5] Subtitle  [6] API symbol  [7] API Settings  [8] Models  [9] Keys  [10] Privacy  [11] Clipboard link  [12] Clipboard icon  [13] Clipboard  [14] SVG Editor link  [15] SVG Editor icon  [16] SVG Editor\u2713 16 layers ready \u00b7 gradients, symbols, filters and source styling retained"
+    },
+    {
+      "file": "references/W1-Smart-Widgets-512.smil.svg",
+      "mode": "original",
+      "layers": [
+        "W1-Smart-Widgets-512.smil"
+      ],
+      "uniqueIds": true,
+      "summary": "W1-Smart-Widgets-512.smil.svg \u00b7 512\u00d7512 \u00b7 viewBox 0 0 512 512\n40 groups \u2192 1 layers \u00b7 1 embedded \u00b7 12 SMIL \u00b7 0 CSS animations (0 keyframes)\n3 shared resources \u00b7 0 repaired IDs \u00b7 Project 9.033333s\nSource indefinite \u00b7 periods 9.033333s\n",
+      "log": "\u26a1 Smart Import: W1-Smart-Widgets-512.smil.svg  Original source preserved \u00b7 no automatic CSS conversion  Canvas: 512\u00d7512 \u00b7 original paint order preserved  [1] W1-Smart-Widgets-512.smil \u00b7 embedded\u2713 1 layers ready \u00b7 gradients, symbols, filters and source styling retained"
+    },
+    {
+      "file": "controls/W1-Smart-Widgets-512-plain.svg",
+      "mode": "auto",
+      "layers": [
+        "Grid and background",
+        "Collection",
+        "Title",
+        "Accent",
+        "Subtitle",
+        "API symbol",
+        "API Settings",
+        "Models",
+        "Keys",
+        "Privacy",
+        "Clipboard link",
+        "Clipboard icon",
+        "Clipboard",
+        "SVG Editor link",
+        "SVG Editor icon",
+        "SVG Editor"
+      ],
+      "uniqueIds": true,
+      "summary": "W1-Smart-Widgets-512-plain.svg \u00b7 512\u00d7512 \u00b7 viewBox 0 0 512 512\n40 groups \u2192 16 layers \u00b7 0 embedded \u00b7 12 SMIL \u00b7 0 CSS animations (0 keyframes)\n3 shared resources \u00b7 0 repaired IDs \u00b7 Project 9.033333s\nSource indefinite \u00b7 periods 9.033333s\n",
+      "log": "\u26a1 Smart Import: W1-Smart-Widgets-512-plain.svg  Original source preserved \u00b7 no automatic CSS conversion  Canvas: 512\u00d7512 \u00b7 original paint order preserved  [1] Grid and background  [2] Collection  [3] Title  [4] Accent  [5] Subtitle  [6] API symbol  [7] API Settings  [8] Models  [9] Keys  [10] Privacy  [11] Clipboard link  [12] Clipboard icon  [13] Clipboard  [14] SVG Editor link  [15] SVG Editor icon  [16] SVG Editor\u2713 16 layers ready \u00b7 gradients, symbols, filters and source styling retained"
+    },
+    {
+      "file": "controls/W1-Smart-Widgets-512-plain.svg",
+      "mode": "editable",
+      "layers": [
+        "Grid and background",
+        "Collection",
+        "Title",
+        "Accent",
+        "Subtitle",
+        "API symbol",
+        "API Settings",
+        "Models",
+        "Keys",
+        "Privacy",
+        "Clipboard link",
+        "Clipboard icon",
+        "Clipboard",
+        "SVG Editor link",
+        "SVG Editor icon",
+        "SVG Editor"
+      ],
+      "uniqueIds": true,
+      "summary": "W1-Smart-Widgets-512-plain.svg \u00b7 512\u00d7512 \u00b7 viewBox 0 0 512 512\n40 groups \u2192 16 layers \u00b7 0 embedded \u00b7 12 SMIL \u00b7 0 CSS animations (0 keyframes)\n3 shared resources \u00b7 0 repaired IDs \u00b7 Project 9.033333s\nSource indefinite \u00b7 periods 9.033333s\n",
+      "log": "\u26a1 Smart Import: W1-Smart-Widgets-512-plain.svg  Original source preserved \u00b7 no automatic CSS conversion  Canvas: 512\u00d7512 \u00b7 original paint order preserved  [1] Grid and background  [2] Collection  [3] Title  [4] Accent  [5] Subtitle  [6] API symbol  [7] API Settings  [8] Models  [9] Keys  [10] Privacy  [11] Clipboard link  [12] Clipboard icon  [13] Clipboard  [14] SVG Editor link  [15] SVG Editor icon  [16] SVG Editor\u2713 16 layers ready \u00b7 gradients, symbols, filters and source styling retained"
+    },
+    {
+      "file": "controls/W1-Smart-Widgets-512-plain.svg",
+      "mode": "original",
+      "layers": [
+        "W1-Smart-Widgets-512-plain"
+      ],
+      "uniqueIds": true,
+      "summary": "W1-Smart-Widgets-512-plain.svg \u00b7 512\u00d7512 \u00b7 viewBox 0 0 512 512\n40 groups \u2192 1 layers \u00b7 1 embedded \u00b7 12 SMIL \u00b7 0 CSS animations (0 keyframes)\n3 shared resources \u00b7 0 repaired IDs \u00b7 Project 9.033333s\nSource indefinite \u00b7 periods 9.033333s\n",
+      "log": "\u26a1 Smart Import: W1-Smart-Widgets-512-plain.svg  Original source preserved \u00b7 no automatic CSS conversion  Canvas: 512\u00d7512 \u00b7 original paint order preserved  [1] W1-Smart-Widgets-512-plain \u00b7 embedded\u2713 1 layers ready \u00b7 gradients, symbols, filters and source styling retained"
+    },
+    {
+      "file": "references/W2-Player-Widget-512.smil.svg",
+      "mode": "auto",
+      "layers": [
+        "Grid and background",
+        "Collection",
+        "Title",
+        "Accent",
+        "Subtitle",
+        "Audio left",
+        "Audio right",
+        "Rotating ring",
+        "Play symbol",
+        "Scrubber",
+        "Features"
+      ],
+      "uniqueIds": true,
+      "summary": "W2-Player-Widget-512.smil.svg \u00b7 512\u00d7512 \u00b7 viewBox 0 0 512 512\n24 groups \u2192 11 layers \u00b7 0 embedded \u00b7 40 SMIL \u00b7 0 CSS animations (0 keyframes)\n3 shared resources \u00b7 0 repaired IDs \u00b7 Project 9.033333s\nSource indefinite \u00b7 periods 9.033333s\nSaved MF layer metadata takes priority in this mode.\n",
+      "log": "\u26a1 Smart Import: W2-Player-Widget-512.smil.svg  Original source preserved \u00b7 no automatic CSS conversion  Canvas: 512\u00d7512 \u00b7 original paint order preserved  Saved MF layer metadata takes priority in this mode  [1] Grid and background  [2] Collection  [3] Title  [4] Accent  [5] Subtitle  [6] Audio left  [7] Audio right  [8] Rotating ring  [9] Play symbol  [10] Scrubber  [11] Features\u2713 11 layers ready \u00b7 gradients, symbols, filters and source styling retained"
+    },
+    {
+      "file": "references/W2-Player-Widget-512.smil.svg",
+      "mode": "editable",
+      "layers": [
+        "Grid and background",
+        "Collection",
+        "Title",
+        "Accent",
+        "Subtitle",
+        "Audio left",
+        "Audio right",
+        "Rotating ring",
+        "Play symbol",
+        "Scrubber",
+        "Features"
+      ],
+      "uniqueIds": true,
+      "summary": "W2-Player-Widget-512.smil.svg \u00b7 512\u00d7512 \u00b7 viewBox 0 0 512 512\n24 groups \u2192 11 layers \u00b7 0 embedded \u00b7 40 SMIL \u00b7 0 CSS animations (0 keyframes)\n3 shared resources \u00b7 0 repaired IDs \u00b7 Project 9.033333s\nSource indefinite \u00b7 periods 9.033333s\nSaved MF layer metadata takes priority in this mode.\n",
+      "log": "\u26a1 Smart Import: W2-Player-Widget-512.smil.svg  Original source preserved \u00b7 no automatic CSS conversion  Canvas: 512\u00d7512 \u00b7 original paint order preserved  Saved MF layer metadata takes priority in this mode  [1] Grid and background  [2] Collection  [3] Title  [4] Accent  [5] Subtitle  [6] Audio left  [7] Audio right  [8] Rotating ring  [9] Play symbol  [10] Scrubber  [11] Features\u2713 11 layers ready \u00b7 gradients, symbols, filters and source styling retained"
+    },
+    {
+      "file": "references/W2-Player-Widget-512.smil.svg",
+      "mode": "original",
+      "layers": [
+        "W2-Player-Widget-512.smil"
+      ],
+      "uniqueIds": true,
+      "summary": "W2-Player-Widget-512.smil.svg \u00b7 512\u00d7512 \u00b7 viewBox 0 0 512 512\n24 groups \u2192 1 layers \u00b7 1 embedded \u00b7 40 SMIL \u00b7 0 CSS animations (0 keyframes)\n3 shared resources \u00b7 0 repaired IDs \u00b7 Project 9.033333s\nSource indefinite \u00b7 periods 9.033333s\n",
+      "log": "\u26a1 Smart Import: W2-Player-Widget-512.smil.svg  Original source preserved \u00b7 no automatic CSS conversion  Canvas: 512\u00d7512 \u00b7 original paint order preserved  [1] W2-Player-Widget-512.smil \u00b7 embedded\u2713 1 layers ready \u00b7 gradients, symbols, filters and source styling retained"
+    },
+    {
+      "file": "controls/W2-Player-Widget-512-plain.svg",
+      "mode": "auto",
+      "layers": [
+        "Grid and background",
+        "Collection",
+        "Title",
+        "Accent",
+        "Subtitle",
+        "Audio left",
+        "Audio right",
+        "Rotating ring",
+        "Play symbol",
+        "Scrubber",
+        "Features"
+      ],
+      "uniqueIds": true,
+      "summary": "W2-Player-Widget-512-plain.svg \u00b7 512\u00d7512 \u00b7 viewBox 0 0 512 512\n24 groups \u2192 11 layers \u00b7 0 embedded \u00b7 40 SMIL \u00b7 0 CSS animations (0 keyframes)\n3 shared resources \u00b7 0 repaired IDs \u00b7 Project 9.033333s\nSource indefinite \u00b7 periods 9.033333s\n",
+      "log": "\u26a1 Smart Import: W2-Player-Widget-512-plain.svg  Original source preserved \u00b7 no automatic CSS conversion  Canvas: 512\u00d7512 \u00b7 original paint order preserved  [1] Grid and background  [2] Collection  [3] Title  [4] Accent  [5] Subtitle  [6] Audio left  [7] Audio right  [8] Rotating ring  [9] Play symbol  [10] Scrubber  [11] Features\u2713 11 layers ready \u00b7 gradients, symbols, filters and source styling retained"
+    },
+    {
+      "file": "controls/W2-Player-Widget-512-plain.svg",
+      "mode": "editable",
+      "layers": [
+        "Grid and background",
+        "Collection",
+        "Title",
+        "Accent",
+        "Subtitle",
+        "Audio left",
+        "Audio right",
+        "Rotating ring",
+        "Play symbol",
+        "Scrubber",
+        "Features"
+      ],
+      "uniqueIds": true,
+      "summary": "W2-Player-Widget-512-plain.svg \u00b7 512\u00d7512 \u00b7 viewBox 0 0 512 512\n24 groups \u2192 11 layers \u00b7 0 embedded \u00b7 40 SMIL \u00b7 0 CSS animations (0 keyframes)\n3 shared resources \u00b7 0 repaired IDs \u00b7 Project 9.033333s\nSource indefinite \u00b7 periods 9.033333s\n",
+      "log": "\u26a1 Smart Import: W2-Player-Widget-512-plain.svg  Original source preserved \u00b7 no automatic CSS conversion  Canvas: 512\u00d7512 \u00b7 original paint order preserved  [1] Grid and background  [2] Collection  [3] Title  [4] Accent  [5] Subtitle  [6] Audio left  [7] Audio right  [8] Rotating ring  [9] Play symbol  [10] Scrubber  [11] Features\u2713 11 layers ready \u00b7 gradients, symbols, filters and source styling retained"
+    },
+    {
+      "file": "controls/W2-Player-Widget-512-plain.svg",
+      "mode": "original",
+      "layers": [
+        "W2-Player-Widget-512-plain"
+      ],
+      "uniqueIds": true,
+      "summary": "W2-Player-Widget-512-plain.svg \u00b7 512\u00d7512 \u00b7 viewBox 0 0 512 512\n24 groups \u2192 1 layers \u00b7 1 embedded \u00b7 40 SMIL \u00b7 0 CSS animations (0 keyframes)\n3 shared resources \u00b7 0 repaired IDs \u00b7 Project 9.033333s\nSource indefinite \u00b7 periods 9.033333s\n",
+      "log": "\u26a1 Smart Import: W2-Player-Widget-512-plain.svg  Original source preserved \u00b7 no automatic CSS conversion  Canvas: 512\u00d7512 \u00b7 original paint order preserved  [1] W2-Player-Widget-512-plain \u00b7 embedded\u2713 1 layers ready \u00b7 gradients, symbols, filters and source styling retained"
+    },
+    {
+      "file": "references/W3-TetrAIs-512.smil.svg",
+      "mode": "auto",
+      "layers": [
+        "TetrAIs original banner",
+        "Playfield",
+        "Blue L",
+        "Violet square",
+        "Cyan T",
+        "Lime T"
+      ],
+      "uniqueIds": true,
+      "summary": "W3-TetrAIs-512.smil.svg \u00b7 512\u00d7512 \u00b7 viewBox 0 0 512 512\n37 groups \u2192 6 layers \u00b7 0 embedded \u00b7 4 SMIL \u00b7 0 CSS animations (0 keyframes)\n4 shared resources \u00b7 0 repaired IDs \u00b7 Project 9.033333s\nSource indefinite \u00b7 periods 9.033333s\nSaved MF layer metadata takes priority in this mode.\n",
+      "log": "\u26a1 Smart Import: W3-TetrAIs-512.smil.svg  Original source preserved \u00b7 no automatic CSS conversion  Canvas: 512\u00d7512 \u00b7 original paint order preserved  Saved MF layer metadata takes priority in this mode  [1] TetrAIs original banner  [2] Playfield  [3] Blue L  [4] Violet square  [5] Cyan T  [6] Lime T\u2713 6 layers ready \u00b7 gradients, symbols, filters and source styling retained"
+    },
+    {
+      "file": "references/W3-TetrAIs-512.smil.svg",
+      "mode": "editable",
+      "layers": [
+        "TetrAIs original banner",
+        "Playfield",
+        "Blue L",
+        "Violet square",
+        "Cyan T",
+        "Lime T"
+      ],
+      "uniqueIds": true,
+      "summary": "W3-TetrAIs-512.smil.svg \u00b7 512\u00d7512 \u00b7 viewBox 0 0 512 512\n37 groups \u2192 6 layers \u00b7 0 embedded \u00b7 4 SMIL \u00b7 0 CSS animations (0 keyframes)\n4 shared resources \u00b7 0 repaired IDs \u00b7 Project 9.033333s\nSource indefinite \u00b7 periods 9.033333s\nSaved MF layer metadata takes priority in this mode.\n",
+      "log": "\u26a1 Smart Import: W3-TetrAIs-512.smil.svg  Original source preserved \u00b7 no automatic CSS conversion  Canvas: 512\u00d7512 \u00b7 original paint order preserved  Saved MF layer metadata takes priority in this mode  [1] TetrAIs original banner  [2] Playfield  [3] Blue L  [4] Violet square  [5] Cyan T  [6] Lime T\u2713 6 layers ready \u00b7 gradients, symbols, filters and source styling retained"
+    },
+    {
+      "file": "references/W3-TetrAIs-512.smil.svg",
+      "mode": "original",
+      "layers": [
+        "W3-TetrAIs-512.smil"
+      ],
+      "uniqueIds": true,
+      "summary": "W3-TetrAIs-512.smil.svg \u00b7 512\u00d7512 \u00b7 viewBox 0 0 512 512\n37 groups \u2192 1 layers \u00b7 1 embedded \u00b7 4 SMIL \u00b7 0 CSS animations (0 keyframes)\n4 shared resources \u00b7 0 repaired IDs \u00b7 Project 9.033333s\nSource indefinite \u00b7 periods 9.033333s\n",
+      "log": "\u26a1 Smart Import: W3-TetrAIs-512.smil.svg  Original source preserved \u00b7 no automatic CSS conversion  Canvas: 512\u00d7512 \u00b7 original paint order preserved  [1] W3-TetrAIs-512.smil \u00b7 embedded\u2713 1 layers ready \u00b7 gradients, symbols, filters and source styling retained"
+    },
+    {
+      "file": "references/portal-player-widget-banner-1024x1024-en-V001.svg",
+      "mode": "auto",
+      "layers": [
+        "portal-player-widget-banner-1024x1024-en-V001"
+      ],
+      "uniqueIds": true,
+      "summary": "portal-player-widget-banner-1024x1024-en-V001.svg \u00b7 1024\u00d71024 \u00b7 viewBox 0 0 1024 1024\n22 groups \u2192 1 layers \u00b7 1 embedded \u00b7 77 SMIL \u00b7 0 CSS animations (0 keyframes)\n35 shared resources \u00b7 0 repaired IDs \u00b7 Project 6s\nSource indefinite \u00b7 finite sequence 2.8s \u00b7 periods 0.01, 1.1, 1.4, 1.5, 1.8, 2, 2.2, 2.4, 2.5, 2.6, 2.8, 2.9, 3, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4, 4.2, 4.4, 6s\n\u21b3 Cross-layer resource or SMIL clock dependency: si-1e32bd38-b699-49bd-a836-6e64d09e734e-ref-15",
+      "log": "\u26a1 Smart Import: portal-player-widget-banner-1024x1024-en-V001.svg  Original source preserved \u00b7 no automatic CSS conversion\u21b3 AUTO: Cross-layer resource or SMIL clock dependency: si-1e32bd38-b699-49bd-a836-6e64d09e734e-ref-15 \u00b7 kept as one source layer  Canvas: 1024\u00d71024 \u00b7 original paint order preserved  [1] portal-player-widget-banner-1024x1024-en-V001 \u00b7 embedded\u2713 1 layers ready \u00b7 gradients, symbols, filters and source styling retained"
+    },
+    {
+      "file": "references/portal-player-widget-banner-1024x1024-en-V001.svg",
+      "mode": "editable",
+      "layers": [
+        "portal-player-widget-banner-1024x1024-en-V001"
+      ],
+      "uniqueIds": true,
+      "summary": "portal-player-widget-banner-1024x1024-en-V001.svg \u00b7 1024\u00d71024 \u00b7 viewBox 0 0 1024 1024\n22 groups \u2192 1 layers \u00b7 1 embedded \u00b7 77 SMIL \u00b7 0 CSS animations (0 keyframes)\n35 shared resources \u00b7 0 repaired IDs \u00b7 Project 9.033333s\nSource indefinite \u00b7 finite sequence 2.8s \u00b7 periods 0.01, 1.1, 1.4, 1.5, 1.8, 2, 2.2, 2.4, 2.5, 2.6, 2.8, 2.9, 3, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4, 4.2, 4.4, 6s\n\u21b3 Cross-layer resource or SMIL clock dependency: si-b141c2b3-21b8-4163-b38c-a57a5d38e006-ref-15",
+      "log": "\u26a1 Smart Import: portal-player-widget-banner-1024x1024-en-V001.svg  Original source preserved \u00b7 no automatic CSS conversion\u21b3 EDITABLE: Cross-layer resource or SMIL clock dependency: si-b141c2b3-21b8-4163-b38c-a57a5d38e006-ref-15 \u00b7 kept as one source layer  Canvas: 1024\u00d71024 \u00b7 original paint order preserved  [1] portal-player-widget-banner-1024x1024-en-V001 \u00b7 embedded\u2713 1 layers ready \u00b7 gradients, symbols, filters and source styling retained"
+    },
+    {
+      "file": "references/portal-player-widget-banner-1024x1024-en-V001.svg",
+      "mode": "original",
+      "layers": [
+        "portal-player-widget-banner-1024x1024-en-V001"
+      ],
+      "uniqueIds": true,
+      "summary": "portal-player-widget-banner-1024x1024-en-V001.svg \u00b7 1024\u00d71024 \u00b7 viewBox 0 0 1024 1024\n22 groups \u2192 1 layers \u00b7 1 embedded \u00b7 77 SMIL \u00b7 0 CSS animations (0 keyframes)\n35 shared resources \u00b7 0 repaired IDs \u00b7 Project 6s\nSource indefinite \u00b7 finite sequence 2.8s \u00b7 periods 0.01, 1.1, 1.4, 1.5, 1.8, 2, 2.2, 2.4, 2.5, 2.6, 2.8, 2.9, 3, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4, 4.2, 4.4, 6s\n",
+      "log": "\u26a1 Smart Import: portal-player-widget-banner-1024x1024-en-V001.svg  Original source preserved \u00b7 no automatic CSS conversion  Canvas: 1024\u00d71024 \u00b7 original paint order preserved  [1] portal-player-widget-banner-1024x1024-en-V001 \u00b7 embedded\u2713 1 layers ready \u00b7 gradients, symbols, filters and source styling retained"
+    },
+    {
+      "file": "references/streaming-studio-banner-square-1080x1080.svg",
+      "mode": "auto",
+      "layers": [
+        "rect 1",
+        "rect 2",
+        "rect 3",
+        "scan",
+        "path 5",
+        "path 6",
+        "path 7",
+        "path 8",
+        "rect 9",
+        "rect 10",
+        "smart-logo-centered",
+        "ui",
+        "streaming-logo-title-lockup",
+        "ui feature cam",
+        "ui feature mic",
+        "ui feature scr",
+        "ui feature api",
+        "ui",
+        "studio.smdeltart.com  \u00b7  live record",
+        "Sm\u0394rt Streaming Studio \u00b7 studio.smde"
+      ],
+      "uniqueIds": false,
+      "summary": "streaming-studio-banner-square-1080x1080.svg \u00b7 1080\u00d71080 \u00b7 viewBox 0 0 1080 1080\n31 groups \u2192 20 layers \u00b7 3 embedded \u00b7 54 SMIL \u00b7 0 CSS animations (16 keyframes)\n29 shared resources \u00b7 4 repaired IDs \u00b7 Project 28s\nSource indefinite \u00b7 finite sequence 8.1s \u00b7 periods 0.7, 0.9, 1.2, 1.6, 1.8, 3, 3.78, 4, 5, 5.5, 6, 6.2, 7, 9, 15, 18, 28s\n",
+      "log": "\u26a1 Smart Import: streaming-studio-banner-square-1080x1080.svg  Original source preserved \u00b7 no automatic CSS conversion  Canvas: 1080\u00d71080 \u00b7 original paint order preserved  \u2713 Repaired 4 duplicate resource IDs  Native CSS retained; no equivalence or conversion assumed  [1] rect 1  [2] rect 2  [3] rect 3  [4] scan  [5] path 5  [6] path 6  [7] path 7  [8] path 8  [9] rect 9  [10] rect 10  [11] smart-logo-centered \u00b7 embedded  [12] ui \u00b7 embedded  [13] streaming-logo-title-lockup \u00b7 embedded  [14] ui feature cam  [15] ui feature mic  [16] ui feature scr  [17] ui feature api  [18] ui  [19] studio.smdeltart.com  \u00b7  live record  [20] Sm\u0394rt Streaming Studio \u00b7 studio.smde\u2713 20 layers ready \u00b7 gradients, symbols, filters and source styling retained"
+    },
+    {
+      "file": "references/streaming-studio-banner-square-1080x1080.svg",
+      "mode": "editable",
+      "layers": [
+        "rect 1",
+        "rect 2",
+        "rect 3",
+        "scan",
+        "path 5",
+        "path 6",
+        "path 7",
+        "path 8",
+        "rect 9",
+        "rect 10",
+        "smart-logo-centered",
+        "ui",
+        "streaming-logo-title-lockup",
+        "ui feature cam",
+        "ui feature mic",
+        "ui feature scr",
+        "ui feature api",
+        "ui",
+        "studio.smdeltart.com  \u00b7  live record",
+        "Sm\u0394rt Streaming Studio \u00b7 studio.smde"
+      ],
+      "uniqueIds": false,
+      "summary": "streaming-studio-banner-square-1080x1080.svg \u00b7 1080\u00d71080 \u00b7 viewBox 0 0 1080 1080\n31 groups \u2192 20 layers \u00b7 3 embedded \u00b7 54 SMIL \u00b7 0 CSS animations (16 keyframes)\n29 shared resources \u00b7 4 repaired IDs \u00b7 Project 28s\nSource indefinite \u00b7 finite sequence 8.1s \u00b7 periods 0.7, 0.9, 1.2, 1.6, 1.8, 3, 3.78, 4, 5, 5.5, 6, 6.2, 7, 9, 15, 18, 28s\n",
+      "log": "\u26a1 Smart Import: streaming-studio-banner-square-1080x1080.svg  Original source preserved \u00b7 no automatic CSS conversion  Canvas: 1080\u00d71080 \u00b7 original paint order preserved  \u2713 Repaired 4 duplicate resource IDs  Native CSS retained; no equivalence or conversion assumed  [1] rect 1  [2] rect 2  [3] rect 3  [4] scan  [5] path 5  [6] path 6  [7] path 7  [8] path 8  [9] rect 9  [10] rect 10  [11] smart-logo-centered \u00b7 embedded  [12] ui \u00b7 embedded  [13] streaming-logo-title-lockup \u00b7 embedded  [14] ui feature cam  [15] ui feature mic  [16] ui feature scr  [17] ui feature api  [18] ui  [19] studio.smdeltart.com  \u00b7  live record  [20] Sm\u0394rt Streaming Studio \u00b7 studio.smde\u2713 20 layers ready \u00b7 gradients, symbols, filters and source styling retained"
+    },
+    {
+      "file": "references/streaming-studio-banner-square-1080x1080.svg",
+      "mode": "original",
+      "layers": [
+        "streaming-studio-banner-square-1080x1080"
+      ],
+      "uniqueIds": false,
+      "summary": "streaming-studio-banner-square-1080x1080.svg \u00b7 1080\u00d71080 \u00b7 viewBox 0 0 1080 1080\n31 groups \u2192 1 layers \u00b7 1 embedded \u00b7 54 SMIL \u00b7 0 CSS animations (16 keyframes)\n29 shared resources \u00b7 4 repaired IDs \u00b7 Project 28s\nSource indefinite \u00b7 finite sequence 8.1s \u00b7 periods 0.7, 0.9, 1.2, 1.6, 1.8, 3, 3.78, 4, 5, 5.5, 6, 6.2, 7, 9, 15, 18, 28s\n",
+      "log": "\u26a1 Smart Import: streaming-studio-banner-square-1080x1080.svg  Original source preserved \u00b7 no automatic CSS conversion  Canvas: 1080\u00d71080 \u00b7 original paint order preserved  \u2713 Repaired 4 duplicate resource IDs  Native CSS retained; no equivalence or conversion assumed  [1] streaming-studio-banner-square-1080x1080 \u00b7 embedded\u2713 1 layers ready \u00b7 gradients, symbols, filters and source styling retained"
+    }
+  ],
+  "currentAutoDiagnostics": [
+    {
+      "file": "references/W1-Smart-Widgets-512.smil.svg",
+      "projectPresentationDuration": 9.033333,
+      "cssAnimations": 0,
+      "cssDiagnostic": null,
+      "links": []
+    },
+    {
+      "file": "references/W2-Player-Widget-512.smil.svg",
+      "projectPresentationDuration": 9.033333,
+      "cssAnimations": 0,
+      "cssDiagnostic": null,
+      "links": []
+    },
+    {
+      "file": "references/W3-TetrAIs-512.smil.svg",
+      "projectPresentationDuration": 9.033333,
+      "cssAnimations": 0,
+      "cssDiagnostic": null,
+      "links": []
+    },
+    {
+      "file": "references/portal-player-widget-banner-1024x1024-en-V001.svg",
+      "projectPresentationDuration": 6,
+      "cssAnimations": 0,
+      "cssDiagnostic": null,
+      "links": []
+    },
+    {
+      "file": "references/portal-player-widget-banner-1024x1024-en-V001.svg",
+      "projectPresentationDuration": 6,
+      "cssAnimations": 0,
+      "cssDiagnostic": null,
+      "links": []
+    },
+    {
+      "file": "references/streaming-studio-banner-square-1080x1080.svg",
+      "projectPresentationDuration": 28,
+      "cssAnimations": 16,
+      "cssDiagnostic": {
+        "analysis": {
+          "animated": true,
+          "cssAnimationCount": 16,
+          "finiteSequenceDuration": 8.100000000000001,
+          "sourceDuration": null,
+          "periods": [
+            0.7,
+            0.9,
+            1.2,
+            1.6,
+            1.8,
+            2.8,
+            3,
+            3.78,
+            4,
+            5,
+            5.5,
+            5.6,
+            5.8,
+            6,
+            6.2,
+            7,
+            9,
+            13.2,
+            15,
+            18,
+            28
+          ],
+          "hasInfinite": true,
+          "hasUnresolved": false
+        },
+        "beforeStyles": 4,
+        "styleCount": 2,
+        "matchedAnimationRules": 12
+      },
+      "links": []
+    }
+  ],
+  "paintedComparisons": [
+    {
+      "name": "Raw/editor painted pixels",
+      "file": "references/W1-Smart-Widgets-512.smil.svg",
+      "cycle": 9.033333,
+      "comparisons": [
+        {
+          "time": 0,
+          "changedFraction": 7.62939453125e-05,
+          "meanChannelError": 0.06841786702473958,
+          "capture": {
+            "changedFraction": 7.62939453125e-05,
+            "meanChannelError": 0.07965596516927083
+          }
+        },
+        {
+          "time": 3,
+          "changedFraction": 6.103515625e-05,
+          "meanChannelError": 0.06815719604492188,
+          "capture": {
+            "changedFraction": 5.340576171875e-05,
+            "meanChannelError": 0.0787798563639323
+          }
+        },
+        {
+          "time": 6,
+          "changedFraction": 7.62939453125e-05,
+          "meanChannelError": 0.06841405232747395,
+          "capture": {
+            "changedFraction": 6.4849853515625e-05,
+            "meanChannelError": 0.07954152425130208
+          }
+        },
+        {
+          "time": 8.9,
+          "changedFraction": 7.2479248046875e-05,
+          "meanChannelError": 0.06833267211914062,
+          "capture": {
+            "changedFraction": 6.4849853515625e-05,
+            "meanChannelError": 0.07953516642252605
+          }
+        }
+      ]
+    },
+    {
+      "name": "Actual standalone SVG download reopened outside editor",
+      "file": "references/W1-Smart-Widgets-512.smil.svg",
+      "comparisons": [
+        {
+          "time": 0,
+          "changedFraction": 7.62939453125e-05,
+          "meanChannelError": 0.06841786702473958
+        },
+        {
+          "time": 3,
+          "changedFraction": 6.103515625e-05,
+          "meanChannelError": 0.06815719604492188
+        },
+        {
+          "time": 6,
+          "changedFraction": 7.62939453125e-05,
+          "meanChannelError": 0.06841405232747395
+        },
+        {
+          "time": 8.9,
+          "changedFraction": 7.2479248046875e-05,
+          "meanChannelError": 0.06833267211914062
+        },
+        {
+          "time": 12.033333,
+          "changedFraction": 6.103515625e-05,
+          "meanChannelError": 0.06815719604492188
+        }
+      ]
+    },
+    {
+      "name": "Raw/editor painted pixels",
+      "file": "controls/W1-Smart-Widgets-512-plain.svg",
+      "cycle": 9.033333,
+      "comparisons": [
+        {
+          "time": 0,
+          "changedFraction": 7.62939453125e-05,
+          "meanChannelError": 0.06841786702473958,
+          "capture": {
+            "changedFraction": 7.62939453125e-05,
+            "meanChannelError": 0.07965596516927083
+          }
+        },
+        {
+          "time": 3,
+          "changedFraction": 6.103515625e-05,
+          "meanChannelError": 0.06815719604492188,
+          "capture": {
+            "changedFraction": 5.340576171875e-05,
+            "meanChannelError": 0.0787798563639323
+          }
+        },
+        {
+          "time": 6,
+          "changedFraction": 7.62939453125e-05,
+          "meanChannelError": 0.06841405232747395,
+          "capture": {
+            "changedFraction": 6.4849853515625e-05,
+            "meanChannelError": 0.07954152425130208
+          }
+        },
+        {
+          "time": 8.9,
+          "changedFraction": 7.2479248046875e-05,
+          "meanChannelError": 0.06833267211914062,
+          "capture": {
+            "changedFraction": 6.4849853515625e-05,
+            "meanChannelError": 0.07953516642252605
+          }
+        }
+      ]
+    },
+    {
+      "name": "Raw/editor painted pixels",
+      "file": "references/W2-Player-Widget-512.smil.svg",
+      "cycle": 9.033333,
+      "comparisons": [
+        {
+          "time": 0,
+          "changedFraction": 0.00136566162109375,
+          "meanChannelError": 0.08704630533854167,
+          "capture": {
+            "changedFraction": 0.0007476806640625,
+            "meanChannelError": 0.08770243326822917
+          }
+        },
+        {
+          "time": 3,
+          "changedFraction": 0.001049041748046875,
+          "meanChannelError": 0.08135986328125,
+          "capture": {
+            "changedFraction": 0.0006561279296875,
+            "meanChannelError": 0.08544667561848958
+          }
+        },
+        {
+          "time": 6,
+          "changedFraction": 0.001010894775390625,
+          "meanChannelError": 0.08259963989257812,
+          "capture": {
+            "changedFraction": 0.000812530517578125,
+            "meanChannelError": 0.08818308512369792
+          }
+        },
+        {
+          "time": 8.9,
+          "changedFraction": 0.0012359619140625,
+          "meanChannelError": 0.08402760823567708,
+          "capture": {
+            "changedFraction": 0.00093841552734375,
+            "meanChannelError": 0.08939743041992188
+          }
+        }
+      ]
+    },
+    {
+      "name": "Actual standalone SVG download reopened outside editor",
+      "file": "references/W2-Player-Widget-512.smil.svg",
+      "comparisons": [
+        {
+          "time": 0,
+          "changedFraction": 0.00136566162109375,
+          "meanChannelError": 0.08704630533854167
+        },
+        {
+          "time": 3,
+          "changedFraction": 0.001049041748046875,
+          "meanChannelError": 0.08135986328125
+        },
+        {
+          "time": 6,
+          "changedFraction": 0.001010894775390625,
+          "meanChannelError": 0.08258310953776042
+        },
+        {
+          "time": 8.9,
+          "changedFraction": 0.0012359619140625,
+          "meanChannelError": 0.08402760823567708
+        },
+        {
+          "time": 12.033333,
+          "changedFraction": 0.001049041748046875,
+          "meanChannelError": 0.0813611348470052
+        }
+      ]
+    },
+    {
+      "name": "Raw/editor painted pixels",
+      "file": "controls/W2-Player-Widget-512-plain.svg",
+      "cycle": 9.033333,
+      "comparisons": [
+        {
+          "time": 0,
+          "changedFraction": 0.00136566162109375,
+          "meanChannelError": 0.08704630533854167,
+          "capture": {
+            "changedFraction": 0.0007476806640625,
+            "meanChannelError": 0.08770243326822917
+          }
+        },
+        {
+          "time": 3,
+          "changedFraction": 0.001049041748046875,
+          "meanChannelError": 0.08135986328125,
+          "capture": {
+            "changedFraction": 0.0006561279296875,
+            "meanChannelError": 0.08544667561848958
+          }
+        },
+        {
+          "time": 6,
+          "changedFraction": 0.001010894775390625,
+          "meanChannelError": 0.08259963989257812,
+          "capture": {
+            "changedFraction": 0.000812530517578125,
+            "meanChannelError": 0.08818308512369792
+          }
+        },
+        {
+          "time": 8.9,
+          "changedFraction": 0.0012359619140625,
+          "meanChannelError": 0.08402760823567708,
+          "capture": {
+            "changedFraction": 0.00093841552734375,
+            "meanChannelError": 0.08939743041992188
+          }
+        }
+      ]
+    },
+    {
+      "name": "Raw/editor painted pixels",
+      "file": "references/W3-TetrAIs-512.smil.svg",
+      "cycle": 9.033333,
+      "comparisons": [
+        {
+          "time": 0,
+          "changedFraction": 0,
+          "meanChannelError": 3.5603841145833336e-05,
+          "capture": {
+            "changedFraction": 0,
+            "meanChannelError": 1.7801920572916668e-05
+          }
+        },
+        {
+          "time": 3,
+          "changedFraction": 0,
+          "meanChannelError": 1.1444091796875e-05,
+          "capture": {
+            "changedFraction": 0,
+            "meanChannelError": 1.1444091796875e-05
+          }
+        },
+        {
+          "time": 6,
+          "changedFraction": 0,
+          "meanChannelError": 1.1444091796875e-05,
+          "capture": {
+            "changedFraction": 0,
+            "meanChannelError": 1.1444091796875e-05
+          }
+        },
+        {
+          "time": 8.9,
+          "changedFraction": 0,
+          "meanChannelError": 3.5603841145833336e-05,
+          "capture": {
+            "changedFraction": 0,
+            "meanChannelError": 1.7801920572916668e-05
+          }
+        }
+      ]
+    },
+    {
+      "name": "Actual standalone SVG download reopened outside editor",
+      "file": "references/W3-TetrAIs-512.smil.svg",
+      "comparisons": [
+        {
+          "time": 0,
+          "changedFraction": 0,
+          "meanChannelError": 3.5603841145833336e-05
+        },
+        {
+          "time": 3,
+          "changedFraction": 0,
+          "meanChannelError": 1.1444091796875e-05
+        },
+        {
+          "time": 6,
+          "changedFraction": 0,
+          "meanChannelError": 3.6875406901041664e-05
+        },
+        {
+          "time": 8.9,
+          "changedFraction": 3.814697265625e-06,
+          "meanChannelError": 0.00024286905924479166
+        },
+        {
+          "time": 12.033333,
+          "changedFraction": 0,
+          "meanChannelError": 1.1444091796875e-05
+        }
+      ]
+    },
+    {
+      "name": "Raw/editor painted pixels",
+      "file": "references/portal-player-widget-banner-1024x1024-en-V001.svg",
+      "cycle": 6,
+      "comparisons": [
+        {
+          "time": 0,
+          "changedFraction": 0.000244140625,
+          "meanChannelError": 0.06402969360351562,
+          "capture": {
+            "changedFraction": 0.002368927001953125,
+            "meanChannelError": 0.15493647257486978
+          }
+        },
+        {
+          "time": 2,
+          "changedFraction": 0.000225067138671875,
+          "meanChannelError": 0.06673812866210938,
+          "capture": {
+            "changedFraction": 0.001811981201171875,
+            "meanChannelError": 0.13576761881510416
+          }
+        },
+        {
+          "time": 4,
+          "changedFraction": 0.000171661376953125,
+          "meanChannelError": 0.06581497192382812,
+          "capture": {
+            "changedFraction": 0.0021820068359375,
+            "meanChannelError": 0.1527379353841146
+          }
+        },
+        {
+          "time": 5.9,
+          "changedFraction": 0.00020599365234375,
+          "meanChannelError": 0.06682332356770833,
+          "capture": {
+            "changedFraction": 0.001789093017578125,
+            "meanChannelError": 0.13235346476236978
+          }
+        }
+      ]
+    },
+    {
+      "name": "Actual standalone SVG download reopened outside editor",
+      "file": "references/portal-player-widget-banner-1024x1024-en-V001.svg",
+      "comparisons": [
+        {
+          "time": 3,
+          "changedFraction": 0.0002288818359375,
+          "meanChannelError": 0.06533559163411458
+        },
+        {
+          "time": 9,
+          "changedFraction": 0.03842926025390625,
+          "meanChannelError": 0.6446050008138021
+        }
+      ]
+    },
+    {
+      "name": "Raw/editor painted pixels",
+      "file": "references/streaming-studio-banner-square-1080x1080.svg",
+      "cycle": 28,
+      "comparisons": [
+        {
+          "time": 0,
+          "changedFraction": 0.001270294189453125,
+          "meanChannelError": 0.14240519205729166,
+          "capture": {
+            "changedFraction": 0.002330780029296875,
+            "meanChannelError": 0.22037506103515625
+          }
+        },
+        {
+          "time": 9.333333333333334,
+          "changedFraction": 0.005340576171875,
+          "meanChannelError": 0.23023223876953125,
+          "capture": {
+            "changedFraction": 0.005931854248046875,
+            "meanChannelError": 0.3157094319661458
+          }
+        },
+        {
+          "time": 18.666666666666668,
+          "changedFraction": 0.001705169677734375,
+          "meanChannelError": 0.13971328735351562,
+          "capture": {
+            "changedFraction": 0.010601043701171875,
+            "meanChannelError": 0.4352315266927083
+          }
+        },
+        {
+          "time": 27.9,
+          "changedFraction": 0.001285552978515625,
+          "meanChannelError": 0.14297358194986978,
+          "capture": {
+            "changedFraction": 0.009098052978515625,
+            "meanChannelError": 0.4251848856608073
+          }
+        }
+      ]
+    },
+    {
+      "name": "Actual standalone SVG download reopened outside editor",
+      "file": "references/streaming-studio-banner-square-1080x1080.svg",
+      "comparisons": [
+        {
+          "time": 3,
+          "changedFraction": 0.000263214111328125,
+          "meanChannelError": 0.11865870157877605
+        },
+        {
+          "time": 31,
+          "changedFraction": 0.28601837158203125,
+          "meanChannelError": 20.551251729329426
+        }
+      ]
+    }
+  ],
+  "libraryCases": [
+    {
+      "name": "Layer \u2192 Library disk original",
+      "layer": "Rotating ring",
+      "id": "b11af2aa-cc3e-4260-b55b-915f8ba00ae5",
+      "bytes": 2209,
+      "diagnostic": {
+        "issues": [],
+        "animations": 1,
+        "gradients": 1,
+        "clipPaths": 0,
+        "imageBytes": []
+      }
+    },
+    {
+      "name": "UI update and separate version; previous disk original recoverable",
+      "id": "b11af2aa-cc3e-4260-b55b-915f8ba00ae5",
+      "version": 2,
+      "newId": "eaf38aff-07cc-405d-b7ad-d5b5588934e4",
+      "history": 1
+    },
+    {
+      "name": "Layer \u2192 Library disk original",
+      "layer": "TetrAIs original banner",
+      "id": "b9ad3e29-2dff-4ca0-8222-d7ea329ab8c4",
+      "bytes": 462767,
+      "diagnostic": {
+        "issues": [],
+        "animations": 0,
+        "gradients": 0,
+        "clipPaths": 0,
+        "imageBytes": [
+          461194
+        ]
+      }
+    },
+    {
+      "name": "Layer \u2192 Library disk original",
+      "layer": "Blue L",
+      "id": "eda8832e-4197-408f-8335-8e92f8074ef7",
+      "bytes": 7211,
+      "diagnostic": {
+        "issues": [],
+        "animations": 1,
+        "gradients": 0,
+        "clipPaths": 1,
+        "imageBytes": []
+      }
+    },
+    {
+      "name": "Close/reopen \u2192 blank \u2192 drag Library to tree (painted pixels)",
+      "layer": "Rotating ring edited",
+      "comparison": [
+        {
+          "time": 3,
+          "changedFraction": 0,
+          "meanChannelError": 0
+        },
+        {
+          "time": 8.9,
+          "changedFraction": 0,
+          "meanChannelError": 0
+        }
+      ],
+      "restoredBytes": 2240,
+      "diagnostic": {
+        "issues": [],
+        "animations": 1,
+        "gradients": 1,
+        "clipPaths": 0,
+        "imageBytes": []
+      }
+    },
+    {
+      "name": "Close/reopen \u2192 blank \u2192 drag Library to tree (painted pixels)",
+      "layer": "TetrAIs original banner",
+      "comparison": [
+        {
+          "time": 3,
+          "changedFraction": 0,
+          "meanChannelError": 0
+        },
+        {
+          "time": 8.9,
+          "changedFraction": 0,
+          "meanChannelError": 0
+        }
+      ],
+      "restoredBytes": 462797,
+      "diagnostic": {
+        "issues": [],
+        "animations": 0,
+        "gradients": 0,
+        "clipPaths": 0,
+        "imageBytes": [
+          461194
+        ]
+      }
+    },
+    {
+      "name": "Close/reopen \u2192 blank \u2192 drag Library to tree (painted pixels)",
+      "layer": "Blue L",
+      "comparison": [
+        {
+          "time": 3,
+          "changedFraction": 0,
+          "meanChannelError": 0
+        },
+        {
+          "time": 8.9,
+          "changedFraction": 0,
+          "meanChannelError": 0
+        }
+      ],
+      "restoredBytes": 7196,
+      "diagnostic": {
+        "issues": [],
+        "animations": 1,
+        "gradients": 0,
+        "clipPaths": 1,
+        "imageBytes": []
+      }
+    },
+    {
+      "name": "JSON actual download \u2192 clean-profile UI restore",
+      "assets": 4,
+      "bytes": 955461
+    },
+    {
+      "name": "ZIP actual download \u2192 clean-profile UI restore",
+      "assets": 4,
+      "bytes": 712618
+    },
+    {
+      "name": "Simulated QuotaExceededError in real IndexedDB write path (not real quota exhaustion)",
+      "notice": "\u2715 Save failed \u2014 \u26a0 Unsaved changes. Acceptance test simulated write failure",
+      "dirty": "\u26a0 Unsaved changes \u00b7 WebSim available",
+      "previousDiskDataUnchanged": true
+    },
+    {
+      "name": "Dirty retry, offline save, actual browser reload and Local-only cloud-write guard",
+      "assets": 4,
+      "offlineSave": {
+        "success": true,
+        "storage": "indexeddb",
+        "bytes": 950366,
+        "count": 4
+      },
+      "cloudWrites": 0
+    }
+  ],
+  "playbackLoops": [
+    {
+      "name": "Actual requestAnimationFrame playback through two composition loops",
+      "file": "references/portal-player-widget-banner-1024x1024-en-V001.svg",
+      "duration": 6,
+      "wraps": 2,
+      "samples": 238,
+      "elapsed": 12.067375
+    },
+    {
+      "name": "Actual requestAnimationFrame playback through two composition loops",
+      "file": "references/W1-Smart-Widgets-512.smil.svg",
+      "duration": 9.033333,
+      "wraps": 2,
+      "samples": 890,
+      "elapsed": 18.100205000000074
+    },
+    {
+      "name": "Actual requestAnimationFrame playback through two composition loops",
+      "file": "references/W2-Player-Widget-512.smil.svg",
+      "duration": 9.033333,
+      "wraps": 2,
+      "samples": 933,
+      "elapsed": 18.090569999999833
+    },
+    {
+      "name": "Actual requestAnimationFrame playback through two composition loops",
+      "file": "references/W3-TetrAIs-512.smil.svg",
+      "duration": 9.033333,
+      "wraps": 2,
+      "samples": 958,
+      "elapsed": 18.101220000000204
+    },
+    {
+      "name": "Actual requestAnimationFrame playback through two composition loops",
+      "file": "references/streaming-studio-banner-square-1080x1080.svg",
+      "duration": 28,
+      "wraps": 2,
+      "samples": 3260,
+      "elapsed": 56.170225000000094
+    }
+  ],
+  "webm": {
+    "actualAppExportRun": "v961-media-final",
+    "reopenedExistingOutputRun": "v961-media-decoded",
+    "ffprobe": {
+      "codec": "vp8",
+      "pixelFormat": "yuv420p",
+      "fps": "12/1",
+      "duration": 2,
+      "width": 512,
+      "height": 512,
+      "bytes": 145567
+    },
+    "browserComparisons": [
+      {
+        "name": "Short direct WebM download reopened in browser outside editor",
+        "success": true,
+        "bytes": 145567,
+        "metadata": {
+          "duration": 2,
+          "width": 512,
+          "height": 512
+        },
+        "comparisons": [
+          {
+            "time": 0.5,
+            "changedFraction": 0.051361083984375,
+            "meanChannelError": 1.5868822733561199,
+            "capture": {
+              "changedFraction": 0.00075531005859375,
+              "meanChannelError": 0.0875078837076823
+            },
+            "encoding": {
+              "changedFraction": 0.051143646240234375,
+              "meanChannelError": 1.5818328857421875
+            }
+          },
+          {
+            "time": 1.5,
+            "changedFraction": 0.05181121826171875,
+            "meanChannelError": 1.59246826171875,
+            "capture": {
+              "changedFraction": 0.00086212158203125,
+              "meanChannelError": 0.08793385823567708
+            },
+            "encoding": {
+              "changedFraction": 0.051548004150390625,
+              "meanChannelError": 1.5870132446289062
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "pageErrors": {
+    "storage": [],
+    "native": [],
+    "player": [],
+    "studio": [],
+    "loops": [],
+    "media": []
+  },
+  "regressionChecks": {
+    "v91": 9,
+    "v92": 7,
+    "v96": 12,
+    "namedLinkedBrowserModules": 84,
+    "websimCheckFiles": 96
+  },
+  "referenceSha256": {
+    "W1-Smart-Widgets-512.smil.svg": "97b6869eecbd43d5cb4baee28bc3b9ea094df51dd0839b81a384b0909608274b",
+    "W2-Player-Widget-512.smil.svg": "950177994b39275e0627831a232d7e1175d8910d4b980c1aa0180132f9dbe6ad",
+    "W3-TetrAIs-512.smil.svg": "2bafe2102c57bcfb3720a2821224372eae29dc6586b9f398dc2d7abcda493412",
+    "portal-player-widget-banner-1024x1024-en-V001.svg": "0f84ab25f624c54d5123bd5be6854b2eb30081c1aafd65df53cd1a756de15270",
+    "streaming-studio-banner-square-1080x1080.svg": "79bb9addc489d5429a1fb8cafc27f95ceee5a5373891293d0d7a9af45a1c3cef"
+  },
+  "limitations": [
+    "Standalone native SVG does not restart arbitrary independent source periods at the editor project boundary. Player and Studio diverge on the second project cycle; export warns. Native W1/W2/W3 matched sampled second-cycle positions.",
+    "Real WebSim account/service, linked-folder permissions, true quota exhaustion/eviction and other browser engines untested.",
+    "WebM is lossy VP8/yuv420p; decoded colors are not pixel identical.",
+    "Actual playback checks counted clock wraps; painted comparisons use paused explicit project/source samples.",
+    "Supplied W1 includes link artwork but no SVG anchors or hrefs. No hyperlink navigation was invented or tested.",
+    "Browser W3 embedded image was about 461K href characters; >1MB payload coverage is the DOM/IndexedDB suite, not a real-browser reference.",
+    "No new MP4, audio, AI or avatar/video crop acceptance tests."
+  ]
+}

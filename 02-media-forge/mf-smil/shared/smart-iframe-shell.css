@@ -1,0 +1,293 @@
+/* ═══════════════════════════════════════════════════════════════
+   Media·Forge — Shared Iframe Shell CSS
+   v1.0 — iframe wrappers + split-pane layout
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ════════════════════════════════════════════════════════════════
+   IFRAME WRAPPER
+   ════════════════════════════════════════════════════════════════ */
+.smart-iframe-wrap {
+  width:           100%;
+  height:          min(82vh, 980px);
+  border:          1px solid var(--smart-border);
+  border-radius:   var(--smart-radius-lg);
+  overflow:        hidden;
+  background:      var(--smart-bg-0);
+  box-shadow:      var(--smart-shadow);
+  display:         block;
+  position:        relative;
+}
+
+.smart-iframe-wrap iframe {
+  width:      100%;
+  height:     100%;
+  border:     0;
+  display:    block;
+  background: var(--smart-bg-0);
+}
+
+/* Loading state */
+.smart-iframe-wrap.loading::after {
+  content:          '';
+  position:         absolute;
+  inset:            0;
+  background:       linear-gradient(90deg,
+    transparent 0%,
+    rgba(99,102,241,0.08) 50%,
+    transparent 100%);
+  background-size:  200% 100%;
+  animation:        smart-shimmer 1.6s infinite;
+  pointer-events:   none;
+  border-radius:    inherit;
+}
+@keyframes smart-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   3-PANE SPLIT SHELL — Desktop: 3 columns, Mobile: 3 rows
+   ════════════════════════════════════════════════════════════════ */
+.smart-split-shell {
+  display:        flex;
+  flex-direction: row;
+  flex:           1;
+  overflow:       hidden;
+  position:       relative;
+  min-height:     0;
+  min-width:      0;
+}
+
+/* Left pane */
+.smart-split-left {
+  width:       220px;
+  min-width:   160px;
+  max-width:   35%;
+  flex-shrink: 0;
+  display:     flex;
+  flex-direction: column;
+  overflow-y:  auto;
+  overflow-x:  hidden;
+  border-right: 1px solid var(--smart-border);
+  background:  var(--smart-panel-strong);
+}
+
+/* Center pane */
+.smart-split-center {
+  flex:        1;
+  min-width:   0;
+  display:     flex;
+  flex-direction: column;
+  overflow:    hidden;
+}
+
+/* Right pane */
+.smart-split-right {
+  width:       220px;
+  min-width:   160px;
+  max-width:   35%;
+  flex-shrink: 0;
+  display:     flex;
+  flex-direction: column;
+  overflow-y:  auto;
+  overflow-x:  hidden;
+  border-left: 1px solid var(--smart-border);
+  background:  var(--smart-panel-strong);
+}
+
+/* Vertical splitter between panes */
+.smart-splitter-v {
+  flex-shrink: 0;
+  width:       5px;
+  cursor:      col-resize;
+  background:  rgba(99, 102, 241, 0.07);
+  border-left:  1px solid var(--smart-border);
+  border-right: 1px solid var(--smart-border);
+  position:    relative;
+  z-index:     10;
+  align-self:  stretch;
+  transition:  background 0.14s;
+}
+.smart-splitter-v::after {
+  content:   '⋮';
+  position:  absolute;
+  top:       50%;
+  left:      50%;
+  transform: translate(-50%, -50%);
+  color:     rgba(99,102,241,0.35);
+  font-size: 13px;
+  line-height: 1;
+  pointer-events: none;
+}
+.smart-splitter-v:hover,
+.smart-splitter-v.dragging {
+  background: rgba(99, 102, 241, 0.24);
+}
+
+/* Horizontal splitter between rows (mobile) */
+.smart-splitter-h {
+  flex-shrink:  0;
+  height:       5px;
+  width:        100%;
+  cursor:       row-resize;
+  background:   rgba(99, 102, 241, 0.07);
+  border-top:   1px solid var(--smart-border);
+  border-bottom: 1px solid var(--smart-border);
+  position:     relative;
+  z-index:      10;
+  display:      none; /* hidden on desktop */
+  transition:   background 0.14s;
+}
+.smart-splitter-h::after {
+  content:   '···';
+  position:  absolute;
+  top:       50%;
+  left:      50%;
+  transform: translate(-50%, -50%);
+  color:     rgba(99,102,241,0.35);
+  font-size: 9px;
+  letter-spacing: 2px;
+  pointer-events: none;
+}
+.smart-splitter-h:hover,
+.smart-splitter-h.dragging {
+  background: rgba(99, 102, 241, 0.24);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   MOBILE LAYOUT — breakpoint ≈ 580px
+   ════════════════════════════════════════════════════════════════ */
+@media (max-width: 580px) {
+  .smart-split-shell {
+    flex-direction: column;
+  }
+
+  .smart-split-left,
+  .smart-split-right {
+    width:     100% !important;
+    max-width: 100%;
+    min-width: 0;
+    height:    var(--smart-pane-side-h, 180px);
+    min-height: 160px;
+    border-right:  none;
+    border-left:   none;
+    border-bottom: 1px solid var(--smart-border);
+  }
+
+  .smart-split-center {
+    height:     var(--smart-pane-center-h, 300px);
+    min-height: 140px;
+    flex:       none;
+    width:      100%;
+  }
+
+  .smart-splitter-v {
+    display: none;
+  }
+  .smart-splitter-h {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   EMBED MODE — when parent sets ?embed=true on iframe src
+   ════════════════════════════════════════════════════════════════ */
+body.is-embedded {
+  height:   100vh;
+  overflow: hidden;
+  padding:  0 !important;
+  margin:   0 !important;
+}
+
+body.is-embedded .app-title-large,
+body.is-embedded .hero-section,
+body.is-embedded .page-intro {
+  display: none !important;
+}
+
+body.is-embedded #appHeader {
+  min-height:     36px !important;
+  padding:        4px 10px !important;
+  border-bottom:  1px solid var(--smart-border) !important;
+}
+
+/* Keep export / bridge buttons fully visible in embed mode */
+body.is-embedded .export-actions,
+body.is-embedded .bridge-actions,
+body.is-embedded .smart-btn {
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   OUTPUT FILE MANAGER — matches /media visual style
+   ════════════════════════════════════════════════════════════════ */
+.smart-output-panel {
+  background:    var(--smart-panel);
+  border:        1px solid var(--smart-border);
+  border-radius: var(--smart-radius-md);
+  overflow:      hidden;
+}
+
+.smart-output-header {
+  display:         flex;
+  align-items:     center;
+  gap:             8px;
+  padding:         7px 12px;
+  background:      var(--smart-panel-strong);
+  border-bottom:   1px solid var(--smart-border);
+  font-family:     var(--smart-font-ui);
+  font-size:       10px;
+  font-weight:     600;
+  letter-spacing:  0.06em;
+  text-transform:  uppercase;
+  color:           var(--smart-muted);
+}
+
+.smart-output-body {
+  padding:    6px;
+  display:    flex;
+  flex-direction: column;
+  gap:        2px;
+}
+
+/* Individual output rows */
+.smart-output-row {
+  display:         flex;
+  align-items:     center;
+  gap:             8px;
+  padding:         5px 8px;
+  border-radius:   var(--smart-radius-sm);
+  font-family:     var(--smart-font-mono);
+  font-size:       10px;
+  color:           var(--smart-muted);
+  border:          1px solid transparent;
+  transition:      background 0.12s, border-color 0.12s;
+}
+.smart-output-row:hover {
+  background:   rgba(99,102,241,0.08);
+  border-color: var(--smart-border);
+}
+
+.smart-output-row.generated { color: var(--smart-success); }
+.smart-output-row.planned   { color: var(--smart-muted); opacity: 0.6; font-style: italic; }
+.smart-output-row.error     { color: var(--smart-danger); }
+.smart-output-row.bridge    { color: var(--smart-warning); }
+.smart-output-row.cloud     { color: var(--smart-cyan); }
+
+.smart-output-row .badge {
+  font-family:    var(--smart-font-ui);
+  font-size:      8px;
+  font-weight:    600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding:        1px 5px;
+  border-radius:  3px;
+  flex-shrink:    0;
+}
+.smart-output-row.generated .badge { background: rgba(16,185,129,.18); color: var(--smart-success); }
+.smart-output-row.error .badge     { background: rgba(239,68,68,.18);  color: var(--smart-danger); }
+.smart-output-row.cloud .badge     { background: rgba(6,182,212,.18);  color: var(--smart-cyan); }
+.smart-output-row.bridge .badge    { background: rgba(245,158,11,.18); color: var(--smart-warning); }

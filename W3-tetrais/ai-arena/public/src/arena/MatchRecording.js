@@ -5,6 +5,31 @@ import { validMatchId } from './MatchTelemetry.js';
 
 export const MATCH_EXPORT_SCHEMA='tetrais-match-export/v1';
 export const MATCH_REPORT_SCHEMA='tetrais-match-report/v1';
+const CHECKPOINT_KEY='tetrais:arena:last-interruption:v1';
+
+export function hasMatchCheckpoint(storage=localStorage){
+  try{return storage.getItem(CHECKPOINT_KEY)!==null;}catch{return false;}
+}
+
+export function saveMatchCheckpoint(record,storage=localStorage){
+  try{
+    let saved;
+    try{saved=JSON.parse(storage.getItem(CHECKPOINT_KEY)||'null');}catch{/* Replace an unreadable checkpoint with the current one. */}
+    if(Date.parse(saved?.execution?.startedAtUtc)>Date.parse(record.execution?.startedAtUtc))return false;
+    storage.setItem(CHECKPOINT_KEY,JSON.stringify(record));return true;
+  }catch{return false;}
+}
+
+export function readMatchCheckpoint(storage=localStorage){
+  const record=JSON.parse(storage.getItem(CHECKPOINT_KEY)||'null');
+  if(!record)throw Error('No saved Arena snapshot');
+  replayRace(record);
+  return record;
+}
+
+export function clearMatchCheckpoint(matchId,storage=localStorage){
+  try{if(JSON.parse(storage.getItem(CHECKPOINT_KEY)||'null')?.matchId===matchId)storage.removeItem(CHECKPOINT_KEY);}catch{/* An unavailable save cannot alter the match. */}
+}
 export function recordingMatchId(record){
   if(record?.matchId!==undefined){if(!validMatchId(record.matchId))throw Error('Invalid match identifier');return record.matchId;}
   if(record?.schema==='tetrais-arena-replay/v1')return 'A0-'+replayHash(record);

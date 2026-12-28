@@ -573,10 +573,11 @@ export function initializeApp() {
   if(EDITION.arena)initializeArenaSettingsSizing();
   const openArena=()=>{
     if(!EDITION.arena)return;
-    panelLayout.setActiveView('arena');
-    if(!panelLayout.desktop)document.getElementById('settingsButton').click();
+    if(panelLayout.activeView !== 'arena')panelLayout.setActiveView('arena');
+    const settings = document.getElementById('tutorial-screen');
+    if(!panelLayout.desktop && !settings.getClientRects().length)document.getElementById('settingsButton').click();
   };
-  const apiSettings = EDITION.apiSettings?initializeAPISettingsPanel({ onOpen: () => mainGame?.input?.cancelAllGestures(), onArena:openArena }):null;
+  const apiSettings = EDITION.apiSettings?initializeAPISettingsPanel({ onOpen: () => mainGame?.input?.cancelAllGestures(), onArena:()=>{openArena();arenaControl?.selectLive();} }):null;
   if(EDITION.arena)arenaControl=initializeArenaPanel({apiSettings,panelLayout,getMusic:()=>musicPlaylist,onOpen:()=>{
     mainGame?.input?.cancelAllGestures();
     aiPilot?.stop('Arena opened');

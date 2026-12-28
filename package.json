@@ -1,14 +1,14 @@
 {
-  "name": "00-collections-portal",
+  "name": "smdeltart-portal",
   "private": true,
   "type": "module",
   "version": "1.0.0",
-  "description": "SmΔrt Collections Portal — Central hub & application manager for SmΔrt Collection ecosystem with 3D interactive navigation",
+  "description": "SmΔrt Collection Portal: interactive 3D launcher and tutorial hub",
   "scripts": {
     "dev": "npx http-server -p 8080 -o",
     "start": "npx http-server -p 8080",
-    "test": "node --test tests/wheel-thumbs.test.mjs",
-    "lint": "echo 'No lint configured' && exit 0"
+    "test": "node --test tests/*.test.mjs",
+    "lint": "node --check src/main.js && node --check src/wheel-actions.js && node --check src/wheel-thumbs.js"
   },
   "keywords": [
     "portal",

@@ -1,1 +1,1 @@
-export const createPanisCommentator=()=>null;
+export const createPanisCommentator=()=>null, panisAssetRoot=null, panisOverlayArt=()=>null;

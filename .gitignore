@@ -38,3 +38,8 @@ npm-debug.log*
 # Backup files
 *.backup
 *.bak
+
+# Blender source/archives remain local
+*.blend
+*.blend1
+*.zip

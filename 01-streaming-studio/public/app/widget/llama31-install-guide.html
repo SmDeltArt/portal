@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🦙 Llama 3.1 Quick Install Guide</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #1a1d2e;
+            color: #e0e0e0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #2a2d3e;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .step-card {
+            background: #323548;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #6d9eeb;
+        }
+        .command-box {
+            background: #1a1d2e;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            border: 1px solid #444;
+            margin: 10px 0;
+            position: relative;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #6d9eeb;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+        .copy-btn:hover { background: #5a87d6; }
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .model-card {
+            background: #3a3d4e;
+            padding: 15px;
+            border-radius: 6px;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+        .model-card.recommended {
+            border-color: #4ade80;
+            background: rgba(74, 222, 128, 0.1);
+        }
+        .model-card.large {
+            border-color: #fbbf24;
+            background: rgba(251, 191, 36, 0.1);
+        }
+        .download-size {
+            font-size: 18px;
+            font-weight: bold;
+            color: #6d9eeb;
+        }
+        .privacy-badge {
+            background: #4ade80;
+            color: #000;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 5px;
+        }
+        .test-section {
+            background: #3a3d4e;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .status-indicator {
+            font-size: 24px;
+            margin: 0 10px;
+        }
+        
+        /* Custom Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            background: rgba(0, 0, 0, 0.1);
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, #6d9eeb, #5a87d6);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(45deg, #5a87d6, #4a76c5);
+        }
+        
+        /* Hide close button when in widget mode */
+        body.widget-mode .close-btn {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🦙 Llama 3.1 Installation Guide</h1>
+        <p>Install Meta's latest Llama 3.1 model locally for <strong>100% private AI processing</strong>.</p>
+        
+        <div class="privacy-badge">🔒 PRIVACY COMPLIANT</div>
+        <div class="privacy-badge">📡 NO EXTERNAL CALLS</div>
+        <div class="privacy-badge">💻 LOCAL PROCESSING</div>
+
+        <div class="step-card">
+            <h2>Step 1: Install Ollama</h2>
+            <p>Download and install Ollama from the official website:</p>
+            <div class="command-box">
+                <button class="copy-btn" onclick="copyToClipboard('https://ollama.ai/download')">Copy</button>
+                Visit: https://ollama.ai/download
+            </div>
+            <p>Run the Windows installer and follow the setup wizard.</p>
+        </div>
+
+        <div class="step-card">
+            <h2>Step 2: Choose Your Llama 3.1 Model</h2>
+            <p>Based on your system capabilities:</p>
+            
+            <div class="model-grid">
+                <div class="model-card recommended">
+                    <h3>🥇 Llama 3.1 (8B)</h3>
+                    <div class="download-size">4.9 GB</div>
+                    <p><strong>RECOMMENDED</strong></p>
+                    <p>Perfect balance of speed and intelligence</p>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyToClipboard('ollama pull llama3.1:latest')">Copy</button>
+                        ollama pull llama3.1:latest
+                    </div>
+                </div>
+                
+                <div class="model-card large">
+                    <h3>🚀 Llama 3.1 (70B)</h3>
+                    <div class="download-size">~40 GB</div>
+                    <p><strong>HIGH PERFORMANCE</strong></p>
+                    <p>More capable, needs more RAM</p>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyToClipboard('ollama pull llama3.1:70b')">Copy</button>
+                        ollama pull llama3.1:70b
+                    </div>
+                </div>
+                
+                <div class="model-card large">
+                    <h3>🌟 Llama 3.1 (405B)</h3>
+                    <div class="download-size">~230 GB</div>
+                    <p><strong>MAXIMUM POWER</strong></p>
+                    <p>Requires high-end hardware</p>
+                    <div class="command-box">
+                        <button class="copy-btn" onclick="copyToClipboard('ollama pull llama3.1:405b')">Copy</button>
+                        ollama pull llama3.1:405b
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <h2>Step 3: Start Ollama Service</h2>
+            <p>Open PowerShell as Administrator and run:</p>
+            <div class="command-box">
+                <button class="copy-btn" onclick="copyToClipboard('ollama serve')">Copy</button>
+                ollama serve
+            </div>
+            <p><em>Keep this terminal open while using local AI models.</em></p>
+        </div>
+
+        <div class="step-card">
+            <h2>Step 4: Test Your Installation</h2>
+            <p>Open a new PowerShell window and test:</p>
+            <div class="command-box">
+                <button class="copy-btn" onclick="copyToClipboard('ollama run llama3.1:latest &quot;Hello! Can you help me with privacy-focused AI?&quot;')">Copy</button>
+                ollama run llama3.1:latest "Hello! Can you help me with privacy-focused AI?"
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>🧪 Live Test Your Installation</h2>
+            <p>Test if Ollama and Llama 3.1 are working:</p>
+            <div style="text-align: center; margin: 20px 0;">
+                <span class="status-indicator" id="ollamaStatus">⏳</span>
+                <span id="statusText">Click to test Ollama connection</span>
+            </div>
+            <button onclick="testOllamaConnection()" id="testBtn" style="display: block; margin: 20px auto; padding: 12px 24px; background: #6d9eeb; color: white; border: none; border-radius: 6px; cursor: pointer;">
+                🔍 Test Ollama & Llama 3.1
+            </button>
+            <div id="testResults" style="margin-top: 20px;"></div>
+        </div>
+
+        <div class="step-card">
+            <h2>🎯 Next Steps</h2>
+            <p>Once installed, your SmΔrt Collection APIs will automatically detect and use Ollama for:</p>
+            <ul>
+                <li>✅ <strong>Private text generation</strong> - No data sent to external servers</li>
+                <li>✅ <strong>Sensitive document processing</strong> - Full privacy compliance</li>
+                <li>✅ <strong>Local AI assistance</strong> - Works offline</li>
+                <li>✅ <strong>Privacy policy compliance</strong> - "Use local models for sensitive data"</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Check if we're in an iframe/widget and hide close button
+        if (window.self !== window.top) {
+            document.body.classList.add('widget-mode');
+            console.log('🔧 Llama Widget mode detected - close button hidden');
+        }
+        
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                // Show feedback
+                const event = window.event;
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = 'Copied!';
+                btn.style.background = '#4ade80';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = '#6d9eeb';
+                }, 2000);
+            });
+        }
+
+        async function testOllamaConnection() {
+            const statusIcon = document.getElementById('ollamaStatus');
+            const statusText = document.getElementById('statusText');
+            const testResults = document.getElementById('testResults');
+            const testBtn = document.getElementById('testBtn');
+            
+            statusIcon.textContent = '🔄';
+            statusText.textContent = 'Testing Ollama connection...';
+            testBtn.disabled = true;
+            testBtn.textContent = 'Testing...';
+            
+            try {
+                // Test Ollama connection
+                const response = await fetch('http://localhost:11434/api/tags');
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    const models = data.models || [];
+                    const llama31Models = models.filter(m => m.name.includes('llama3.1'));
+                    
+                    statusIcon.textContent = '✅';
+                    statusText.textContent = `Found ${models.length} models, ${llama31Models.length} Llama 3.1 models`;
+                    
+                    let resultsHtml = '<div style="background: #323548; padding: 15px; border-radius: 6px; margin-top: 15px;">';
+                    resultsHtml += '<h3>✅ Ollama is Working!</h3>';
+                    
+                    if (llama31Models.length > 0) {
+                        resultsHtml += '<h4>🦙 Llama 3.1 Models Found:</h4>';
+                        llama31Models.forEach(model => {
+                            const sizeGB = (model.size / 1024 / 1024 / 1024).toFixed(1);
+                            resultsHtml += `<p>✅ <strong>${model.name}</strong> - ${sizeGB} GB</p>`;
+                        });
+                        resultsHtml += '<p style="color: #4ade80;"><strong>🔒 Privacy Policy Compliance: EXCELLENT</strong></p>';
+                    } else {
+                        resultsHtml += '<p style="color: #fbbf24;">⚠️ No Llama 3.1 models found. Use the commands above to install one!</p>';
+                    }
+                    
+                    if (models.length > 0) {
+                        resultsHtml += '<h4>📋 All Available Models:</h4>';
+                        models.forEach(model => {
+                            const sizeGB = (model.size / 1024 / 1024 / 1024).toFixed(1);
+                            resultsHtml += `<p>• ${model.name} - ${sizeGB} GB</p>`;
+                        });
+                    }
+                    
+                    resultsHtml += '</div>';
+                    testResults.innerHTML = resultsHtml;
+                    
+                } else {
+                    throw new Error('Ollama not responding');
+                }
+                
+            } catch (error) {
+                statusIcon.textContent = '❌';
+                statusText.textContent = 'Ollama not found - follow installation steps above';
+                testResults.innerHTML = `
+                    <div style="background: #3a2d2d; padding: 15px; border-radius: 6px; margin-top: 15px; border-left: 4px solid #f87171;">
+                        <h3>❌ Ollama Not Found</h3>
+                        <p><strong>Solution:</strong></p>
+                        <ol>
+                            <li>Download Ollama from <a href="https://ollama.ai/download" target="_blank">https://ollama.ai/download</a></li>
+                            <li>Install and restart your computer</li>
+                            <li>Open PowerShell and run: <code>ollama serve</code></li>
+                            <li>Test again with this button</li>
+                        </ol>
+                    </div>
+                `;
+            }
+            
+            testBtn.disabled = false;
+            testBtn.textContent = '🔍 Test Again';
+        }
+
+        // Auto-test on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(testOllamaConnection, 1000);
+        });
+    </script>
+</body>
+</html>

@@ -1,4 +1,3 @@
-import {EDITION} from '../config/edition.js';
 import { renderBonusChallenge,renderBonusReward } from './bonus-badge.js';
 // TetrAIs 3D DOM UI & Modal Manager
 import { ONLINE_SAVE_REASON, RESULT_STORAGE_KEY, projectLocalResult } from '../game/LocalResult.js';
@@ -180,8 +179,6 @@ export class UIManager {
   }
 
   updateHighScoreDisplay(gridDepth, campaignMode = false, stage = 0) {
-    const requestId = (this.highScoreRequestId || 0) + 1;
-    this.highScoreRequestId = requestId;
     const localScores = this.getLocalHighScores(gridDepth, campaignMode, this.scoreAssisted === true).filter((entry) =>
       Boolean(entry.campaign) === Boolean(campaignMode) &&
       (!campaignMode || Number(entry.stage || 1) === Number(stage || 1))
@@ -247,20 +244,6 @@ export class UIManager {
     };
 
     render(localScores);
-    if(EDITION.id==='public')return;
-    const query = new URLSearchParams({
-      depth: String(gridDepth),
-      campaign: campaignMode ? '1' : '0',
-      stage: campaignMode ? String(stage || 1) : '0',
-    });
-    fetch(`/api/scores?${query}`)
-      .then((response) => response.ok ? response.json() : Promise.reject(new Error('Leaderboard unavailable')))
-      .then((result) => {
-        if (requestId !== this.highScoreRequestId || !Array.isArray(result.scores)) return;
-        // No operational authoritative leaderboard exists; never promote remote client claims.
-        render(localScores);
-      })
-      .catch(() => {});
   }
 
   recordHighScore(score, gridDepth, difficultyMultiplier, campaignMode, stage, gameplayTimeMs, onRecorded, context = {}) {

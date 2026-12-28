@@ -69,12 +69,14 @@ export class RaceTimeline {
 // No adapters, credentials, fetches, or stored board deserialization are used.
 export function replayRace(record, { collectFrames = false, collectStatistics = false } = {}) {
   if (record?.schema !== RACE_REPLAY_VERSION || ![RACE_RULES_VERSION, LEGACY_RACE_RULES_VERSION, PLACEMENT_RULES_VERSION, TARGET_RULES_VERSION].includes(record.rulesVersion) || ![AI_RULES_VERSION, LEGACY_AI_RULES_VERSION].includes(record.engineRulesVersion)) throw new Error('Unsupported replay or rules version');
-  const fields = ['schema','rulesVersion','engineRulesVersion','verification','target','challenge','seed','depth','pieceStream','status','reason','winner','outcome','rounds','events','players','matchId','execution'];
+  const fields = ['schema','rulesVersion','engineRulesVersion','verification','target','challenge','seed','depth','pieceStream','status','reason','winner','outcome','rounds','committedRounds','events','players','matchId','execution'];
   if (Object.keys(record).some(key => !fields.includes(key))) throw new Error('Unknown replay field');
   const challenge = validateArenaChallenge(record.challenge);
   if (record.engineRulesVersion !== challenge.rulesVersion) throw Error('Replay engine/challenge rules mismatch');
   if (challenge.mode !== (record.rulesVersion === PLACEMENT_RULES_VERSION ? 'fixed-placement' : 'race-1000') || record.seed !== challenge.seed || record.depth !== challenge.depth || canonical(record.pieceStream) !== canonical(challenge.pieceStream) || (!validRaceTarget(record.target)||(record.rulesVersion!==TARGET_RULES_VERSION&&record.target!==RACE_TARGET)) || !['completed','failed','stopped'].includes(record.status)) throw new Error('Invalid race metadata');
   if (!Array.isArray(record.players) || record.players.length < 1 || record.players.length > 2 || !Array.isArray(record.rounds) || record.rounds.length > challenge.piecesPerAgent) throw new Error('Invalid replay bounds');
+  const committed=record.committedRounds??Math.max(0,record.rounds.length-(record.status==='completed'?0:1));
+  if(!Number.isInteger(committed)||committed<0||committed>record.rounds.length||record.rounds.length-committed>(record.status==='completed'?0:1))throw Error('Invalid committed round count');
   if(record.matchId!==undefined&&!validMatchId(record.matchId))throw Error('Invalid recording identifier');
   if(record.execution!==undefined)validateExecution(record.execution,record.matchId,record.players);
   const states = [];
@@ -117,10 +119,10 @@ export function replayRace(record, { collectFrames = false, collectStatistics = 
           if (!step.actionSucceeded || canonical(step.action) !== canonical(action)) throw new Error('Illegal replay action');
           state.actions.push({ ...step.action });
         }
-        const partial = record.status !== 'completed' && index === record.rounds.length - 1;
+        const partial = index>=committed;
         if (!partial && !engine.isGameOver && state.pieces !== before + 1) throw new Error('Incomplete placement');
       }
-      const partialRound = record.status !== 'completed' && index === record.rounds.length - 1;
+      const partialRound = index>=committed;
       outcome = partialRound ? null : resolveRace(states, index + 1, challenge.piecesPerAgent, record.rulesVersion, record.target);
       if (!partialRound) {bonuses?.advanceRound();timeline.completeRound(states, outcome);}
       capture();
@@ -135,7 +137,7 @@ export function replayRace(record, { collectFrames = false, collectStatistics = 
     // Provider arrival order can differ; editorial order is round, side, engine event.
     const events = orderRaceEvents(timeline.events);
     if (canonical(events) !== canonical(record.events)) throw new Error('Replay event mismatch');
-    return { verification: 'local-consistent', winner, outcome, players: states.map(raceSnapshot), events, frames,...(collectStatistics?{statistics:states.map(s=>({id:s.id,events:s.gameplayEvents,pieces:s.pieces,simulationDurationMs:s.actions.length*challenge.fixedStepMs}))}:{}) };
+    return { verification: 'local-consistent', winner, outcome, players: states.map(raceSnapshot), events, frames, committedRounds:committed,...(collectStatistics?{statistics:states.map(s=>({id:s.id,events:s.gameplayEvents,pieces:s.pieces,simulationDurationMs:s.actions.length*challenge.fixedStepMs}))}:{}) };
   } finally { bonuses?.destroy();states.forEach(s => s.environment.destroy()); }
 }
 

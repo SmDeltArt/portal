@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc" data-app="smrt-collection">
+  <title id="title">SmΔrt Coding Channel – Delta</title>
+  <desc id="desc">Transparent cyan Delta ring; static favicon fallback.</desc>
+  <g id="smrt-delta-rotor">
+    <path id="smrt-delta" fill="#00ffff" fill-rule="evenodd" d="M 32.00000 5.00000 L 55.38269 45.50000 L 8.61731 45.50000 Z M 32.00000 12.02000 L 49.30319 41.99000 L 14.69681 41.99000 Z">
+      </path>
+  </g>
+</svg>

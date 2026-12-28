@@ -49,6 +49,7 @@
   <link rel="stylesheet" href="./src/ui/arena-panel.css">
   <link rel="stylesheet" href="./src/ui/competition.css">
 <link rel="stylesheet" href="./src/ui/arena-recording.css">
+<link rel="stylesheet" href="./src/ui/played-games.css">
 <link rel="stylesheet" href="./src/ui/panis-commentator.css">
 </head>
 <body>
@@ -514,10 +515,11 @@
         
         <section id="tutorial-arena" class="tutorial-tab-content arena-control-panel" hidden>
           <h2>ARENA CONTROL</h2>
-          <div class="arena-compact-toolbar"><button id="arenaContextPlay" type="button">Play</button><button id="arenaContextRestart" type="button">Restart</button></div>
-          <div class="arena-view-actions"><button id="arenaRecordingView" type="button" aria-pressed="false">Recording View</button><button id="arenaRecordingFullscreen" type="button">Fullscreen</button></div>
+<div class="arena-compact-toolbar"><button id="arenaContextPlay" type="button">Play</button><button id="arenaContextRestart" type="button">Restart</button><button id="arenaAuthorizeContinuation" type="button" hidden>Authorize continuation</button></div>
+          <div class="arena-view-actions"><button id="arenaRecordingView" type="button" aria-pressed="false">Recording View</button><button id="arenaRecordingFullscreen" type="button">Fullscreen</button><button id="arenaHighScores" type="button">High Scores</button></div>
           <details class="arena-settings-group" open><summary>Match</summary>
-          <p class="arena-hint">Local, unranked · Equal seeded boards</p>
+          <p id="arenaMatchModeLabel" class="arena-hint">Local practice · unranked</p>
+          <p class="arena-hint"><a href="./llama31-install-guide.html" target="_blank" rel="noopener noreferrer">SmΔrt Local AI Guide</a></p>
           <div class="arena-fields">
             <label>Mode<select id="arenaMode"><option value="practice">Practice · no API calls</option><option disabled value="live">Live · configured models</option><option value="replay">Replay · no API calls</option></select></label>
             <label id="arenaStrategyField">Practice matchup<select id="arenaStrategy"><option value="competition">Balanced vs Stack-safe</option><option value="mirror">Mirror Test</option></select></label>
@@ -539,7 +541,7 @@
           </details><details class="arena-settings-group" open><summary>Replay</summary><fieldset class="arena-replay"><legend>Replay</legend>
             <label>Playback<select id="arenaPlaybackMode"><option value="normal">Normal replay</option><option value="recording">Recording · wait for commentary</option></select></label><button id="arenaRecordingStart" type="button" disabled>Start replay with sound</button>
             <label>Import local replay<input id="arenaImport" type="file" accept=".json,application/json"></label>
-            <div class="arena-actions"><button id="arenaPlay" type="button" disabled title="Play / resume" aria-label="Play / resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button><button id="arenaPause" type="button" disabled title="Pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button><button id="arenaRestart" type="button" disabled title="Restart replay" aria-label="Restart replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 4v7h7"/></svg></button><button id="arenaExport" type="button" disabled title="Export replay" aria-label="Export replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-4 4 4-4 4 4M5 14v7h14v-7"/></svg></button><button id="arenaExportMatchReport" type="button" disabled title="Export match + report" aria-label="Export match + report">↓＋</button></div>
+            <div class="arena-actions"><button id="arenaPlay" type="button" disabled title="Play / resume" aria-label="Play / resume"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button><button id="arenaPause" type="button" disabled title="Pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button><button id="arenaRestart" type="button" disabled title="Restart replay" aria-label="Restart replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6M4 4v7h7"/></svg></button><button id="arenaExport" type="button" disabled title="Export replay" aria-label="Export replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-4 4 4-4 4 4M5 14v7h14v-7"/></svg></button><button id="arenaOpenSavedCheckpoint" type="button" disabled>Open saved gameplay</button><button id="arenaExportMatchReport" type="button" disabled title="Export match + report" aria-label="Export match + report">↓＋</button></div>
             <label>Speed<select id="arenaPace"><option value="1000">Normal</option><option value="250">Fast</option><option value="2000">Slow</option></select></label>
             <label>Round<input id="arenaSeek" type="range" min="0" max="0" value="0" disabled></label><output id="arenaPosition">0 / 0</output>
             <p id="arenaReplayStatus" role="status">Import or finish a match to review it locally.</p>

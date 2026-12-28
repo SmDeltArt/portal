@@ -161,7 +161,7 @@ export class TetraisEngine {
     return actions;
   }
 
-  step(action = { type: 'wait' }) {
+  step(action = { type: 'wait' }, { advanceOnFailure = true } = {}) {
     const normalized = typeof action === 'string' ? { type: action } : { ...action };
     const type = normalized.type;
     if (!type) throw new TypeError('step(action) requires an action type');
@@ -203,6 +203,7 @@ export class TetraisEngine {
         throw new RangeError(`Unknown game action: ${type}`);
     }
 
+    if (!result&&!advanceOnFailure)return {result,observation:this.getObservation()};
     if (!this._isReplaying) this._replayActions.push(normalized);
     if (!this.isPaused && !this.isGameOver) {
       this._gravityElapsedMs += this.fixedStepMs;

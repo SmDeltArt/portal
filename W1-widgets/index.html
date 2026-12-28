@@ -1,53 +1,40 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SmΔrt Widgets — W1</title>
-  <meta name="description" content="SmΔrt Widgets W1: Clipboard, SVG Editor and API Settings.">
-  <style>
-    :root { color-scheme: dark; --bg:#101724; --card:#1b2739; --line:#395572; --text:#f0f6fc; --accent:#64dfc1; }
-    * { box-sizing: border-box; }
-    html,body { height:100%; margin:0; color:var(--text); background:var(--bg); font:16px/1.4 system-ui,Arial,sans-serif; }
-    body { display:flex; flex-direction:column; }
-    header { display:flex; gap:1rem; align-items:center; flex-wrap:wrap; padding:.7rem 1rem; border-bottom:1px solid var(--line); }
-    h1 { margin:0 .7rem 0 0; font-size:1rem; white-space:nowrap; }
-    nav { display:flex; gap:.4rem; flex-wrap:wrap; }
-    nav button { cursor:pointer; color:var(--text); background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.42rem .7rem; font:inherit; }
-    nav button[aria-current="page"] { border-color:var(--accent); color:var(--accent); }
-    iframe { display:block; flex:1; width:100%; min-height:0; border:0; background:var(--bg); }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmΔrt Collection | Apps &amp; widgets</title>
+<link rel="stylesheet" href="/assets/style/smart-brand.css">
+<style>
+body{margin:0;padding:clamp(20px,5vw,64px);background:#111827;color:#e8edf4;font:16px/1.55 system-ui,sans-serif}
+main{max-width:980px;margin:auto}h1{margin:0 0 8px;font-size:clamp(28px,5vw,42px)}p{color:#b7c5d7}
+a{color:#7ee4e9}ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px;padding:0;margin:24px 0}
+li a{display:block;padding:18px;border:1px solid #38495d;border-radius:8px;background:#182331;color:#edf8ff;text-decoration:none;font-weight:600}
+li a:hover,li a:focus-visible{border-color:#6ce3e8;background:#213547}
+</style>
+<script>
+const current = new URL(location.href);
+const routes = {clip:"/W1-widgets/clipboard/", svg:"/W1-widgets/clipboard/smart-svg-editor.html", api:"/00-api-settings/", cloud:"/W1-widgets/cloudinary-manager/"};
+const app = current.searchParams.get("app");
+if (Object.hasOwn(routes, app)) {
+  current.pathname = routes[app];
+  current.searchParams.delete("app");
+  location.replace(current.href);
+}
+</script>
 </head>
-<body>
-  <header><h1>SmΔrt Widgets · W1</h1><nav aria-label="Applications">
-    <button data-app="clip">📋 Clipboard</button>
-    <button data-app="svg">🎨 SVG Editor</button>
-    <button data-app="api">⚙ API Settings</button>
-  </nav></header>
-  <iframe id="w1-app-frame" title="SmΔrt Widgets application" allow="clipboard-read; clipboard-write; microphone; fullscreen"></iframe>
-  <script>
-    (() => {
-      const paths = Object.freeze({ clip:'clipboard-manager.html', svg:'smart-svg-editor.html', api:'api-settings.html?embed=true' });
-      const frame = document.querySelector('#w1-app-frame');
-      function show(app) {
-        if (!Object.hasOwn(paths,app)) app='clip';
-        const target=paths[app];
-        if (frame.dataset.app !== app) { frame.src=target; frame.dataset.app=app; }
-        document.querySelectorAll('nav button[data-app]').forEach(button=>{
-          if (button.dataset.app===app) button.setAttribute('aria-current','page');
-          else button.removeAttribute('aria-current');
-        });
-        return app;
-      }
-      function fromUrl() { return new URLSearchParams(location.search).get('app')||'clip'; }
-      document.querySelectorAll('nav button[data-app]').forEach(button=>button.addEventListener('click',()=>{
-        const app=show(button.dataset.app);
-        const url=new URL(location.href);url.searchParams.set('app',app);
-        history.pushState({app},'',url);
-      }));
-      addEventListener('popstate',()=>show(fromUrl()));
-      show(fromUrl());
-    })();
-  </script>
-</body>
-</html>
+<body><main>
+<p><a href="/">← Back to Portal</a></p><h1>Apps &amp; widgets</h1>
+<p>SmΔrt Collection tutorial workspace.</p>
+<nav aria-label="Portal apps and widgets"><ul>
+<li><a href="https://studio.caddeltai.com/app/index.html" target="_blank" rel="noopener">Streaming Studio ↗</a></li>
+<li><a href="/W2-player-widget/tutorials.html?wheel=Wheel_1-2">Media Forge presentation</a></li>
+<li><a href="/W1-widgets/clipboard/">Clipboard Manager</a></li>
+<li><a href="/W1-widgets/clipboard/smart-svg-editor.html">Smart SVG Editor</a></li>
+<li><a href="/W1-widgets/clipboard/color/smart-color-picker.html">Color Picker</a></li>
+<li><a href="/W1-widgets/cloudinary-manager/">Cloudinary Manager</a></li>
+<li><a href="/W2-player-widget/player_widget.html">Smart Player</a></li>
+<li><a href="/W2-player-widget/tutorials.html">Tutorial Library</a></li>
+<li><a href="/W3-tetrais/ai-arena/public/arena/battle/index.html">TetrAIs 3D Arena</a></li>
+<li><a href="/00-api-settings/">API Settings</a></li>
+</ul></nav>
+</main></body></html>

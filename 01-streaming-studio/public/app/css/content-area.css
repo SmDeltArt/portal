@@ -1,0 +1,176 @@
+/* Content Area */
+.content-area {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    right: 400px;
+    bottom: 20px;
+    background: #1a202c;
+    border-radius: 16px;
+    overflow: visible;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    transition: right 0.3s ease;
+}
+
+/* Adjust content area when control panel is collapsed */
+.control-panel.collapsed ~ .content-area {
+    right: 160px;
+}
+
+/* Adjust content area when control panel is hidden (fullscreen mode) */
+.control-panel[style*="display: none"] ~ .content-area,
+body.fullscreen-mode .content-area {
+    right: 40px;
+}
+
+.content-area.sized {
+    width: var(--recording-width);
+    height: var(--recording-height);
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    flex: none;
+    position: fixed;
+    /* Center vertically */
+    top: 50%;
+    transform: translateY(-50%);
+    /* Center horizontally in available space (screen width minus control panel 380px + gap 20px) */
+    /* Available width = 100vw - 400px (control panel), center the content-area in this space */
+    left: calc((100vw - 400px - var(--recording-width)) / 2);
+    right: auto;
+    /* Fixed dimensions */
+    width: var(--recording-width) !important;
+    height: var(--recording-height) !important;
+    /* Center content within the area */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Adjust sized content area when control panel is collapsed */
+.control-panel.collapsed ~ .content-area.sized {
+    /* Collapsed panel is ~140px, so available width = 100vw - 160px */
+    left: calc((100vw - 160px - var(--recording-width)) / 2);
+}
+
+/* Adjust sized content area when control panel is hidden (fullscreen mode) */
+.control-panel[style*="display: none"] ~ .content-area.sized,
+body.fullscreen-mode .content-area.sized {
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -50%);
+}
+
+.content-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.content-display {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: opacity 0.25s ease-in-out;
+}
+
+.content-display.fade-out {
+    opacity: 0;
+}
+
+.welcome-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+    z-index: 2;
+}
+
+.welcome-content {
+    text-align: center;
+    color: white;
+}
+
+.welcome-content i {
+    font-size: 64px;
+    color: #667eea;
+    margin-bottom: 24px;
+}
+
+.welcome-content h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.welcome-content p {
+    font-size: 18px;
+    opacity: 0.8;
+    margin-bottom: 32px;
+}
+
+.feature-list {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+}
+
+.feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.feature i {
+    font-size: 24px !important;
+    color: #667eea;
+}
+
+.feature span {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+#contentFrame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    background: white;
+    border-radius: 12px;
+    z-index: 5;
+}
+
+/* Enhanced video display styling */
+.content-area video {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    border: none !important;
+    outline: none !important;
+    background: #000 !important;
+    border-radius: 8px !important;
+}
+
+/* Video container styling */
+.content-area > div:has(video) {
+    width: 100% !important;
+    height: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #000 !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+}
+

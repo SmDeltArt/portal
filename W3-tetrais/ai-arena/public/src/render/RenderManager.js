@@ -505,7 +505,7 @@ export class RenderManager {
     return this.materialCacheGhost[color];
   }
 
-  renderActivePiece(piece, {opacity = .2} = {}) {
+  renderActivePiece(piece) {
     const THREE = this.THREE;
     while (this.activePieceGroup.children.length > 0) {
       const child = this.activePieceGroup.children[0];
@@ -514,7 +514,7 @@ export class RenderManager {
     }
     if (!piece) return;
 
-    const material = this.getCachedMaterial(piece.color, opacity, true);
+    const material = this.getCachedMaterial(piece.color, 0.2, true);
     for (const pos of piece.blocks) {
       const cube = new THREE.Mesh(this.sharedBlockGeometry, material);
       const edges = new THREE.LineSegments(

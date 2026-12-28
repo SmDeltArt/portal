@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MF SMIL Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="application-version" content="96.1">
+  <!-- Unified Layer Architecture v2 -->
+  <link rel="stylesheet" href="./shared/smart-ui-theme.css">
+  <link rel="stylesheet" href="./shared/smart-iframe-shell.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./src/layer-timing-ui.css">
+  <link rel="stylesheet" href="./src/text-timeline.css">
+  <link rel="stylesheet" href="./src/transitions.css">
+  <link rel="stylesheet" href="./src/timeline-report.css">
+  <link rel="stylesheet" href="./src/text-items.css">
+  <link rel="stylesheet" href="./src/crop-controls.css">
+  <link rel="stylesheet" href="./src/caption-tools.css">
+  <link rel="stylesheet" href="./src/essentials-export.css">
+  <link rel="stylesheet" href="./src/smart-import-queue.css">
+</head>
+<body>
+  <main id="smil-studio-root">
+  <!-- ── MENU BAR ── -->
+  <div id="menubar">
+    <span class="brand">MEDIA·FORGE</span>
+    <!-- NEW -->
+    <div class="menu-item" id="mi-new">
+      <button class="menu-btn" onclick="SmilStudio.toggleMenu('mi-new')">▣ New <span style="opacity:0.4;font-size:8px">▾</span></button>
+      <div class="menu-dropdown" id="dd-new">
+        <span class="menu-dd-label">NEW PROJECT</span>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.showNewProjectDialog('blank')">⬜ Blank Project</button>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.showNewProjectDialog('ai')">✦ AI Generated Banner</button>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.showNewProjectDialog('image-ai')">◉ Create from Image</button>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.showNewProjectDialog('coming-soon')">⏳ Coming Soon</button>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.showNewProjectDialog('promotion')">🎯 Promotion</button>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.showNewProjectDialog('youtube')">▶ YouTube Banner</button>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.showNewProjectDialog('social')">◎ Social Media</button>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.showNewProjectDialog('custom')">⊞ Custom Format</button>
+        <div class="menu-dd-sep"></div>
+        <span class="menu-dd-label">IMPORT</span>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.triggerSmartImport()">⚡ Smart Import SVG</button>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.triggerImportLayer()">⊕ Import File…</button>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.triggerAIVisualImport()">◉ Import AI Visual Reference…</button>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.triggerLoadProject()">⇡ Open Project (.zip / .json)</button>
+      </div>
+    </div>
+    <!-- FILE -->
+    <div class="menu-item" id="mi-file">
+      <button class="menu-btn" onclick="SmilStudio.toggleMenu('mi-file')">File <span style="opacity:0.4;font-size:8px">▾</span></button>
+      <div class="menu-dropdown" id="dd-file">
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.triggerLoadProject()">⇡ Open Project…</button>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.saveProject()">💾 Save</button>
+        <div class="menu-dd-sep"></div>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.triggerSmartImport()">⚡ Smart Import SVG</button>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.triggerImportLayer()">⊕ Import File…</button>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.triggerAIVisualImport()">◉ Import AI Visual Reference…</button>
+        <div class="menu-dd-sep"></div>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.saveAllSVG()">⤓ Export SVG</button>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.exportPNG()">⤓ PNG · transparent</button>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.exportWebM()">⏺ WebM · transparent</button>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.exportMP4()">▶ Export MP4</button>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.exportGIF()">GIF Export</button>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.exportWebP()">WebP Export</button>
+      </div>
+    </div>
+    <!-- EDIT -->
+    <div class="menu-item" id="mi-edit">
+      <button class="menu-btn" onclick="SmilStudio.toggleMenu('mi-edit')">Edit <span style="opacity:0.4;font-size:8px">▾</span></button>
+      <div class="menu-dropdown" id="dd-edit">
+        <button class="menu-dd-item" onclick="SmilStudio.dupSelected()">⧉ Duplicate Layer</button>
+        <button class="menu-dd-item danger" onclick="SmilStudio.delSelected()">✕ Delete Layer</button>
+        <div class="menu-dd-sep"></div>
+        <button class="menu-dd-item" onclick="SmilStudio.centerSelected()">⊕ Center Selected</button>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.frameAll()">⊞ Frame All</button>
+      </div>
+    </div>
+    <!-- VIEW -->
+    <div class="menu-item" id="mi-view">
+      <button class="menu-btn" onclick="SmilStudio.toggleMenu('mi-view')">View <span style="opacity:0.4;font-size:8px">▾</span></button>
+      <div class="menu-dropdown" id="dd-view">
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.toggleFullscreen()">⛶ Fullscreen</button>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.toggleSafeAreaVis()">⊘ Safe Area</button>
+        <div class="menu-dd-sep"></div>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.playSVG()">▶ Play</button>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.pauseSVG()">⏸ Pause</button>
+        <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.restartSVG()">↺ Restart</button>
+      </div>
+    </div>
+    <select id="tools-view" aria-label="Tools view"><option value="essentials">Essentials</option><option value="all">All tools</option></select>
+    <div class="topbar-spacer"></div>
+    <!-- project name display -->
+    <input id="project-name-display" class="project-name-input" type="text" value="Untitled Project"
+      aria-label="Project name" title="Type a project name"
+      onchange="SmilStudio.setProjectName(this.value)"
+      onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}"/>
+    <div id="status-info" style="font-size:8px;letter-spacing:2px;color:#ffffff;opacity:0.9"><span class="status-dot" id="dot"></span>RUNNING</div>
+    <button class="fs-btn" id="fs-btn" onclick="SmilStudio.toggleFullscreen()" title="Fullscreen" style="margin-left:6px;color:#ffffff;border-color:rgba(255,255,255,0.2)">⛶</button>
+  </div>
+
+  <div id="essentials-toolbar" hidden>
+    <div data-playback aria-label="Playback controls"></div>
+    <button id="essentials-export-open" type="button" class="btn" aria-controls="essentials-export-drawer" aria-expanded="false">⤓ Export</button>
+  </div>
+  <section id="essentials-export-drawer" role="dialog" aria-modal="false" aria-labelledby="essentials-export-title" hidden>
+    <header class="essentials-drawer-header"><h2 id="essentials-export-title">Export</h2><button id="essentials-export-close" type="button" class="btn" aria-label="Close Export">×</button></header>
+    <div class="essentials-drawer-body">
+      <label for="essentials-export-target">Target</label>
+      <select id="essentials-export-target" aria-describedby="essentials-selection-hint"><option value="project">Project</option><option value="layer" disabled>Selected layer</option></select>
+      <p id="essentials-selection-hint"></p>
+      <output id="essentials-export-info" aria-live="polite"></output>
+      <div id="essentials-export-controls"></div>
+    </div>
+    <div id="essentials-export-activity" aria-label="Export progress, stop and downloads"></div>
+  </section>
+
+  <!-- ── MAIN ── -->
+  <div id="main">
+
+    <!-- LEFT COLUMN: Layer Tree + Library -->
+    <div id="left-col" style="width:220px">
+      <!-- Layer Tree -->
+      <div id="layer-panel">
+        <div id="layer-panel-header">
+          <div class="panel-title">Project Tree</div>
+          <div class="tree-header-btns">
+            <button class="tree-hbtn" title="New SVG layer" onclick="SmilStudio.addBlankSvgLayer()">▣ SVG</button>
+            <button class="tree-hbtn" title="New Text layer" onclick="SmilStudio.addTextLayer()">𝐓 Text</button>
+            <button class="tree-hbtn" title="Import file" onclick="SmilStudio.triggerImportLayer()">⊕ Import</button>
+            <button class="tree-hbtn" title="Save project package (ZIP)" onclick="SmilStudio.saveProject()">💾 Save</button>
+            <button id="auto-sort-btn" class="tree-hbtn" title="Auto-sort layers by role" onclick="SmilStudio.toggleAutoSort()" style="color:#a78bfa;border-color:rgba(167,139,250,0.4)">↕ Sort: On</button>
+          </div>
+          <div id="pt-multi-badge"></div>
+        </div>
+        <div id="thumb-size-bar">
+          <span style="font-size:7px;color:rgba(245,158,11,0.4);letter-spacing:2px;flex-shrink:0">THUMB</span>
+          <input id="thumbSizeSlider" type="range" min="24" max="96" value="42"/>
+          <span id="thumbSizeVal" style="font-size:7px;color:rgba(245,158,11,0.4);width:22px;text-align:right;flex-shrink:0">42</span>
+        </div>
+        <div id="layer-list" role="tree" aria-label="Project layers"></div>
+      </div>
+
+      <!-- Splitter: Tree | Library -->
+      <div class="splitter-lib" id="splitter-lib" role="separator" aria-label="Resize library"></div>
+
+      <!-- Library Panel -->
+      <div id="library-panel">
+        <div id="library-panel-header">
+          <span style="font-size:7px;letter-spacing:4px;color:#f59e0b;opacity:0.95;flex-shrink:0;font-weight:bold;text-transform:uppercase">LIBRARY</span>
+          <input id="library-search" type="text" placeholder="Search assets…" oninput="SmilStudio.libSearch(this.value)"/>
+          <span id="lib-sel-badge" style="display:none;font-size:7px;letter-spacing:1px;color:#f59e0b;background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.3);padding:1px 5px;border-radius:3px;flex-shrink:0;white-space:nowrap"></span>
+          <button class="tree-hbtn" title="Add selected layer to Library" onclick="SmilStudio.libAddFromSelected()" style="flex-shrink:0;padding:2px 5px;color:#34d399;border-color:rgba(52,211,153,0.4)">⊕</button>
+          <!-- Library IO menu -->
+          <div class="menu-item" id="lib-io-menu" style="flex-shrink:0;position:relative">
+            <button class="tree-hbtn" onclick="SmilStudio.toggleMenu('lib-io-menu')" title="Library Save/Load" style="padding:2px 6px;color:#38bdf8;border-color:rgba(56,189,248,0.4)">⇅</button>
+            <div class="menu-dropdown" id="dd-lib-io" style="right:0;left:auto;min-width:190px">
+              <span class="menu-dd-label">LIBRARY IO</span>
+              <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.exportSelectedLibraryJSON()">⤓ Save library.json</button>
+              <button class="menu-dd-item" onclick="SmilStudio.closeMenus();document.getElementById('lib-json-input').click()">⇡ Load library.json</button>
+              <div class="menu-dd-sep"></div>
+              <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.exportSelectedLibraryZIP()">⤓ Save Library ZIP</button>
+              <button class="menu-dd-item" onclick="SmilStudio.closeMenus();document.getElementById('lib-zip-input').click()">⇡ Load Library ZIP</button>
+              <div class="menu-dd-sep"></div>
+              <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.saveLibraryLocal()">💾 Save locally · IndexedDB</button>
+              <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.libReloadLibrary()">↻ Reload local Library / retry storage</button>
+              <label class="menu-dd-item">Storage
+                <select id="lib-storage-choice" aria-label="Library storage" onchange="SmilStudio.libStorageChoice(this.value)">
+                  <option value="local">Local only</option>
+                  <option value="websim">WebSim</option>
+                  <option value="both">Local + WebSim</option>
+                </select>
+              </label>
+              <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.libSaveChosen()">Save selected assets to chosen storage</button>
+              <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.libCheckRepair()">⌕ Check &amp; Repair</button>
+              <button class="menu-dd-item" onclick="SmilStudio.closeMenus();SmilStudio.libLinkFolder()">📁 Link Local Folder…</button>
+              <div class="menu-dd-sep"></div>
+              <button class="menu-dd-item danger" onclick="SmilStudio.closeMenus();SmilStudio.libClearLocal()">✕ Clear local library</button>
+              <div style="padding:4px 10px 6px;font-size:7px;color:rgba(245,158,11,0.5);letter-spacing:1px" id="lib-store-mode">Mode: …</div>
+            </div>
+          </div>
+          <input type="file" id="lib-json-input" accept=".json" style="display:none" onchange="SmilStudio.libImportJSON(this.files[0]);this.value=''"/>
+          <input type="file" id="lib-zip-input"  accept=".zip"  style="display:none" onchange="SmilStudio.libImportZIP(this.files[0]);this.value=''"/>
+        </div>
+        <!-- Library thumb size slider -->
+        <div style="display:flex;align-items:center;gap:5px;padding:3px 8px;border-bottom:1px solid rgba(245,158,11,0.1);flex-shrink:0">
+          <span style="font-size:7px;color:rgba(245,158,11,0.4);letter-spacing:2px;flex-shrink:0">THUMB</span>
+          <input id="libThumbSizeSlider" type="range" min="48" max="160" value="72" style="flex:1;accent-color:#f59e0b;height:3px;cursor:pointer"/>
+        </div>
+        <div style="display:flex;align-items:center;gap:2px;width:100%;min-width:0">
+          <button id="libCatScrollLeft" style="flex-shrink:0;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);color:#f59e0b;font-size:13px;width:20px;height:24px;cursor:pointer;border-radius:3px;padding:0;line-height:1;display:flex;align-items:center;justify-content:center" title="Scroll left">‹</button>
+          <div style="flex:1;overflow:hidden;min-width:0">
+            <div class="lib-cat-bar" id="lib-cat-bar"></div>
+          </div>
+          <button id="libCatScrollRight" style="flex-shrink:0;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.3);color:#f59e0b;font-size:13px;width:20px;height:24px;cursor:pointer;border-radius:3px;padding:0;line-height:1;display:flex;align-items:center;justify-content:center" title="Scroll right">›</button>
+        </div>
+        <div id="library-grid"></div>
+      </div>
+    </div>
+
+    <!-- Splitter: LeftCol | Center -->
+    <div class="splitter splitter-v" id="splitter-lc" role="separator" aria-label="Resize panels"></div>
+    <div class="splitter splitter-h" id="splitter-lc-h" role="separator" aria-label="Resize panels"></div>
+
+    <!-- CENTER: Column with topbar + canvas -->
+    <div id="center-col">
+      <div id="topbar">
+        <div class="format-tabs">
+          <button class="fmt-tab active" data-fmt="1:1" title="1080 × 1080" onclick="SmilStudio.setFormat('1:1',this)">1:1</button>
+          <button class="fmt-tab" data-fmt="9:16" title="1080 × 1920" onclick="SmilStudio.setFormat('9:16',this)">9:16</button>
+          <button class="fmt-tab" data-fmt="16:9" title="1920 × 1080" onclick="SmilStudio.setFormat('16:9',this)">16:9</button>
+          <button class="fmt-tab" data-fmt="22:9" title="1500 × 500" onclick="SmilStudio.setFormat('22:9',this)">22:9</button>
+          <button class="fmt-tab" data-fmt="custom" onclick="SmilStudio.setFormat('custom',this)">CUSTOM</button>
+        </div>
+        <select id="resolution-size" aria-label="Composition size" title="Resolution · scales the complete animation"></select>
+        <div class="history-controls" aria-label="Undo and redo">
+          <button id="undo-btn" class="fmt-tab" onclick="SmilStudio.undo()" title="Undo (Ctrl/Cmd+Z)" disabled>↶</button>
+          <button id="redo-btn" class="fmt-tab" onclick="SmilStudio.redo()" title="Redo (Ctrl/Cmd+Shift+Z)" disabled>↷</button>
+        </div>
+        <input id="custom-w" type="number" value="1080" min="100" max="4096" placeholder="W"
+               onchange="SmilStudio.applyCustomSize()"/>
+        <span class="custom-x">×</span>
+        <input id="custom-h" type="number" value="1080" min="100" max="4096" placeholder="H"
+               onchange="SmilStudio.applyCustomSize()"/>
+        <span class="custom-x show" style="color:rgba(245,158,11,0.5);font-size:9px;margin-left:6px">DUR</span>
+        <input id="project-dur" type="number" value="6" min="0.5" max="120" step="any"
+               style="width:84px;background:rgba(15,31,52,0.9);border:1px solid rgba(245,158,11,0.25);color:#ffffff;font-family:'Courier New',monospace;font-size:9px;padding:3px 5px;outline:none"
+               title="Project Duration (seconds)"
+               onchange="SmilStudio.setProjectDuration(this.value)"/>
+        <span class="custom-x show" style="color:rgba(245,158,11,0.5);font-size:9px">s</span>
+        <button id="hide-lines-btn" class="fmt-tab" style="margin-left:8px;color:rgba(56,189,248,0.8);border-color:rgba(56,189,248,0.4)" title="Hide/show overlay lines" onclick="SmilStudio.toggleOverlayLines(this)">⊟ Lines</button>
+      </div>
+      <div id="viewer-area">
+        <div id="canvas-wrap">
+          <div id="svg-container"></div>
+          <!-- Transform overlay -->
+          <div id="transform-overlay">
+            <svg id="tx-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
+          <button id="bring-back-btn" onclick="SmilStudio.bringBackToView()">⚠ Bring Back to View</button>
+          <span class="canvas-label" id="canvas-label">1080 × 1080</span>
+        </div>
+        <div id="canvas-action-rail" aria-label="Selected layer actions">
+          <button id="handle-mode-btn" type="button" aria-pressed="false" title="Switch handles between resize and non-destructive crop" onclick="SmilStudio.toggleHandleMode()">↔ Resize</button>
+          <button id="snapToggleBtn" onclick="SmilStudio.toggleSnapEnabled()" style="color:#888;border-color:rgba(255,255,255,0.2)" title="Toggle snap-to-guide">⊕ Snap</button>
+          <button data-layer-action="anchor-tl" title="Anchor top left">↖</button>
+          <button data-layer-action="anchor-tc" title="Anchor top center">↑</button>
+          <button data-layer-action="anchor-tr" title="Anchor top right">↗</button>
+          <button data-layer-action="anchor-ml" title="Anchor center left">←</button>
+          <button data-layer-action="anchor-c" title="Anchor center">●</button>
+          <button data-layer-action="anchor-mr" title="Anchor center right">→</button>
+          <button data-layer-action="anchor-bl" title="Anchor bottom left">↙</button>
+          <button data-layer-action="anchor-bm" title="Anchor bottom center">↓</button>
+          <button data-layer-action="anchor-br" title="Anchor bottom right">↘</button>
+          <span class="canvas-action-sep"></span>
+          <button data-layer-action="center" title="Center selected layers">⊕ Center</button>
+          <button data-layer-action="fit-selection" title="Fit selected layers together within the frame bounds, preserving proportions and relative positions">⊡ Fit selection</button>
+          <button data-layer-action="stretch" title="Stretch selected layers to the canvas">⇔ Stretch</button>
+          <button data-layer-action="fill" title="Fill the canvas with selected layers">⬚ Fill</button>
+          <button data-layer-action="fit" title="Contain selected layers inside the canvas">⊡ Contain</button>
+          <button data-layer-action="reset" title="Reset selected layer transforms">↺ Reset</button>
+          <button data-layer-action="bring-back" title="Bring selected layers back into view">↩ Recover</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Splitter: Center | Right -->
+    <div class="splitter splitter-v" id="splitter-cr" role="separator" aria-label="Resize panels"></div>
+    <div class="splitter splitter-h" id="splitter-cr-h" role="separator" aria-label="Resize panels"></div>
+
+    <!-- RIGHT: Inspector -->
+    <div id="ctrl-panel" style="width:220px">
+
+      <!-- Global toolbar -->
+      <div class="ctrl-section" style="padding:8px 10px">
+        <div style="display:flex;gap:4px;align-items:center">
+          <button class="btn active" id="btn-play" onclick="SmilStudio.playSVG()" style="padding:5px 6px;font-size:10px;color:#34d399;border-color:rgba(52,211,153,0.4)">▶</button>
+          <button class="btn" id="btn-pause" onclick="SmilStudio.pauseSVG()" style="padding:5px 6px;font-size:10px;color:#f59e0b;border-color:rgba(245,158,11,0.3)">⏸</button>
+          <button class="btn" onclick="SmilStudio.restartSVG()" style="padding:5px 6px;font-size:10px;color:#38bdf8;border-color:rgba(56,189,248,0.3)">↺</button>
+          <select class="repeat-select" id="repeat-select" title="Repeat the complete project timeline; authored animation repeats are preserved" aria-label="Repeat composition" onchange="SmilStudio.setRepeatMode(this.value)" style="flex:1;font-size:8px;padding:4px 4px">
+            <option value="1">1×</option>
+            <option value="indefinite" selected>∞</option>
+            <option value="2">2×</option>
+            <option value="3">3×</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:3px;margin-top:4px">
+          <button class="btn" style="flex:1;min-width:0;font-size:8px;padding:5px 2px;white-space:nowrap;color:#38bdf8;border-color:rgba(56,189,248,0.3)" onclick="SmilStudio.frameSel()" title="Frame Selected">⊡ Sel</button>
+          <button class="btn" style="flex:1;min-width:0;font-size:8px;padding:5px 2px;white-space:nowrap;color:#a78bfa;border-color:rgba(167,139,250,0.3)" onclick="SmilStudio.frameAll()" title="Frame All">⊞ All</button>
+          <button class="btn" style="flex:1;min-width:0;font-size:8px;padding:5px 2px;white-space:nowrap;color:#f59e0b;border-color:rgba(245,158,11,0.3)" onclick="SmilStudio.centerSelected()" title="Center">⊕ Ctr</button>
+          <button class="btn" id="safe-area-btn" style="flex:1;min-width:0;font-size:8px;padding:5px 2px;white-space:nowrap;border-color:rgba(52,211,153,0.4);color:#34d399" onclick="SmilStudio.toggleSafeAreaVis()" title="Safe Area">⊘ Safe</button>
+          <button class="btn" style="flex:1;min-width:0;font-size:8px;padding:5px 2px;white-space:nowrap;color:#a78bfa;border-color:rgba(167,139,250,0.3)" onclick="SmilStudio.resetAllLayers()" title="Reset all unlocked layer transforms">↺ Reset</button>
+        </div>
+        <div id="global-export-control"></div>
+        <button class="btn" style="width:100%;margin-top:4px;font-size:8px;padding:5px 2px" onclick="SmilStudio.triggerLoadProject()" title="Load project">⇡ Load</button>
+        <div style="display:flex;gap:3px;margin-top:4px">
+          <button class="btn" onclick="SmilStudio.runSmilStudioDiagnostics()" style="flex:1;font-size:7px;padding:4px 2px;color:#a78bfa;border-color:rgba(167,139,250,0.35)" title="Check Layout / Diagnostics">🔍 Check</button>
+          <button id="bridgeToMediaFactoryBtn" class="btn" onclick="SmilStudio.sendToMediaFactoryBridge()" style="flex:1;font-size:7px;padding:4px 2px;color:#38bdf8;border-color:rgba(56,189,248,0.35);white-space:nowrap" title="Bridge 1:1 / 9:16 / 16:9 SVGs to Media Factory">⇒ Bridge</button>
+          <label title="Store generated bridge layouts in layer format snapshots" style="display:flex;align-items:center;gap:2px;font-size:6px;letter-spacing:1px;color:rgba(255,255,255,0.4);cursor:pointer;flex-shrink:0;white-space:nowrap">
+            <input type="checkbox" id="bridgeStoreGeneratedLayouts" style="accent-color:#38bdf8;width:10px;height:10px">Save layouts
+          </label>
+          <button id="toggleLayerBoxesBtn" class="btn active" onclick="SmilStudio.toggleLayerBoxes()" style="flex:1;font-size:7px;padding:4px 2px;color:#38bdf8;border-color:rgba(56,189,248,0.3);white-space:nowrap" title="Toggle non-selected layer box outlines">☑ Boxes</button>
+          <button class="btn" onclick="SmilStudio.clearFormatLayouts()" style="flex:1;font-size:7px;padding:4px 2px;color:#38bdf8;border-color:rgba(56,189,248,0.3);white-space:nowrap" title="Clear all cached format layouts">✕ Fmt Cache</button>
+        </div>
+        <div id="webm-status" style="min-height:12px;margin-top:3px;font-size:8px;letter-spacing:1px;color:rgba(255,255,255,0.55)"></div>
+        <div id="webm-progress-wrap" style="display:none;margin-top:4px">
+          <div style="background:rgba(15,31,52,0.9);border:1px solid rgba(245,158,11,0.2);height:4px;width:100%;border-radius:2px">
+            <div id="webm-progress-bar" style="background:linear-gradient(90deg,#d97706,#f59e0b);height:100%;width:0%;transition:width 0.2s;border-radius:2px"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inspector -->
+      <div id="inspector-panel">
+        <div id="inspector-empty" style="padding:24px 14px;text-align:center">
+          <div style="font-size:8px;letter-spacing:3px;color:#f59e0b;opacity:0.5">SELECT A LAYER</div>
+          <div style="font-size:9px;color:rgba(255,255,255,0.25);margin-top:8px;line-height:1.7">Click a layer in<br>the Project Tree<br>to inspect it</div>
+        </div>
+        <div id="inspector-content" style="display:none"></div>
+      </div>
+
+      <!-- AI Context Panel — dual mode: Project Designer / Layer Designer -->
+      <div class="ctrl-section" id="ai-panel" style="padding:0;gap:0">
+        <div style="display:flex;align-items:center;gap:6px;padding:7px 10px;cursor:pointer;background:var(--bg1);border-bottom:1px solid var(--acc-line)" onclick="SmilStudio.toggleAIPanel(this)">
+          <span id="ai-delta" style="display:inline-flex;align-items:center;transition:transform 0.18s;transform:rotate(180deg)">
+            <svg width="10" height="10" viewBox="0 0 12 12" style="display:block"><polygon points="6,9 1,3 11,3" fill="none" stroke="#f59e0b" stroke-width="1.5"/></svg>
+          </span>
+          <span style="font-size:8px;letter-spacing:3px;color:#f59e0b;font-weight:bold;text-transform:uppercase;flex:1">AI ASSISTANT</span>
+        </div>
+        <div id="ai-panel-body" style="padding:0;gap:0;display:flex;flex-direction:column">
+
+          <!-- Mode toggle -->
+          <div style="display:flex;border-bottom:1px solid #19E6FF18;flex-shrink:0">
+            <button id="ai-mode-project" onclick="SmilStudio.setAIMode('project')"
+              style="flex:1;background:rgba(245,158,11,0.15);border:none;border-right:1px solid rgba(245,158,11,0.15);color:#f59e0b;font-family:'Courier New',monospace;font-size:8px;letter-spacing:1px;padding:6px 4px;cursor:pointer;transition:all 0.1s">
+              🎨 Project
+            </button>
+            <button id="ai-mode-layer" onclick="SmilStudio.setAIMode('layer')"
+              style="flex:1;background:transparent;border:none;color:#ffffff;font-family:'Courier New',monospace;font-size:8px;letter-spacing:1px;padding:6px 4px;cursor:pointer;opacity:0.55;transition:all 0.1s">
+              🛠 Layer
+            </button>
+          </div>
+
+          <div class="caption-tools">
+            <button type="button" class="btn" id="caption-load-btn" title="Import timed captions from SRT or WebVTT">Load SRT/VTT</button>
+            <select id="caption-action" aria-label="Caption action"><option value="local">Local styling · no credits</option><option value="visual">AI visual enhancement</option><option value="readability">AI readability · edit text</option><option value="translation">AI translation</option><option value="timing">AI timing suggestions</option></select>
+            <button type="button" class="btn" id="ai-captions-btn" title="Enhance selected captions, or generate from the AI prompt using the preset below">Apply captions</button>
+            <button type="button" class="btn" id="caption-sample-btn" data-source="./uploads/ElevenLabs_portal-stremaing-studio_Composition.srt" title="Import your attached ElevenLabs SRT with its original timestamps">ElevenLabs SRT</button>
+            <input type="file" id="caption-srt-input" accept=".srt,.vtt,application/x-subrip,text/vtt,text/plain" hidden>
+          </div>
+          <!-- Shared visual conception source -->
+          <div id="ai-visual-source" class="ai-visual-source">
+            <div class="ai-visual-source-head">
+              <span>◉ VISUAL CONCEPTION SOURCE</span>
+              <div class="ai-visual-source-head-actions">
+                <span id="ai-visual-status" class="ai-visual-status">OPTIONAL</span>
+                <button id="ai-visual-collapse-btn" class="ai-visual-collapse-btn"
+                  type="button" aria-expanded="true" aria-controls="ai-visual-source-content"
+                  onclick="SmilStudio.toggleAIVisualSource(this)" title="Collapse visual conception source">−</button>
+              </div>
+            </div>
+            <div id="ai-visual-source-content">
+              <div class="ai-visual-source-body">
+                <div id="ai-visual-preview" class="ai-visual-preview">
+                  <span>＋</span>
+                </div>
+                <div class="ai-visual-source-copy">
+                  <div id="ai-visual-name">Add PNG, JPG, WEBP, or SVG</div>
+                  <div id="ai-visual-meta">AI vision can read composition, color, shape, and typography.</div>
+                  <div class="ai-visual-source-actions">
+                    <button class="ai-mini-btn" onclick="SmilStudio.triggerAIVisualImport()">Import image</button>
+                    <button class="ai-mini-btn" id="ai-visual-layer-btn" onclick="SmilStudio.addAIVisualLayer()" disabled>Add source layer</button>
+                    <button class="ai-mini-btn danger" id="ai-visual-clear-btn" onclick="SmilStudio.clearAIVisualReference()" style="display:none">Clear</button>
+                  </div>
+                </div>
+              </div>
+              <div id="ai-visual-hint" class="ai-visual-hint">Used by Project Plan, Project Generate, and Layer Designer.</div>
+            </div>
+          </div>
+
+          <!-- ══ PROJECT DESIGNER ══ -->
+          <div id="ai-mode-project-body" style="display:flex;flex-direction:column;gap:6px;padding:8px 10px">
+            <div style="font-size:7px;letter-spacing:3px;color:#f59e0b;opacity:0.7;text-transform:uppercase;margin-bottom:2px">PROJECT DESIGNER</div>
+            <div style="font-size:8px;color:rgba(255,255,255,0.5);line-height:1.6">Describe the complete banner — the AI will plan the layer structure, then generate each layer independently.</div>
+            <textarea id="ai-project-prompt" placeholder="e.g. Dark coming soon banner with animated particles, glowing logo, white title, subtitle. 6s loop."
+              style="background:#0F1F34;border:1px solid #19E6FF22;color:#19E6FF;font-family:'Courier New',monospace;font-size:9px;padding:7px 8px;width:100%;resize:vertical;min-height:72px;outline:none;letter-spacing:1px;line-height:1.5"></textarea>
+
+            <!-- Style options -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px">
+              <select id="ai-proj-style" style="background:#0F1F34;border:1px solid #19E6FF22;color:#19E6FF;font-family:'Courier New',monospace;font-size:8px;padding:4px 5px;outline:none">
+                <option value="dark-tech">Dark Tech</option>
+                <option value="neon-cyber">Neon Cyber</option>
+                <option value="minimal">Minimal</option>
+                <option value="gaming">Gaming</option>
+                <option value="corporate">Corporate</option>
+              </select>
+              <select id="ai-proj-dur" style="background:#0F1F34;border:1px solid #19E6FF22;color:#19E6FF;font-family:'Courier New',monospace;font-size:8px;padding:4px 5px;outline:none">
+                <option value="3">3s</option>
+                <option value="6" selected>6s</option>
+                <option value="10">10s</option>
+                <option value="15">15s</option>
+              </select>
+            </div>
+
+            <!-- Plan display -->
+            <div id="ai-project-plan" style="display:none;background:#060D17;border:1px solid #19E6FF22;padding:6px 8px;font-size:8px;letter-spacing:1px;line-height:2;max-height:160px;overflow-y:auto">
+              <div style="color:#19E6FF;opacity:0.4;letter-spacing:3px;font-size:7px;margin-bottom:4px">PROJECT PLAN</div>
+              <div id="ai-plan-list"></div>
+            </div>
+
+            <!-- Progress display -->
+            <div id="ai-project-progress" style="display:none;background:#060D17;border:1px solid #19E6FF18;padding:6px 8px">
+              <div style="color:#19E6FF;opacity:0.4;letter-spacing:3px;font-size:7px;margin-bottom:4px">GENERATING</div>
+              <div id="ai-progress-layer" style="font-size:9px;color:#19E6FF;opacity:0.8;margin-bottom:4px"></div>
+              <div style="background:#0F1F34;height:2px;width:100%">
+                <div id="ai-progress-bar" style="background:#19E6FF;height:100%;width:0%;transition:width 0.3s"></div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:3px">
+              <button class="btn btn-full" id="ai-plan-btn" onclick="SmilStudio.runAIProjectPlan()" style="font-size:8px;letter-spacing:1px;flex:1;background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.4);color:#f59e0b">✦ Plan Project</button>
+              <button class="btn" id="ai-generate-btn" onclick="SmilStudio.runAIProjectGenerate()" style="font-size:8px;letter-spacing:1px;flex:1;display:none;background:linear-gradient(135deg,#d97706,#f59e0b);border-color:#f59e0b;color:#000;font-weight:bold">⚡ Generate</button>
+            </div>
+            <div id="ai-project-status" style="min-height:12px;text-align:center;font-size:8px;letter-spacing:1px;color:rgba(255,255,255,0.5)"></div>
+          </div>
+
+          <!-- ══ LAYER DESIGNER ══ -->
+          <div id="ai-mode-layer-body" style="display:none;flex-direction:column;gap:6px;padding:8px 10px">
+            <div style="font-size:7px;letter-spacing:3px;color:#19E6FF;opacity:0.45;text-transform:uppercase;margin-bottom:2px">LAYER DESIGNER</div>
+
+            <!-- Current selection display -->
+            <div id="ai-selection-box" style="background:#060D17;border:1px solid #19E6FF18;padding:6px 8px;font-size:8px;letter-spacing:1px;line-height:1.8">
+              <div style="color:#19E6FF;opacity:0.4;letter-spacing:3px;font-size:7px;margin-bottom:4px">CURRENT SELECTION</div>
+              <div id="ai-sel-layer" style="color:#ffffff;opacity:0.85">—  none</div>
+              <div id="ai-sel-duration" style="color:#f59e0b;opacity:0.6;font-size:8px">Duration: —</div>
+            </div>
+
+            <!-- Quick actions -->
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px">
+              <button class="btn" style="font-size:7px;padding:5px 2px;letter-spacing:1px" onclick="SmilStudio.setAIAction('create')">✦ Create</button>
+              <button class="btn" style="font-size:7px;padding:5px 2px;letter-spacing:1px" onclick="SmilStudio.setAIAction('modify')">✎ Modify</button>
+              <button class="btn" style="font-size:7px;padding:5px 2px;letter-spacing:1px" onclick="SmilStudio.setAIAction('improve')">↑ Improve</button>
+              <button class="btn" style="font-size:7px;padding:5px 2px;letter-spacing:1px" onclick="SmilStudio.setAIAction('animate')">◎ Animate</button>
+              <button class="btn" style="font-size:7px;padding:5px 2px;letter-spacing:1px" onclick="SmilStudio.setAIAction('optimize')">⚙ Optim.</button>
+              <button class="btn" style="font-size:7px;padding:5px 2px;letter-spacing:1px" onclick="SmilStudio.setAIAction('explain')">? Explain</button>
+            </div>
+
+            <!-- Style Preset -->
+            <div style="display:flex;gap:3px;align-items:center">
+              <span style="font-size:7px;letter-spacing:2px;color:rgba(255,255,255,0.4);flex-shrink:0">PRESET</span>
+              <select id="ai-style-preset" style="flex:1;background:#0F1F34;border:1px solid #19E6FF22;color:#19E6FF;font-family:'Courier New',monospace;font-size:8px;padding:3px 4px;outline:none">
+                <option value="media-forge">Media Forge ◆</option>
+                <option value="smart-dark">SmΔrt Dark</option>
+                <option value="clean-vector">Clean Vector</option>
+                <option value="neon-cyber">Neon Cyber</option>
+                <option value="metallic">Metallic</option>
+                <option value="glassmorphism">Glassmorphism</option>
+                <option value="flat-minimal">Flat Minimal</option>
+                <option value="blueprint">Blueprint</option>
+                <option value="futuristic-hud">Futuristic HUD</option>
+                <option value="sticker">Sticker/Mascot</option>
+                <option value="app-icon">App Icon</option>
+                <option value="custom">Custom</option>
+              </select>
+            </div>
+
+            <!-- AI Reference display -->
+            <div id="ai-ref-display" style="display:none;background:#0F1F34;border:1px solid rgba(245,158,11,0.3);padding:4px 8px;font-size:8px;letter-spacing:1px;align-items:center;gap:4px"></div>
+
+            <!-- Logo options (shown when role is Logo/Icon/Badge) -->
+            <div id="ai-logo-opts" style="display:none;flex-direction:column;gap:3px;background:#060D17;border:1px solid #19E6FF11;padding:5px 8px">
+              <div style="font-size:7px;letter-spacing:2px;color:#f59e0b;opacity:0.6;margin-bottom:2px">LOGO OPTIONS</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;font-size:8px;color:#fff">
+                <label style="display:flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="ai-logo-transparent" checked onchange="SmilStudio.updateLogoOpts()"> Transparent bg</label>
+                <label style="display:flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="ai-logo-no-text" onchange="SmilStudio.updateLogoOpts()"> No text</label>
+                <label style="display:flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="ai-logo-favicon" onchange="SmilStudio.updateLogoOpts()"> Favicon-safe</label>
+                <label style="display:flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="ai-logo-animated" onchange="SmilStudio.updateLogoOpts()"> SMIL animated</label>
+              </div>
+            </div>
+
+            <!-- Collection style strength -->
+            <div style="display:flex;align-items:center;gap:5px">
+              <span style="font-size:7px;letter-spacing:1px;color:rgba(255,255,255,0.35);flex-shrink:0;white-space:nowrap">Style match</span>
+              <input type="range" id="ai-style-strength" min="0" max="100" value="60" style="flex:1;accent-color:#f59e0b;height:3px;cursor:pointer" oninput="SmilStudio.setAIStyleStrength(this.value)"/>
+              <span id="ai-style-strength-val" style="font-size:7px;color:#f59e0b;width:26px;text-align:right;flex-shrink:0">60%</span>
+            </div>
+
+            <textarea id="ai-prompt" placeholder="Describe what you want…"
+              style="background:#0F1F34;border:1px solid #19E6FF22;color:#19E6FF;font-family:'Courier New',monospace;font-size:9px;padding:7px 8px;width:100%;resize:vertical;min-height:64px;outline:none;letter-spacing:1px;line-height:1.5"></textarea>
+
+            <button class="btn btn-full" id="ai-gen-btn" onclick="SmilStudio.runAIPrompt()" style="font-size:9px;letter-spacing:2px;background:linear-gradient(135deg,#d97706,#f59e0b);border-color:#f59e0b;color:#000;font-weight:bold">⚡ Ask WebSim</button>
+            <div id="ai-status" style="min-height:12px;text-align:center;font-size:8px;letter-spacing:1px;color:rgba(255,255,255,0.5)"></div>
+          </div><!-- end layer mode -->
+
+        </div><!-- end ai-panel-body -->
+      </div>
+
+      <!-- AI panel behavior lives in src/app.js. -->
+      <!-- Hidden file inputs -->
+      <input type="file" id="file-input" accept=".svg" onchange="loadLogoFile(event)" style="display:none"/>
+      <input type="file" id="file-input-g" accept=".svg" style="display:none" onchange="SmilStudio.importGFile(event)"/>
+      <input type="file" id="file-input-layer" accept="image/*,video/*,.svg" style="display:none" onchange="SmilStudio.importLayerFile(event)"/>
+      <input type="file" id="ai-visual-file-input" accept=".svg,.png,.jpg,.jpeg,.webp,.gif,.avif,image/*" style="display:none" onchange="SmilStudio.aiVisualFileSelected(event)"/>
+
+    </div>
+  </div>
+
+  <!-- Hidden legacy elements -->
+  <div style="display:none">
+    <div id="logo-preview"></div>
+    <div id="dim-info"></div>
+  </div>
+
+  <!-- ── NEW PROJECT DIALOG ── -->
+  <div class="modal-overlay hidden" id="np-overlay">
+    <div class="np-dialog">
+      <div class="np-header">
+        <span id="np-title">New Project</span>
+        <button onclick="document.getElementById('np-overlay').classList.add('hidden')" style="background:none;border:none;color:#19E6FF;cursor:pointer;font-size:14px;opacity:0.5">✕</button>
+      </div>
+      <div class="np-body">
+        <div class="np-sidebar">
+          <button class="np-sidebar-item active" onclick="SmilStudio.npTab('templates',this)">Templates</button>
+          <button class="np-sidebar-item" onclick="SmilStudio.npTab('import',this)">Import</button>
+          <button class="np-sidebar-item" onclick="SmilStudio.npTab('recent',this)">Recent</button>
+        </div>
+        <div class="np-content" id="np-content"></div>
+      </div>
+      <div class="np-footer">
+        <button class="np-btn" onclick="document.getElementById('np-overlay').classList.add('hidden')">Cancel</button>
+        <button class="np-btn primary" id="np-create-btn" onclick="SmilStudio.npCreate()">Create Project</button>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="np-image-file-input" accept=".svg,.png,.jpg,.jpeg,.webp,.gif,.avif,image/*" style="display:none" onchange="SmilStudio.npImageFileSelected(event)"/>
+
+  <!-- ── SMART IMPORT DIALOG ── -->
+  <div class="modal-overlay hidden" id="si-overlay">
+    <div class="modal" style="min-width:380px;max-width:500px">
+      <div class="modal-title">⚡ Smart Import</div>
+      <div id="si-body" style="display:flex;flex-direction:column;gap:8px">
+        <div style="font-size:9px;color:#19E6FF;opacity:0.6;line-height:1.7">
+          Import SVGs with their authored layout, timing and paint order.
+        </div>
+        <label style="font-size:10px">Import mode
+          <select id="si-import-mode" class="modal-btn" onchange="SmilStudio.siRetryMode()">
+            <option value="auto">AUTO</option>
+            <option value="editable">EDITABLE LAYERS</option>
+            <option value="original">KEEP ORIGINAL AS ONE LAYER</option>
+          </select>
+        </label>
+        <label style="font-size:10px"><input type="checkbox" id="si-deeper" onchange="SmilStudio.siRetryMode()"> Extract one level deeper where safe</label>
+        <div id="si-dropzone" style="border:2px dashed #19E6FF33;padding:28px;text-align:center;cursor:pointer;transition:all 0.12s;font-size:9px;letter-spacing:2px;color:#19E6FF;opacity:0.5"
+          ondragover="event.preventDefault();this.style.borderColor='#19E6FF88';this.style.opacity='0.9'"
+          ondragleave="this.style.borderColor='#19E6FF33';this.style.opacity='0.5'"
+          ondrop="SmilStudio.siHandleDrop(event)"
+          onclick="document.getElementById('si-file-input').click()">
+          ⊕ Drop SVGs or click to browse
+        </div>
+        <div class="si-package-tools">
+          <button class="modal-btn" onclick="document.getElementById('si-logo-input').click()">＋ Logo SVG</button>
+          <button class="modal-btn" onclick="document.getElementById('si-favicon-input').click()">＋ Favicon SVG</button>
+          <button class="modal-btn" id="si-zip-btn" disabled onclick="SmilStudio.siSaveZIP()">↓ All SVGs · ZIP</button>
+        </div>
+        <div id="si-selection-count" role="status">0 selected</div>
+        <div id="si-assets"></div>
+        <div id="si-preview" style="width:100px;height:100px"></div>
+        <div id="si-summary" role="status" style="font-size:10px;line-height:1.6;white-space:pre-wrap"></div>
+        <div class="si-package-hint">Check SVGs to add to this project or Library. The import list is temporary and clears with a blank project.</div>
+        <div id="si-log-wrap" style="display:none">
+          <div class="si-log" id="si-log"></div>
+        </div>
+      </div>
+      <div class="modal-btns si-queue-footer" style="margin-top:12px">
+        <button class="modal-btn" onclick="document.getElementById('si-overlay').classList.add('hidden')">Close</button>
+        <button class="modal-btn" id="si-library-btn" disabled onclick="SmilStudio.siAddToLibrary()">＋ Add selected to Library</button>
+        <button class="modal-btn" id="si-apply-btn" disabled onclick="SmilStudio.siApply()">＋ Add selected to tree</button>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="si-file-input" accept=".svg,image/svg+xml" multiple style="display:none" onchange="SmilStudio.siFileSelected(event)"/>
+
+  <input type="file" id="si-logo-input" accept=".svg,image/svg+xml" hidden onchange="SmilStudio.siAssetSelected(event, 'logo')"/>
+  <input type="file" id="si-favicon-input" accept=".svg,image/svg+xml" hidden onchange="SmilStudio.siAssetSelected(event, 'favicon')"/>
+
+  <!-- ── CONFIRM MODAL ── -->
+  <div class="modal-overlay hidden" id="confirm-modal">
+    <div class="modal">
+      <div class="modal-title">⚠ Confirm</div>
+      <div class="modal-msg" id="confirm-msg">Are you sure?</div>
+      <div class="modal-btns" id="modal-extra-btns" style="flex-wrap:wrap;gap:4px"></div>
+      <div class="modal-btns" style="margin-top:6px">
+        <button class="modal-btn" onclick="SmilStudio.closeModal()">Cancel</button>
+        <button class="modal-btn danger" id="confirm-ok">Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOAST ── -->
+  <div id="toast"></div>
+  <div id="tree-context-menu" role="menu" aria-label="Project tree actions" hidden>
+    <div class="ctx-title" id="tree-context-title">Selected layers</div>
+    <button data-tree-action="move-up">↑ Move up</button>
+    <button data-tree-action="move-down">↓ Move down</button>
+    <div class="ctx-separator"></div>
+    <button data-tree-action="group">⊞ Group selected</button>
+    <button data-tree-action="ungroup">⊟ Ungroup</button>
+    <button data-tree-action="edit">✎ Edit settings</button>
+    <div class="ctx-separator"></div>
+    <button data-tree-action="copy">⧉ Copy selected</button>
+    <button data-tree-action="paste-selected">▣ Paste selected</button>
+    <button data-tree-action="paste-system">⇧ Paste from clipboard</button>
+  </div>
+  <div id="layer-context-menu" role="menu" aria-label="Layer actions" hidden>
+    <div class="ctx-title" id="layer-context-title">Layer</div>
+    <div class="ctx-nav">
+      <button data-layer-action="previous" title="Select previous layer">← Previous</button>
+      <button data-layer-action="next" title="Select next layer">Next →</button>
+    </div>
+    <div class="ctx-actions">
+      <button data-layer-action="center">⊕ Center</button>
+      <button data-layer-action="fit-selection" title="Fit selected layers together within the frame bounds">⊡ Fit selection</button>
+      <button data-layer-action="fit">⊡ Contain</button>
+      <button data-layer-action="reset">↺ Reset</button>
+    </div>
+    <div class="ctx-label">ANCHOR</div>
+    <div class="ctx-anchor-grid">
+      <button data-layer-action="anchor-tl" title="Top left">↖</button>
+      <button data-layer-action="anchor-tc" title="Top center">↑</button>
+      <button data-layer-action="anchor-tr" title="Top right">↗</button>
+      <button data-layer-action="anchor-ml" title="Center left">←</button>
+      <button data-layer-action="anchor-c" title="Center">●</button>
+      <button data-layer-action="anchor-mr" title="Center right">→</button>
+      <button data-layer-action="anchor-bl" title="Bottom left">↙</button>
+      <button data-layer-action="anchor-bm" title="Bottom center">↓</button>
+      <button data-layer-action="anchor-br" title="Bottom right">↘</button>
+    </div>
+    <div class="ctx-separator"></div>
+    <button data-layer-action="bring-back">↩ Bring back to view</button>
+    <button data-layer-action="edit-settings">✎ Edit settings</button>
+    <button data-layer-action="duplicate">⧉ Duplicate layer</button>
+    <button data-layer-action="lock">🔓 Lock / unlock</button>
+    <button data-layer-action="visibility">◉ Show / hide</button>
+    <button class="danger" data-layer-action="delete">✕ Delete layer</button>
+  </div>
+  </main>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

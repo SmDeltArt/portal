@@ -1,0 +1,11 @@
+.text-caption-item.is-text-selected { border-left:2px solid #19e6ff; padding-left:5px; background:#19e6ff08; }
+.text-select-button { flex:1; padding:0; min-width:0; background:none; border:0; text-align:left; cursor:pointer; }
+.text-caption-header .text-select-button .layer-text-path { display:block; }
+.caption-remove,.caption-add { border:1px solid #ffffff25; border-radius:3px; background:#132332; color:#aebdcc; font:10px monospace; cursor:pointer; padding:3px 6px; }
+.caption-remove:hover { color:#ff9a9a; }
+.caption-add { margin:6px 0; width:100%; }
+.caption-position-row { display:none; gap:8px; padding:4px 0; }
+.is-text-selected .caption-position-row { display:flex; }
+.caption-position-row label { flex:1; min-width:0; display:flex; align-items:center; gap:4px; color:#90a4b7; font:9px monospace; }
+.caption-position-row input { width:65px; max-width:100%; min-width:0; background:#132332; color:#d9faff; border:1px solid #ffffff25; border-radius:3px; padding:3px; }
+.caption-move-handle { position:fixed; z-index:150; width:24px; height:24px; border:1px solid #19e6ff; border-radius:4px; color:#19e6ff; background:#102533; cursor:move; touch-action:none; padding:0; }

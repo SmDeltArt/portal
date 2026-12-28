@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   NEXT.JS WRAPPER - VIEWPORT LOCK
+   Legacy app has its own CSS in the iframe
+   ======================================== */
+
+/* Force viewport lock - no scrollbars, no gaps */
+html, body {
+  position: fixed !important;
+  inset: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #0a0a0a;
+}
+
+/* Hide scrollbars completely */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+}
+
+@layer components {
+  /* Studio button variants */
+  .btn-studio {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200;
+    @apply bg-studio-surface border border-studio-border;
+    @apply hover:bg-white/10 active:scale-95;
+  }
+
+  .btn-studio-primary {
+    @apply btn-studio bg-studio-accent text-black border-studio-accent;
+    @apply hover:bg-studio-accent/80;
+  }
+
+  .btn-studio-recording {
+    @apply btn-studio bg-studio-recording/20 border-studio-recording text-studio-recording;
+    @apply hover:bg-studio-recording/30;
+  }
+
+  /* Panel styling */
+  .panel-studio {
+    @apply bg-studio-surface/95 backdrop-blur-md;
+    @apply border border-studio-border rounded-xl;
+    @apply shadow-2xl;
+  }
+
+  /* Control bar button */
+  .control-btn {
+    @apply w-11 h-11 flex items-center justify-center;
+    @apply rounded-lg bg-white/10 border border-white/20;
+    @apply hover:bg-white/20 active:scale-95;
+    @apply transition-all duration-150;
+  }
+
+  .control-btn.active {
+    @apply bg-studio-accent/20 border-studio-accent text-studio-accent;
+  }
+
+  .control-btn.recording {
+    @apply bg-studio-recording/30 border-studio-recording text-studio-recording;
+    @apply animate-pulse-recording;
+  }
+}
+
+@layer utilities {
+  /* Glass effect */
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+
+  /* Safe area for mobile */
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top, 0);
+  }
+}

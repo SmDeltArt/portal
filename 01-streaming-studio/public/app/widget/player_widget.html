@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Music Player Widget</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- React and Babel -->
+    <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: hsl(240, 70%, 60%);
+            --secondary-color: hsl(280, 70%, 60%);
+            --accent-color: hsl(320, 70%, 60%);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.8);
+            --bg-primary: rgba(10, 10, 30, 0.95);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(102, 126, 234, 0.3) transparent;
+        }
+
+        *::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        *::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        *::-webkit-scrollbar-thumb {
+            background: rgba(102, 126, 234, 0.4);
+            border-radius: 2px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0a0a1e 0%, #1a1a3e 50%, #2a1a4e 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .player-widget {
+            width: 400px;
+            height: 600px;
+            background: var(--bg-primary);
+            backdrop-filter: blur(25px);
+            border-radius: 20px;
+            border: 2px solid var(--glass-border);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            max-height: 95vh;
+        }
+
+        .widget-header {
+            padding: 12px 16px;
+            background: var(--glass-bg);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .widget-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .load-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: #000;
+            padding: 6px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.2rem;
+            opacity: 0.9;
+        }
+
+        .load-btn:hover {
+            transform: translateY(-1px) scale(1.02);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            opacity: 1;
+        }
+
+        .player-section {
+            flex: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            min-height: 0;
+            z-index: 1;
+        }
+
+        .playlist-section {
+            flex: 1;
+            border-top: 1px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .playlist-header {
+            padding: 8px 12px;
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .playlist-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .playlist-count {
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+            background: rgba(102, 126, 234, 0.2);
+            padding: 1px 4px;
+            border-radius: 6px;
+            opacity: 0.8;
+        }
+
+        .playlist-controls {
+            display: flex;
+            gap: 4px;
+        }
+
+        .playlist-control {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            padding: 3px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            font-size: 0.6rem;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.7;
+        }
+
+        .playlist-control:hover {
+            background: var(--primary-color);
+            color: #000;
+            transform: scale(1.1);
+            opacity: 1;
+        }
+
+        .playlist-items {
+            flex: 1;
+            overflow-y: auto;
+            min-height: 0;
+        }
+
+        .playlist-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .playlist-item:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .playlist-item.current {
+            background: rgba(102, 126, 234, 0.2);
+            border-left: 3px solid var(--primary-color);
+        }
+
+        .track-thumb {
+            width: 26px;
+            height: 26px;
+            border-radius: 4px;
+            background: var(--glass-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .track-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .track-thumb i {
+            color: var(--primary-color);
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
+
+        .track-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .track-name {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2;
+            opacity: 0.9;
+        }
+
+        .track-meta {
+            font-size: 0.6rem;
+            color: var(--text-secondary);
+            line-height: 1.1;
+            opacity: 0.7;
+        }
+
+        .track-duration {
+            font-size: 0.6rem;
+            color: var(--text-secondary);
+            font-family: monospace;
+            flex-shrink: 0;
+            opacity: 0.7;
+        }
+
+        .empty-playlist {
+            padding: 20px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .empty-playlist i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            opacity: 0.5;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .player-container {
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* Enhanced viewer block styles for compact display */
+        .viewer-block {
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .music-player-container {
+            width: 100%;
+            height: 100%;
+        }
+
+        .music-player-controls {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .play-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: #000;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            opacity: 0.9;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 3px 10px rgba(102, 126, 234, 0.5);
+            opacity: 1;
+        }
+
+        .progress-section {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .time-display {
+            color: var(--text-secondary);
+            font-size: 0.7rem;
+            font-weight: 600;
+            min-width: 32px;
+            text-align: center;
+            font-family: 'Monaco', 'Consolas', monospace;
+            opacity: 0.8;
+        }
+
+        .progress-container {
+            flex: 1;
+            cursor: pointer;
+            padding: 3px 0;
+        }
+
+        .progress-track {
+            height: 3px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 2px;
+            position: relative;
+            overflow: visible;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+            transition: width 0.1s ease;
+            position: relative;
+            opacity: 0.9;
+        }
+
+        /* Volume control styles */
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .volume-icon {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            opacity: 0.7;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 16px;
+            text-align: center;
+        }
+
+        .volume-icon:hover {
+            color: var(--primary-color);
+            opacity: 1;
+        }
+
+        .volume-slider {
+            width: 60px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 2px;
+            outline: none;
+            cursor: pointer;
+            -webkit-appearance: none;
+            flex-shrink: 0;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .volume-slider:hover {
+            opacity: 1;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 12px;
+            height: 12px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            opacity: 0.9;
+        }
+
+        .volume-slider::-webkit-slider-thumb:hover {
+            background: var(--secondary-color);
+            transform: scale(1.1);
+            opacity: 1;
+        }
+
+        .volume-slider::-moz-range-thumb {
+            width: 12px;
+            height: 12px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            opacity: 0.9;
+        }
+
+        .volume-slider::-moz-range-thumb:hover {
+            background: var(--secondary-color);
+            transform: scale(1.1);
+            opacity: 1;
+        }
+
+        .no-playlist-msg {
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .no-playlist-msg i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .no-playlist-msg h3 {
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .no-playlist-msg p {
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .error-message {
+            padding: 10px 15px;
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.8rem;
+            margin: 10px 20px;
+        }
+
+        .loading-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            background: rgba(102, 126, 234, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-size: 0.8rem;
+            margin: 10px 20px;
+        }
+
+        .loading-spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid var(--glass-border);
+            border-top: 2px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .player-widget {
+                width: 90vw;
+                height: 70vh;
+                max-width: 400px;
+                max-height: 90vh;
+            }
+        }
+
+        @media (max-height: 600px) {
+            .player-widget {
+                height: 85vh;
+                max-height: 85vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="playerWidget"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        // Enhanced CompactMusicPlayer with volume control
+        const CompactMusicPlayer = ({ file, onTrackEnd }) => {
+            const [isPlaying, setIsPlaying] = useState(false);
+            const [progress, setProgress] = useState(0);
+            const [duration, setDuration] = useState(0);
+            const [currentTime, setCurrentTime] = useState(0);
+            const [volume, setVolume] = useState(0.8); // Add volume state
+            const [hasAudio, setHasAudio] = useState(false);
+            const [isLoading, setIsLoading] = useState(false);
+            const [error, setError] = useState(null);
+            const [mediaType, setMediaType] = useState('audio');
+            const audioRef = useRef(null);
+            const videoRef = useRef(null);
+            const canvasRef = useRef(null);
+            const animationRef = useRef(null);
+            const currentMediaRef = useRef(null);
+
+            // Enhanced cleanup function with better state preservation
+            const cleanupMediaElements = () => {
+                [audioRef.current, videoRef.current].forEach(element => {
+                    if (element && element !== currentMediaRef.current) {
+                        element.pause();
+                        element.currentTime = 0;
+                        element.src = '';
+                        element.load();
+                    }
+                });
+            };
+
+            useEffect(() => {
+                if (!file?.url) {
+                    setError('No file URL provided');
+                    setHasAudio(false);
+                    setIsPlaying(false);
+                    return;
+                }
+
+                // Only reset states if this is a different file
+                const isNewFile = !currentMediaRef.current || 
+                                 currentMediaRef.current.src !== file.url;
+                
+                if (isNewFile) {
+                    setIsLoading(true);
+                    setError(null);
+                    setHasAudio(false);
+                    setIsPlaying(false);
+                    setProgress(0);
+                    setCurrentTime(0);
+                    setDuration(0);
+                    
+                    // Clean up previous media elements
+                    cleanupMediaElements();
+                }
+
+                // Small delay to ensure cleanup is complete for new files only
+                const setupMedia = setTimeout(() => {
+                    // Enhanced media type detection including mpga format
+                    const fileUrl = file.url.toLowerCase();
+                    const isVideo = file.type === 'video' || 
+                                   fileUrl.match(/\.(mp4|webm|ogg|avi|mov|mkv|flv)$/i);
+                    const isAudio = file.type === 'audio' || 
+                                   fileUrl.match(/\.(mp3|wav|ogg|flac|aac|m4a|wma|mpga)$/i) ||
+                                   fileUrl.includes('.mpga');
+                    
+                    const detectedType = isVideo ? 'video' : 'audio';
+                    setMediaType(detectedType);
+
+                    // Get the appropriate media element
+                    const mediaElement = detectedType === 'video' ? videoRef.current : audioRef.current;
+                    
+                    if (!mediaElement) {
+                        setError('Media element not available');
+                        setIsLoading(false);
+                        return;
+                    }
+
+                    // Only set source if it's a new file
+                    if (isNewFile || mediaElement.src !== file.url) {
+                        currentMediaRef.current = mediaElement;
+                        
+                        try {
+                            mediaElement.src = file.url;
+                            mediaElement.volume = volume; // Set initial volume
+                            mediaElement.preload = 'metadata';
+                            
+                            // Video-specific settings
+                            if (detectedType === 'video') {
+                                mediaElement.controls = false; // We handle controls manually
+                                mediaElement.playsInline = true; // Better mobile support
+                                mediaElement.muted = false; // Ensure not muted initially
+                            }
+                            
+                            mediaElement.load();
+                        } catch (loadError) {
+                            console.error('Error setting media source:', loadError);
+                            setError(`Failed to load media: ${loadError.message}`);
+                            setIsLoading(false);
+                            return;
+                        }
+                    }
+
+                    const updateProgress = () => {
+                        if (mediaElement.duration && !isNaN(mediaElement.duration)) {
+                            setProgress((mediaElement.currentTime / mediaElement.duration) * 100);
+                            setCurrentTime(mediaElement.currentTime);
+                        }
+                    };
+
+                    const handleLoadStart = () => {
+                        setIsLoading(true);
+                        setError(null);
+                    };
+
+                    const handleLoadedMetadata = () => {
+                        if (mediaElement.duration && !isNaN(mediaElement.duration)) {
+                            setDuration(mediaElement.duration);
+                            setHasAudio(true);
+                            setIsLoading(false);
+                            setError(null);
+                            
+                            // Enhanced auto-play with video-specific handling
+                            setTimeout(() => {
+                                if (mediaElement === currentMediaRef.current) {
+                                    const playPromise = mediaElement.play();
+                                    if (playPromise !== undefined) {
+                                        playPromise.then(() => {
+                                            setIsPlaying(true);
+                                            console.log(`${detectedType} autoplay successful`);
+                                        }).catch(error => {
+                                            console.log(`${detectedType} auto-play prevented:`, error.message);
+                                            // For videos, this is more common due to autoplay policies
+                                            if (detectedType === 'video') {
+                                                console.log('Video autoplay blocked - user interaction required');
+                                            }
+                                        });
+                                    }
+                                }
+                            }, detectedType === 'video' ? 200 : 100); // Longer delay for videos
+                        }
+                    };
+
+                    const handleCanPlay = () => {
+                        if (mediaElement === currentMediaRef.current) {
+                            setHasAudio(true);
+                            setIsLoading(false);
+                            setError(null);
+                        }
+                    };
+
+                    const handleCanPlayThrough = () => {
+                        if (mediaElement === currentMediaRef.current) {
+                            setIsLoading(false);
+                            setError(null);
+                        }
+                    };
+
+                    const handlePlay = () => {
+                        if (mediaElement === currentMediaRef.current) {
+                            setIsPlaying(true);
+                            setError(null);
+                            console.log(`${detectedType} playback started`);
+                        }
+                    };
+
+                    const handlePause = () => {
+                        if (mediaElement === currentMediaRef.current) {
+                            setIsPlaying(false);
+                            console.log(`${detectedType} playback paused`);
+                        }
+                    };
+
+                    const handleEnded = () => {
+                        if (mediaElement === currentMediaRef.current) {
+                            setIsPlaying(false);
+                            setProgress(0);
+                            setCurrentTime(0);
+                            console.log(`${detectedType} playback ended`);
+                            // Ensure track advancement happens
+                            if (onTrackEnd) {
+                                setTimeout(() => onTrackEnd(), 100);
+                            }
+                        }
+                    };
+
+                    const handleError = (e) => {
+                        if (mediaElement === currentMediaRef.current) {
+                            setIsLoading(false);
+                            setHasAudio(false);
+                            setIsPlaying(false);
+                            
+                            let errorMsg = `Failed to load ${detectedType}`;
+                            if (e.target.error) {
+                                switch(e.target.error.code) {
+                                    case e.target.error.MEDIA_ERR_ABORTED:
+                                        errorMsg = `${detectedType} loading aborted`;
+                                        break;
+                                    case e.target.error.MEDIA_ERR_NETWORK:
+                                        errorMsg = `Network error loading ${detectedType}`;
+                                        break;
+                                    case e.target.error.MEDIA_ERR_DECODE:
+                                        errorMsg = `${detectedType} decode error - unsupported format`;
+                                        break;
+                                    case e.target.error.MEDIA_ERR_SRC_NOT_SUPPORTED:
+                                        errorMsg = `${detectedType} format not supported`;
+                                        break;
+                                    default:
+                                        errorMsg = `Unknown ${detectedType} error`;
+                                }
+                            }
+                            
+                            // Special handling for local assets that might be missing
+                            if (file.url.startsWith('/assets/')) {
+                                errorMsg += ' - Local asset file may be missing';
+                            }
+                            
+                            setError(errorMsg);
+                            console.error(`${detectedType} error:`, errorMsg, e);
+                        }
+                    };
+
+                    const handleStalled = () => {
+                        if (mediaElement === currentMediaRef.current) {
+                            setError(`${detectedType} loading stalled - check network connection`);
+                            setIsLoading(false);
+                        }
+                    };
+
+                    const handleWaiting = () => {
+                        if (mediaElement === currentMediaRef.current) {
+                            setIsLoading(true);
+                        }
+                    };
+
+                    // Only add event listeners if it's a new file
+                    if (isNewFile) {
+                        mediaElement.addEventListener('loadstart', handleLoadStart);
+                        mediaElement.addEventListener('loadedmetadata', handleLoadedMetadata);
+                        mediaElement.addEventListener('canplay', handleCanPlay);
+                        mediaElement.addEventListener('canplaythrough', handleCanPlayThrough);
+                        mediaElement.addEventListener('play', handlePlay);
+                        mediaElement.addEventListener('pause', handlePause);
+                        mediaElement.addEventListener('ended', handleEnded);
+                        mediaElement.addEventListener('error', handleError);
+                        mediaElement.addEventListener('stalled', handleStalled);
+                        mediaElement.addEventListener('waiting', handleWaiting);
+                        mediaElement.addEventListener('timeupdate', updateProgress);
+                    }
+
+                }, isNewFile ? 50 : 0);
+
+                return () => {
+                    clearTimeout(setupMedia);
+                    if (isNewFile) {
+                        cleanupMediaElements();
+                    }
+                };
+            }, [file?.url, onTrackEnd]);
+
+            // Update volume when it changes
+            useEffect(() => {
+                if (currentMediaRef.current) {
+                    currentMediaRef.current.volume = volume;
+                }
+            }, [volume]);
+
+            const togglePlay = () => {
+                const mediaElement = currentMediaRef.current;
+                if (!mediaElement || !hasAudio || isLoading) return;
+
+                if (isPlaying) {
+                    mediaElement.pause();
+                } else {
+                    const playPromise = mediaElement.play();
+                    if (playPromise !== undefined) {
+                        playPromise.then(() => {
+                            console.log(`${mediaType} playback started successfully`);
+                        }).catch(error => {
+                            console.error(`${mediaType} playback failed:`, error);
+                            setError(`Playback failed: ${error.message}`);
+                            setIsPlaying(false);
+                            
+                            // For videos, provide specific guidance
+                            if (mediaType === 'video') {
+                                console.log('Video playback failed - this may be due to browser autoplay policies or codec issues');
+                            }
+                        });
+                    }
+                }
+            };
+
+            const handleVolumeChange = (e) => {
+                const newVolume = parseFloat(e.target.value);
+                setVolume(newVolume);
+            };
+
+            const toggleMute = () => {
+                if (volume > 0) {
+                    setVolume(0);
+                } else {
+                    setVolume(0.8);
+                }
+            };
+
+            const getVolumeIcon = () => {
+                if (volume === 0) return 'fa-volume-mute';
+                if (volume < 0.5) return 'fa-volume-low';
+                return 'fa-volume-high';
+            };
+
+            const formatTime = (time) => {
+                if (!time || isNaN(time)) return '0:00';
+                const minutes = Math.floor(time / 60);
+                const seconds = Math.floor(time % 60);
+                return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            };
+
+            const handleProgressClick = (e) => {
+                const mediaElement = currentMediaRef.current;
+                if (!mediaElement || !duration || isLoading) return;
+
+                const rect = e.currentTarget.getBoundingClientRect();
+                const clickX = e.clientX - rect.left;
+                const newTime = (clickX / rect.width) * duration;
+                mediaElement.currentTime = newTime;
+            };
+
+            // Simple visualizer for compact display
+            useEffect(() => {
+                if (mediaType === 'video') return; // Skip visualizer for video
+
+                const canvas = canvasRef.current;
+                if (!canvas) return;
+
+                const ctx = canvas.getContext('2d');
+                canvas.width = canvas.offsetWidth;
+                canvas.height = canvas.offsetHeight;
+
+                const animate = () => {
+                    if (!canvas || mediaType === 'video') return;
+                    
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    
+                    const centerX = canvas.width / 2;
+                    const centerY = canvas.height / 2;
+                    const time = Date.now() * 0.003;
+
+                    // Animated background
+                    const gradient = ctx.createRadialGradient(
+                        centerX, centerY, 0,
+                        centerX, centerY, Math.max(canvas.width, canvas.height) / 2
+                    );
+                    gradient.addColorStop(0, 'rgba(102, 126, 234, 0.1)');
+                    gradient.addColorStop(1, 'rgba(20, 20, 50, 0.2)');
+                    ctx.fillStyle = gradient;
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    // Pulsing circles (more active when playing)
+                    for (let i = 0; i < 3; i++) {
+                        const baseRadius = 30 + i * 15;
+                        const pulseAmount = isPlaying ? Math.sin(time * 2 + i) * 8 : Math.sin(time + i) * 3;
+                        const radius = baseRadius + pulseAmount;
+                        
+                        ctx.beginPath();
+                        ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+                        ctx.strokeStyle = `hsl(${240 + i * 30 + (isPlaying ? time * 30 : 0)}, 70%, 60%)`;
+                        ctx.lineWidth = isPlaying ? 3 : 2;
+                        ctx.globalAlpha = (0.6 - i * 0.2) * (isPlaying ? 1.2 : 0.7);
+                        ctx.stroke();
+                    }
+
+                    ctx.globalAlpha = 1;
+                    
+                    // Music note (animated when playing)
+                    const noteScale = 1 + (isPlaying ? Math.sin(time * 3) * 0.1 : 0);
+                    ctx.fillStyle = `hsl(${240 + Math.sin(time) * 60 + (isPlaying ? time * 50 : 0)}, 70%, 65%)`;
+                    ctx.font = `${24 * noteScale}px serif`;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText('♪', centerX, centerY);
+
+                    animationRef.current = requestAnimationFrame(animate);
+                };
+
+                animate();
+
+                return () => {
+                    if (animationRef.current) {
+                        cancelAnimationFrame(animationRef.current);
+                    }
+                };
+            }, [isPlaying, mediaType]);
+
+            if (!file) {
+                return (
+                    <div className="no-playlist-msg">
+                        <i className="fas fa-music"></i>
+                        <h3>No Track Selected</h3>
+                        <p>Load a playlist to start playing music</p>
+                    </div>
+                );
+            }
+
+            if (error) {
+                return (
+                    <div className="no-playlist-msg">
+                        <i className="fas fa-exclamation-triangle" style={{color: '#ff4757'}}></i>
+                        <h3>Playback Error</h3>
+                        <div className="error-message">
+                            {error}
+                        </div>
+                        <p style={{marginTop: '1rem'}}>
+                            <strong>File:</strong> {file.title || file.filename || 'Unknown Track'}
+                        </p>
+                        <p style={{fontSize: '0.8rem', marginTop: '0.5rem', opacity: 0.8}}>
+                            <strong>URL:</strong> {file.url}
+                        </p>
+                        <button 
+                            style={{
+                                marginTop: '1rem',
+                                padding: '8px 16px',
+                                background: 'var(--primary-color)',
+                                color: '#000',
+                                border: 'none',
+                                borderRadius: '8px',
+                                cursor: 'pointer'
+                            }}
+                            onClick={() => {
+                                setError(null);
+                                setIsLoading(true);
+                            }}
+                        >
+                            <i className="fas fa-redo"></i> Retry
+                        </button>
+                    </div>
+                );
+            }
+
+            return (
+                <div className="music-player-container">
+                    {file.thumbnail_url && mediaType === 'audio' && (
+                        <div 
+                            className="music-thumbnail-overlay" 
+                            style={{ 
+                                backgroundImage: `url(${file.thumbnail_url})`,
+                                position: 'absolute',
+                                top: 0,
+                                left: 0,
+                                right: 0,
+                                bottom: 0,
+                                backgroundSize: 'cover',
+                                backgroundPosition: 'center',
+                                opacity: 0.3,
+                                zIndex: 1
+                            }}
+                        />
+                    )}
+                    
+                    {mediaType === 'video' ? (
+                        <video 
+                            ref={videoRef}
+                            style={{
+                                width: '100%',
+                                height: '100%',
+                                objectFit: 'contain',
+                                background: '#000'
+                            }}
+                            controls={false}
+                            preload="metadata"
+                            playsInline={true}
+                            crossOrigin="anonymous"
+                        />
+                    ) : (
+                        <canvas 
+                            ref={canvasRef}
+                            style={{
+                                position: 'absolute',
+                                top: 0,
+                                left: 0,
+                                width: '100%',
+                                height: '100%',
+                                zIndex: 2,
+                                pointerEvents: 'none'
+                            }}
+                        />
+                    )}
+                    
+                    {isLoading && (
+                        <div className="loading-indicator" style={{
+                            position: 'absolute',
+                            top: '50%',
+                            left: '50%',
+                            transform: 'translate(-50%, -50%)',
+                            zIndex: 10
+                        }}>
+                            <div className="loading-spinner"></div>
+                            Loading media...
+                        </div>
+                    )}
+                    
+                    <div className="music-player-controls">
+                        <button 
+                            className="play-btn" 
+                            onClick={togglePlay}
+                            disabled={!hasAudio || isLoading}
+                            style={{ 
+                                opacity: (hasAudio && !isLoading) ? 0.9 : 0.5,
+                                cursor: (hasAudio && !isLoading) ? 'pointer' : 'not-allowed'
+                            }}
+                        >
+                            {isLoading ? (
+                                <div className="loading-spinner" style={{width: '12px', height: '12px'}}></div>
+                            ) : (
+                                <i className={`fas ${isPlaying ? 'fa-pause' : 'fa-play'}`}></i>
+                            )}
+                        </button>
+                        
+                        <div className="progress-section">
+                            <span className="time-display">{formatTime(currentTime)}</span>
+                            <div className="progress-container" onClick={handleProgressClick} style={{
+                                flex: 1,
+                                height: '3px',
+                                background: 'rgba(255, 255, 255, 0.15)',
+                                borderRadius: '2px',
+                                cursor: hasAudio ? 'pointer' : 'not-allowed',
+                                position: 'relative',
+                                margin: '0 4px'
+                            }}>
+                                <div className="progress-track" style={{
+                                    height: '100%',
+                                    background: 'linear-gradient(90deg, var(--primary-color), var(--secondary-color))',
+                                    borderRadius: '2px',
+                                    width: `${progress}%`,
+                                    transition: 'width 0.1s ease',
+                                    opacity: 0.9
+                                }} />
+                            </div>
+                            <span className="time-display">{formatTime(duration)}</span>
+                        </div>
+
+                        <div className="volume-control">
+                            <i 
+                                className={`fas ${getVolumeIcon()} volume-icon`}
+                                onClick={toggleMute}
+                                title={volume === 0 ? 'Unmute' : 'Mute'}
+                            />
+                            <input
+                                type="range"
+                                min="0"
+                                max="1"
+                                step="0.1"
+                                value={volume}
+                                onChange={handleVolumeChange}
+                                className="volume-slider"
+                                title={`Volume: ${Math.round(volume * 100)}%`}
+                            />
+                        </div>
+                    </div>
+                    
+                    {/* Hidden audio element for audio files */}
+                    <audio ref={audioRef} style={{ display: 'none' }} preload="metadata" />
+                </div>
+            );
+        };
+
+        // Main Player Widget Component with improved track handling
+        const PlayerWidget = () => {
+            const [playlist, setPlaylist] = useState(null);
+            const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
+            const [savedPlaylists, setSavedPlaylists] = useState([]);
+            const fileInputRef = useRef(null);
+
+            useEffect(() => {
+                loadSavedPlaylists();
+                // Auto-load widget1_playlist.json if available
+                loadDefaultPlaylist();
+            }, []);
+
+            const loadDefaultPlaylist = async () => {
+                try {
+                    const response = await fetch('./widget1_playlist.json');
+                    if (response.ok) {
+                        const playlistData = await response.json();
+                        const normalizedPlaylist = normalizePlaylistFormat(playlistData);
+                        if (normalizedPlaylist && normalizedPlaylist.name && Array.isArray(normalizedPlaylist.files)) {
+                            setPlaylist(normalizedPlaylist);
+                            setCurrentTrackIndex(0);
+                        }
+                    }
+                } catch (error) {
+                    console.error('Error loading default playlist:', error);
+                }
+            };
+
+            // Normalize playlist format to handle both websim db and local formats
+            const normalizePlaylistFormat = (playlistData) => {
+                if (!playlistData || !playlistData.files) return null;
+                
+                const normalizedFiles = playlistData.files.map(file => {
+                    // Handle websim db format (has 'url') and local format (has 'file_url')
+                    const fileUrl = file.url || file.file_url;
+                    const fileType = file.type || file.file_type;
+                    
+                    // Handle mpga format - treat as audio
+                    const normalizedType = fileUrl && fileUrl.endsWith('.mpga') ? 'audio' : fileType;
+                    
+                    return {
+                        id: file.id || Date.now().toString() + Math.random(),
+                        title: file.title || file.filename || 'Unknown Track',
+                        url: fileUrl,
+                        type: normalizedType,
+                        thumbnail_url: file.thumbnail_url,
+                        created_at: file.created_at || new Date().toISOString(),
+                        file_size: file.file_size || file.size,
+                        duration: file.duration
+                    };
+                });
+
+                return {
+                    id: playlistData.id || Date.now().toString(),
+                    name: playlistData.name || 'Unnamed Playlist',
+                    created: playlistData.created || playlistData.created_at || new Date().toISOString(),
+                    files: normalizedFiles,
+                    description: playlistData.description || ''
+                };
+            };
+
+            const loadSavedPlaylists = () => {
+                try {
+                    const saved = localStorage.getItem('websim_saved_playlists');
+                    if (saved) {
+                        const playlists = JSON.parse(saved);
+                        setSavedPlaylists(Object.values(playlists));
+                    }
+                } catch (error) {
+                    console.error('Error loading saved playlists:', error);
+                    setSavedPlaylists([]);
+                }
+            };
+
+            const loadPlaylistFromFile = (event) => {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    try {
+                        const playlistData = JSON.parse(e.target.result);
+                        const normalizedPlaylist = normalizePlaylistFormat(playlistData);
+                        
+                        if (!normalizedPlaylist || !normalizedPlaylist.name || !Array.isArray(normalizedPlaylist.files)) {
+                            throw new Error('Invalid playlist format');
+                        }
+
+                        setPlaylist(normalizedPlaylist);
+                        setCurrentTrackIndex(0);
+                    } catch (error) {
+                        console.error('Error loading playlist file:', error);
+                        alert('Failed to load playlist: Invalid file format or missing required fields');
+                    }
+                };
+                
+                reader.readAsText(file);
+                event.target.value = '';
+            };
+
+            const loadSavedPlaylist = (savedPlaylist) => {
+                if (!savedPlaylist || !savedPlaylist.files || savedPlaylist.files.length === 0) {
+                    return;
+                }
+
+                const normalizedPlaylist = normalizePlaylistFormat(savedPlaylist);
+                setPlaylist(normalizedPlaylist);
+                setCurrentTrackIndex(0);
+            };
+
+            const currentTrack = playlist && playlist.files[currentTrackIndex];
+
+            const nextTrack = () => {
+                if (playlist && playlist.files.length > 0) {
+                    const nextIndex = currentTrackIndex < playlist.files.length - 1 ? currentTrackIndex + 1 : 0;
+                    setCurrentTrackIndex(nextIndex);
+                }
+            };
+
+            const handleTrackEnd = () => {
+                // Ensure continuation of playback through playlist
+                if (playlist && playlist.files.length > 0) {
+                    nextTrack();
+                }
+            };
+
+            const prevTrack = () => {
+                if (playlist && playlist.files.length > 1) {
+                    setCurrentTrackIndex((prev) => 
+                        prev > 0 ? prev - 1 : playlist.files.length - 1
+                    );
+                }
+            };
+
+            const playTrack = (index) => {
+                if (playlist && playlist.files[index]) {
+                    setCurrentTrackIndex(index);
+                }
+            };
+
+            const shufflePlaylist = () => {
+                if (!playlist || playlist.files.length < 2) return;
+
+                const shuffled = [...playlist.files];
+                for (let i = shuffled.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+                }
+
+                setPlaylist({ ...playlist, files: shuffled });
+                setCurrentTrackIndex(0);
+            };
+
+            return (
+                <div className="player-widget">
+                    <div className="widget-header">
+                        <div className="widget-title">
+                            <i className="fas fa-music"></i>
+                            Smart Player
+                        </div>
+                        <button 
+                            className="load-btn"
+                            onClick={() => fileInputRef.current?.click()}
+                        >
+                            <i className="fas fa-folder-open"></i>
+                            Load
+                        </button>
+                        <input
+                            ref={fileInputRef}
+                            type="file"
+                            accept=".json"
+                            onChange={loadPlaylistFromFile}
+                            className="file-input"
+                        />
+                    </div>
+
+                    <div className="player-section">
+                        <CompactMusicPlayer file={currentTrack} onTrackEnd={handleTrackEnd} />
+                    </div>
+
+                    <div className="playlist-section">
+                        <div className="playlist-header">
+                            <div className="playlist-title">
+                                <i className="fas fa-list"></i>
+                                {playlist ? playlist.name : 'No Playlist'}
+                            </div>
+                            {playlist && (
+                                <div className="playlist-count">
+                                    {playlist.files.length} tracks
+                                </div>
+                            )}
+                            <div className="playlist-controls">
+                                <button 
+                                    className="playlist-control"
+                                    onClick={prevTrack}
+                                    disabled={!playlist}
+                                    title="Previous"
+                                >
+                                    <i className="fas fa-step-backward"></i>
+                                </button>
+                                <button 
+                                    className="playlist-control"
+                                    onClick={nextTrack}
+                                    disabled={!playlist}
+                                    title="Next"
+                                >
+                                    <i className="fas fa-step-forward"></i>
+                                </button>
+                                <button 
+                                    className="playlist-control"
+                                    onClick={shufflePlaylist}
+                                    disabled={!playlist}
+                                    title="Shuffle"
+                                >
+                                    <i className="fas fa-random"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div className="playlist-items">
+                            {!playlist ? (
+                                <div className="empty-playlist">
+                                    <i className="fas fa-music"></i>
+                                    <div>No playlist loaded</div>
+                                    <div style={{ fontSize: '0.7rem', opacity: 0.7, marginTop: '0.5rem' }}>
+                                        Load a playlist JSON file to start
+                                    </div>
+                                    
+                                    {savedPlaylists.length > 0 && (
+                                        <div style={{ marginTop: '1rem' }}>
+                                            <div style={{ fontSize: '0.8rem', marginBottom: '0.5rem' }}>
+                                                Saved Playlists:
+                                            </div>
+                                            {savedPlaylists.map((savedPlaylist, index) => (
+                                                <div 
+                                                    key={index}
+                                                    style={{
+                                                        background: 'rgba(102, 126, 234, 0.1)',
+                                                        padding: '0.5rem',
+                                                        margin: '0.25rem 0',
+                                                        borderRadius: '6px',
+                                                        cursor: 'pointer',
+                                                        fontSize: '0.7rem',
+                                                        transition: 'all 0.2s ease'
+                                                    }}
+                                                    onClick={() => loadSavedPlaylist(savedPlaylist)}
+                                                    onMouseEnter={(e) => {
+                                                        e.target.style.background = 'rgba(102, 126, 234, 0.2)';
+                                                    }}
+                                                    onMouseLeave={(e) => {
+                                                        e.target.style.background = 'rgba(102, 126, 234, 0.1)';
+                                                    }}
+                                                >
+                                                    <div style={{ fontWeight: '600' }}>{savedPlaylist.name}</div>
+                                                    <div style={{ opacity: 0.7 }}>{savedPlaylist.files.length} tracks</div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            ) : (
+                                playlist.files.map((track, index) => (
+                                    <div 
+                                        key={index}
+                                        className={`playlist-item ${index === currentTrackIndex ? 'current' : ''}`}
+                                        onClick={() => playTrack(index)}
+                                    >
+                                        <div className="track-thumb">
+                                            {track.thumbnail_url ? (
+                                                <img src={track.thumbnail_url} alt={track.title} />
+                                            ) : (
+                                                <i className={`fas ${track.type === 'video' ? 'fa-video' : 'fa-music'}`}></i>
+                                            )}
+                                        </div>
+                                        <div className="track-info">
+                                            <div className="track-name">
+                                                {track.title || track.filename || 'Unknown Track'}
+                                            </div>
+                                            <div className="track-meta">
+                                                {track.type || 'Unknown type'}
+                                            </div>
+                                        </div>
+                                        <div className="track-duration">
+                                            {index + 1}
+                                        </div>
+                                    </div>
+                                ))
+                            )}
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // Render the widget
+        ReactDOM.createRoot(document.getElementById('playerWidget')).render(<PlayerWidget />);
+    </script>
+</body>
+</html>

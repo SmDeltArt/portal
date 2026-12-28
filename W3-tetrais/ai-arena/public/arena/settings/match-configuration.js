@@ -1,3 +1,4 @@
+import { DEFAULT_VISUAL_MATCH_SECONDS, MAX_VISUAL_MATCH_SECONDS } from '../../src/arena/competition-contract.js';
 export const SETTINGS_KEY = 'tetrais:ai-arena:text-settings:v4';
 export const SETTINGS_SCHEMA = 'tetrais-ai-arena-settings/v4';
 const number = (value, min, max, fallback) => Number.isFinite(Number(value)) ? Math.max(min,Math.min(max,Math.floor(Number(value)))) : fallback;
@@ -23,13 +24,13 @@ export function normalizeSettings(input = {}) {
   settings.targetScore = number(input.targetScore,100,100000,1000);
   settings.targetScore = Math.round(settings.targetScore/100)*100;
   settings.difficulty = ['easy','medium','hard'].includes(input.difficulty) ? input.difficulty : 'easy';
-  settings.pieces = number(input.pieces,1,settings.challenge === 'fixed-placement' ? 12 : 500,settings.challenge === 'fixed-placement' ? 12 : 200);
+  settings.pieces = number(input.pieces,1,settings.challenge === 'fixed-placement' ? 25 : 500,settings.challenge === 'fixed-placement' ? 12 : 200);
   settings.seed = /^[A-Za-z0-9_-]{1,60}$/.test(input.seed || '') ? input.seed : 'A0-261026-01';
   settings.activeModel = input.activeModel === 'B' ? 'B' : 'A';
   settings.authMode = 'byok'; // Migrate both v4 authorization modes to the same user-key mechanism.
   const e = input.execution || {};
   settings.execution = { maxRequests:number(e.maxRequests,2,1000,Math.min(1000,settings.pieces*2)),
-    tokenAllowance:number(e.tokenAllowance,1000,1000000,100000), totalTimeoutSeconds:number(e.totalTimeoutSeconds,1,300,300) };
+    tokenAllowance:number(e.tokenAllowance,1000,1000000,100000), totalTimeoutSeconds:number(e.totalTimeoutSeconds,1,MAX_VISUAL_MATCH_SECONDS,DEFAULT_VISUAL_MATCH_SECONDS) };
   const session=input.session||{};
   settings.session={durationSeconds:number(session.durationSeconds,60,3600,1800),maxRequests:number(session.maxRequests,2,10000,1000),tokenAllowance:number(session.tokenAllowance,1000,10000000,1000000),requestsPerMinute:number(session.requestsPerMinute,1,120,30)};
   return immutableConfiguration(settings);
@@ -44,6 +45,16 @@ export function saveConfiguration(input, storage = localStorage) {
   const settings = normalizeSettings(input);
   storage.setItem(SETTINGS_KEY,JSON.stringify({schema:SETTINGS_SCHEMA,settings}));
   return settings;
+}
+export function matchModeLabel(mode, players = []) {
+  if (mode === 'replay') return 'Replay · unranked';
+  if (mode !== 'live') return 'Local practice · unranked';
+  const cloud = players.some(({provider}) => ['openai','moonshot','ollama-cloud'].includes(provider));
+  const local = players.some(({provider}) => provider === 'ollama');
+  if (cloud && local) return 'Cloud + local AI · unranked';
+  if (cloud) return 'Cloud AI · unranked';
+  if (local) return 'Local AI · unranked';
+  return 'Live · unranked';
 }
 export function snapshotMatch(input, mode = 'battle') {
   const settings = normalizeSettings(input);

@@ -1,3 +1,4 @@
+import { appendWheelMediaControls } from "./wheel-media-controls.js?v=panel-picker";
 // 🎛️ Debug Control Panel for SmΔrt Collection Portal
 // Real-time adjustment of camera and panel constants
 
@@ -32,7 +33,8 @@ class DebugPanel {
             position: fixed;
             top: 20px;
             right: 20px;
-            width: 320px;
+            width: min(540px, calc(100vw - 32px));
+            box-sizing: border-box;
             max-height: 90vh;
             background: rgba(20, 20, 40, 0.95);
             border: 2px solid rgba(102, 126, 234, 0.5);
@@ -60,7 +62,21 @@ class DebugPanel {
             text-align: center;
             color: #667eea;
         `;
-    this.panel.appendChild(title);
+    const heading = document.createElement("header");
+    heading.className = "portal-debug-heading";
+    const close = document.createElement("button");
+    close.type = "button";
+    close.textContent = "×";
+    close.setAttribute("aria-label", "Close Debug Control Panel");
+    close.addEventListener("click", () => this.toggle());
+    const audio = document.createElement("button");
+    audio.id = "portal-sound-off";
+    audio.type = "button";
+    audio.textContent = "🔊";
+    audio.setAttribute("aria-label", "Turn Portal sound off");
+    audio.addEventListener("click", () => window.toggleAllSounds?.());
+    heading.append(title, audio, close);
+    this.panel.appendChild(heading);
 
     // 📹 Camera settings
     this.addSection("📹 Camera", [
@@ -95,18 +111,20 @@ class DebugPanel {
     ]);
 
     // 🎞️ Wheel thumbnails (webm 512 → 1024); defaults come from smart-collection-linked-data.json
-    this.addSection(
-      "🎞️ Wheel Thumbs — release 0=click 1=auto · pattern 0-6 = none,row,column,diagonal,ring,snake,index",
+    const wheelMedia = this.addSection(
+      "🎞️ Wheel Media",
       [
         { name: "WHEEL_THUMB_ENABLED", value: getInitialValue("WHEEL_THUMB_ENABLED", 1), min: 0, max: 1, step: 1 },
         { name: "WHEEL_THUMB_HIRES_ZOOM_Z", value: getInitialValue("WHEEL_THUMB_HIRES_ZOOM_Z", 2.2), min: 1, max: 9, step: 0.1 },
-        { name: "WHEEL_THUMB_RELEASE_MODE", value: getInitialValue("WHEEL_THUMB_RELEASE_MODE", 0), min: 0, max: 1, step: 1 },
+        { label: "Zoom release (0 click, 1 auto)", name: "WHEEL_THUMB_RELEASE_MODE", value: getInitialValue("WHEEL_THUMB_RELEASE_MODE", 0), min: 0, max: 1, step: 1 },
         { name: "WHEEL_THUMB_MAX_HIRES", value: getInitialValue("WHEEL_THUMB_MAX_HIRES", 2), min: 1, max: 9, step: 1 },
-        { name: "WHEEL_THUMB_ANIM_PATTERN", value: getInitialValue("WHEEL_THUMB_ANIM_PATTERN", 3), min: 0, max: 6, step: 1 },
+        { label: "Phase pattern (0–6)", name: "WHEEL_THUMB_ANIM_PATTERN", value: getInitialValue("WHEEL_THUMB_ANIM_PATTERN", 3), min: 0, max: 6, step: 1 },
         { name: "WHEEL_THUMB_OFFSET_STEP", value: getInitialValue("WHEEL_THUMB_OFFSET_STEP", 0.25), min: 0, max: 2, step: 0.05 },
         { name: "WHEEL_THUMB_PLAYBACK_RATE", value: getInitialValue("WHEEL_THUMB_PLAYBACK_RATE", 1), min: 0.25, max: 2, step: 0.05 },
       ],
     );
+
+    this.selectWheel = appendWheelMediaControls(wheelMedia, this.panel, () => this.toggle());
 
     // 🎬 Left Video Panel
     this.addSection("🎬 Left Video Panel", [
@@ -496,6 +514,7 @@ class DebugPanel {
     section.appendChild(container);
 
     this.panel.appendChild(section);
+    return section;
   }
 
   /**
@@ -553,6 +572,7 @@ class DebugPanel {
     slider.step = step;
     slider.value = value;
     slider.dataset.default = value;
+    slider.dataset.constant = name;
     slider.style.cssText = `
             width: 100%;
             height: 4px;
@@ -772,7 +792,7 @@ class DebugPanel {
    */
   setupToggle() {
     document.addEventListener("keydown", (e) => {
-      if (e.ctrlKey && e.shiftKey && e.key === "D") {
+      if (e.ctrlKey && e.shiftKey && e.code === "KeyD" && !e.repeat) {
         e.preventDefault();
         this.toggle();
       }
@@ -785,7 +805,7 @@ class DebugPanel {
   syncWheelThumbSliders() {
     this.panel.querySelectorAll('input[type="range"]').forEach((slider) => {
       const label = slider.previousElementSibling;
-      const name = label?.querySelector("span:first-child")?.textContent || "";
+      const name = slider.dataset.constant || "";
       if (!name.startsWith("WHEEL_THUMB_") || typeof window[name] !== "number") return;
       slider.value = window[name];
       this.values[name] = window[name];
@@ -796,15 +816,16 @@ class DebugPanel {
   /**
    * Toggle the panel visibility state.
    */
+  isOpen() {
+    return this.panel.style.display !== "none";
+  }
+
   toggle() {
-    if (this.panel.style.display === "none") {
-      this.syncWheelThumbSliders();
-      this.panel.style.display = "block";
-      console.log("🎛️ Debug panel: shown");
-    } else {
-      this.panel.style.display = "none";
-      console.log("🎛️ Debug panel: hidden");
-    }
+    const opening = !this.isOpen();
+    if (opening) this.syncWheelThumbSliders();
+    this.panel.style.display = opening ? "block" : "none";
+    document.getElementById("portal-debug-toggle")?.setAttribute("aria-expanded", String(opening));
+
   }
 }
 

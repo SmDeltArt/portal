@@ -1,0 +1,125 @@
+{
+  "browser": "154.0.8037.0",
+  "tests": [
+    {
+      "name": "No selection: starts on Project, layer unavailable, format controls hidden",
+      "passed": true
+    },
+    {
+      "0": {
+        "width": 1440,
+        "height": 900,
+        "drawer": {
+          "x": 1040,
+          "y": 85,
+          "width": 400,
+          "height": 815
+        },
+        "playbackBottom": 85,
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "overflow": false
+      },
+      "1": {
+        "width": 390,
+        "height": 850,
+        "drawer": {
+          "x": 0,
+          "y": 163,
+          "width": 390,
+          "height": 687
+        },
+        "playbackBottom": 163,
+        "viewport": {
+          "width": 390,
+          "height": 850
+        },
+        "overflow": false
+      },
+      "name": "Drawer fits both requested viewports; playback remains above it",
+      "passed": true
+    },
+    {
+      "name": "Close button and Escape restore opener focus",
+      "passed": true
+    },
+    {
+      "name": "All tools restores original output/playback nodes and chosen preference",
+      "passed": true
+    },
+    {
+      "name": "Repeated view switching retains format and batch state without stale listeners",
+      "passed": true
+    },
+    {
+      "name": "One SVG: layer handler downloads requested filename; artwork/timing/preferences unchanged",
+      "passed": true,
+      "target": "first · 1024 × 512 px · 6 s",
+      "filename": "Layer kept name.svg",
+      "bytes": 3616
+    },
+    {
+      "name": "Multiple layers: Selected layer disabled, falls back to Project",
+      "passed": true
+    },
+    {
+      "name": "One video: compatible raster formats only; actual layer PNG downloaded",
+      "passed": true,
+      "target": "one-video · 1024 × 512 px · 6 s",
+      "filename": "Blank.png",
+      "bytes": 12385
+    },
+    {
+      "name": "Failed export: visible error, enabled retry/close, no stuck session",
+      "passed": true,
+      "error": "⚠ Not enough canvas memory for the requested resolution; no quality settings were changed"
+    },
+    {
+      "name": "Cancelled batch: stop reachable; completed output recovery survives close/reopen",
+      "passed": true,
+      "status": "Cancelled · completed outputs can be saved above",
+      "recovery": "Save 2 completed output(s)"
+    },
+    {
+      "name": "No uncaught page exceptions",
+      "passed": true
+    }
+  ],
+  "pageErrors": [],
+  "screenshots": [
+    {
+      "width": 1440,
+      "height": 900,
+      "drawer": {
+        "x": 1040,
+        "y": 85,
+        "width": 400,
+        "height": 815
+      },
+      "playbackBottom": 85,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "height": 850,
+      "drawer": {
+        "x": 0,
+        "y": 163,
+        "width": 390,
+        "height": 687
+      },
+      "playbackBottom": 163,
+      "viewport": {
+        "width": 390,
+        "height": 850
+      },
+      "overflow": false
+    }
+  ]
+}

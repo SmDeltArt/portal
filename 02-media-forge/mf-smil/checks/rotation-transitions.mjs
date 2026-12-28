@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+const require=createRequire('/tmp/v96-check-tools/runner.cjs');
+const {JSDOM}=require('jsdom');
+const dom=new JSDOM('<body><svg xmlns="http://www.w3.org/2000/svg"><g id="item" transform="translate(30 40) rotate(25) scale(2 1)"><rect x="20" y="10" width="80" height="40"/><animateTransform id="authored" attributeName="transform" type="rotate" begin="1s" dur="2s" from="0" to="360" repeatCount="indefinite" additive="sum"/></g></svg></body>');
+Object.assign(globalThis,{document:dom.window.document,window:dom.window});
+const {transitionTypes,writeTransition,readTransitions,applyTransitions}=await import('../src/transitions.js');
+const {rotationTransitionValues}=await import('../src/transition-rotation.js');
+const item=document.getElementById('item'),range={startTime:2,endTime:8};
+item.getBBox=()=>({x:20,y:10,width:80,height:40});
+const authored=document.getElementById('authored').outerHTML,transform=item.getAttribute('transform');
+assert(transitionTypes.some(([v])=>v==='rotate-cw'));assert(transitionTypes.some(([v])=>v==='rotate-ccw'));
+const rotation=()=>item.querySelector('animateTransform[data-mf-transition][type=rotate]');
+for(const type of ['rotate-cw','rotate-ccw'])for(const side of ['in','out']) {
+  item.removeAttribute('data-mf-transitions');item.querySelectorAll('[data-mf-transition]').forEach(n=>n.remove());
+  writeTransition(item,range,side,{type,duration:1});
+  assert.equal(readTransitions(item,range)[side].type,type);
+  const node=rotation();assert(node);assert.equal(node.getAttribute('begin'),'2s');assert.equal(node.getAttribute('dur'),'6s');assert.equal(node.getAttribute('additive'),'sum');
+  const values=node.getAttribute('values').split(';').map(v=>v.split(' ').map(Number));
+  values.forEach(v=>assert.deepEqual(v.slice(1),[60,30]));
+  const angles=values.map(v=>v[0]);
+  assert.deepEqual(angles,side==='in'?[type==='rotate-cw'?-360:360,0,0,0]:[0,0,0,type==='rotate-cw'?360:-360]);
+  assert.equal(item.getAttribute('transform'),transform);assert.equal(document.getElementById('authored').outerHTML,authored);
+  applyTransitions(item,range);assert.equal(item.querySelectorAll('animateTransform[data-mf-transition][type=rotate]').length,1);
+}
+writeTransition(item,range,'in',{type:'rotate-cw',duration:.5});writeTransition(item,range,'out',{type:'rotate-ccw',duration:1});
+assert.equal(rotation().getAttribute('values'),'-360 60 30;0 60 30;0 60 30;-360 60 30');
+writeTransition(item,range,'in',{type:'none'});writeTransition(item,range,'out',{type:'none'});assert.equal(rotation(),null);
+assert.equal(rotationTransitionValues('fade','zoom',{x:0,y:0,width:10,height:10}),null);
+writeTransition(item,range,'in',{type:'rotate-cw',duration:1});writeTransition(item,range,'out',{type:'zoom',duration:.5});
+assert(rotation());assert(item.querySelector('animateTransform[data-mf-transition][type=scale]'));assert.equal(item.getAttribute('transform'),transform);
+assert(transitionTypes.some(([v])=>v==='smart-rotate-cw'));
+for (const side of ['in','out']) {
+  item.removeAttribute('data-mf-transitions');item.querySelectorAll('[data-mf-transition]').forEach(n=>n.remove());
+  writeTransition(item,range,side,{type:'smart-rotate-cw',duration:2});
+  assert.equal(readTransitions(item,range)[side].type,'smart-rotate-cw');
+  const node=rotation(),keys=node.getAttribute('keyTimes').split(';').map(Number),angles=node.getAttribute('values').split(';').map(v=>Number(v.split(' ')[0]));
+  assert.equal(keys.length,angles.length);assert.equal(keys[0],0);assert.equal(keys.at(-1),1);
+  assert(keys.every((v,i)=>Number.isFinite(v)&&v>=0&&v<=1&&(!i||v>=keys[i-1])));
+  const stages=side==='in'?angles.slice(0,8):angles.slice(2);
+  assert.deepEqual(stages,side==='in'?[-360,-270,-270,-180,-180,-90,-90,0]:[0,90,90,180,180,270,270,360]);
+  const stageKeys=side==='in'?keys.slice(0,8):keys.slice(2);
+  for(const i of [1,3,5]) assert(Math.abs((stageKeys[i+1]-stageKeys[i])*6-1/6)<1e-10);
+  assert.equal(node.getAttribute('additive'),'sum');assert.equal(item.getAttribute('transform'),transform);
+  assert.equal(document.getElementById('authored').outerHTML,authored);
+  applyTransitions(item,range);assert.equal(item.querySelectorAll('animateTransform[data-mf-transition][type=rotate]').length,1);
+}
+writeTransition(item,range,'in',{type:'smart-rotate-cw',duration:2});writeTransition(item,range,'out',{type:'smart-rotate-cw',duration:2});
+const both=rotation();assert.equal(both.getAttribute('values').split(';').length,16);
+writeTransition(item,range,'in',{type:'none'});writeTransition(item,range,'out',{type:'none'});assert.equal(rotation(),null);
+console.log('PASS: ordinary rotations unchanged; Smart rotate In/Out makes four clockwise 90° steps, with three 1/6-second holds in a 2s transition; both sides combined; local center, additive transform, authored animation retained, no duplicated nodes, None removal.');
+console.log('NOT TESTED: browser playback, rendered appearance, video transitions, downloaded SVG/video and full project reopen.');

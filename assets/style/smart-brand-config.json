@@ -1,6 +1,6 @@
 {
   "brandName": "SmΔrt Collection",
-  "slogan": "Self-made × it real time",
+  "slogan": "Self-made Δ in real time",
   "primaryUrl": "https://smdeltart.com",
   "portalUrl": "https://portal.smdeltart.com",
   "supportEmail": "contact@smdeltart.com",
@@ -9,16 +9,16 @@
     "indent": "4 spaces (soft tabs)",
     "quotes": "double for JSON & TS, single for JS/TSX strings except HTML attributes",
     "cssStrategy": "use CSS variables declared in smart-brand.css, avoid hard-coded colors",
-    "componentStyle": "Prefer functional components and hooks, no legacy classes"
+    "componentStyle": "Prefer vanilla ES6 modules and existing Manager classes; preserve established application architecture."
   },
   "assets": {
     "logos": {
-      "primary": "assets/cad-ai-logo.svg",
+      "primary": "assets/smrt-delta-favicon-static.svg",
       "secondary": "assets/smdeltart-logo.svg"
     },
     "favicons": {
-      "static": "assets/favicon-animated.svg",
-      "animated": "assets/favicon-animated.svg"
+      "static": "assets/smrt-delta-favicon-static.svg",
+      "animated": "assets/smrt-delta-favicon-animated.svg"
     },
     "fonts": {
       "sans": "\"Inter\", \"Segoe UI\", sans-serif",

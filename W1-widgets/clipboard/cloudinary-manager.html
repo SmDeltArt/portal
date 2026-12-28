@@ -1,0 +1,5596 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cloudinary Asset Manager | SmΔrt</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="https://res.cloudinary.com/dses6pw9b/image/upload/v1765740811/favicon/Coudinary.svg"
+    />
+    <script>
+      const _cloudinaryUploadUtils = import(
+        "./shared/smart-cloudinary-upload.js"
+      );
+      const _brandFolderPlanUtils = import(
+        "./shared/smart-brand-folder-plan.js"
+      );
+      document.documentElement.classList.add(
+        window.self === window.top ? "detached-mode" : "in-iframe",
+      );
+    </script>
+    <script>
+      // Skip nav-manager (and its API-settings auth check) when embedded.
+      if (new URLSearchParams(location.search).get("embed") !== "true") {
+        document.write('<script src="shared/smart-nav-manager.js"><\/script>');
+      }
+    </script>
+    <style>
+      :root {
+        --bg: #151620;
+        --surface: #1a1d2e;
+        --border: #333;
+        --text: #e0e0e0;
+        --muted: #888;
+        --accent: #6d9eeb;
+        --success: #3fb950;
+        --warning: #d29922;
+        --danger: #f85149;
+        --sidebar-width: 280px;
+        --details-width: 320px;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        height: 100dvh;
+        width: 100%;
+        overflow: hidden;
+      }
+
+      /* Standalone mode */
+      .detached-mode body {
+        width: auto;
+        min-height: 100vh;
+      }
+
+      /* Back button - always visible */
+      .back-btn {
+        position: fixed;
+        top: 8px;
+        left: 8px;
+        background: rgba(109, 158, 235, 0.2);
+        border: none;
+        color: var(--accent);
+        width: 28px;
+        height: 28px;
+        border-radius: 4px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s ease;
+        z-index: 200;
+      }
+      .back-btn:hover {
+        background: rgba(109, 158, 235, 0.3);
+        transform: scale(1.1);
+      }
+
+      /* Styled Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #1a2332;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #4a5568;
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #6b7280;
+      }
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: #4a5568 #1a2332;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: var(--sidebar-width) 4px 1fr 4px var(
+            --details-width
+          );
+        height: 100vh;
+      }
+
+      /* Column Resizers */
+      .resizer {
+        width: 4px;
+        background: var(--border);
+        cursor: col-resize;
+        position: relative;
+        z-index: 10;
+        transition: background 0.2s;
+      }
+      .resizer:hover,
+      .resizer.active {
+        background: var(--accent);
+      }
+
+      /* Responsive / Small Screen Mode */
+      @media (max-width: 1024px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .resizer {
+          display: none;
+        }
+        .sidebar {
+          position: fixed;
+          left: -280px;
+          top: 0;
+          bottom: 0;
+          width: 280px;
+          z-index: 100;
+          transition: left 0.3s;
+        }
+        .sidebar.open {
+          left: 0;
+        }
+        .sidebar-overlay {
+          display: none;
+          position: fixed;
+          inset: 0;
+          background: rgba(0, 0, 0, 0.5);
+          z-index: 99;
+        }
+        .sidebar-overlay.open {
+          display: block;
+        }
+        .details-overlay {
+          display: none;
+          position: fixed;
+          inset: 0;
+          background: rgba(0, 0, 0, 0.5);
+          z-index: 99;
+        }
+        .details-overlay.open {
+          display: block;
+        }
+        .details {
+          position: fixed;
+          right: -320px;
+          top: 0;
+          bottom: 0;
+          width: 320px;
+          z-index: 100;
+          transition: right 0.3s;
+        }
+        .details.open {
+          right: 0;
+        }
+        .mobile-nav {
+          display: flex !important;
+          position: fixed;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          background: linear-gradient(135deg, #2d3a5a, #1a2332);
+          border-top: 1px solid var(--border);
+          padding: 8px;
+          gap: 8px;
+          z-index: 50;
+        }
+        .mobile-nav button {
+          flex: 1;
+          padding: 12px;
+          border: 1px solid var(--border);
+          border-radius: 6px;
+          background: var(--bg);
+          color: var(--text);
+          cursor: pointer;
+          font-size: 0.85rem;
+        }
+        .mobile-nav button.active {
+          border-color: var(--accent);
+          background: rgba(88, 166, 255, 0.15);
+        }
+        .main {
+          padding-bottom: 70px;
+        }
+        .resizer {
+          display: none;
+        }
+      }
+      @media (min-width: 1025px) {
+        .mobile-nav {
+          display: none !important;
+        }
+        .sidebar-overlay {
+          display: none !important;
+        }
+      }
+
+      /* Sidebar */
+      .sidebar {
+        background: var(--surface);
+        border-right: 1px solid var(--border);
+        padding: 16px;
+        overflow-y: auto;
+        overflow-x: auto; /* allow long folder names to scroll horizontally */
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 16px;
+      }
+
+      .logo img {
+        height: 64px;
+        width: auto;
+      }
+      .logo h1 {
+        font-size: 1.1rem;
+      }
+      .logo span {
+        color: var(--accent);
+      }
+
+      .nav-section {
+        margin-bottom: 20px;
+      }
+      .nav-title {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 8px;
+        letter-spacing: 0.5px;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: background 0.15s;
+      }
+
+      .nav-item:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .nav-item.active {
+        background: rgba(88, 166, 255, 0.15);
+        color: var(--accent);
+      }
+
+      .nav-count {
+        margin-left: auto;
+        background: var(--border);
+        padding: 2px 8px;
+        border-radius: 10px;
+        font-size: 0.75rem;
+      }
+
+      /* Folder tree */
+      .folder-tree {
+        font-size: 0.82rem;
+      }
+      .tree-node-row {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        padding: 2px 5px 2px 2px;
+        border-radius: 4px;
+        cursor: pointer;
+        user-select: none;
+        min-height: 22px;
+      }
+      .tree-node-row:hover {
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .tree-node-row.active {
+        background: rgba(88, 166, 255, 0.18);
+        color: var(--accent);
+      }
+      .tree-toggle {
+        width: 10px;
+        text-align: center;
+        font-size: 0.55em;
+        color: var(--muted);
+        display: inline-block;
+        flex-shrink: 0;
+        transition: transform 0.15s;
+        cursor: pointer;
+        padding: 2px;
+      }
+      .tree-toggle.open {
+        transform: rotate(90deg);
+      }
+      .tree-toggle.leaf {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .tree-folder-name {
+        flex: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .tree-count {
+        font-size: 0.68em;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.07);
+        padding: 1px 5px;
+        border-radius: 8px;
+        flex-shrink: 0;
+      }
+      .tree-children {
+        padding-left: 10px;
+        border-left: 1px solid rgba(255, 255, 255, 0.05);
+        margin-left: 7px;
+      }
+      .tree-children.collapsed {
+        display: none;
+      }
+      .tree-rename-input {
+        width: 90%;
+        background: var(--bg);
+        border: 1px solid var(--accent);
+        border-radius: 3px;
+        color: var(--text);
+        padding: 1px 4px;
+        font-size: inherit;
+        outline: none;
+      }
+      .tree-add-btn {
+        opacity: 0;
+        font-size: 1em;
+        padding: 0 3px;
+        cursor: pointer;
+        color: var(--accent);
+        border-radius: 3px;
+        line-height: 1;
+        flex-shrink: 0;
+        transition: opacity 0.15s;
+      }
+      .tree-node-row:hover .tree-add-btn,
+      .tree-node-row.active .tree-add-btn {
+        opacity: 1;
+      }
+      .tree-add-btn:hover {
+        background: rgba(88, 166, 255, 0.25);
+      }
+      .tree-del-btn {
+        opacity: 0;
+        font-size: 1em;
+        padding: 0 3px;
+        cursor: pointer;
+        color: var(--danger, #f85149);
+        border-radius: 3px;
+        line-height: 1;
+        flex-shrink: 0;
+        transition: opacity 0.15s;
+      }
+      .tree-node-row:hover .tree-del-btn,
+      .tree-node-row.active .tree-del-btn {
+        opacity: 1;
+      }
+      .tree-del-btn:hover {
+        background: rgba(248, 81, 73, 0.2);
+      }
+      .tree-sync-btn {
+        opacity: 0;
+        font-size: 0.85em;
+        padding: 0 3px;
+        cursor: pointer;
+        color: var(--accent, #58a6ff);
+        border-radius: 3px;
+        line-height: 1;
+        flex-shrink: 0;
+        transition: opacity 0.15s;
+      }
+      .tree-node-row:hover .tree-sync-btn,
+      .tree-node-row.active .tree-sync-btn {
+        opacity: 1;
+      }
+      .tree-sync-btn:hover {
+        background: rgba(88, 166, 255, 0.2);
+      }
+      .tree-new-folder-row {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 4px;
+      }
+
+      /* Structured metadata grid in detail panel */
+      .meta-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3px 8px;
+        font-size: 0.77rem;
+        padding: 4px 0;
+      }
+      .meta-grid .meta-full {
+        grid-column: 1 / -1;
+      }
+      .meta-grid .meta-cell {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+      }
+      .meta-grid .meta-lbl {
+        font-size: 0.67rem;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .meta-grid input,
+      .meta-grid select {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+        color: var(--text);
+        padding: 3px 6px;
+        font-size: 0.78rem;
+        width: 100%;
+      }
+      .meta-grid input:focus,
+      .meta-grid select:focus {
+        border-color: var(--accent);
+        outline: none;
+      }
+
+      /* Thumb overlays */
+      .card-check {
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        width: 18px;
+        height: 18px;
+        border-radius: 3px;
+        border: 1.5px solid rgba(255, 255, 255, 0.35);
+        background: rgba(0, 0, 0, 0.55);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 10;
+        font-size: 0.7em;
+        color: #fff;
+        opacity: 0;
+        transition: opacity 0.15s;
+      }
+      .asset-card:hover .card-check,
+      .asset-card.multi-selected .card-check {
+        opacity: 1;
+      }
+      .asset-card.multi-selected .card-check {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      .card-menu-btn {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        width: 20px;
+        height: 20px;
+        border-radius: 3px;
+        background: rgba(0, 0, 0, 0.55);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 10;
+        font-size: 1.1em;
+        color: #fff;
+        opacity: 0;
+        transition: opacity 0.15s;
+        line-height: 1;
+      }
+      .asset-card:hover .card-menu-btn {
+        opacity: 1;
+      }
+      .card-menu-btn:hover {
+        background: rgba(88, 166, 255, 0.55);
+      }
+      .card-ctx-menu {
+        position: fixed;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        min-width: 150px;
+        z-index: 2000;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+        overflow: hidden;
+        display: none;
+      }
+      .card-ctx-item {
+        padding: 8px 12px;
+        font-size: 0.82em;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--text);
+      }
+      .card-ctx-item:hover {
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .card-ctx-item.danger {
+        color: var(--danger);
+      }
+      .tree-node-row.drop-target {
+        background: rgba(88, 166, 255, 0.28);
+        outline: 1px dashed var(--accent);
+      }
+      .tree-node-row.editor-drop-ready {
+        outline: 1px dashed rgba(88, 166, 255, 0.38);
+      }
+      .tree-node-row.editor-drop-ready::after {
+        content: "☁";
+        margin-left: 6px;
+        color: var(--accent);
+        opacity: 0.85;
+      }
+      .asset-card[draggable="true"] {
+        cursor: grab;
+      }
+      .asset-card.dragging {
+        opacity: 0.4;
+      }
+
+      /* Main Content */
+      .main {
+        padding: 20px;
+        overflow-y: auto;
+      }
+
+      .toolbar {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        grid-template-rows: auto auto;
+        gap: 8px;
+        margin-bottom: 20px;
+        background: linear-gradient(135deg, #2d3a5a, #1a2332);
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+      }
+
+      .toolbar .search-box {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .toolbar .btn-primary:first-of-type {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      .toolbar .btn-primary:nth-of-type(2) {
+        grid-column: 3;
+        grid-row: 1;
+      }
+
+      .toolbar-bottom-row {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-top: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      /* Thumb size slider */
+      .thumb-slider-wrap {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-left: auto;
+        flex-shrink: 0;
+        font-size: 0.7rem;
+        color: var(--muted);
+      }
+      .thumb-slider-wrap input[type="range"] {
+        width: 80px;
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+
+      @media (max-width: 720px) {
+        .toolbar-bottom-row {
+          flex-wrap: wrap;
+        }
+        .thumb-slider-wrap {
+          flex-basis: 100%;
+          justify-content: flex-end;
+          margin-left: 0;
+          padding-top: 8px;
+          border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .thumb-slider-wrap input[type="range"] {
+          width: min(180px, 52vw);
+        }
+      }
+
+      /* List-view mode (minimum thumb size) */
+      .asset-grid.list-view {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .asset-grid.list-view .asset-card {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+        border-radius: 6px;
+        overflow: visible;
+        padding: 4px 8px;
+      }
+      .asset-grid.list-view .asset-preview {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        flex-shrink: 0;
+        background: transparent;
+      }
+      .asset-grid.list-view .asset-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .asset-grid.list-view .asset-title {
+        font-size: 0.82rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .search-box {
+        flex: 1;
+        min-width: 150px;
+        position: relative;
+      }
+
+      .search-box input {
+        width: 100%;
+        padding: 8px 10px 8px 32px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: var(--text);
+        font-size: 0.85rem;
+      }
+
+      .search-box::before {
+        content: "🔍";
+        position: absolute;
+        left: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 0.8rem;
+      }
+
+      .btn {
+        padding: 8px 12px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--surface);
+        color: var(--text);
+        cursor: pointer;
+        font-size: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        transition: all 0.15s;
+      }
+
+      .btn:hover {
+        border-color: var(--accent);
+      }
+      .btn-primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #000;
+      }
+      .btn-primary:hover {
+        opacity: 0.9;
+      }
+
+      /* Asset Grid */
+      .asset-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 12px;
+      }
+
+      .asset-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .asset-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      .asset-card.selected {
+        border-color: var(--success);
+        box-shadow: 0 0 0 2px rgba(63, 185, 80, 0.3);
+      }
+
+      .asset-card.multi-selected {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.45);
+      }
+      .asset-card.multi-selected.selected {
+        box-shadow:
+          0 0 0 2px rgba(63, 185, 80, 0.45),
+          0 0 0 4px rgba(88, 166, 255, 0.45);
+      }
+
+      .asset-preview {
+        height: 120px;
+        background: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      .asset-preview img,
+      .asset-preview video {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+
+      .asset-badge {
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.65rem;
+        font-weight: bold;
+      }
+
+      .badge-video {
+        background: var(--danger);
+      }
+      .badge-animated {
+        background: var(--warning);
+        color: #000;
+      }
+      .badge-svg {
+        background: var(--accent);
+        color: #000;
+      }
+
+      .asset-info {
+        padding: 12px;
+      }
+
+      .asset-title {
+        font-size: 0.85rem;
+        font-weight: 500;
+        margin-bottom: 4px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .asset-meta {
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      /* Details Panel */
+      .details {
+        background: var(--surface);
+        border-left: 1px solid var(--border);
+        padding: 20px;
+        overflow-y: auto;
+      }
+
+      .details-header {
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .details-preview {
+        width: 100%;
+        height: 180px;
+        background: #000;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 16px;
+      }
+
+      .details-preview img,
+      .details-preview video {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+
+      .details-title {
+        font-size: 1.1rem;
+        margin-bottom: 4px;
+      }
+
+      .details-id {
+        font-size: 0.8rem;
+        color: var(--muted);
+        font-family: monospace;
+      }
+
+      .field-group {
+        margin-bottom: 16px;
+      }
+
+      .field-label {
+        font-size: 0.75rem;
+        color: var(--muted);
+        margin-bottom: 4px;
+        text-transform: uppercase;
+      }
+
+      .field-value {
+        font-size: 0.9rem;
+        padding: 8px 10px;
+        background: var(--bg);
+        border-radius: 4px;
+        font-family: monospace;
+        word-break: break-all;
+      }
+
+      .field-value.editable {
+        border: 1px solid var(--border);
+        cursor: text;
+      }
+
+      .tags-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .tag {
+        padding: 4px 10px;
+        background: rgba(88, 166, 255, 0.15);
+        color: var(--accent);
+        border-radius: 12px;
+        font-size: 0.75rem;
+      }
+
+      .copy-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+      }
+
+      .copy-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      /* Empty State */
+      .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--muted);
+      }
+
+      .empty-state h3 {
+        margin-bottom: 8px;
+        color: var(--text);
+      }
+
+      /* Add Modal */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-overlay.active {
+        display: flex;
+      }
+
+      .modal {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        width: 90%;
+        max-width: 500px;
+        max-height: 90vh;
+        overflow-y: auto;
+      }
+
+      .modal-header {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .modal-header h2 {
+        font-size: 1.1rem;
+      }
+
+      .modal-close {
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-size: 1.5rem;
+        cursor: pointer;
+      }
+
+      .modal-body {
+        padding: 20px;
+      }
+
+      .form-group {
+        margin-bottom: 16px;
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .form-group input,
+      .form-group textarea,
+      .form-group select {
+        width: 100%;
+        padding: 10px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: var(--text);
+        font-size: 0.9rem;
+      }
+
+      .form-group textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .modal-footer {
+        padding: 16px 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--success);
+        color: #000;
+        padding: 12px 20px;
+        border-radius: 8px;
+        font-weight: 500;
+        transform: translateY(100px);
+        opacity: 0;
+        transition: all 0.3s;
+        z-index: 2000;
+      }
+
+      .toast.show {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Back button for portal context -->
+    <button class="back-btn" onclick="SmartNav.goBack()" title="Back">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M19 12H5M12 19L5 12L12 5"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+
+    <div class="sidebar-overlay" onclick="closeAllPanels()"></div>
+    <div class="details-overlay" onclick="closeAllPanels()"></div>
+    <div class="layout">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo">
+          <img
+            src="https://res.cloudinary.com/dses6pw9b/image/upload/v1765742151/logos/Cloudinary%20vectorised%20to%20svg.svg"
+            alt="Cloudinary"
+            title="Cloudinary Asset Manager"
+          />
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-title">API Settings</div>
+          <button
+            class="btn"
+            style="width: 100%; margin-bottom: 8px"
+            onclick="showApiSettings()"
+          >
+            ⚙️ Configure API
+          </button>
+          <div
+            id="apiStatus"
+            style="font-size: 0.75rem; color: var(--muted); text-align: center"
+          >
+            Not configured
+          </div>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-title">Quick Access</div>
+          <div class="nav-item active" data-filter="all">
+            <span>📦</span> All Assets
+            <span class="nav-count" id="countAll">0</span>
+          </div>
+          <div class="nav-item" data-filter="image">
+            <span>🖼️</span> Images
+            <span class="nav-count" id="countImages">0</span>
+          </div>
+          <div class="nav-item" data-filter="video">
+            <span>🎬</span> Videos
+            <span class="nav-count" id="countVideos">0</span>
+          </div>
+        </div>
+
+        <div class="nav-section">
+          <div
+            class="nav-title"
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 4px;
+            "
+          >
+            <span>Folders</span>
+            <div style="display: flex; gap: 3px">
+              <button
+                class="btn"
+                style="padding: 1px 5px; font-size: 0.7em; line-height: 1.6"
+                onclick="showFolderModal()"
+                title="Create folder structure"
+              >
+                📁+
+              </button>
+              <button
+                class="btn"
+                style="padding: 1px 5px; font-size: 0.7em; line-height: 1.6"
+                onclick="showBatchMetaModal()"
+                title="Batch metadata for selected folder"
+              >
+                🏷️
+              </button>
+            </div>
+          </div>
+          <div id="categoryNav" class="folder-tree"></div>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-title">Tags</div>
+          <div
+            id="tagNav"
+            style="display: flex; flex-wrap: wrap; gap: 6px"
+          ></div>
+        </div>
+      </aside>
+
+      <div
+        class="resizer"
+        id="sidebarResizer"
+        onmousedown="startResize('sidebar', event)"
+      ></div>
+
+      <!-- Main Content -->
+      <main class="main">
+        <div class="toolbar">
+          <div class="search-box">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search assets..."
+            />
+          </div>
+          <button class="btn btn-primary" onclick="showUploadModal()">
+            <span>⬆️</span> Upload
+          </button>
+          <div class="toolbar-bottom-row">
+            <button class="btn" onclick="exportAssets()">
+              <span>📤</span> Export
+            </button>
+            <button
+              class="btn"
+              onclick="
+                loadAssets();
+                showToast('🔄 Refreshed');
+              "
+              title="Reload assets from JSON + localStorage"
+            >
+              <span>🔄</span> Refresh
+            </button>
+            <button class="btn" onclick="importFromClipboard()">
+              <span>📋</span> Paste
+            </button>
+            <button
+              class="btn"
+              onclick="pushAllMetadata()"
+              title="Push all local assets' metadata to Cloudinary"
+            >
+              <span>☁️</span> Push
+            </button>
+            <button
+              id="pushSelectedBtn"
+              class="btn"
+              onclick="pushSelectedMetadata()"
+              title="Push metadata for the multi-selected assets (Ctrl/Cmd-click or Shift-click to select many)"
+              style="
+                display: none;
+                border-color: var(--accent);
+                background: rgba(88, 166, 255, 0.1);
+              "
+            >
+              <span>☁️</span> Push Selected (<span id="pushSelectedCount"
+                >0</span
+              >)
+            </button>
+            <button
+              id="clearSelectionBtn"
+              class="btn"
+              onclick="clearMultiSelection()"
+              title="Clear multi-selection"
+              style="display: none"
+            >
+              <span>✕</span> Clear
+            </button>
+            <button
+              id="selectVisibleBtn"
+              class="btn"
+              onclick="toggleSelectVisible()"
+              title="Select or unselect every thumbnail currently visible"
+            >
+              <span>☑</span> Select visible
+            </button>
+            <!-- Thumb size slider -->
+            <div
+              class="thumb-slider-wrap"
+              title="Thumbnail size (minimum = list view)"
+            >
+              <span>&#9638;</span>
+              <input
+                type="range"
+                id="thumbSizeSlider"
+                min="60"
+                max="200"
+                step="10"
+                value="140"
+                oninput="applyThumbSize(this.value)"
+              />
+              <span>&#9632;</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="asset-grid" id="assetGrid"></div>
+      </main>
+
+      <div
+        class="resizer"
+        id="detailsResizer"
+        onmousedown="startResize('details', event)"
+      ></div>
+
+      <!-- Details Panel -->
+      <aside class="details" id="detailsPanel">
+        <div class="empty-state">
+          <h3>No Asset Selected</h3>
+          <p>Click an asset to view details</p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Add Modal -->
+    <div class="modal-overlay" id="addModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h2>Add New Asset</h2>
+          <button class="modal-close" onclick="hideAddModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label>Cloudinary URL *</label>
+            <input
+              type="text"
+              id="newUrl"
+              placeholder="https://res.cloudinary.com/dses6pw9b/..."
+            />
+            <small style="color: var(--muted); font-size: 0.75rem"
+              >Paste URL from Cloudinary extension</small
+            >
+          </div>
+          <div class="form-group">
+            <label>Asset ID (unique name) *</label>
+            <input type="text" id="newId" placeholder="my-asset-name" />
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea
+              id="newDescription"
+              placeholder="What is this asset?"
+            ></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Category</label>
+              <select id="newCategory">
+                <option value="branding">Branding</option>
+                <option value="demos">Demos</option>
+                <option value="profile">Profile</option>
+                <option value="icons">Icons</option>
+                <option value="backgrounds">Backgrounds</option>
+                <option value="ui">UI Elements</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Tags (comma-separated)</label>
+              <input type="text" id="newTags" placeholder="logo, icon, blue" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn" onclick="hideAddModal()">Cancel</button>
+          <button class="btn btn-primary" onclick="addAsset()">
+            Add Asset
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div class="modal-overlay" id="uploadModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h2>⬆️ Upload to Cloudinary</h2>
+          <button class="modal-close" onclick="hideUploadModal()">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label
+              >Select File(s)
+              <span style="font-size: 0.72em; color: var(--muted)"
+                >— images, videos, SVG, JSON</span
+              ></label
+            >
+            <input
+              type="file"
+              id="uploadFile"
+              multiple
+              accept="image/*,video/*,.svg,.json,application/json,image/svg+xml"
+              onchange="onUploadFilesSelected()"
+              style="
+                padding: 12px;
+                background: var(--bg);
+                border: 2px dashed var(--border);
+                border-radius: 8px;
+                width: 100%;
+                cursor: pointer;
+              "
+            />
+            <div
+              id="uploadFileList"
+              style="
+                font-size: 0.75em;
+                color: var(--muted);
+                margin-top: 6px;
+                max-height: 70px;
+                overflow-y: auto;
+              "
+            ></div>
+          </div>
+          <div class="form-group">
+            <label
+              >File name
+              <span
+                id="uploadIdHint"
+                style="font-size: 0.72em; color: var(--muted)"
+                >(from file — editable)</span
+              ></label
+            >
+            <div style="display: flex; gap: 6px">
+              <input
+                type="text"
+                id="uploadPublicId"
+                placeholder="my-asset-name"
+                style="flex: 1"
+                oninput="refreshUploadMetadataPreview()"
+              />
+              <button
+                class="btn"
+                style="padding: 6px 10px; white-space: nowrap"
+                onclick="openSmartNameForUpload()"
+                title="Build a standard name"
+              >
+                🏷️ Smart
+              </button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label
+              >Folder
+              <span
+                id="uploadFolderHint"
+                style="
+                  font-size: 0.72em;
+                  color: var(--accent);
+                  font-family: monospace;
+                  font-weight: normal;
+                "
+              ></span
+            ></label>
+            <input
+              type="text"
+              id="uploadFolder"
+              placeholder="e.g., branding/logos"
+              oninput="refreshUploadMetadataPreview()"
+            />
+          </div>
+          <div class="form-group">
+            <label
+              >Description
+              <span style="font-size: 0.72em; color: var(--muted)"
+                >(used as Cloudinary alt text)</span
+              ></label
+            >
+            <textarea
+              id="uploadDescription"
+              rows="2"
+              placeholder="Describe this asset"
+              oninput="refreshUploadMetadataPreview()"
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label
+              >Tags
+              <span style="font-size: 0.72em; color: var(--muted)"
+                >(optional, comma-separated)</span
+              ></label
+            >
+            <input type="text" id="uploadTags" placeholder="logo, icon" />
+          </div>
+          <div class="form-group">
+            <label>Metadata applied on upload</label>
+            <div
+              id="uploadMetadataPreview"
+              style="
+                padding: 9px;
+                background: var(--bg);
+                border: 1px solid var(--border);
+                border-radius: 4px;
+                color: var(--muted);
+                font-family: monospace;
+                font-size: 0.72em;
+                line-height: 1.55;
+                white-space: pre-wrap;
+              "
+            >
+              Select a file or enter a name and folder.
+            </div>
+          </div>
+          <div
+            id="uploadProgress"
+            style="
+              display: none;
+              padding: 12px;
+              background: var(--bg);
+              border-radius: 6px;
+              margin-top: 12px;
+            "
+          >
+            <div
+              style="
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 8px;
+              "
+            >
+              <span>Uploading...</span>
+              <span id="uploadPercent">0%</span>
+            </div>
+            <div
+              style="
+                height: 4px;
+                background: var(--border);
+                border-radius: 2px;
+                overflow: hidden;
+              "
+            >
+              <div
+                id="uploadBar"
+                style="
+                  height: 100%;
+                  background: var(--accent);
+                  width: 0%;
+                  transition: width 0.3s;
+                "
+              ></div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn" onclick="hideUploadModal()">Cancel</button>
+          <button
+            class="btn btn-primary"
+            id="uploadBtn"
+            onclick="uploadToCloudinary()"
+          >
+            ⬆️ Upload
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- API Settings Modal -->
+    <div class="modal-overlay" id="apiModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h2>⚙️ Cloudinary API Settings</h2>
+          <button class="modal-close" onclick="hideApiSettings()">
+            &times;
+          </button>
+        </div>
+        <form
+          id="apiSettingsForm"
+          autocomplete="off"
+          onsubmit="
+            event.preventDefault();
+            saveApiSettings();
+          "
+        >
+          <div class="modal-body">
+            <p
+              style="
+                margin-bottom: 16px;
+                color: var(--muted);
+                font-size: 0.85rem;
+              "
+            >
+              Get your API credentials from:
+              <a
+                href="https://console.cloudinary.com/settings/api-keys"
+                target="_blank"
+                style="color: var(--accent)"
+                >Cloudinary Console → Settings → API Keys</a
+              >
+            </p>
+            <div class="form-group">
+              <label>Cloud Name</label>
+              <input
+                type="text"
+                id="apiCloudName"
+                value="dses6pw9b"
+                placeholder="your-cloud-name"
+              />
+            </div>
+            <div class="form-group">
+              <label>API Key</label>
+              <input
+                type="text"
+                id="apiKey"
+                autocomplete="username"
+                placeholder="123456789012345"
+              />
+            </div>
+            <div class="form-group">
+              <label>API Secret</label>
+              <input
+                type="text"
+                id="apiKey"
+                autocomplete="username"
+                placeholder="123456789012345"
+              />
+            </div>
+            <div class="form-group">
+              <label>Signing Proxy URL</label>
+              <input
+                type="text"
+                id="apiProxyUrl"
+                placeholder="/api/cloudinary-signature"
+              />
+              <small style="color: var(--muted); font-size: 0.75rem"
+                >Recommended for Vercel: keep Cloudinary secret in environment
+                variables.</small
+              >
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn" onclick="hideApiSettings()">
+              Cancel
+            </button>
+            <button type="submit" class="btn btn-primary">💾 Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast">Copied!</div>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+      <button onclick="toggleSidebar()">☰ Menu</button>
+      <button onclick="showUploadModal()">⬆️ Upload</button>
+      <button onclick="toggleDetails()">📋 Details</button>
+    </div>
+
+    <script>
+      // Column resize functionality
+      let isResizing = false;
+      let resizeTarget = null;
+
+      function startResize(target, e) {
+        isResizing = true;
+        resizeTarget = target;
+        document.body.style.cursor = "col-resize";
+        document.body.style.userSelect = "none";
+        e.target.classList.add("active");
+      }
+
+      document.addEventListener("mousemove", (e) => {
+        if (!isResizing) return;
+
+        if (resizeTarget === "sidebar") {
+          const width = Math.max(200, Math.min(400, e.clientX));
+          document.documentElement.style.setProperty(
+            "--sidebar-width",
+            width + "px",
+          );
+        } else if (resizeTarget === "details") {
+          const width = Math.max(
+            250,
+            Math.min(500, window.innerWidth - e.clientX),
+          );
+          document.documentElement.style.setProperty(
+            "--details-width",
+            width + "px",
+          );
+        }
+      });
+
+      document.addEventListener("mouseup", () => {
+        if (isResizing) {
+          document
+            .querySelectorAll(".resizer")
+            .forEach((r) => r.classList.remove("active"));
+          document.body.style.cursor = "";
+          document.body.style.userSelect = "";
+          isResizing = false;
+          resizeTarget = null;
+        }
+      });
+
+      // Mobile navigation - only one panel open at a time
+      function toggleSidebar() {
+        const sidebar = document.querySelector(".sidebar");
+        const sidebarOverlay = document.querySelector(".sidebar-overlay");
+        const isOpen = sidebar.classList.contains("open");
+
+        // Close details panel first
+        closeDetails();
+
+        if (!isOpen) {
+          sidebar.classList.add("open");
+          sidebarOverlay.classList.add("open");
+        } else {
+          sidebar.classList.remove("open");
+          sidebarOverlay.classList.remove("open");
+        }
+      }
+
+      function closeSidebar() {
+        document.querySelector(".sidebar").classList.remove("open");
+        document.querySelector(".sidebar-overlay").classList.remove("open");
+      }
+
+      function toggleDetails() {
+        const details = document.querySelector(".details");
+        const detailsOverlay = document.querySelector(".details-overlay");
+        const isOpen = details.classList.contains("open");
+
+        // Close sidebar first
+        closeSidebar();
+
+        if (!isOpen) {
+          details.classList.add("open");
+          detailsOverlay.classList.add("open");
+        } else {
+          details.classList.remove("open");
+          detailsOverlay.classList.remove("open");
+        }
+      }
+
+      function closeDetails() {
+        document.querySelector(".details").classList.remove("open");
+        const detailsOverlay = document.querySelector(".details-overlay");
+        if (detailsOverlay) detailsOverlay.classList.remove("open");
+      }
+
+      function closeAllPanels() {
+        closeSidebar();
+        closeDetails();
+      }
+
+      // Asset data store
+      let assets = [];
+      let selectedAsset = null;
+      // Multi-selection: set of asset ids highlighted for batch operations.
+      // Click          -> single select (also acts as primary selection).
+      // Ctrl/Cmd-click -> toggle in/out of the multi-selection.
+      // Shift-click    -> range select from last primary selection.
+      const selectedAssetIds = new Set();
+      let lastSelectedId = null;
+      let currentFilter = "all";
+      // Tracks manually-collapsed tree paths so expanded state survives re-renders
+      const _collapsedPaths = new Set();
+
+      // Load assets from JSON file or localStorage
+      // Resource-type resolver. Cloudinary's resource_type must match how the
+      // asset was actually stored — and Cloudinary stores SVG as an *image*,
+      // not raw. So we trust asset.type / the URL segment first, and only fall
+      // back to a format heuristic when the type is genuinely unknown.
+      function resType(asset) {
+        if (!asset) return "image";
+        // 1. Most reliable: the delivery URL segment.
+        if (asset.url && asset.url.includes("/video/upload")) return "video";
+        if (asset.url && asset.url.includes("/raw/upload")) return "raw";
+        if (asset.url && asset.url.includes("/image/upload")) return "image";
+        // 2. The stored type field.
+        if (asset.type === "video") return "video";
+        if (asset.type === "raw") return "raw";
+        if (asset.type === "image") return "image";
+        // 3. Last-resort heuristic for records with no type/url.
+        const f = (asset.format || "").toLowerCase();
+        if (["json", "pdf", "txt", "md", "csv", "zip", "xml"].includes(f))
+          return "raw";
+        return "image";
+      }
+
+      // Derive Cloudinary structured metadata from the public_id path and the
+      // filename grammar defined in ASSET-FOLDER-NAMING-STANDARD.md:
+      //   {brand}-{project}-{slug}-{role}-{variant}-{size}-{lang}-v{ver}.{ext}
+      // Path form: {brand}/{domain}/{project}/{collection}/[year]/{slug}/[role]/file
+      const ASSET_ROLES = [
+        "og",
+        "yt-thumb",
+        "logo",
+        "icon",
+        "banner",
+        "hero",
+        "card",
+        "thumb",
+        "poster",
+        "demo",
+        "tutorial",
+        "screenshot",
+        "mask",
+        "texture",
+        "sprite",
+        "avatar",
+        "cover",
+        "social-square",
+        "social-vertical",
+        "story",
+        "reel-cover",
+      ];
+      function deriveStructuredContext(asset) {
+        const out = {};
+        if (!asset || !asset.publicId) return [];
+        const parts = asset.publicId.split("/");
+        const file = parts[parts.length - 1];
+        const folders = parts.slice(0, -1);
+        if (folders[0]) out.brand = folders[0];
+        if (folders[1]) out.domain = folders[1];
+        if (folders[2]) out.project = folders[2];
+        if (folders[3]) out.collection = folders[3];
+        // asset_role: a folder segment that matches a known role
+        const roleFolder = folders.find((s) => ASSET_ROLES.includes(s));
+        if (roleFolder) out.asset_role = roleFolder;
+        // Parse filename tail: -role-variant-size-lang-vNNN
+        const tail = file.match(
+          /-(og|yt-thumb|logo|icon|banner|hero|card|thumb|poster|demo|tutorial|screenshot|mask|texture|sprite|avatar|cover|social-square|social-vertical|story|reel-cover)-([a-z]+)-(\d+x\d+|orig)-([a-z]{2})-v(\d+)$/i,
+        );
+        if (tail) {
+          out.asset_role = out.asset_role || tail[1];
+          out.variant = tail[2];
+          out.size = tail[3];
+          out.language = tail[4];
+          out.version = tail[5];
+        }
+        if (asset.width && asset.height && !out.size)
+          out.size = `${asset.width}x${asset.height}`;
+        if (asset.animated != null)
+          out.variant = out.variant || (asset.animated ? "animated" : "fixed");
+        // Sanitize values for context (no | or =)
+        return Object.entries(out)
+          .filter(([, v]) => v)
+          .map(([k, v]) => `${k}=${String(v).replace(/[|=]/g, "-")}`);
+      }
+
+      // Tombstones: publicIds the user removed/renamed away from, so the
+      // static JSON seed does not resurrect them on reload.
+      function getTombstones() {
+        return JSON.parse(localStorage.getItem("cm_tombstones") || "[]");
+      }
+      function addTombstone(pid) {
+        if (!pid) return;
+        const t = getTombstones();
+        if (!t.includes(pid)) {
+          t.push(pid);
+          localStorage.setItem("cm_tombstones", JSON.stringify(t));
+        }
+      }
+
+      async function loadAssets() {
+        let jsonAssets = [];
+        const registryPaths = [
+          "assets/cloudinary/cloudinary-assets.json",
+          "assets/config/cloudinary-manager.json",
+          "cloudinary/cloudinary-assets.json",
+          "cloudinary-assets.json",
+        ];
+        for (const path of registryPaths) {
+          try {
+            const response = await fetch(path, { cache: "no-store" });
+            if (!response.ok) continue;
+            const data = await response.json();
+            if (!data || !Array.isArray(data.assets)) continue;
+            jsonAssets = data.assets;
+            break;
+          } catch (e) {
+            /* Try the next compatibility path. */
+          }
+        }
+        const snapshot = JSON.parse(
+          localStorage.getItem("cloudinary-assets-local") || "null",
+        );
+        const keyOf = (a) =>
+          a.assetId ||
+          `${a.resourceType || a.type || "raw"}:${a.publicId || a.id || ""}`;
+        const tombstones = new Set(getTombstones());
+        if (Array.isArray(snapshot) && snapshot.length) {
+          // Snapshot is the working source of truth; only add genuinely new
+          // JSON seeds that aren't already present and aren't tombstoned.
+          const snapKeys = new Set(snapshot.map(keyOf));
+          const extra = jsonAssets.filter(
+            (a) => !snapKeys.has(keyOf(a)) && !tombstones.has(a.publicId),
+          );
+          assets = [...snapshot, ...extra];
+        } else {
+          assets = jsonAssets.filter((a) => !tombstones.has(a.publicId));
+        }
+        renderAll();
+      }
+
+      function saveLocalAssets() {
+        // Full-snapshot persistence so edits to ANY asset (not just
+        // locally-added ones) survive reloads.
+        localStorage.setItem("cloudinary-assets-local", JSON.stringify(assets));
+      }
+
+      function renderAll() {
+        renderAssetGrid();
+        renderCounts();
+        renderFolderTree();
+        renderTags();
+      }
+
+      function renderCounts() {
+        document.getElementById("countAll").textContent = assets.length;
+        document.getElementById("countImages").textContent = assets.filter(
+          (a) => a.type === "image",
+        ).length;
+        document.getElementById("countVideos").textContent = assets.filter(
+          (a) => a.type === "video",
+        ).length;
+      }
+
+      // ========== KNOWN FOLDERS ==========
+      const _DOMAIN_MAP = {
+        widgets: "widgets.smdeltart.com",
+        portal: "smdeltart.com",
+        studio: "studio.smdeltart.com",
+        media: "media.caddeltai.com",
+        collection: "smdeltart.com",
+        tetrais: "tetrais.caddeltart.com",
+      };
+      const _BRAND_MAP = {
+        smdeltart: "smd",
+        "topic-earth": "topic",
+        "cad-deltai": "cad-deltai",
+        caddeltai: "cad-deltai",
+        smrt: "smrt",
+      };
+
+      // Full structured metadata object derived from public_id path + filename grammar.
+      // Used to auto-fill the metadata panel; returned fields are all editable by user.
+      function parseMetadataFromAsset(asset) {
+        const meta = {};
+        if (!asset) return meta;
+        const pid = asset.publicId || asset.id || "";
+        const parts = pid.split("/");
+        const file = parts[parts.length - 1] || "";
+        const folders = pid.includes("/") ? parts.slice(0, -1) : [];
+
+        // Folder structure: brand/domain/project/collection/[year]/[slug]/[role]/file
+        const brandFolder = folders[0] || "";
+        if (brandFolder) meta.brand = _BRAND_MAP[brandFolder] || brandFolder;
+        if (folders[1])
+          meta.domain =
+            _DOMAIN_MAP[folders[1]] || folders[1] + ".smdeltart.com";
+        if (folders[2]) meta.project = folders[2];
+        if (folders[3]) meta.collection = folders[3];
+
+        // asset_role from last folder segment that matches
+        const roleFolder = [...folders]
+          .reverse()
+          .find((s) => ASSET_ROLES.includes(s));
+        if (roleFolder) meta.asset_role = roleFolder;
+
+        // Parse filename grammar: brand-project-slug-role-variant-size-lang-vNNN
+        const rp = ASSET_ROLES.join("|");
+        const vp =
+          "fixed|animated|transparent|dark|light|safe|full|crop|poster|loop|silent|sound|source|fallback";
+        const nm = file.match(
+          new RegExp(
+            `^([^-]+)-([^-]+)-(.+?)-(${rp})-(${vp})-(\\d+x\\d+|orig)-([a-z]{2})-v(\\d+)$`,
+            "i",
+          ),
+        );
+        if (nm) {
+          const [
+            ,
+            nBrand,
+            nProject,
+            nSlug,
+            nRole,
+            nVariant,
+            nSize,
+            nLang,
+            nVer,
+          ] = nm;
+          if (!meta.brand) meta.brand = _BRAND_MAP[nBrand] || nBrand;
+          if (!meta.project) meta.project = nProject;
+          meta.slug = nSlug;
+          meta.asset_role = meta.asset_role || nRole;
+          meta.variant = nVariant;
+          meta.size = nSize;
+          meta.language = nLang;
+          meta.version = nVer;
+        }
+
+        // Slug from folder path if not in filename
+        if (!meta.slug && folders.length >= 5)
+          meta.slug = folders[5] || folders[4] || "";
+
+        // content_unit_id
+        if (meta.brand && meta.project && meta.slug)
+          meta.content_unit_id = `${meta.brand}-${meta.project}-${meta.slug}`;
+        else meta.content_unit_id = asset.id || "";
+
+        // Fallbacks
+        if (!meta.size && asset.width && asset.height)
+          meta.size = `${asset.width}x${asset.height}`;
+        meta.variant = meta.variant || (asset.animated ? "animated" : "fixed");
+        meta.language = meta.language || "en";
+        meta.version = meta.version || "001";
+        meta.publication_status = meta.publication_status || "draft";
+        meta.canonical_url = meta.canonical_url || "";
+
+        // Global prefs persisted across assets
+        meta.creator = localStorage.getItem("cm_pref_creator") || "";
+        meta.rights_owner = localStorage.getItem("cm_pref_rights_owner") || "";
+        meta.license =
+          localStorage.getItem("cm_pref_license") || "All rights reserved";
+        return meta;
+      }
+
+      // Build the metadata grid HTML for the details panel.
+      function renderMetaGrid(asset) {
+        const m = asset.meta || {};
+        const v = (k, fb) =>
+          ((m[k] !== undefined ? m[k] : fb || "") + "").replace(/"/g, "&quot;");
+        const sel = (k, opts, dflt) => {
+          const cur = m[k] || dflt || "";
+          return (
+            `<select onchange="saveAssetMeta('${k}',this.value)">` +
+            opts
+              .map(
+                (o) => `<option${o === cur ? " selected" : ""}>${o}</option>`,
+              )
+              .join("") +
+            "</select>"
+          );
+        };
+        return [
+          `<div class="meta-grid">`,
+          `<div class="meta-cell meta-full"><span class="meta-lbl">Content Unit ID</span>`,
+          `<input value="${v("content_unit_id")}" placeholder="smd-widgets-smart-editor" onchange="saveAssetMeta('content_unit_id',this.value)"></div>`,
+          `<div class="meta-cell"><span class="meta-lbl">Domain</span>`,
+          `<input value="${v("domain")}" placeholder="widgets.smdeltart.com" onchange="saveAssetMeta('domain',this.value)"></div>`,
+          `<div class="meta-cell"><span class="meta-lbl">Project</span>`,
+          `<input value="${v("project")}" placeholder="smart-editor" onchange="saveAssetMeta('project',this.value)"></div>`,
+          `<div class="meta-cell"><span class="meta-lbl">Collection</span>`,
+          `<input value="${v("collection")}" placeholder="metadata-pipeline" onchange="saveAssetMeta('collection',this.value)"></div>`,
+          `<div class="meta-cell"><span class="meta-lbl">Slug</span>`,
+          `<input value="${v("slug")}" placeholder="smart-media-studio" onchange="saveAssetMeta('slug',this.value)"></div>`,
+          `<div class="meta-cell"><span class="meta-lbl">Asset Role</span>`,
+          sel("asset_role", [
+            "",
+            "og",
+            "logo",
+            "icon",
+            "banner",
+            "hero",
+            "card",
+            "thumb",
+            "yt-thumb",
+            "poster",
+            "demo",
+            "tutorial",
+            "screenshot",
+            "avatar",
+            "cover",
+            "social-square",
+            "social-vertical",
+            "story",
+            "reel-cover",
+          ]) + "</div>",
+          `<div class="meta-cell"><span class="meta-lbl">Variant</span>`,
+          sel(
+            "variant",
+            [
+              "fixed",
+              "animated",
+              "transparent",
+              "dark",
+              "light",
+              "safe",
+              "full",
+              "crop",
+              "loop",
+              "silent",
+              "sound",
+              "source",
+              "fallback",
+            ],
+            "fixed",
+          ) + "</div>",
+          `<div class="meta-cell"><span class="meta-lbl">Language</span>`,
+          `<input value="${v("language", "en")}" style="max-width:64px" onchange="saveAssetMeta('language',this.value)"></div>`,
+          `<div class="meta-cell"><span class="meta-lbl">Version</span>`,
+          `<input value="${v("version", "001")}" style="max-width:64px" onchange="saveAssetMeta('version',this.value)"></div>`,
+          `<div class="meta-cell"><span class="meta-lbl">Size</span>`,
+          `<input value="${v("size")}" placeholder="1200x630" onchange="saveAssetMeta('size',this.value)"></div>`,
+          `<div class="meta-cell"><span class="meta-lbl">Status</span>`,
+          sel(
+            "publication_status",
+            ["draft", "private", "published", "archived"],
+            "draft",
+          ) + "</div>",
+          `<div class="meta-cell meta-full"><span class="meta-lbl">Canonical URL</span>`,
+          `<input value="${v("canonical_url")}" placeholder="https://widgets.smdeltart.com/..." onchange="saveAssetMeta('canonical_url',this.value)"></div>`,
+          `<div class="meta-cell"><span class="meta-lbl">Creator</span>`,
+          `<input value="${v("creator")}" placeholder="BenDes" onchange="saveAssetMeta('creator',this.value)"></div>`,
+          `<div class="meta-cell"><span class="meta-lbl">Rights Owner</span>`,
+          `<input value="${v("rights_owner")}" placeholder="BenDes / SmDeltArt" onchange="saveAssetMeta('rights_owner',this.value)"></div>`,
+          `<div class="meta-cell meta-full"><span class="meta-lbl">License (EU Dir. 2019/790 or CC)</span>`,
+          `<input list="licenseDl" value="${v("license", "All rights reserved")}" onchange="saveAssetMeta('license',this.value)"></div>`,
+          `</div>`,
+        ].join("\n");
+      }
+
+      function getKnownFolders() {
+        try {
+          const folders = JSON.parse(
+            localStorage.getItem("cm_known_folders") || "[]",
+          );
+          return Array.isArray(folders) ? folders : [];
+        } catch (_) {
+          localStorage.removeItem("cm_known_folders");
+          return [];
+        }
+      }
+      function addKnownFolder(path) {
+        const f = getKnownFolders();
+        if (path && !f.includes(path)) {
+          f.push(path);
+          localStorage.setItem("cm_known_folders", JSON.stringify(f));
+        }
+      }
+      function removeKnownFolder(path) {
+        localStorage.setItem(
+          "cm_known_folders",
+          JSON.stringify(
+            getKnownFolders().filter(
+              (f) => f !== path && !f.startsWith(path + "/"),
+            ),
+          ),
+        );
+      }
+
+      var _editorCloudPayload = null;
+
+      function _hasEditorCloudPayload() {
+        return Boolean(
+          _editorCloudPayload &&
+          Array.isArray(_editorCloudPayload.files) &&
+          _editorCloudPayload.files.length,
+        );
+      }
+
+      function buildFolderTree() {
+        const tree = {};
+        const reg = (parts) => {
+          let node = tree;
+          parts.forEach((f, i) => {
+            if (!node[f])
+              node[f] = {
+                _path: parts.slice(0, i + 1).join("/"),
+                _children: {},
+              };
+            node = node[f]._children;
+          });
+        };
+        // From asset publicIds
+        assets.forEach((a) => {
+          if (!a.publicId || !a.publicId.includes("/")) return;
+          reg(a.publicId.split("/").slice(0, -1));
+        });
+        // From known folders (may have no assets yet)
+        getKnownFolders().forEach((fp) => {
+          if (fp) reg(fp.split("/"));
+        });
+        return tree;
+      }
+
+      function _treeHtml(nodes, depth) {
+        return Object.entries(nodes)
+          .map(([name, info]) => {
+            const path = info._path;
+            const sp = path.replace(/'/g, "\\'");
+            const count = assets.filter(
+              (a) => a.publicId && a.publicId.startsWith(path + "/"),
+            ).length;
+            const hasKids = Object.keys(info._children).length > 0;
+            const isActive = currentFilter === "folder:" + path;
+            const isCollapsed = _collapsedPaths.has(path);
+            const openClass = isCollapsed ? "" : " open";
+            const colClass = isCollapsed ? " collapsed" : "";
+            const dropClass = _hasEditorCloudPayload()
+              ? " editor-drop-ready"
+              : "";
+            return `<div class="tree-node">
+            <div class="tree-node-row${isActive ? " active" : ""}${dropClass}" onclick="filterByFolder('${sp}')" ondblclick="startFolderRename(event,'${sp}')"
+                 ondragover="onFolderDragOver(event)" ondragleave="onFolderDragLeave(event)" ondrop="onFolderDrop(event,'${sp}')">
+              <span class="tree-toggle${hasKids ? openClass : " leaf"}" onclick="toggleTreeNode(event,this)">&#9658;</span>
+              <span style="font-size:.85em;flex-shrink:0">&#128193;</span>
+              <span class="tree-folder-name">${name}</span>
+              <span class="tree-count">${count}</span>
+              <span class="tree-add-btn" onclick="addChildFolder(event,'${sp}')" title="Add subfolder">+</span>
+              <span class="tree-del-btn" onclick="deleteFolderTree(event,'${sp}')" title="Delete folder + subfolders">−</span>
+              <span class="tree-sync-btn" onclick="syncFolderToBrand(event,'${sp}')" title="Sync folder path to Smart Brand Editor">⇗</span>
+            </div>
+            <div class="tree-children${hasKids ? colClass : " collapsed"}">${hasKids ? _treeHtml(info._children, depth + 1) : ""}</div>
+          </div>`;
+          })
+          .join("");
+      }
+
+      function renderFolderTree() {
+        const tree = buildFolderTree();
+        const nav = document.getElementById("categoryNav");
+        const rootCount = assets.filter(
+          (a) => !a.publicId || !a.publicId.includes("/"),
+        ).length;
+        const rootActive = currentFilter === "folder:__root__";
+        const rootDropClass = _hasEditorCloudPayload()
+          ? " editor-drop-ready"
+          : "";
+        let html = `<div class="tree-node"><div class="tree-node-row${rootActive ? " active" : ""}${rootDropClass}" onclick="filterByFolder('__root__')"
+            ondragover="onFolderDragOver(event)" ondragleave="onFolderDragLeave(event)" ondrop="onFolderDrop(event,'__root__')">
+            <span class="tree-toggle leaf">&#9658;</span>
+            <span style="font-size:.85em;flex-shrink:0">&#128193;</span>
+            <span class="tree-folder-name">(root)</span>
+            <span class="tree-count">${rootCount}</span>
+            <span class="tree-add-btn" onclick="addRootFolder(event)" title="Add root folder">+</span>
+          </div></div>`;
+        html += _treeHtml(tree, 0);
+        nav.innerHTML = html;
+      }
+
+      function renderTags() {
+        const allTags = assets.flatMap((a) => a.tags || []);
+        const tagCounts = {};
+        allTags.forEach((t) => (tagCounts[t] = (tagCounts[t] || 0) + 1));
+
+        const nav = document.getElementById("tagNav");
+        nav.innerHTML = Object.entries(tagCounts)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 12)
+          .map(
+            ([tag, count]) => `
+                    <span class="tag" style="cursor: pointer;" onclick="filterByTag('${tag}')">${tag}</span>
+                `,
+          )
+          .join("");
+      }
+
+      function renderAssetGrid() {
+        const grid = document.getElementById("assetGrid");
+        const search = document
+          .getElementById("searchInput")
+          .value.toLowerCase();
+
+        let filtered = assets;
+
+        // Apply filter
+        if (currentFilter === "image") {
+          filtered = filtered.filter((a) => a.type === "image");
+        } else if (currentFilter === "video") {
+          filtered = filtered.filter((a) => a.type === "video");
+        } else if (currentFilter.startsWith("cat:")) {
+          const cat = currentFilter.replace("cat:", "");
+          filtered = filtered.filter((a) => a.category === cat);
+        } else if (currentFilter.startsWith("tag:")) {
+          const tag = currentFilter.replace("tag:", "");
+          filtered = filtered.filter((a) => a.tags && a.tags.includes(tag));
+        } else if (currentFilter.startsWith("folder:")) {
+          const fp = currentFilter.slice(7);
+          if (fp === "__root__") {
+            filtered = filtered.filter(
+              (a) => !a.publicId || !a.publicId.includes("/"),
+            );
+          } else {
+            filtered = filtered.filter(
+              (a) =>
+                a.publicId &&
+                (a.publicId.startsWith(fp + "/") || a.publicId === fp),
+            );
+          }
+        }
+
+        // Apply search
+        if (search) {
+          filtered = filtered.filter(
+            (a) =>
+              a.id.toLowerCase().includes(search) ||
+              (a.description || "").toLowerCase().includes(search) ||
+              (a.tags || []).some((t) => t.toLowerCase().includes(search)),
+          );
+        }
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <h3>No assets found</h3>
+                        <p>Try a different search or add new assets</p>
+                    </div>
+                `;
+          updateMultiSelectionUI();
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map((asset) => {
+            const _fmt = (asset.format || "").toLowerCase();
+            let badge = "";
+            if (asset.type === "video")
+              badge = '<span class="asset-badge badge-video">VIDEO</span>';
+            else if (_fmt === "svg" && asset.animated)
+              badge = '<span class="asset-badge badge-animated">SMIL</span>';
+            else if (_fmt === "svg")
+              badge = '<span class="asset-badge badge-svg">SVG</span>';
+            else if (asset.animated)
+              badge = '<span class="asset-badge badge-animated">ANIM</span>';
+            else if (asset.type === "raw")
+              badge =
+                '<span class="asset-badge badge-svg">' +
+                (asset.format || "RAW").toUpperCase() +
+                "</span>";
+
+            let preview;
+            if (asset.type === "video") {
+              preview = `<video src="${asset.url}" muted loop onmouseenter="this.play()" onmouseleave="this.pause();this.currentTime=0;"></video>`;
+            } else if (_fmt === "svg") {
+              preview = `<img src="${asset.url}" alt="${asset.id}" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:var(--bg);" onerror="handleImgError(this,'SVG')">`;
+            } else if (asset.type === "raw") {
+              const ext = (asset.format || "RAW").toUpperCase();
+              preview = `<div style="display:flex;align-items:center;justify-content:center;height:100%;background:var(--surface);color:var(--muted);font-size:1.5em;">${ext}</div>`;
+            } else {
+              preview = `<img src="${asset.url}" alt="${asset.id}" loading="lazy" onerror="handleImgError(this, '${(asset.format || "RAW").toUpperCase()}')">`;
+            }
+
+            return `
+                    <div class="asset-card ${selectedAsset?.id === asset.id ? "selected" : ""} ${selectedAssetIds.has(asset.id) ? "multi-selected" : ""}"
+                         data-asset-id="${asset.id}"
+                         draggable="true"
+                         ondragstart="onCardDragStart(event,'${asset.id}')"
+                         ondragend="onCardDragEnd(event)"
+                         onclick="handleAssetClick(event, '${asset.id}')"
+                         ondblclick="openDetailForEdit('${asset.id}')">
+                        <span class="card-check" onclick="event.stopPropagation();toggleMultiSelect('${asset.id}')">${selectedAssetIds.has(asset.id) ? "&#10003;" : ""}</span>
+                        <span class="card-menu-btn" onclick="showCardMenu(event,'${asset.id}')">&#8942;</span>
+                        <div class="asset-preview">
+                            ${preview}
+                            ${badge}
+                        </div>
+                        <div class="asset-info">
+                            <div class="asset-title">${asset.id}</div>
+                            <div class="asset-meta">${(asset.format || "RAW").toUpperCase()} • ${asset.category || "uncategorized"}</div>
+                        </div>
+                    </div>
+                `;
+          })
+          .join("");
+        updateMultiSelectionUI();
+      }
+
+      function handleImgError(img, format) {
+        img.style.display = "none";
+        const fallback = document.createElement("div");
+        fallback.style.cssText =
+          "display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:11px;";
+        fallback.textContent = format;
+        img.parentElement.appendChild(fallback);
+      }
+
+      function selectAsset(id) {
+        selectedAsset = assets.find((a) => a.id === id);
+        lastSelectedId = id;
+        // Auto-fill structured metadata from path/filename on first selection
+        if (selectedAsset) {
+          const parsed = parseMetadataFromAsset(selectedAsset);
+          if (!selectedAsset.meta) {
+            selectedAsset.meta = parsed;
+          } else {
+            // Fill only missing fields (keep user edits)
+            Object.keys(parsed).forEach((k) => {
+              if (!selectedAsset.meta[k]) selectedAsset.meta[k] = parsed[k];
+            });
+          }
+          const idx = assets.findIndex((a) => a.id === id);
+          if (idx !== -1) assets[idx].meta = selectedAsset.meta;
+        }
+        renderAssetGrid();
+        renderDetails();
+      }
+
+      // Double-click → select + open detail panel in edit mode (name field focused)
+      function openDetailForEdit(id) {
+        selectAsset(id);
+        // Small delay so renderDetails() has time to inject the panel HTML
+        requestAnimationFrame(() => {
+          const inp = document.getElementById("inlineNameInput");
+          if (inp) {
+            inp.focus();
+            inp.select();
+          }
+        });
+      }
+
+      // Thumb size slider handler
+      let _thumbSize = 140;
+      function applyThumbSize(val) {
+        _thumbSize = Number(val);
+        const grid = document.getElementById("assetGrid");
+        if (!grid) return;
+        if (_thumbSize <= 60) {
+          // Minimum → list view
+          grid.classList.add("list-view");
+          grid.style.removeProperty("grid-template-columns");
+        } else {
+          grid.classList.remove("list-view");
+          grid.style.setProperty(
+            "grid-template-columns",
+            `repeat(auto-fill, minmax(${_thumbSize}px, 1fr))`,
+          );
+          // Resize asset-preview height proportionally
+          document.querySelectorAll(".asset-preview").forEach((el) => {
+            el.style.height = Math.round(_thumbSize * 0.86) + "px";
+          });
+        }
+      }
+
+      // Click handler that supports Ctrl/Cmd-toggle and Shift-range
+      // multi-selection in addition to single selection.
+      function handleAssetClick(event, id) {
+        const isToggle = event.ctrlKey || event.metaKey;
+        const isRange = event.shiftKey;
+
+        if (isToggle) {
+          if (selectedAssetIds.has(id)) selectedAssetIds.delete(id);
+          else selectedAssetIds.add(id);
+          // Keep details panel showing the most-recently-toggled asset
+          selectedAsset = assets.find((a) => a.id === id) || selectedAsset;
+          lastSelectedId = id;
+        } else if (isRange && lastSelectedId) {
+          // Range select within the currently-rendered (filtered) order
+          const visible = Array.from(
+            document.querySelectorAll("#assetGrid .asset-card"),
+          ).map((el) => el.dataset.assetId);
+          const a = visible.indexOf(lastSelectedId);
+          const b = visible.indexOf(id);
+          if (a >= 0 && b >= 0) {
+            const [lo, hi] = a < b ? [a, b] : [b, a];
+            for (let i = lo; i <= hi; i++) selectedAssetIds.add(visible[i]);
+          } else {
+            selectedAssetIds.add(id);
+          }
+          selectedAsset = assets.find((a) => a.id === id) || selectedAsset;
+        } else {
+          // Plain click: clear multi-selection, switch primary selection
+          selectedAssetIds.clear();
+          selectAsset(id);
+          updateMultiSelectionUI();
+          return;
+        }
+        renderAssetGrid();
+        renderDetails();
+        updateMultiSelectionUI();
+      }
+
+      function clearMultiSelection() {
+        selectedAssetIds.clear();
+        renderAssetGrid();
+        updateMultiSelectionUI();
+      }
+
+      function visibleAssetIds() {
+        return Array.from(
+          document.querySelectorAll("#assetGrid .asset-card[data-asset-id]"),
+        ).map((card) => card.dataset.assetId);
+      }
+
+      function toggleSelectVisible() {
+        const visible = visibleAssetIds();
+        if (!visible.length) {
+          showToast("No visible thumbnails to select");
+          return;
+        }
+        const allSelected = visible.every((id) => selectedAssetIds.has(id));
+        visible.forEach((id) => {
+          if (allSelected) selectedAssetIds.delete(id);
+          else selectedAssetIds.add(id);
+        });
+        if (!allSelected && !selectedAsset) {
+          selectedAsset = assets.find((asset) => asset.id === visible[0]) || null;
+        }
+        renderAssetGrid();
+        renderDetails();
+        updateMultiSelectionUI();
+      }
+
+      function updateMultiSelectionUI() {
+        const n = selectedAssetIds.size;
+        const btn = document.getElementById("pushSelectedBtn");
+        const clearBtn = document.getElementById("clearSelectionBtn");
+        const counter = document.getElementById("pushSelectedCount");
+        const selectVisibleBtn = document.getElementById("selectVisibleBtn");
+        if (btn) btn.style.display = n > 0 ? "" : "none";
+        if (clearBtn) clearBtn.style.display = n > 0 ? "" : "none";
+        if (counter) counter.textContent = String(n);
+        if (selectVisibleBtn) {
+          const visible = visibleAssetIds();
+          const allSelected =
+            visible.length > 0 && visible.every((id) => selectedAssetIds.has(id));
+          selectVisibleBtn.innerHTML = allSelected
+            ? "<span>☐</span> Unselect visible"
+            : "<span>☑</span> Select visible";
+          selectVisibleBtn.disabled = visible.length === 0;
+        }
+      }
+
+      function renderDetails() {
+        const panel = document.getElementById("detailsPanel");
+
+        if (!selectedAsset) {
+          panel.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No Asset Selected</h3>
+                        <p>Click an asset to view details</p>
+                    </div>
+                `;
+          return;
+        }
+
+        const a = selectedAsset;
+        const _afmt = (a.format || "").toLowerCase();
+        const _onerr = `onerror="this.onerror=null;this.replaceWith(Object.assign(document.createElement('div'),{style:'display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:120px;background:var(--surface);color:var(--muted);font-size:0.8rem;gap:6px;border-radius:4px;',innerHTML:'&#9888;&#65039; Asset unavailable<br><span style=\\'font-size:0.7rem;opacity:0.7\\'>(404 / restricted on Cloudinary)</span>'}))"`;
+        const preview =
+          a.type === "video"
+            ? `<video src="${a.url}" controls muted></video>`
+            : _afmt === "svg"
+              ? `<object type="image/svg+xml" data="${a.url}" style="width:100%;max-height:300px;display:block;background:var(--bg);border-radius:4px;"><img src="${a.url}" alt="${a.id}" ${_onerr}></object>`
+              : `<img src="${a.url}" alt="${a.id}" ${_onerr}>`;
+
+        const tagsHtml = (a.tags || [])
+          .map(
+            (t) =>
+              `<span class="tag" onclick="removeTag('${t}')" title="Click to remove" style="cursor: pointer;">${t} ×</span>`,
+          )
+          .join("");
+
+        panel.innerHTML = `
+                <div class="details-header">
+                    <div class="details-preview">${preview}</div>
+                    <div style="display:flex;gap:4px;margin-top:8px;">
+                      <input id="inlineNameInput" value="${(a.publicId || a.id).split("/").pop()}"
+                        title="Edit file name, press Enter or Rename to apply on Cloudinary"
+                        style="flex:1;background:var(--bg);border:1px solid var(--border);border-radius:4px;color:var(--text);padding:5px 8px;font-size:0.85rem;font-weight:600;"
+                        onkeydown="if(event.key==='Enter')renameAssetInline()">
+                      <button class="btn btn-primary" style="padding:5px 10px;" onclick="renameAssetInline()">Rename</button>
+                    </div>
+                    <div class="details-id" style="margin-top:4px;">${a.publicId && a.publicId.includes("/") ? a.publicId.split("/").slice(0, -1).join("/") + "/" : "(root)"}</div>
+                </div>
+
+                <div class="field-group">
+                    <div class="field-label">URL</div>
+                    <div class="field-value">${a.url}</div>
+                </div>
+
+                <div class="field-group">
+                    <div class="field-label">Description <span style="font-size: 0.7rem; opacity: 0.6;">(editable)</span></div>
+                    <textarea id="editDescription" style="width: 100%; min-height: 60px; resize: vertical; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; padding: 8px; color: var(--text); font-size: 0.85rem;"
+                        onchange="updateAssetField('description', this.value)">${a.description || ""}</textarea>
+                </div>
+
+                <div class="field-group">
+                  <div class="field-label" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'':'none'">
+                    <span>📋 Structured Metadata</span>
+                    <button class="btn" style="padding:2px 7px;font-size:0.7em;" onclick="event.stopPropagation();pushMetadataToCloudinary(selectedAsset)">☁️ Push</button>
+                  </div>
+                  ${renderMetaGrid(a)}
+                </div>
+
+                <div class="field-group">
+                    <div class="field-label">Tags <span style="font-size: 0.7rem; opacity: 0.6;">(click × to remove)</span></div>
+                    <div class="tags-container" id="tagsContainer">
+                        ${tagsHtml || '<span style="color: var(--muted);">No tags</span>'}
+                    </div>
+                    <div style="display: flex; gap: 6px; margin-top: 8px;">
+                        <input type="text" id="newTagInput" placeholder="Add tag..."
+                            style="flex: 1; padding: 6px 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; color: var(--text); font-size: 0.8rem;"
+                            onkeypress="if(event.key==='Enter') addTag()">
+                        <button class="btn" style="padding: 6px 12px;" onclick="addTag()">+</button>
+                    </div>
+                </div>
+
+                <div class="copy-actions">
+                    <button class="btn copy-btn" onclick="copyToClipboard('${a.url}')">
+                        📋 Copy URL
+                    </button>
+                    <button class="btn copy-btn" style="border-color: #a78bfa; background: rgba(167,139,250,0.1);" onclick="showSmartRenameModal()">
+                        🏷️ Smart Name
+                    </button>
+                    <button class="btn copy-btn" style="border-color: var(--danger); background: rgba(248,81,73,0.1);" onclick="deleteFromCloudinary(selectedAsset)">
+                        🗑️ Delete
+                    </button>
+                    ${a.local ? `<button class="btn copy-btn" style="border-color: var(--warning);" onclick="deleteAsset('${a.id}')">📤 Remove Local</button>` : ""}
+                </div>
+            `;
+      }
+
+      // Tag management functions
+      function updateAssetField(field, value) {
+        if (!selectedAsset) return;
+        selectedAsset[field] = value;
+        selectedAsset.local = true;
+        const idx = assets.findIndex((a) => a.id === selectedAsset.id);
+        if (idx !== -1) {
+          assets[idx][field] = value;
+          assets[idx].local = true;
+        }
+        saveLocalAssets();
+        showToast(`Updated ${field}`);
+      }
+
+      // Save one structured metadata field. Global prefs (creator/rights/license)
+      // also persist to localStorage so they carry over to the next asset.
+      function saveAssetMeta(field, value) {
+        if (!selectedAsset) return;
+        if (!selectedAsset.meta) selectedAsset.meta = {};
+        selectedAsset.meta[field] = value;
+        selectedAsset.local = true;
+        const idx = assets.findIndex((a) => a.id === selectedAsset.id);
+        if (idx !== -1) {
+          assets[idx].meta = selectedAsset.meta;
+          assets[idx].local = true;
+        }
+        if (["creator", "rights_owner", "license"].includes(field))
+          localStorage.setItem("cm_pref_" + field, value);
+        saveLocalAssets();
+      }
+
+      function addTag() {
+        const input = document.getElementById("newTagInput");
+        const tag = input.value.trim();
+        if (!tag || !selectedAsset) return;
+
+        if (!selectedAsset.tags) selectedAsset.tags = [];
+        if (!selectedAsset.tags.includes(tag)) {
+          selectedAsset.tags.push(tag);
+          updateAssetField("tags", selectedAsset.tags);
+          renderDetails();
+        }
+        input.value = "";
+      }
+
+      function addQuickTag(tag) {
+        if (!selectedAsset) return;
+        if (!selectedAsset.tags) selectedAsset.tags = [];
+        if (!selectedAsset.tags.includes(tag)) {
+          selectedAsset.tags.push(tag);
+          updateAssetField("tags", selectedAsset.tags);
+          renderDetails();
+        }
+      }
+
+      function removeTag(tag) {
+        if (!selectedAsset || !selectedAsset.tags) return;
+        selectedAsset.tags = selectedAsset.tags.filter((t) => t !== tag);
+        updateAssetField("tags", selectedAsset.tags);
+        renderDetails();
+      }
+
+      function copyJson() {
+        copyToClipboard(JSON.stringify(selectedAsset, null, 2));
+      }
+
+      function filterByTag(tag) {
+        currentFilter = `tag:${tag}`;
+        renderAssetGrid();
+      }
+
+      function toggleMultiSelect(id) {
+        if (selectedAssetIds.has(id)) selectedAssetIds.delete(id);
+        else selectedAssetIds.add(id);
+        selectedAsset = assets.find((a) => a.id === id) || selectedAsset;
+        renderAssetGrid();
+        updateMultiSelectionUI();
+      }
+
+      // 3-dot context menu for asset cards
+      function showCardMenu(event, id) {
+        event.stopPropagation();
+        const asset = assets.find((a) => a.id === id);
+        if (!asset) return;
+        const menu = document.getElementById("cardCtxMenu");
+        const esc = (s) => s.replace(/'/g, "\\'");
+
+        // Determine active folder from nav/filter for "Move to" label
+        let moveFolderPath = null;
+        let moveFolderLabel = null;
+        const folderMatch = currentFilter.match(/^folder:(.+)/);
+        if (folderMatch) {
+          moveFolderPath = folderMatch[1];
+          moveFolderLabel = moveFolderPath.split("/").pop();
+        }
+
+        const moveItem =
+          moveFolderPath &&
+          moveFolderPath !==
+            (asset.publicId || "").split("/").slice(0, -1).join("/")
+            ? `<span class="card-ctx-item" onclick="moveAssetToFolder('${esc(id)}','${esc(moveFolderPath)}');closeCardMenu()">📂 Move to &ldquo;${moveFolderLabel}&rdquo;</span>`
+            : "";
+
+        menu.innerHTML = [
+          `<span class="card-ctx-item" onclick="copyToClipboard('${esc(asset.url)}');closeCardMenu()">📋 Copy URL</span>`,
+          `<span class="card-ctx-item" onclick="selectAsset('${id}');pushMetadataToCloudinary(selectedAsset);closeCardMenu()">☁️ Push Metadata</span>`,
+          `<span class="card-ctx-item" onclick="selectAsset('${id}');showSmartRenameModal();closeCardMenu()">🏷️ Smart Name</span>`,
+          moveItem,
+          `<span class="card-ctx-item" onclick="toggleMultiSelect('${id}');closeCardMenu()">${selectedAssetIds.has(id) ? "☐ Deselect" : "☑ Select"}</span>`,
+          `<span class="card-ctx-item danger" onclick="selectAsset('${id}');deleteFromCloudinary(assets.find(a=>a.id==='${id}'));closeCardMenu()">🗑️ Delete</span>`,
+        ].join("");
+        const rect = event.currentTarget.getBoundingClientRect();
+        const vw = window.innerWidth;
+        let left = rect.right - 152;
+        if (left < 4) left = 4;
+        if (left + 152 > vw) left = vw - 156;
+        menu.style.top = rect.bottom + 4 + "px";
+        menu.style.left = left + "px";
+        menu.style.display = "block";
+        setTimeout(
+          () =>
+            document.addEventListener("click", closeCardMenu, { once: true }),
+          0,
+        );
+      }
+      function closeCardMenu() {
+        const m = document.getElementById("cardCtxMenu");
+        if (m) m.style.display = "none";
+      }
+
+      // Move an asset to a target folder by updating its publicId path
+      // Works locally (cloudinary-assets-local). For Cloudinary persistence
+      // the caller should follow up with pushMetadataToCloudinary().
+      function moveAssetToFolder(id, targetFolder) {
+        const idx = assets.findIndex((a) => a.id === id);
+        if (idx < 0) return;
+        const asset = assets[idx];
+        const filename = (asset.publicId || asset.id).split("/").pop();
+        const newPublicId = targetFolder
+          ? `${targetFolder}/${filename}`
+          : filename;
+        const newId = newPublicId;
+        assets[idx] = { ...asset, id: newId, publicId: newPublicId };
+        if (selectedAsset?.id === id) selectedAsset = assets[idx];
+
+        // Persist to local storage
+        try {
+          const raw = localStorage.getItem("cloudinary-assets-local") || "[]";
+          const stored = JSON.parse(raw);
+          const si = stored.findIndex(
+            (a) => a.id === id || a.publicId === (asset.publicId || id),
+          );
+          if (si >= 0) {
+            stored[si].id = newId;
+            stored[si].publicId = newPublicId;
+          }
+          localStorage.setItem(
+            "cloudinary-assets-local",
+            JSON.stringify(stored),
+          );
+        } catch (_) {}
+
+        renderAll();
+        showToast(`📂 Moved to "${targetFolder}"`, "success");
+      }
+
+      function filterByFolder(path) {
+        currentFilter = "folder:" + path;
+        updateNavActive();
+        renderAssetGrid();
+        renderFolderTree();
+      }
+
+      // ===== Drag-and-drop: move asset cards OR editor VFS payloads onto Cloudinary folders =====
+      let _dragAssetId = null;
+
+      function _isEditorDropEvent(e) {
+        if (_hasEditorCloudPayload()) return true;
+        try {
+          const types = Array.from(e.dataTransfer?.types || []);
+          return (
+            types.includes("application/x-smart-editor-cloud-paths") ||
+            (e.dataTransfer?.getData("text/plain") || "").includes("/")
+          );
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function onCardDragStart(e, id) {
+        _dragAssetId = id;
+        e.dataTransfer.effectAllowed = "move";
+        try {
+          e.dataTransfer.setData("text/plain", id);
+        } catch (_) {}
+        e.currentTarget.classList.add("dragging");
+      }
+      function onCardDragEnd(e) {
+        e.currentTarget.classList.remove("dragging");
+        _dragAssetId = null;
+      }
+      function onFolderDragOver(e) {
+        e.preventDefault();
+        e.dataTransfer.dropEffect =
+          _isEditorDropEvent(e) && !_dragAssetId ? "copy" : "move";
+        e.currentTarget.classList.add("drop-target");
+      }
+      function onFolderDragLeave(e) {
+        e.currentTarget.classList.remove("drop-target");
+      }
+      async function onFolderDrop(e, folderPath) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.currentTarget.classList.remove("drop-target");
+
+        if (!_dragAssetId && _hasEditorCloudPayload()) {
+          await uploadEditorPayloadToFolder(_editorCloudPayload, folderPath);
+          return;
+        }
+
+        const id =
+          _dragAssetId ||
+          (e.dataTransfer && e.dataTransfer.getData("text/plain"));
+        _dragAssetId = null;
+        const asset = assets.find((a) => a.id === id);
+        if (!asset || !asset.publicId) {
+          showToast("Cannot move this asset");
+          return;
+        }
+        const filename = asset.publicId.split("/").pop();
+        const targetFolder = folderPath === "__root__" ? "" : folderPath;
+        const newPublicId = targetFolder
+          ? targetFolder + "/" + filename
+          : filename;
+        if (newPublicId === asset.publicId) {
+          showToast("Already in that folder");
+          return;
+        }
+        selectedAsset = asset;
+        await renameAssetTo(asset, newPublicId);
+      }
+
+      function toggleTreeNode(event, el, path) {
+        event.stopPropagation();
+        el.classList.toggle("open");
+        const ch = el
+          .closest(".tree-node")
+          .querySelector(":scope > .tree-children");
+        if (ch) ch.classList.toggle("collapsed");
+        if (path) {
+          if (ch && ch.classList.contains("collapsed"))
+            _collapsedPaths.add(path);
+          else _collapsedPaths.delete(path);
+        }
+      }
+
+      /**
+       * syncFolderToBrand(event, path)
+       * Posts a "smart:cloud-folder-to-brand" message to the parent frame
+       * (Smart Editor) so it can forward the folder path + cdnBase to the
+       * Smart Brand Editor, pre-filling hosting.cdnBase and
+       * hosting.cloudFolder.
+       */
+      function syncFolderToBrand(event, path) {
+        event.stopPropagation();
+        const creds = getApiCredentials ? getApiCredentials() : {};
+        const cn =
+          (creds && creds.cloudName) ||
+          (lastCloudinarySignatureMeta &&
+            lastCloudinarySignatureMeta.cloudName) ||
+          "";
+        const cdnBase = cn
+          ? `https://res.cloudinary.com/${cn}/image/upload`
+          : "";
+        try {
+          _postEditorMessage(
+            "smart:cloud-folder-to-brand",
+            {
+              source: "cloudinary-manager",
+              folder: path,
+              cdnBase,
+            },
+          );
+          if (typeof showToast === "function") {
+            showToast("⇗ Folder synced to Brand Editor: " + path);
+          }
+        } catch (_) {}
+      }
+
+      /**
+       * deleteFolderTree(event, path)
+       * Removes a folder (and all subfolders) from the local known-folders
+       * list and removes any locally-tracked assets whose publicId begins
+       * with that folder prefix.
+       *
+       * LOCAL ONLY — Cloudinary assets on the server are NOT deleted here.
+       * TODO: Remote recursive delete must go through a Vercel API endpoint
+       *   (e.g. POST /api/cloudinary-assets with { action: "delete_folder",
+       *   folder: path }) which calls the Cloudinary Admin API server-side
+       *   so the API secret is never exposed to the browser.
+       */
+      function deleteFolderTree(event, path) {
+        event.stopPropagation();
+        const folderName = path.split("/").pop();
+        if (
+          !confirm(
+            `Delete local folder "${folderName}" and all its subfolders?\n\n` +
+              `This removes them from the local view only.\n` +
+              `Cloudinary assets on the server are NOT deleted.`,
+          )
+        )
+          return;
+
+        // Remove the folder and all subfolders from cm_known_folders.
+        const prefix = path + "/";
+        const known = getKnownFolders().filter(
+          (f) => f !== path && !f.startsWith(prefix),
+        );
+        localStorage.setItem("cm_known_folders", JSON.stringify(known));
+
+        // Remove locally-tracked assets inside that folder.
+        const before = assets.length;
+        assets = assets.filter(
+          (a) =>
+            !a.publicId ||
+            (a.publicId !== path && !a.publicId.startsWith(prefix)),
+        );
+
+        // Clear selectedAsset if it was inside the deleted folder.
+        if (
+          selectedAsset &&
+          selectedAsset.publicId &&
+          (selectedAsset.publicId === path ||
+            selectedAsset.publicId.startsWith(prefix))
+        ) {
+          selectedAsset = null;
+        }
+
+        // If the current folder filter points into the deleted tree, reset.
+        if (
+          currentFilter === "folder:" + path ||
+          currentFilter.startsWith("folder:" + prefix)
+        ) {
+          currentFilter = "folder:__root__";
+        }
+
+        saveLocalAssets();
+        renderFolderTree();
+        renderAssetGrid();
+        renderDetails();
+
+        const removed = before - assets.length;
+        showToast(
+          `\uD83D\uDDD1\uFE0F Folder \u201C${folderName}\u201D removed locally` +
+            (removed
+              ? ` (${removed} asset${removed !== 1 ? "s" : ""} removed from view)`
+              : ""),
+        );
+      }
+
+      function addChildFolder(event, parentPath) {
+        event.stopPropagation();
+        const row = event.currentTarget.closest(".tree-node-row");
+        const node = row.closest(".tree-node");
+        const childDiv = node.querySelector(":scope > .tree-children");
+        if (!childDiv) return;
+        // Expand
+        childDiv.classList.remove("collapsed");
+        const tog = row.querySelector(".tree-toggle");
+        if (tog) {
+          tog.classList.remove("leaf");
+          tog.classList.add("open");
+        }
+        // Avoid duplicate
+        if (childDiv.querySelector(".tree-new-folder-row")) {
+          childDiv.querySelector("input")?.focus();
+          return;
+        }
+        const inputRow = document.createElement("div");
+        inputRow.className = "tree-new-folder-row";
+        inputRow.innerHTML = `<span style="font-size:.85em;flex-shrink:0">📁</span><input class="tree-rename-input" placeholder="new folder…" style="flex:1">`;
+        childDiv.insertBefore(inputRow, childDiv.firstChild);
+        const inp = inputRow.querySelector("input");
+        inp.focus();
+        let done = false;
+        const commit = () => {
+          if (done) return;
+          done = true;
+          const rawName = inp.value.trim().replace(/[\/\\<>:"|?*]/g, "-");
+          if (rawName) {
+            const newPath = parentPath ? parentPath + "/" + rawName : rawName;
+            addKnownFolder(newPath);
+            filterByFolder(newPath);
+          }
+          renderFolderTree();
+        };
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            inp.blur();
+          }
+          if (e.key === "Escape") {
+            done = true;
+            renderFolderTree();
+          }
+        });
+        inp.addEventListener("blur", () => setTimeout(commit, 80));
+      }
+
+      function addRootFolder(event) {
+        event.stopPropagation();
+        const nav = document.getElementById("categoryNav");
+        const existing = nav.querySelector(".tree-new-folder-row[data-root-folder]");
+        if (existing) {
+          existing.querySelector("input")?.focus();
+          return;
+        }
+        const inputRow = document.createElement("div");
+        inputRow.className = "tree-new-folder-row";
+        inputRow.dataset.rootFolder = "true";
+        inputRow.innerHTML = `<span style="font-size:.85em;flex-shrink:0">📁</span><input class="tree-rename-input" placeholder="new root folder…" style="flex:1">`;
+        nav.insertBefore(inputRow, nav.children[1] || null);
+        const input = inputRow.querySelector("input");
+        input.focus();
+        let done = false;
+        const commit = () => {
+          if (done) return;
+          done = true;
+          const name = input.value.trim().replace(/[\/\\<>:"|?*]/g, "-");
+          if (name) {
+            addKnownFolder(name);
+            filterByFolder(name);
+          }
+          renderFolderTree();
+        };
+        input.addEventListener("keydown", (keyEvent) => {
+          if (keyEvent.key === "Enter") {
+            keyEvent.preventDefault();
+            input.blur();
+          } else if (keyEvent.key === "Escape") {
+            done = true;
+            renderFolderTree();
+          }
+        });
+        input.addEventListener("blur", () => setTimeout(commit, 80));
+      }
+
+      function startFolderRename(event, path) {
+        event.stopPropagation();
+        const row = event.currentTarget;
+        const nameSpan = row.querySelector(".tree-folder-name");
+        if (!nameSpan || nameSpan.querySelector("input")) return;
+        const folderName = path.split("/").pop();
+        const prev = nameSpan.textContent;
+        nameSpan.innerHTML = `<input class="tree-rename-input" value="${folderName}">`;
+        const inp = nameSpan.querySelector("input");
+        inp.focus();
+        inp.select();
+        inp.onclick = (e) => e.stopPropagation();
+        inp.ondblclick = (e) => e.stopPropagation();
+        let done = false;
+        const commit = async () => {
+          if (done) return;
+          done = true;
+          const newName = inp.value.trim();
+          if (!newName || newName === folderName) {
+            nameSpan.textContent = prev;
+            return;
+          }
+          const parent = path.includes("/")
+            ? path.split("/").slice(0, -1).join("/")
+            : "";
+          const newPath = parent ? parent + "/" + newName : newName;
+          await renameFolderOnCloudinary(path, newPath);
+        };
+        inp.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            inp.blur();
+          }
+          if (e.key === "Escape") {
+            done = true;
+            nameSpan.textContent = prev;
+          }
+        });
+        inp.addEventListener("blur", commit);
+      }
+
+      async function renameFolderOnCloudinary(oldFolder, newFolder) {
+        const creds = getApiCredentials();
+        if (!isApiConfigured()) {
+          showToast("Configure API settings first");
+          showApiSettings();
+          return;
+        }
+        const targets = assets.filter(
+          (a) => a.publicId && a.publicId.startsWith(oldFolder + "/"),
+        );
+        if (targets.length === 0) {
+          showToast("No assets in this folder");
+          renderFolderTree();
+          return;
+        }
+        if (
+          !confirm(
+            `Rename folder "${oldFolder}" → "${newFolder}"?\n${targets.length} asset(s) will be renamed on Cloudinary.`,
+          )
+        ) {
+          renderFolderTree();
+          return;
+        }
+        showToast(`Renaming ${targets.length} asset(s)...`);
+        let ok = 0,
+          fail = 0;
+        for (const asset of targets) {
+          const newId = newFolder + asset.publicId.slice(oldFolder.length);
+          const oldPid = asset.publicId;
+          try {
+            const ts = Math.floor(Date.now() / 1000);
+            const rt = resType(asset);
+            const params = {
+              from_public_id: asset.publicId,
+              timestamp: ts,
+              to_public_id: newId,
+            };
+            const sig = await generateSignature(
+              Object.keys(params)
+                .sort()
+                .map((k) => `${k}=${params[k]}`)
+                .join("&"),
+            );
+            const fd = new FormData();
+            Object.entries(params).forEach(([k, v]) => fd.append(k, v));
+            fd.append("api_key", cloudinaryApiKey(creds));
+            fd.append("signature", sig);
+            const res = await fetch(
+              `https://api.cloudinary.com/v1_1/${cloudinaryCloudName(creds)}/${rt}/rename`,
+              { method: "POST", body: fd },
+            );
+            const r = await res.json();
+            if (res.ok) {
+              const i = assets.findIndex((a) => a.id === asset.id);
+              if (i !== -1) {
+                assets[i].publicId = newId;
+                if (r.secure_url) assets[i].url = r.secure_url;
+                assets[i].id = newId.split("/").pop();
+                assets[i].local = true;
+              }
+              addTombstone(oldPid);
+              ok++;
+            } else {
+              fail++;
+              console.error("Rename failed:", oldPid, r);
+            }
+          } catch (e) {
+            fail++;
+            console.error(e);
+          }
+        }
+        saveLocalAssets();
+        // Sync known folders: rename any that match old prefix
+        const kf = getKnownFolders();
+        localStorage.setItem(
+          "cm_known_folders",
+          JSON.stringify([
+            ...new Set(
+              kf.map((f) =>
+                f === oldFolder
+                  ? newFolder
+                  : f.startsWith(oldFolder + "/")
+                    ? newFolder + f.slice(oldFolder.length)
+                    : f,
+              ),
+            ),
+          ]),
+        );
+        if (currentFilter === "folder:" + oldFolder)
+          currentFilter = "folder:" + newFolder;
+        renderAll();
+        showToast(`✅ ${ok} renamed${fail ? ", " + fail + " failed" : ""}`);
+      }
+
+      function updateNavActive() {
+        document.querySelectorAll(".nav-item").forEach((el) => {
+          el.classList.toggle("active", el.dataset.filter === currentFilter);
+        });
+      }
+
+      // Nav click handlers
+      document.querySelectorAll(".nav-item[data-filter]").forEach((el) => {
+        el.addEventListener("click", () => {
+          currentFilter = el.dataset.filter;
+          updateNavActive();
+          renderAssetGrid();
+        });
+      });
+
+      // Search handler
+      document
+        .getElementById("searchInput")
+        .addEventListener("input", renderAssetGrid);
+
+      // Add modal functions
+      function showAddModal() {
+        document.getElementById("addModal").classList.add("active");
+      }
+      function hideAddModal() {
+        document.getElementById("addModal").classList.remove("active");
+      }
+
+      function parseCloudinaryUrl(url) {
+        try {
+          const urlObj = new URL(url);
+          const parts = urlObj.pathname.split("/").filter(Boolean);
+          // [cloudName, resourceType, deliveryType, [vNNN], ...publicId+ext]
+          const type = parts[1] || "image";
+          let startIdx = 3;
+          let version = "";
+          if (parts[3] && /^v\d+$/.test(parts[3])) {
+            version = parts[3];
+            startIdx = 4;
+          }
+          const remaining = parts.slice(startIdx);
+          if (!remaining.length) return null;
+          const lastPart = remaining[remaining.length - 1];
+          const dotIdx = lastPart.lastIndexOf(".");
+          const filename =
+            dotIdx !== -1 ? lastPart.substring(0, dotIdx) : lastPart;
+          const format =
+            dotIdx !== -1 ? lastPart.substring(dotIdx + 1) : "unknown";
+          const folderParts = remaining.slice(0, -1);
+          const folder = folderParts.join("/");
+          const publicId = folder ? folder + "/" + filename : filename;
+          return { type, publicId, format, version, folder, filename };
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function addAsset() {
+        const url = document.getElementById("newUrl").value.trim();
+        const id = document.getElementById("newId").value.trim();
+        const description = document
+          .getElementById("newDescription")
+          .value.trim();
+        const category = document.getElementById("newCategory").value;
+        const tags = document
+          .getElementById("newTags")
+          .value.split(",")
+          .map((t) => t.trim())
+          .filter(Boolean);
+
+        if (!url || !id) {
+          showToast("URL and ID are required!");
+          return;
+        }
+
+        const parsed = parseCloudinaryUrl(url);
+        if (!parsed) {
+          showToast("Invalid Cloudinary URL");
+          return;
+        }
+
+        const newAsset = {
+          id,
+          publicId: parsed.publicId,
+          version: parsed.version,
+          type: parsed.type,
+          format: parsed.format,
+          url,
+          tags,
+          description,
+          category,
+          animated: parsed.format === "webp" || parsed.format === "gif",
+          local: true,
+        };
+
+        assets.push(newAsset);
+        saveLocalAssets();
+        renderAll();
+        hideAddModal();
+        selectAsset(id);
+        showToast("Asset added!");
+
+        // Clear form
+        document.getElementById("newUrl").value = "";
+        document.getElementById("newId").value = "";
+        document.getElementById("newDescription").value = "";
+        document.getElementById("newTags").value = "";
+      }
+
+      function deleteAsset(id) {
+        if (!confirm("Delete this asset?")) return;
+        const gone = assets.find((a) => a.id === id);
+        if (gone && gone.publicId) addTombstone(gone.publicId);
+        assets = assets.filter((a) => a.id !== id);
+        saveLocalAssets();
+        selectedAsset = null;
+        renderAll();
+        renderDetails();
+        showToast("Asset deleted");
+      }
+
+      async function importFromClipboard() {
+        try {
+          const text = await navigator.clipboard.readText();
+          if (text.includes("res.cloudinary.com")) {
+            showUploadModal();
+            setTimeout(() => {
+              const imp = document.getElementById("importUrl");
+              if (imp) {
+                imp.value = text;
+                onImportUrlChange(text);
+              }
+            }, 50);
+          } else {
+            showToast("No Cloudinary URL in clipboard");
+          }
+        } catch (e) {
+          showToast("Could not read clipboard");
+        }
+      }
+
+      function exportAssets() {
+        const cn = getApiCredentials().cloudName;
+        const data = {
+          cloudName: cn,
+          baseUrl: `https://res.cloudinary.com/${cn}`,
+          lastUpdated: new Date().toISOString().split("T")[0],
+          assets: assets,
+        };
+
+        const blob = new Blob([JSON.stringify(data, null, 2)], {
+          type: "application/json",
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "cloudinary-assets.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("Exported!");
+      }
+
+      function copyToClipboard(text) {
+        navigator.clipboard.writeText(text).then(() => showToast("Copied!"));
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 2000);
+      }
+
+      // ========== CLOUDINARY API FUNCTIONS ==========
+
+      let lastCloudinarySignatureMeta = null;
+
+      function getApiCredentials() {
+        // Remove credentials persisted by legacy builds. Signing is server-side only.
+        localStorage.removeItem("cloudinary-api-secret");
+        return {
+          cloudName:
+            localStorage.getItem("cloudinary-cloud-name") || "dses6pw9b",
+          apiKey: localStorage.getItem("cloudinary-api-key") || "",
+          proxyUrl:
+            localStorage.getItem("cloudinary-signature-proxy") ||
+            "/api/cloudinary-signature",
+        };
+      }
+
+      function hasCloudinaryProxy() {
+        const creds = getApiCredentials();
+        return creds.proxyUrl && window.location.protocol !== "file:";
+      }
+
+      function isApiConfigured() {
+        const creds = getApiCredentials();
+        return Boolean(
+          (creds.cloudName || hasCloudinaryProxy()) &&
+          hasCloudinaryProxy(),
+        );
+      }
+
+      function cloudinaryApiKey(creds) {
+        return (
+          creds.apiKey ||
+          (lastCloudinarySignatureMeta && lastCloudinarySignatureMeta.apiKey) ||
+          ""
+        );
+      }
+
+      function cloudinaryCloudName(creds) {
+        return (
+          (lastCloudinarySignatureMeta &&
+            lastCloudinarySignatureMeta.cloudName) ||
+          creds.cloudName ||
+          ""
+        );
+      }
+
+      function updateApiStatus() {
+        const status = document.getElementById("apiStatus");
+        if (isApiConfigured()) {
+          status.innerHTML =
+            '<span style="color: var(--success);">✅ API Ready (signing proxy)</span>';
+        } else {
+          status.innerHTML =
+            '<span style="color: var(--warning);">⚠️ Not configured</span>';
+        }
+      }
+
+      function showApiSettings() {
+        const creds = getApiCredentials();
+        document.getElementById("apiCloudName").value = creds.cloudName;
+        document.getElementById("apiKey").value = creds.apiKey;
+        document.getElementById("apiProxyUrl").value = creds.proxyUrl;
+        document.getElementById("apiModal").classList.add("active");
+      }
+
+      function hideApiSettings() {
+        document.getElementById("apiModal").classList.remove("active");
+      }
+
+      function saveApiSettings() {
+        const cloudName = document.getElementById("apiCloudName").value.trim();
+        const apiKey = document.getElementById("apiKey").value.trim();
+        const proxyUrl = document.getElementById("apiProxyUrl").value.trim();
+
+        localStorage.setItem("cloudinary-cloud-name", cloudName);
+        localStorage.setItem("cloudinary-api-key", apiKey);
+        localStorage.removeItem("cloudinary-api-secret");
+        localStorage.setItem(
+          "cloudinary-signature-proxy",
+          proxyUrl || "/api/cloudinary-signature",
+        );
+
+        updateApiStatus();
+        hideApiSettings();
+        showToast("API settings saved!");
+      }
+
+      // API connection verified on first upload/push operation
+      // Admin API doesn't work from browser due to CORS
+
+      // Cloudinary API secrets remain in the trusted server-side signing proxy.
+      async function generateSignature(paramsString) {
+        const creds = getApiCredentials();
+        const uploadUtils = await _cloudinaryUploadUtils;
+        const proxyUrl = uploadUtils.resolveCloudinarySignatureProxy(
+          creds.proxyUrl,
+          window.location,
+        );
+        const response = await fetch(proxyUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            cloudName: creds.cloudName,
+            paramsString,
+          }),
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.signature) {
+          throw new Error(data.error || "Cloudinary signing proxy failed");
+        }
+        lastCloudinarySignatureMeta = data;
+        return data.signature;
+      }
+
+      // Push tags and metadata to Cloudinary
+      async function pushMetadataToCloudinary(asset) {
+        const creds = getApiCredentials();
+        if (!isApiConfigured()) {
+          showToast("Configure API settings first");
+          showApiSettings();
+          return false;
+        }
+
+        showToast("Pushing to Cloudinary...");
+
+        try {
+          const timestamp = Math.floor(Date.now() / 1000);
+          const resourceType = resType(asset);
+
+          // Build params for signature
+          const params = {
+            public_id: asset.publicId,
+            timestamp: timestamp,
+            type: "upload", // Required for explicit API
+          };
+
+          // Add tags if present
+          if (asset.tags && asset.tags.length > 0) {
+            params.tags = asset.tags.join(",");
+          }
+
+          // Add context (alt text, caption, custom metadata)
+          const context = [];
+          if (asset.description)
+            context.push(`alt=${asset.description.replace(/[|=]/g, " ")}`);
+          if (asset.category) context.push(`category=${asset.category}`);
+          if (asset.id) context.push(`custom_id=${asset.id}`);
+
+          // Structured metadata derived from folder path + filename grammar
+          // (per ASSET-FOLDER-NAMING-STANDARD.md).
+          // asset.meta fields (user-edited) take priority over derived values.
+          {
+            const derived = {};
+            deriveStructuredContext(asset).forEach((kv) => {
+              const eq = kv.indexOf("=");
+              derived[kv.slice(0, eq)] = kv.slice(eq + 1);
+            });
+            const META_KEYS = [
+              "content_unit_id",
+              "brand",
+              "domain",
+              "project",
+              "collection",
+              "slug",
+              "asset_role",
+              "variant",
+              "size",
+              "language",
+              "version",
+              "canonical_url",
+              "creator",
+              "rights_owner",
+              "license",
+              "publication_status",
+            ];
+            const merged = { ...derived };
+            if (asset.meta) {
+              META_KEYS.forEach((k) => {
+                if (asset.meta[k])
+                  merged[k] = String(asset.meta[k]).replace(/[|=]/g, "-");
+              });
+            }
+            Object.entries(merged)
+              .filter(([, v]) => v)
+              .forEach(([k, v]) => context.push(`${k}=${v}`));
+          }
+
+          if (context.length > 0) {
+            params.context = context.join("|");
+          }
+
+          // Sort params and create signature string
+          const sortedParams = Object.keys(params)
+            .sort()
+            .map((k) => `${k}=${params[k]}`)
+            .join("&");
+          const signature = await generateSignature(sortedParams);
+
+          // Build form data
+          const formData = new FormData();
+          Object.entries(params).forEach(([k, v]) => formData.append(k, v));
+          formData.append("api_key", cloudinaryApiKey(creds));
+          formData.append("signature", signature);
+
+          // Call explicit API to update resource
+          const response = await fetch(
+            `https://api.cloudinary.com/v1_1/${cloudinaryCloudName(creds)}/${resourceType}/explicit`,
+            {
+              method: "POST",
+              body: formData,
+            },
+          );
+
+          const result = await response.json();
+
+          if (response.ok) {
+            showToast("✅ Metadata pushed to Cloudinary!");
+            console.log("Cloudinary response:", result);
+            return true;
+          } else {
+            showToast("❌ " + (result.error?.message || "Push failed"));
+            console.error("Cloudinary error:", result);
+            return false;
+          }
+        } catch (e) {
+          showToast("❌ Error: " + e.message);
+          console.error("Push error:", e);
+          return false;
+        }
+      }
+
+      // Batch push all assets
+      async function pushAllMetadata() {
+        if (!isApiConfigured()) {
+          showToast("Configure API settings first");
+          showApiSettings();
+          return;
+        }
+
+        const localAssets = assets.filter((a) => a.local);
+        if (localAssets.length === 0) {
+          showToast("No local assets to push");
+          return;
+        }
+
+        if (
+          !confirm(
+            `Push metadata for ${localAssets.length} assets to Cloudinary?`,
+          )
+        )
+          return;
+
+        let success = 0;
+        let failed = 0;
+
+        for (const asset of localAssets) {
+          const ok = await pushMetadataToCloudinary(asset);
+          if (ok) success++;
+          else failed++;
+          await new Promise((r) => setTimeout(r, 500)); // Rate limit
+        }
+
+        showToast(`Done! ${success} pushed, ${failed} failed`);
+      }
+
+      // Batch push only the multi-selected assets
+      async function pushSelectedMetadata() {
+        if (!isApiConfigured()) {
+          showToast("Configure API settings first");
+          showApiSettings();
+          return;
+        }
+        const ids = Array.from(selectedAssetIds);
+        const targets = ids
+          .map((id) => assets.find((a) => a.id === id))
+          .filter(Boolean);
+        if (targets.length === 0) {
+          showToast("No assets selected");
+          return;
+        }
+        if (
+          !confirm(
+            `Push metadata for ${targets.length} selected asset(s) to Cloudinary?`,
+          )
+        )
+          return;
+
+        let success = 0;
+        let failed = 0;
+        for (const asset of targets) {
+          // pushMetadataToCloudinary requires asset.publicId. Skip locally
+          // staged entries that were never uploaded.
+          if (!asset.publicId) {
+            failed++;
+            console.warn(
+              "skip push: asset has no publicId (not uploaded yet)",
+              asset,
+            );
+            continue;
+          }
+          const ok = await pushMetadataToCloudinary(asset);
+          if (ok) success++;
+          else failed++;
+          await new Promise((r) => setTimeout(r, 500)); // Rate limit
+        }
+        showToast(
+          `Done! ${success} pushed, ${failed} failed (of ${targets.length} selected)`,
+        );
+      }
+
+      // Upload Modal functions
+      function hideUploadModal() {
+        document.getElementById("uploadModal").classList.remove("active");
+        document.getElementById("uploadProgress").style.display = "none";
+      }
+
+      // Strip extension + illegal chars → safe, human public_id.
+      function sanitizeName(name) {
+        return name
+          .replace(/\.[^.]+$/, "")
+          .replace(/[^a-z0-9._-]+/gi, "-")
+          .replace(/^-+|-+$/g, "")
+          .toLowerCase();
+      }
+
+      function _defaultUploadDescription(name) {
+        const words = String(name || "")
+          .replace(/\.[^.]+$/, "")
+          .replace(/[-_.]+/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+        return words ? words.charAt(0).toUpperCase() + words.slice(1) : "";
+      }
+
+      function _buildUploadMetadata(file, publicId, folder, description) {
+        const fullPublicId = _joinCloudPath(folder, publicId);
+        const format = String(file?.name || "").split(".").pop().toLowerCase();
+        const asset = {
+          id: publicId,
+          publicId: fullPublicId,
+          format,
+          type: file?.type?.startsWith("video") ? "video" : "image",
+          animated: ["gif", "webp"].includes(format),
+        };
+        const meta = parseMetadataFromAsset(asset);
+        const resolvedDescription =
+          String(description || "").trim() ||
+          _defaultUploadDescription(file?.name || publicId);
+        const context = [];
+        const clean = (value) => String(value).replace(/[|=]/g, " ").trim();
+        if (resolvedDescription) {
+          context.push(`alt=${clean(resolvedDescription)}`);
+          context.push(`caption=${clean(resolvedDescription)}`);
+        }
+        if (folder) context.push(`category=${clean(folder.split("/").pop())}`);
+        if (publicId) context.push(`custom_id=${clean(publicId)}`);
+        [
+          "content_unit_id",
+          "brand",
+          "domain",
+          "project",
+          "collection",
+          "slug",
+          "asset_role",
+          "variant",
+          "size",
+          "language",
+          "version",
+          "canonical_url",
+          "creator",
+          "rights_owner",
+          "license",
+          "publication_status",
+        ].forEach((key) => {
+          if (meta[key]) context.push(`${key}=${clean(meta[key])}`);
+        });
+        return { description: resolvedDescription, meta, context };
+      }
+
+      function refreshUploadMetadataPreview() {
+        const preview = document.getElementById("uploadMetadataPreview");
+        if (!preview) return;
+        const files = Array.from(
+          document.getElementById("uploadFile")?.files || [],
+        );
+        const editorEntry = _hasEditorCloudPayload()
+          ? _editorCloudPayload.files[0]
+          : null;
+        const file = files[0] ||
+          (editorEntry
+            ? { name: editorEntry.name || "asset", type: editorEntry.mime || "" }
+            : null);
+        const publicId =
+          document.getElementById("uploadPublicId")?.value.trim() ||
+          (file ? sanitizeName(file.name) : "");
+        const folder =
+          document.getElementById("uploadFolder")?.value.trim() || "";
+        const description =
+          document.getElementById("uploadDescription")?.value.trim() || "";
+        if (!file && !publicId) {
+          preview.textContent = "Select a file or enter a name and folder.";
+          return;
+        }
+        preview.textContent = _buildUploadMetadata(
+          file || { name: publicId },
+          publicId,
+          folder,
+          description,
+        ).context.join("\n");
+      }
+
+      // Track pending URL import
+      let _importUrlData = null;
+
+      function showUploadModal() {
+        if (!isApiConfigured()) {
+          showToast("Configure API settings first");
+          showApiSettings();
+          return;
+        }
+        const folderInput = document.getElementById("uploadFolder");
+        const hint = document.getElementById("uploadFolderHint");
+        // Priority: 1. active tree folder  2. editor bridge context  3. empty
+        const editorFolder = localStorage.getItem("cm_editor_folder") || "";
+        const editorName = localStorage.getItem("cm_editor_name") || "";
+        if (
+          currentFilter.startsWith("folder:") &&
+          currentFilter !== "folder:__root__"
+        ) {
+          const fp = currentFilter.slice(7);
+          folderInput.value = fp;
+          if (hint) hint.textContent = "— " + fp;
+        } else if (editorFolder) {
+          folderInput.value = editorFolder;
+          if (hint) hint.textContent = "— " + editorFolder + " (from editor)";
+        } else {
+          if (hint) hint.textContent = "";
+        }
+        // Pre-fill name from editor context when no file chosen yet
+        const idInput = document.getElementById("uploadPublicId");
+        const idHint = document.getElementById("uploadIdHint");
+        const btn = document.getElementById("uploadBtn");
+        if (editorName && idInput && !idInput.value) {
+          idInput.value = editorName;
+          idInput.disabled = false;
+          if (idHint) idHint.textContent = "(from editor)";
+        }
+        if (_hasEditorCloudPayload()) {
+          const list = document.getElementById("uploadFileList");
+          const count = _editorCloudPayload.files.length;
+          if (list) {
+            list.textContent =
+              "📦 From Smart Editor: " +
+              count +
+              " file(s) — " +
+              _editorCloudPayload.files
+                .slice(0, 3)
+                .map((f) => f.relativePath || f.name)
+                .join(", ") +
+              (count > 3 ? "…" : "");
+          }
+          const first = _editorCloudPayload.files[0];
+          if (first && count === 1 && idInput) {
+            idInput.value = sanitizeName(
+              first.name || first.relativePath || "asset",
+            );
+            idInput.disabled = false;
+            if (idHint) idHint.textContent = "(from Smart Editor)";
+          } else if (idInput && count > 1) {
+            idInput.value = "";
+            idInput.disabled = true;
+            if (idHint) idHint.textContent = "(multi-file payload)";
+          }
+          if (btn) btn.textContent = "☁️ Upload editor payload";
+        }
+
+        const descriptionInput = document.getElementById("uploadDescription");
+        const firstEditorFile = _hasEditorCloudPayload()
+          ? _editorCloudPayload.files[0]
+          : null;
+        if (descriptionInput && !descriptionInput.value && firstEditorFile) {
+          descriptionInput.value = _defaultUploadDescription(
+            firstEditorFile.name || firstEditorFile.relativePath || "asset",
+          );
+        }
+
+        // Reset import state
+        _importUrlData = null;
+        if (btn && !_hasEditorCloudPayload()) {
+          btn.textContent = "⬆️ Upload";
+        }
+        const imp = document.getElementById("importUrl");
+        const stat = document.getElementById("importUrlStatus");
+        if (imp) imp.value = "";
+        if (stat) {
+          stat.style.display = "none";
+        }
+        refreshUploadMetadataPreview();
+        document.getElementById("uploadModal").classList.add("active");
+      }
+
+      function onImportUrlChange(url) {
+        const stat = document.getElementById("importUrlStatus");
+        const btn = document.getElementById("uploadBtn");
+        if (!url.trim()) {
+          _importUrlData = null;
+          stat.style.display = "none";
+          btn.textContent = "⬆️ Upload";
+          return;
+        }
+        const p = parseCloudinaryUrl(url.trim());
+        if (!p) {
+          _importUrlData = null;
+          stat.style.display = "block";
+          stat.style.color = "var(--danger)";
+          stat.textContent = "⚠️ Not a valid Cloudinary URL";
+          btn.textContent = "⬆️ Upload";
+          return;
+        }
+        _importUrlData = { url: url.trim(), parsed: p };
+        // Fill name + folder
+        document.getElementById("uploadPublicId").value = p.filename;
+        document.getElementById("uploadPublicId").disabled = false;
+        document.getElementById("uploadFolder").value = p.folder;
+        const hint = document.getElementById("uploadFolderHint");
+        if (hint) hint.textContent = p.folder ? "— " + p.folder : "";
+        // Auto-derive tags from path + filename
+        const mock = {
+          publicId: p.publicId,
+          id: p.filename,
+          format: p.format,
+          type: p.type,
+          url: url.trim(),
+          animated: p.format === "gif",
+        };
+        const meta = parseMetadataFromAsset(mock);
+        const autoTags = [
+          meta.brand,
+          meta.project,
+          meta.asset_role,
+          meta.variant,
+        ]
+          .filter(Boolean)
+          .filter((v, i, a) => a.indexOf(v) === i);
+        document.getElementById("uploadTags").value = autoTags.join(", ");
+        document.getElementById("uploadDescription").value =
+          _defaultUploadDescription(p.filename);
+        refreshUploadMetadataPreview();
+        const hint2 = document.getElementById("uploadIdHint");
+        if (hint2) hint2.textContent = "(from URL)";
+        stat.style.display = "block";
+        stat.style.color = "var(--muted)";
+        stat.textContent = "📁 " + p.publicId + "." + p.format + " — " + p.type;
+        btn.textContent = "☁️ Apply";
+      }
+      function onUploadFilesSelected() {
+        const files = document.getElementById("uploadFile").files;
+        const list = document.getElementById("uploadFileList");
+        const idInput = document.getElementById("uploadPublicId");
+        const idHint = document.getElementById("uploadIdHint");
+        if (!files || !files.length) {
+          list.textContent = "";
+          return;
+        }
+        if (files.length === 1) {
+          list.textContent = "📄 " + files[0].name;
+          idInput.disabled = false;
+          idInput.value = sanitizeName(files[0].name);
+          idHint.textContent = "(from file — editable)";
+          document.getElementById("uploadDescription").value =
+            _defaultUploadDescription(files[0].name);
+        } else {
+          list.innerHTML = Array.from(files)
+            .map((f) => "📄 " + f.name)
+            .join("<br>");
+          idInput.value = "";
+          idInput.disabled = true;
+          idHint.textContent = `(${files.length} files — each keeps its own name)`;
+          document.getElementById("uploadDescription").value = "";
+        }
+        refreshUploadMetadataPreview();
+      }
+
+      function _joinCloudPath() {
+        return Array.from(arguments)
+          .filter(Boolean)
+          .join("/")
+          .replace(/\/+/g, "/")
+          .replace(/^\/+|\/+$/g, "");
+      }
+
+      function _relativeFolderOf(path) {
+        const clean = String(path || "").replace(/^\/+|\/+$/g, "");
+        if (!clean || !clean.includes("/")) return "";
+        return clean.split("/").slice(0, -1).join("/");
+      }
+
+      function _fileFromEditorEntry(entry) {
+        const name =
+          entry.name ||
+          String(entry.relativePath || "asset.bin")
+            .split("/")
+            .pop();
+        const mime = entry.mime || "application/octet-stream";
+        if (entry.buffer) {
+          return new File([entry.buffer], name, { type: mime });
+        }
+        if (entry.text != null) {
+          const txt = String(entry.text);
+          if (entry.kind === "text" && /^<<binary:/i.test(txt.trim())) {
+            showToast(
+              "Binary placeholder received from Smart Editor; real file bytes are missing.",
+            );
+            return null;
+          }
+          return new File([txt], name, { type: mime });
+        }
+        return null;
+      }
+
+      async function setEditorCloudPayload(payload) {
+        const uploadUtils = await _cloudinaryUploadUtils;
+        const validation = uploadUtils.validateCloudinaryUploadPayload(payload);
+        if (!validation.ok) {
+          const message = `Rejected Smart Editor upload: ${validation.reason}`;
+          const list = document.getElementById("uploadFileList");
+          if (list) list.textContent = message;
+          showToast(message);
+          return;
+        }
+        _editorCloudPayload = payload;
+        const first = payload.files[0];
+        if (first) {
+          const relFolder = _relativeFolderOf(
+            first.relativePath || first.sourcePath || "",
+          );
+          const initialFolder = payload.targetFolder || relFolder;
+          if (initialFolder) localStorage.setItem("cm_editor_folder", initialFolder);
+          const cleanName = sanitizeName(first.name || "asset");
+          if (cleanName) localStorage.setItem("cm_editor_name", cleanName);
+        }
+        showToast(
+          `📦 ${payload.files.length} editor file(s) ready — drop on a Cloudinary folder`,
+        );
+        renderFolderTree();
+        if (payload.openUpload) showUploadModal();
+      }
+
+      async function uploadEditorPayloadToFolder(payload, folderPath) {
+        if (
+          !payload ||
+          !Array.isArray(payload.files) ||
+          !payload.files.length
+        ) {
+          showToast("No editor files to upload");
+          return;
+        }
+        if (!isApiConfigured()) {
+          showToast("Configure API settings first");
+          showApiSettings();
+          return;
+        }
+
+        const uploadUtils = await _cloudinaryUploadUtils;
+        const validation = uploadUtils.validateCloudinaryUploadPayload(payload);
+        if (!validation.ok) {
+          showToast(`Rejected Smart Editor upload: ${validation.reason}`);
+          return;
+        }
+        const selectedFolder = folderPath === "__root__" ? "" : folderPath || "";
+        const targetFolder = uploadUtils.normalizeCloudinaryPath(
+          selectedFolder || payload.targetFolder || "",
+        );
+        const creds = getApiCredentials();
+        const manualTags = (document.getElementById("uploadTags")?.value || "")
+          .split(",")
+          .map((t) => t.trim())
+          .filter(Boolean);
+        const tags = manualTags.length
+          ? manualTags
+          : ["smart-editor", "vfs-bridge"];
+        const description =
+          document.getElementById("uploadDescription")?.value.trim() || "";
+        const progress = document.getElementById("uploadProgress");
+        const btn = document.getElementById("uploadBtn");
+        if (progress) progress.style.display = "block";
+        if (btn) btn.disabled = true;
+
+        let done = 0;
+        let failed = 0;
+        let lastId = null;
+        try {
+          for (let i = 0; i < payload.files.length; i++) {
+            const entry = payload.files[i];
+            const file = _fileFromEditorEntry(entry);
+            if (!file) {
+              failed++;
+              continue;
+            }
+            const resolvedPath = uploadUtils.resolveCloudinaryAssetPath(
+              targetFolder,
+              entry.relativePath || file.name,
+            );
+            const folder = uploadUtils.cloudinaryFolderOf(resolvedPath);
+            const publicId = sanitizeName(file.name);
+            const newId = await uploadOneFile(
+              file,
+              publicId,
+              folder,
+              tags,
+              creds,
+              i + 1,
+              payload.files.length,
+              { description },
+            );
+            if (newId) {
+              done++;
+              lastId = newId;
+            } else {
+              failed++;
+            }
+          }
+          renderAll();
+          if (lastId) selectAsset(lastId);
+          if (done && targetFolder) addKnownFolder(targetFolder);
+          renderFolderTree();
+          try {
+            _postEditorMessage(
+              "cloud:upload-done",
+              {
+                source: "cloudinary-manager",
+                done,
+                failed,
+                folder: targetFolder,
+              },
+            );
+          } catch (_) {}
+          showToast(
+            failed
+              ? `Uploaded ${done}, ${failed} failed`
+              : `✅ Uploaded ${done} editor file(s)`,
+          );
+          if (!failed) {
+            _editorCloudPayload = null;
+            hideUploadModal();
+            renderFolderTree();
+          }
+        } finally {
+          if (btn) btn.disabled = false;
+          if (progress) progress.style.display = "none";
+        }
+      }
+
+      async function uploadToCloudinary() {
+        // If a URL was pasted for import, register it locally
+        if (_importUrlData) {
+          const { url, parsed: p } = _importUrlData;
+          const tags = document
+            .getElementById("uploadTags")
+            .value.split(",")
+            .map((t) => t.trim())
+            .filter(Boolean);
+          const newAsset = {
+            id: p.filename,
+            publicId: p.publicId,
+            version: p.version,
+            type: p.type,
+            format: p.format,
+            url,
+            tags,
+            description: "",
+            category: p.folder.split("/").pop() || "",
+            animated: p.format === "gif",
+            local: true,
+          };
+          const existing = assets.findIndex((a) => a.publicId === p.publicId);
+          if (existing >= 0)
+            assets[existing] = { ...assets[existing], ...newAsset };
+          else assets.push(newAsset);
+          saveLocalAssets();
+          renderAll();
+          hideUploadModal();
+          selectAsset(newAsset.id);
+          _importUrlData = null;
+          showToast("✅ Asset registered from URL");
+          return;
+        }
+        const fileInput = document.getElementById("uploadFile");
+        const files = Array.from(fileInput.files || []);
+        if (!files.length && _hasEditorCloudPayload()) {
+          const targetFolder = document
+            .getElementById("uploadFolder")
+            .value.trim();
+          await uploadEditorPayloadToFolder(
+            _editorCloudPayload,
+            targetFolder || "__root__",
+          );
+          return;
+        }
+        if (!files.length) {
+          showToast("Please select a file");
+          return;
+        }
+
+        const creds = getApiCredentials();
+        const singleId = document.getElementById("uploadPublicId").value.trim();
+        const folder = document.getElementById("uploadFolder").value.trim();
+        const tags = document
+          .getElementById("uploadTags")
+          .value.split(",")
+          .map((t) => t.trim())
+          .filter(Boolean);
+        const description = document
+          .getElementById("uploadDescription")
+          .value.trim();
+
+        document.getElementById("uploadProgress").style.display = "block";
+        document.getElementById("uploadBtn").disabled = true;
+        let done = 0,
+          failCount = 0,
+          lastId = null;
+        try {
+          for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+            const pid =
+              files.length === 1
+                ? singleId || sanitizeName(file.name)
+                : sanitizeName(file.name);
+            const newId = await uploadOneFile(
+              file,
+              pid,
+              folder,
+              tags,
+              creds,
+              i + 1,
+              files.length,
+              { description },
+            );
+            if (newId) {
+              done++;
+              lastId = newId;
+            } else failCount++;
+          }
+          renderAll();
+          if (lastId) selectAsset(lastId);
+          if (failCount === 0) {
+            hideUploadModal();
+            showToast(`✅ Uploaded ${done} file(s)`);
+          } else {
+            showToast(`Uploaded ${done}, ${failCount} failed`);
+          }
+          fileInput.value = "";
+          document.getElementById("uploadFileList").textContent = "";
+          document.getElementById("uploadPublicId").value = "";
+          document.getElementById("uploadPublicId").disabled = false;
+          // Reset import URL state
+          const importEl = document.getElementById("importUrl");
+          if (importEl) importEl.value = "";
+          const statEl = document.getElementById("importUrlStatus");
+          if (statEl) statEl.style.display = "none";
+          _importUrlData = null;
+          const btn = document.getElementById("uploadBtn");
+          if (btn) btn.textContent = "⬆️ Upload";
+        } finally {
+          document.getElementById("uploadBtn").disabled = false;
+          document.getElementById("uploadProgress").style.display = "none";
+        }
+      }
+
+      // Upload a single file; returns the new asset id on success, else false.
+      async function uploadOneFile(
+        file,
+        publicId,
+        folder,
+        tags,
+        creds,
+        idx,
+        total,
+        options,
+      ) {
+        const timestamp = Math.floor(Date.now() / 1000);
+        const uploadUtils = await _cloudinaryUploadUtils;
+        const fileInfo = uploadUtils.classifyCloudinaryFile(file);
+        const resourceType = fileInfo.uploadResourceType;
+
+        const params = { timestamp };
+        if (publicId) params.public_id = publicId;
+        if (folder) params.folder = folder;
+        if (tags.length > 0) params.tags = tags.join(",");
+        const uploadMeta = _buildUploadMetadata(
+          file,
+          publicId,
+          folder,
+          options?.description,
+        );
+        if (uploadMeta.context.length > 0) {
+          params.context = uploadMeta.context.join("|");
+        }
+        const sortedParams = Object.keys(params)
+          .sort()
+          .map((k) => `${k}=${params[k]}`)
+          .join("&");
+        const signature = await generateSignature(
+          sortedParams,
+          creds.apiSecret,
+        );
+
+        const formData = new FormData();
+        formData.append("file", file);
+        formData.append("api_key", cloudinaryApiKey(creds));
+        formData.append("timestamp", timestamp);
+        formData.append("signature", signature);
+        if (publicId) formData.append("public_id", publicId);
+        if (folder) formData.append("folder", folder);
+        if (tags.length > 0) formData.append("tags", tags.join(","));
+        if (params.context) formData.append("context", params.context);
+
+        try {
+          const timestamp = Math.floor(Date.now() / 1000);
+          uploadUtils = await _cloudinaryUploadUtils;
+          const fileInfo = uploadUtils.classifyCloudinaryFile(file);
+          resourceType = fileInfo.uploadResourceType;
+
+          const params = { timestamp };
+          if (publicId) params.public_id = publicId;
+          if (folder) params.folder = folder;
+          if (tags.length > 0) params.tags = tags.join(",");
+          const uploadMeta = _buildUploadMetadata(
+            file,
+            publicId,
+            folder,
+            options?.description,
+          );
+          if (uploadMeta.context.length > 0) {
+            params.context = uploadMeta.context.join("|");
+          }
+          const sortedParams = Object.keys(params)
+            .sort()
+            .map((k) => `${k}=${params[k]}`)
+            .join("&");
+          const signature = await generateSignature(sortedParams);
+
+          const formData = new FormData();
+          formData.append("file", file);
+          formData.append("api_key", cloudinaryApiKey(creds));
+          formData.append("timestamp", timestamp);
+          formData.append("signature", signature);
+          if (publicId) formData.append("public_id", publicId);
+          if (folder) formData.append("folder", folder);
+          if (tags.length > 0) formData.append("tags", tags.join(","));
+          if (params.context) formData.append("context", params.context);
+
+          const response = await new Promise((resolve, reject) => {
+            const xhr = new XMLHttpRequest();
+            xhr.upload.addEventListener("progress", (e) => {
+              if (e.lengthComputable) {
+                const percent = Math.round((e.loaded / e.total) * 100);
+                document.getElementById("uploadPercent").textContent =
+                  `${idx}/${total} · ${percent}%`;
+                document.getElementById("uploadBar").style.width =
+                  percent + "%";
+              }
+            });
+            xhr.onload = () =>
+              resolve({
+                ok: xhr.status >= 200 && xhr.status < 300,
+                status: xhr.status,
+                data: uploadUtils.parseCloudinaryResponse(xhr.responseText),
+              });
+            xhr.onerror = () => reject(new Error("Upload failed"));
+            xhr.open(
+              "POST",
+              `https://api.cloudinary.com/v1_1/${cloudinaryCloudName(creds)}/${resourceType}/upload`,
+            );
+            xhr.send(formData);
+          });
+          if (response.ok) {
+            const r = response.data;
+            const newAsset = {
+              id: r.public_id.split("/").pop(),
+              publicId: r.public_id,
+              version: "v" + r.version,
+              type: r.resource_type,
+              format: (
+                r.format ||
+                file.name.split(".").pop() ||
+                "raw"
+              ).toLowerCase(),
+              url: r.secure_url,
+              tags: r.tags || [],
+              description: uploadMeta.description,
+              category: folder ? folder.split("/").pop() : "",
+              meta: uploadMeta.meta,
+              width: r.width,
+              height: r.height,
+              animated: (r.format || "").toLowerCase() === "gif",
+              local: true,
+            };
+            assets.push(newAsset);
+            saveLocalAssets();
+            return newAsset.id;
+          } else {
+            const message = uploadUtils.cloudinaryUploadError(
+              response.data,
+              response.status,
+              file,
+            );
+            const list = document.getElementById("uploadFileList");
+            if (list) list.textContent = "❌ " + message;
+            console.error("[Cloudinary upload rejected]", {
+              status: response.status,
+              file: file.name,
+              size: file.size,
+              mimeType: fileInfo.mimeType,
+              expectedResourceType: fileInfo.expectedResourceType,
+              uploadResourceType: resourceType,
+              error: response.data?.error?.message || response.data?.message,
+            });
+            showToast("❌ " + message);
+            return false;
+          }
+        } catch (e) {
+          uploadUtils = uploadUtils || (await _cloudinaryUploadUtils);
+          const diagnostic = uploadUtils.createUploadDiagnostic({
+            file,
+            folder,
+            resourceType,
+            status: 0,
+            data: { error: { message: e.message } },
+          });
+          const message = [
+            `File: ${diagnostic.filename}`,
+            `MIME: ${diagnostic.mimeType}`,
+            `Bytes: ${diagnostic.byteSize}`,
+            `Folder: ${diagnostic.resolvedTargetFolder || "(root)"}`,
+            `Resource: ${diagnostic.resourceType}`,
+            `HTTP: ${diagnostic.httpStatus}`,
+            `Cloudinary: ${diagnostic.cloudinaryMessage}`,
+          ].join("\n");
+          const list = document.getElementById("uploadFileList");
+          if (list) list.textContent = message;
+          console.error("[Cloudinary upload failed]", diagnostic);
+          showToast(`❌ ${diagnostic.filename}: ${diagnostic.cloudinaryMessage}`);
+          return false;
+        }
+      }
+
+      // Delete from Cloudinary (remote)
+      async function deleteFromCloudinary(asset) {
+        const creds = getApiCredentials();
+        if (!isApiConfigured()) {
+          showToast("Configure API settings first");
+          showApiSettings();
+          return false;
+        }
+
+        if (
+          !confirm(
+            `Delete "${asset.id}" from Cloudinary servers?\n\nThis is PERMANENT and cannot be undone!`,
+          )
+        ) {
+          return false;
+        }
+
+        showToast("Deleting from Cloudinary...");
+
+        try {
+          const timestamp = Math.floor(Date.now() / 1000);
+          const resourceType = resType(asset);
+
+          const params = {
+            public_id: asset.publicId,
+            timestamp: timestamp,
+          };
+
+          const sortedParams = Object.keys(params)
+            .sort()
+            .map((k) => `${k}=${params[k]}`)
+            .join("&");
+          const signature = await generateSignature(sortedParams);
+
+          const formData = new FormData();
+          formData.append("public_id", asset.publicId);
+          formData.append("timestamp", timestamp);
+          formData.append("api_key", cloudinaryApiKey(creds));
+          formData.append("signature", signature);
+
+          const response = await fetch(
+            `https://api.cloudinary.com/v1_1/${cloudinaryCloudName(creds)}/${resourceType}/destroy`,
+            {
+              method: "POST",
+              body: formData,
+            },
+          );
+
+          const result = await response.json();
+
+          if (result.result === "ok") {
+            // Remove from local list + tombstone so JSON seed can't revive it
+            addTombstone(asset.publicId);
+            assets = assets.filter((a) => a.id !== asset.id);
+            saveLocalAssets();
+            selectedAsset = null;
+            renderAll();
+            renderDetails();
+            showToast("✅ Deleted from Cloudinary!");
+            return true;
+          } else {
+            showToast(
+              "❌ " +
+                (result.error?.message || result.result || "Delete failed"),
+            );
+            return false;
+          }
+        } catch (e) {
+          showToast("❌ Error: " + e.message);
+          return false;
+        }
+      }
+
+      // Init
+      loadAssets();
+      updateApiStatus();
+
+      // ── Smart-Editor bridge ───────────────────────────────────────────
+      // When embedded as the ☁️ Cloud preview tab in smart-editor.html this
+      // manager receives `editor:context` messages and fires `cloud:ready`
+      // on startup so the editor knows it can send context immediately.
+      //
+      // Received: { type:"editor:context", uploadFolder, uploadName, normalisedFile }
+      //   → pre-fills the Upload modal's Folder + Name fields.
+      //
+      // Sent on asset card click (via selectAsset patch below):
+      //   { type:"cloud:select", publicId, url, format }
+
+      const _secureFrameMessaging = import("./shared/smart-frame-messaging.js");
+
+      async function _postEditorMessage(type, payload = {}, requestId) {
+        try {
+          const messaging = await _secureFrameMessaging;
+          messaging.postParentMessage(type, payload, requestId);
+          return true;
+        } catch (error) {
+          console.warn("[cloudinary] rejected editor send:", error.message);
+          return false;
+        }
+      }
+
+      // ── Brand asset plan handler ──────────────────────────────────────────
+      // Receives a "smart:brand-asset-plan" message. For each checked row we
+      // pre-fill the upload folder + name fields so the user can upload the
+      // matching file with the correct destination already set.
+      // Stores the full plan on window.__brandAssetPlan for batch review.
+      function _handleBrandAssetPlan(plan) {
+        window.__brandAssetPlan = plan;
+
+        // Pre-configure the first checked row as the active upload destination.
+        const firstChecked = plan.find((r) => r.checked !== false);
+        if (firstChecked) {
+          const folder = firstChecked.targetFolder || "";
+          const name = firstChecked.filename || "";
+          if (folder) {
+            localStorage.setItem("cm_editor_folder", folder);
+            const fi = document.getElementById("uploadFolder");
+            if (fi) fi.value = folder;
+            const hi = document.getElementById("uploadFolderHint");
+            if (hi) hi.textContent = "— " + folder;
+          }
+          if (name) {
+            localStorage.setItem("cm_editor_name", name);
+            const ni = document.getElementById("uploadPublicId");
+            if (ni && !ni.value) {
+              ni.value = name;
+              ni.disabled = false;
+            }
+          }
+        }
+
+        // Toast summary.
+        const checkedCount = plan.filter((r) => r.checked !== false).length;
+        if (typeof showToast === "function") {
+          showToast(
+            "\uD83C\uDFF7\uFE0F Brand plan received: " +
+              checkedCount +
+              " of " +
+              plan.length +
+              " rows checked",
+          );
+        }
+
+        // Acknowledge back to the parent frame.
+        try {
+          _postEditorMessage(
+            "smart:brand-asset-plan-ack",
+            {
+              source: "cloudinary-manager",
+              checked: checkedCount,
+              total: plan.length,
+            },
+          );
+        } catch (_) {}
+      }
+      (async function setupSmartEditorCloudBridge() {
+        // Only active when embedded in a parent frame.
+        if (window.self === window.top) return;
+        const messaging = await _secureFrameMessaging;
+
+        // Announce readiness so the editor can fire its first context.
+        try {
+          _postEditorMessage("cloud:ready", { source: "cloudinary-manager" });
+        } catch (_) {}
+
+        window.addEventListener("message", (ev) => {
+          let result;
+          try {
+            result = messaging.validateMessageEvent(ev, {
+              expectedSource: window.parent,
+              expectedOrigin: messaging.expectedParentOrigin(),
+              allowedTypes: new Set([
+                "editor:cloud-payload",
+                "smart:brand-asset-plan",
+                "editor:context",
+                "smart:cloud-registry-request",
+              ]),
+            });
+          } catch (error) {
+            console.warn("[cloudinary] rejected editor message:", error.message);
+            return;
+          }
+          if (!result.ok) {
+            if (ev.source === window.parent)
+              console.warn("[cloudinary] rejected editor message:", result.reason);
+            return;
+          }
+          const m = {
+            type: result.envelope.type,
+            requestId: result.envelope.requestId,
+            ...result.envelope.payload,
+          };
+
+          if (m.type === "cloudinary-upload-files") {
+            setEditorCloudPayload(result.envelope.payload);
+            return;
+          }
+
+          // ── smart:brand-asset-plan ─────────────────────────────────────────
+          // Smart Brand Editor sends a structured plan describing target folders
+          // and filenames.  We pre-configure the upload destination for each
+          // checked row, store the plan for the review table, and acknowledge.
+          if (m.type === "smart:brand-asset-plan" && Array.isArray(m.plan)) {
+            _handleBrandAssetPlan(m.plan);
+            return;
+          }
+
+          if (m.type !== "editor:context") return;
+
+          // Pre-fill Upload modal fields when it opens.
+          if (m.uploadFolder) {
+            localStorage.setItem("cm_editor_folder", m.uploadFolder);
+            const fi = document.getElementById("uploadFolder");
+            if (fi) fi.value = m.uploadFolder;
+            const hi = document.getElementById("uploadFolderHint");
+            if (hi) hi.textContent = "— " + m.uploadFolder;
+          }
+          if (m.uploadName) {
+            localStorage.setItem("cm_editor_name", m.uploadName);
+            const ni = document.getElementById("uploadPublicId");
+            if (ni && !ni.value) {
+              ni.value = m.uploadName;
+              ni.disabled = false;
+            }
+          }
+        });
+
+        // Patch selectAsset: when the user clicks a card, also notify the editor.
+        const _origSelect = window.selectAsset;
+        window.selectAsset = function (id) {
+          if (typeof _origSelect === "function") _origSelect(id);
+          const a =
+            assets &&
+            assets.find(function (x) {
+              return x.id === id;
+            });
+          if (!a) return;
+          try {
+            _postEditorMessage(
+              "cloud:select",
+              {
+                source: "cloudinary-manager",
+                publicId: a.publicId,
+                url: a.url,
+                format: a.format || "",
+              },
+            );
+          } catch (_) {}
+        };
+      })();
+
+      // Live-sync: when another widget (e.g. clipboard-manager.js sprite
+      // upload) writes to cloudinary-assets-local in this same origin,
+      // refresh the grid so the new asset appears without manual reload.
+      window.addEventListener("storage", (e) => {
+        if (e.key === "cloudinary-assets-local") {
+          loadAssets();
+        }
+      });
+
+      // Keyboard shortcuts - Del key to delete selected asset
+      document.addEventListener("keydown", async (e) => {
+        // Don't trigger if typing in input/textarea
+        if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")
+          return;
+
+        if ((e.key === "Delete" || e.key === "Backspace") && selectedAsset) {
+          e.preventDefault();
+          const deleted = await deleteFromCloudinary(selectedAsset);
+          if (deleted) {
+            // Thumbnail list already updated in deleteFromCloudinary
+            showToast("🗑️ Asset deleted with Del key");
+          }
+        }
+      });
+
+      // Portal context detection
+      (function () {
+        if (window.parent !== window) {
+          document.body.classList.add("in-portal");
+        } else {
+          document.body.classList.add("detached-mode");
+        }
+      })();
+
+      // ========== FOLDER GENERATOR ==========
+      function showFolderModal() {
+        const baseInput = document.getElementById("folderBase");
+        const savedBase = localStorage.getItem("cm_pref_folderBase");
+        if (savedBase) baseInput.value = savedBase;
+        if (
+          currentFilter.startsWith("folder:") &&
+          currentFilter !== "folder:__root__"
+        ) {
+          const selectedPath = currentFilter.slice(7).replace(/^\/+|\/+$/g, "");
+          const brandRoot = selectedPath.match(/^(.*?assets\/brand)(?:\/|$)/i);
+          if (brandRoot) baseInput.value = brandRoot[1];
+        }
+        let savedGroups = null;
+        try {
+          savedGroups = JSON.parse(
+            localStorage.getItem("cm_pref_folderGroups") || "null",
+          );
+        } catch (_) {
+          localStorage.removeItem("cm_pref_folderGroups");
+        }
+        document
+          .querySelectorAll("#folderGroupChoices input[type='checkbox']")
+          .forEach((checkbox) => {
+            checkbox.checked = !Array.isArray(savedGroups) || savedGroups.includes(checkbox.value);
+          });
+        const checkedPlanRows = Array.isArray(window.__brandAssetPlan)
+          ? window.__brandAssetPlan.filter(
+              (row) => row.checked !== false && row.targetFolder,
+            )
+          : [];
+        document.getElementById("folderPlanStatus").textContent = checkedPlanRows.length
+          ? `Connected Brand plan: ${checkedPlanRows.length} checked destination(s) will be used.`
+          : "No connected Brand plan — canonical Media-Forge defaults will be used.";
+        document.getElementById("folderPathsOutput").style.display = "none";
+        document.getElementById("copyFolderPathsBtn").style.display = "none";
+        document.getElementById("folderModal").classList.add("active");
+      }
+      function hideFolderModal() {
+        document.getElementById("folderModal").classList.remove("active");
+      }
+
+      async function generateFolderPaths() {
+        const folderPlanUtils = await _brandFolderPlanUtils;
+        const base = folderPlanUtils.normaliseManagedFolder(
+          document.getElementById("folderBase").value,
+        );
+        if (!base) {
+          showToast("Enter a safe relative base folder");
+          return;
+        }
+        const selectedGroups = Array.from(
+          document.querySelectorAll(
+            "#folderGroupChoices input[type='checkbox']:checked",
+          ),
+          (checkbox) => checkbox.value,
+        );
+        localStorage.setItem("cm_pref_folderBase", base);
+        localStorage.setItem(
+          "cm_pref_folderGroups",
+          JSON.stringify(selectedGroups),
+        );
+
+        const planPaths = Array.isArray(window.__brandAssetPlan)
+          ? window.__brandAssetPlan.filter(
+              (row) => row.checked !== false && row.targetFolder,
+            )
+          : [];
+        const paths = folderPlanUtils.createBrandFolderPaths({
+          base,
+          selectedGroups,
+          brandPlan: planPaths,
+        });
+        if (!paths.length) {
+          showToast("Select an asset group or connect a checked Brand plan");
+          return;
+        }
+        document.getElementById("folderPathsText").value = paths
+          .map((path) => `${path}/`)
+          .join("\n");
+        document.getElementById("folderPathsOutput").style.display = "block";
+        document.getElementById("copyFolderPathsBtn").style.display = "";
+        addKnownFolder(base);
+        paths.forEach(addKnownFolder);
+        renderFolderTree();
+        filterByFolder(base);
+        showToast(
+          planPaths.length
+            ? "📁 Connected Brand plan added to tree"
+            : "📁 Media-Forge brand folders added to tree",
+        );
+      }
+      function copyFolderPaths() {
+        navigator.clipboard
+          .writeText(document.getElementById("folderPathsText").value)
+          .then(() => showToast("Folder paths copied!"));
+      }
+
+      // ========== BATCH METADATA ==========
+      let _batchFolder = "";
+
+      function showBatchMetaModal() {
+        if (
+          !currentFilter.startsWith("folder:") ||
+          currentFilter === "folder:__root__"
+        ) {
+          showToast("Select a folder in the tree first");
+          return;
+        }
+        _batchFolder = currentFilter.slice(7);
+        document.getElementById("batchFolderPath").textContent = _batchFolder;
+        const count = assets.filter(
+          (a) => a.publicId && a.publicId.startsWith(_batchFolder + "/"),
+        ).length;
+        document.getElementById("batchAssetCount").textContent =
+          count + " asset" + (count !== 1 ? "s" : "") + " in this folder";
+        // Auto-suggest role from last segment if known
+        const lastSeg = _batchFolder.split("/").pop();
+        const knownRoles = [
+          "og",
+          "logo",
+          "icon",
+          "banner",
+          "hero",
+          "card",
+          "thumb",
+          "yt-thumb",
+          "poster",
+          "demo",
+          "tutorial",
+          "screenshot",
+          "avatar",
+          "cover",
+          "social-square",
+          "social-vertical",
+        ];
+        const roleEl = document.getElementById("batchRole");
+        if (knownRoles.includes(lastSeg)) roleEl.value = lastSeg;
+        // Restore saved prefs (only if field is empty)
+        ["batchTags", "batchCategory", "batchVariant", "batchLang"].forEach(
+          (id) => {
+            const v = localStorage.getItem("cm_pref_" + id);
+            const el = document.getElementById(id);
+            if (v !== null && el && !el.value) el.value = v;
+          },
+        );
+        document.getElementById("batchMetaModal").classList.add("active");
+      }
+
+      function hideBatchMetaModal() {
+        document.getElementById("batchMetaModal").classList.remove("active");
+      }
+
+      async function applyBatchMetadata() {
+        [
+          "batchTags",
+          "batchCategory",
+          "batchRole",
+          "batchVariant",
+          "batchLang",
+        ].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) localStorage.setItem("cm_pref_" + id, el.value);
+        });
+        const creds = getApiCredentials();
+        if (!isApiConfigured()) {
+          showToast("Configure API settings first");
+          showApiSettings();
+          return;
+        }
+        const newTags = (
+          document.getElementById("batchTags").value.trim() || ""
+        )
+          .split(",")
+          .map((t) => t.trim())
+          .filter(Boolean);
+        const category = document.getElementById("batchCategory").value.trim();
+        const role = document.getElementById("batchRole").value.trim();
+        const variant = document.getElementById("batchVariant").value.trim();
+        const lang = document.getElementById("batchLang").value.trim();
+        const targets = assets.filter(
+          (a) => a.publicId && a.publicId.startsWith(_batchFolder + "/"),
+        );
+        if (targets.length === 0) {
+          showToast("No assets in this folder");
+          return;
+        }
+        if (
+          !confirm(
+            `Push metadata to ${targets.length} asset(s) in "${_batchFolder}"?`,
+          )
+        )
+          return;
+        showToast(`Pushing to ${targets.length} asset(s)…`);
+        let ok = 0,
+          fail = 0;
+        for (const asset of targets) {
+          try {
+            const ts = Math.floor(Date.now() / 1000);
+            const rt = resType(asset);
+            const allTags = [...new Set([...(asset.tags || []), ...newTags])];
+            const params = {
+              public_id: asset.publicId,
+              timestamp: ts,
+              type: "upload",
+            };
+            if (allTags.length) params.tags = allTags.join(",");
+            const ctx = [];
+            if (asset.description)
+              ctx.push(`alt=${asset.description.replace(/[|=]/g, " ")}`);
+            if (category) ctx.push(`category=${category}`);
+            if (role) ctx.push(`asset_role=${role}`);
+            if (variant) ctx.push(`variant=${variant}`);
+            if (lang) ctx.push(`lang=${lang}`);
+            if (ctx.length) params.context = ctx.join("|");
+            const sig = await generateSignature(
+              Object.keys(params)
+                .sort()
+                .map((k) => `${k}=${params[k]}`)
+                .join("&"),
+            );
+            const fd = new FormData();
+            Object.entries(params).forEach(([k, v]) => fd.append(k, v));
+            fd.append("api_key", cloudinaryApiKey(creds));
+            fd.append("signature", sig);
+            const res = await fetch(
+              `https://api.cloudinary.com/v1_1/${cloudinaryCloudName(creds)}/${rt}/explicit`,
+              { method: "POST", body: fd },
+            );
+            if (res.ok) {
+              const i = assets.findIndex((a) => a.id === asset.id);
+              if (i !== -1) {
+                if (newTags.length) assets[i].tags = allTags;
+                if (category) assets[i].category = category;
+              }
+              ok++;
+            } else {
+              const r = await res.json();
+              fail++;
+              console.error("Batch push:", r);
+            }
+          } catch (e) {
+            fail++;
+            console.error(e);
+          }
+        }
+        saveLocalAssets();
+        hideBatchMetaModal();
+        renderAll();
+        showToast(`✅ ${ok} updated${fail ? ", " + fail + " failed" : ""}`);
+      }
+
+      // ========== SMART RENAME ==========
+      let _smartRenamePendingAsset = null;
+      let _smartNameUploadMode = false;
+
+      // Open the Smart Name builder to construct an upload file name.
+      function openSmartNameForUpload() {
+        const files = document.getElementById("uploadFile").files;
+        const f = files && files[0];
+        const ext = f
+          ? (f.name.split(".").pop() || "webp").toLowerCase()
+          : "webp";
+        _smartNameUploadMode = true;
+        _smartRenamePendingAsset = {
+          publicId: "",
+          id: f ? sanitizeName(f.name) : "asset",
+          format: ext,
+          animated: ext === "gif",
+          width: 0,
+          height: 0,
+          url: "",
+        };
+        ["rnBrand", "rnProject", "rnLang", "rnVersion"].forEach((id) => {
+          const v = localStorage.getItem("cm_pref_" + id);
+          const el = document.getElementById(id);
+          if (v !== null && el) el.value = v;
+        });
+        document.getElementById("rnSlug").value = f ? sanitizeName(f.name) : "";
+        document.getElementById("rnVariant").value =
+          ext === "gif" ? "animated" : "fixed";
+        document.getElementById("rnSize").value = "";
+        document.getElementById("rnPreviewBox").style.display = "none";
+        document.getElementById("rnCopyBtn").style.display = "none";
+        document.getElementById("rnApplyBtn").style.display = "none";
+        document.getElementById("rnUseUploadBtn").style.display = "none";
+        document.getElementById("renameModal").classList.add("active");
+      }
+
+      function useSmartNameForUpload() {
+        const filename = document.getElementById("rnFilename").textContent;
+        const base = filename.replace(/\.[^.]+$/, "");
+        const idInput = document.getElementById("uploadPublicId");
+        idInput.disabled = false;
+        idInput.value = base;
+        hideRenameModal();
+        showToast("Name applied to upload");
+      }
+
+      function showSmartRenameModal() {
+        if (!selectedAsset) {
+          showToast("Select an asset first");
+          return;
+        }
+        _smartNameUploadMode = false;
+        _smartRenamePendingAsset = selectedAsset;
+        // Restore persistent fields then auto-fill from parsed publicId
+        ["rnBrand", "rnProject", "rnLang", "rnVersion"].forEach((id) => {
+          const v = localStorage.getItem("cm_pref_" + id);
+          const el = document.getElementById(id);
+          if (v !== null && el) el.value = v;
+        });
+        autoFillSmartName(selectedAsset);
+        document.getElementById("rnPreviewBox").style.display = "none";
+        document.getElementById("rnCopyBtn").style.display = "none";
+        document.getElementById("rnApplyBtn").style.display = "none";
+        document.getElementById("rnUseUploadBtn").style.display = "none";
+        document.getElementById("renameModal").classList.add("active");
+      }
+      function hideRenameModal() {
+        document.getElementById("renameModal").classList.remove("active");
+        _smartRenamePendingAsset = null;
+        _smartNameUploadMode = false;
+      }
+
+      // Auto-fill Smart Name fields by parsing the asset's existing publicId.
+      function autoFillSmartName(asset) {
+        if (!asset) return;
+        const derived = Object.fromEntries(
+          deriveStructuredContext(asset).map((kv) => {
+            const i = kv.indexOf("=");
+            return [kv.slice(0, i), kv.slice(i + 1)];
+          }),
+        );
+        // Brand
+        if (derived.brand) {
+          const sel = document.getElementById("rnBrand");
+          if (sel && [...sel.options].some((o) => o.value === derived.brand))
+            sel.value = derived.brand;
+        }
+        // Project
+        if (derived.project)
+          document.getElementById("rnProject").value = derived.project;
+        // Slug: extract from filename between brand-project- prefix and role suffix
+        const file = (asset.publicId || asset.id || "").split("/").pop();
+        const rolePattern = ASSET_ROLES.join("|");
+        const slugMatch = file.match(
+          new RegExp(`^[^-]+-[^-]+-(.+?)-(${rolePattern})-`, "i"),
+        );
+        if (slugMatch) document.getElementById("rnSlug").value = slugMatch[1];
+        else document.getElementById("rnSlug").value = sanitizeName(file);
+        // Role
+        if (derived.asset_role) {
+          const sel = document.getElementById("rnRole");
+          const custom = document.getElementById("rnRoleCustom");
+          if (
+            sel &&
+            [...sel.options].some((o) => o.value === derived.asset_role)
+          ) {
+            sel.value = derived.asset_role;
+            if (custom) custom.value = "";
+          } else if (custom) custom.value = derived.asset_role;
+        }
+        // Variant
+        if (derived.variant) {
+          const sel = document.getElementById("rnVariant");
+          if (sel && [...sel.options].some((o) => o.value === derived.variant))
+            sel.value = derived.variant;
+        }
+        // Size
+        if (derived.size || (asset.width && asset.height)) {
+          const s = derived.size || `${asset.width}x${asset.height}`;
+          const sel = document.getElementById("rnSize");
+          if (sel && [...sel.options].some((o) => o.value === s)) sel.value = s;
+          else if (sel) sel.value = "";
+        }
+        if (derived.language)
+          document.getElementById("rnLang").value = derived.language;
+        if (derived.version)
+          document.getElementById("rnVersion").value = derived.version;
+      }
+      function generateSmartName() {
+        const asset = _smartRenamePendingAsset;
+        if (!asset) return;
+        // Persist brand, project, lang, version
+        ["rnBrand", "rnProject", "rnLang", "rnVersion"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) localStorage.setItem("cm_pref_" + id, el.value);
+        });
+        const brand = document.getElementById("rnBrand").value;
+        const project = (
+          document.getElementById("rnProject").value.trim() || "project"
+        )
+          .toLowerCase()
+          .replace(/\s+/g, "-");
+        const slug = (document.getElementById("rnSlug").value.trim() || "asset")
+          .toLowerCase()
+          .replace(/\s+/g, "-");
+        const role =
+          document.getElementById("rnRoleCustom").value.trim() ||
+          document.getElementById("rnRole").value;
+        const variant = document.getElementById("rnVariant").value;
+        const lang = (
+          document.getElementById("rnLang").value.trim() || "en"
+        ).toLowerCase();
+        const ver = (
+          document.getElementById("rnVersion").value.trim() || "001"
+        ).replace(/^v/i, "");
+        const ext = (asset.format || "webp").toLowerCase();
+        let size = document.getElementById("rnSize").value;
+        if (!size && asset.width && asset.height)
+          size = `${asset.width}x${asset.height}`;
+        if (!size) size = "orig";
+        const filename = `${brand}-${project}-${slug}-${role}-${variant}-${size}-${lang}-v${ver}.${ext}`;
+        const folder = asset.publicId.includes("/")
+          ? asset.publicId.split("/").slice(0, -1).join("/") + "/"
+          : "";
+        const publicId = folder + filename.replace(`.${ext}`, "");
+        document.getElementById("rnFilename").textContent = filename;
+        document.getElementById("rnPublicId").textContent = publicId;
+        document.getElementById("rnPreviewBox").style.display = "block";
+        document.getElementById("rnCopyBtn").style.display = "";
+        document.getElementById("rnApplyBtn").style.display =
+          !_smartNameUploadMode && asset.publicId ? "" : "none";
+        document.getElementById("rnUseUploadBtn").style.display =
+          _smartNameUploadMode ? "" : "none";
+      }
+      function copySmartName() {
+        navigator.clipboard
+          .writeText(document.getElementById("rnFilename").textContent)
+          .then(() => showToast("Filename copied!"));
+      }
+      async function applySmartRename() {
+        const asset = _smartRenamePendingAsset;
+        if (!asset || !asset.publicId) {
+          showToast("No public_id to rename");
+          return;
+        }
+        const newPublicId = document.getElementById("rnPublicId").textContent;
+        const ok = await renameAssetTo(asset, newPublicId);
+        if (ok) hideRenameModal();
+      }
+
+      // Inline rename from the details panel name field.
+      async function renameAssetInline() {
+        const asset = selectedAsset;
+        if (!asset || !asset.publicId) {
+          showToast("Select an asset first");
+          return;
+        }
+        const inp = document.getElementById("inlineNameInput");
+        const newName = (inp.value || "").trim().replace(/[\\<>:"|?*]/g, "-");
+        if (!newName) {
+          showToast("Name cannot be empty");
+          return;
+        }
+        const folder = asset.publicId.includes("/")
+          ? asset.publicId.split("/").slice(0, -1).join("/") + "/"
+          : "";
+        await renameAssetTo(asset, folder + newName);
+      }
+
+      // Shared rename core used by inline + Smart Name modal.
+      async function renameAssetTo(asset, newPublicId) {
+        const creds = getApiCredentials();
+        if (!isApiConfigured()) {
+          showToast("Configure API settings first");
+          showApiSettings();
+          return false;
+        }
+        if (!newPublicId || newPublicId === asset.publicId) {
+          showToast("No change in name");
+          return false;
+        }
+        if (
+          !confirm(
+            `Rename on Cloudinary?\n\nFrom: ${asset.publicId}\nTo:   ${newPublicId}`,
+          )
+        )
+          return false;
+        showToast("Renaming...");
+        const oldPid = asset.publicId;
+        try {
+          const timestamp = Math.floor(Date.now() / 1000);
+          const rt = resType(asset);
+          const params = {
+            from_public_id: oldPid,
+            timestamp,
+            to_public_id: newPublicId,
+          };
+          const signature = await generateSignature(
+            Object.keys(params)
+              .sort()
+              .map((k) => `${k}=${params[k]}`)
+              .join("&"),
+          );
+          const formData = new FormData();
+          Object.entries(params).forEach(([k, v]) => formData.append(k, v));
+          formData.append("api_key", cloudinaryApiKey(creds));
+          formData.append("signature", signature);
+          const response = await fetch(
+            `https://api.cloudinary.com/v1_1/${cloudinaryCloudName(creds)}/${rt}/rename`,
+            { method: "POST", body: formData },
+          );
+          if (response.status === 404) {
+            offerRemoveGhost(oldPid, rt);
+            return false;
+          }
+          const result = await response.json();
+          if (response.ok) {
+            const idx = assets.findIndex((a) => a.id === asset.id);
+            if (idx !== -1) {
+              assets[idx].publicId = newPublicId;
+              if (result.secure_url) assets[idx].url = result.secure_url;
+              assets[idx].id = newPublicId.split("/").pop();
+              assets[idx].local = true;
+              selectedAsset = assets[idx];
+            }
+            addTombstone(oldPid);
+            saveLocalAssets();
+            renderAll();
+            renderDetails();
+            showToast("✅ Renamed on Cloudinary!");
+            return true;
+          } else {
+            showToast("❌ " + (result.error?.message || "Rename failed"));
+            console.error("Rename error:", result);
+            return false;
+          }
+        } catch (e) {
+          // A CORS/Failed-to-fetch here almost always means Cloudinary
+          // returned a non-2xx (e.g. 404 for a deleted/restricted asset)
+          // without CORS headers — the browser masks it as a CORS error.
+          if (/fetch/i.test(e.message)) {
+            offerRemoveGhost(oldPid, resType(asset));
+          } else {
+            showToast("❌ " + e.message);
+          }
+          console.error("Rename exception:", e);
+          return false;
+        }
+      }
+
+      // When a rename hits 404 / Failed-to-fetch the asset is almost always
+      // deleted or restricted on Cloudinary. Offer to purge the stale entry.
+      function offerRemoveGhost(pid, rt) {
+        showToast(`❌ "${pid}" not reachable on Cloudinary (${rt})`);
+        setTimeout(() => {
+          if (
+            confirm(
+              `"${pid}" could not be reached on Cloudinary.\n\n` +
+                `It was likely deleted or is access-restricted, so it can't be renamed.\n\n` +
+                `Remove this stale entry from the manager?`,
+            )
+          ) {
+            addTombstone(pid);
+            assets = assets.filter((a) => a.publicId !== pid);
+            if (selectedAsset && selectedAsset.publicId === pid)
+              selectedAsset = null;
+            saveLocalAssets();
+            renderAll();
+            renderDetails();
+            showToast("🧹 Stale entry removed");
+          }
+        }, 100);
+      }
+    </script>
+
+    <!-- License datalist for meta panel -->
+    <datalist id="licenseDl">
+      <option value="All rights reserved"></option>
+      <option value="CC BY 4.0"></option>
+      <option value="CC BY-SA 4.0"></option>
+      <option value="CC BY-NC 4.0"></option>
+      <option value="CC BY-NC-SA 4.0"></option>
+      <option value="CC BY-NC-ND 4.0"></option>
+      <option value="CC0 1.0 Universal"></option>
+      <option value="EU Dir. 2019/790 — All rights reserved"></option>
+      <option value="© 2026 BenDes / SmDeltArt — All rights reserved"></option>
+    </datalist>
+
+    <!-- Card context menu (shared singleton) -->
+    <div id="cardCtxMenu" class="card-ctx-menu"></div>
+
+    <!-- Batch Metadata Modal -->
+    <div class="modal-overlay" id="batchMetaModal">
+      <div class="modal" style="max-width: 460px">
+        <div class="modal-header">
+          <h2>🏷️ Batch Metadata</h2>
+          <button class="modal-close" onclick="hideBatchMetaModal()">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <div
+            style="
+              font-size: 0.78em;
+              color: var(--accent);
+              font-family: monospace;
+              word-break: break-all;
+              margin-bottom: 2px;
+            "
+            id="batchFolderPath"
+          ></div>
+          <div
+            style="font-size: 0.73em; color: var(--muted); margin-bottom: 14px"
+            id="batchAssetCount"
+          ></div>
+          <div class="form-group">
+            <label
+              >Add Tags
+              <span style="font-size: 0.72em; color: var(--muted)"
+                >(merged with existing)</span
+              ></label
+            >
+            <input
+              type="text"
+              id="batchTags"
+              placeholder="branding, cad-deltai, logo"
+            />
+          </div>
+          <div class="form-group">
+            <label
+              >Category
+              <span style="font-size: 0.72em; color: var(--muted)"
+                >(overwrites)</span
+              ></label
+            >
+            <input type="text" id="batchCategory" placeholder="e.g. branding" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label
+                >Asset Role
+                <span style="font-size: 0.72em; color: var(--muted)"
+                  >(auto from folder)</span
+                ></label
+              >
+              <input
+                type="text"
+                id="batchRole"
+                placeholder="og, logo, banner…"
+              />
+            </div>
+            <div class="form-group">
+              <label>Variant</label>
+              <input
+                type="text"
+                id="batchVariant"
+                placeholder="fixed, animated…"
+              />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Language</label>
+            <input
+              type="text"
+              id="batchLang"
+              placeholder="en"
+              style="max-width: 80px"
+            />
+          </div>
+          <div style="margin-top: 8px; font-size: 0.72em; color: var(--muted)">
+            Empty fields are skipped. Pushes via signed Cloudinary API.
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn" onclick="hideBatchMetaModal()">Cancel</button>
+          <button class="btn btn-primary" onclick="applyBatchMetadata()">
+            ☁️ Push to All
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Folder Generator Modal -->
+    <div class="modal-overlay" id="folderModal">
+      <div class="modal" style="max-width: 600px">
+        <div class="modal-header">
+          <h2>📁 Folder Structure Generator</h2>
+          <button class="modal-close" onclick="hideFolderModal()">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <div
+            style="font-size: 0.75em; color: var(--muted); margin-bottom: 10px"
+          >
+            Media-Forge / Smart Brand v2 convention:
+            <strong>assets/brand/{group}/{format}/</strong>. When a connected
+            Brand plan contains checked <code>targetFolder</code> values, those
+            exact folders take priority.
+          </div>
+          <div class="form-group">
+            <label>Canonical base folder</label>
+            <input type="text" id="folderBase" value="assets/brand" />
+            <small id="folderPlanStatus" style="color: var(--muted)">
+              No connected Brand plan — canonical Media-Forge defaults will be
+              used.
+            </small>
+          </div>
+          <div class="form-group">
+            <label>Asset groups</label>
+            <div
+              id="folderGroupChoices"
+              style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px"
+            >
+              <label><input type="checkbox" value="source" checked /> source</label>
+              <label><input type="checkbox" value="logo" checked /> logo</label>
+              <label><input type="checkbox" value="banner" checked /> banner</label>
+              <label><input type="checkbox" value="social" checked /> social</label>
+              <label><input type="checkbox" value="favicon" checked /> favicon</label>
+            </div>
+          </div>
+          <div style="margin-top: 12px">
+            <button class="btn btn-primary" onclick="generateFolderPaths()">
+              Generate Paths
+            </button>
+          </div>
+          <div id="folderPathsOutput" style="display: none; margin-top: 12px">
+            <label style="font-size: 0.8em; color: var(--muted)"
+              >Generated Cloudinary leaf folders:</label
+            >
+            <textarea
+              id="folderPathsText"
+              readonly
+              style="
+                width: 100%;
+                min-height: 200px;
+                background: var(--bg);
+                border: 1px solid var(--border);
+                border-radius: 4px;
+                padding: 8px;
+                color: #88c0d0;
+                font-family: monospace;
+                font-size: 0.78em;
+                resize: vertical;
+                margin-top: 6px;
+              "
+            ></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn" onclick="hideFolderModal()">Close</button>
+          <button
+            class="btn"
+            id="copyFolderPathsBtn"
+            onclick="copyFolderPaths()"
+            style="display: none"
+          >
+            📋 Copy Paths
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Smart Rename Modal -->
+    <div class="modal-overlay" id="renameModal">
+      <div class="modal" style="max-width: 560px">
+        <div class="modal-header">
+          <h2>🏷️ Smart Name Generator</h2>
+          <button class="modal-close" onclick="hideRenameModal()">
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <div
+            style="
+              font-size: 0.72em;
+              color: var(--muted);
+              margin-bottom: 12px;
+              font-family: monospace;
+              background: var(--bg);
+              padding: 6px 8px;
+              border-radius: 4px;
+            "
+          >
+            {brand}-{project}-{slug}-{role}-{variant}-{size}-{lang}-v{ver}.{ext}
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Brand</label>
+              <select id="rnBrand">
+                <option value="smd">smd</option>
+                <option value="smrt">smrt</option>
+                <option value="topic">topic</option>
+                <option value="cad-deltai">cad-deltai</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Project</label>
+              <input type="text" id="rnProject" placeholder="e.g. widgets" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Slug</label>
+              <input type="text" id="rnSlug" placeholder="e.g. smart-editor" />
+            </div>
+            <div class="form-group">
+              <label>Asset Role</label>
+              <select id="rnRole">
+                <option value="og">og</option>
+                <option value="logo">logo</option>
+                <option value="icon">icon</option>
+                <option value="banner">banner</option>
+                <option value="hero">hero</option>
+                <option value="card">card</option>
+                <option value="thumb">thumb</option>
+                <option value="yt-thumb">yt-thumb</option>
+                <option value="poster">poster</option>
+                <option value="demo">demo</option>
+                <option value="tutorial">tutorial</option>
+                <option value="screenshot">screenshot</option>
+                <option value="avatar">avatar</option>
+                <option value="cover">cover</option>
+                <option value="social-square">social-square</option>
+                <option value="social-vertical">social-vertical</option>
+              </select>
+              <input
+                type="text"
+                id="rnRoleCustom"
+                placeholder="+ custom role"
+                style="
+                  margin-top: 4px;
+                  width: 100%;
+                  padding: 4px 8px;
+                  background: var(--bg);
+                  border: 1px solid var(--border);
+                  border-radius: 4px;
+                  color: var(--text);
+                  font-size: 0.8em;
+                "
+              />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Variant</label>
+              <select id="rnVariant">
+                <option value="fixed">fixed</option>
+                <option value="animated">animated</option>
+                <option value="transparent">transparent</option>
+                <option value="dark">dark</option>
+                <option value="light">light</option>
+                <option value="loop">loop</option>
+                <option value="source">source</option>
+                <option value="fallback">fallback</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Size</label>
+              <select id="rnSize">
+                <option value="">auto-detect</option>
+                <option value="1200x630">1200x630 (OG)</option>
+                <option value="1280x720">1280x720 (YT)</option>
+                <option value="1920x1080">1920x1080 (FHD)</option>
+                <option value="1080x1080">1080x1080 (Square)</option>
+                <option value="1080x1920">1080x1920 (Vertical)</option>
+                <option value="1600x900">1600x900 (Banner)</option>
+                <option value="1920x640">1920x640 (Banner wide)</option>
+                <option value="512x512">512x512 (Icon L)</option>
+                <option value="1024x256">1024x256 (Logo wide)</option>
+                <option value="256x256">256x256</option>
+                <option value="128x128">128x128</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Language</label>
+              <input
+                type="text"
+                id="rnLang"
+                value="en"
+                style="max-width: 70px"
+              />
+            </div>
+            <div class="form-group">
+              <label>Version</label>
+              <input
+                type="text"
+                id="rnVersion"
+                value="001"
+                style="max-width: 70px"
+              />
+            </div>
+          </div>
+          <div style="margin-top: 12px">
+            <button class="btn btn-primary" onclick="generateSmartName()">
+              Generate Name
+            </button>
+          </div>
+          <div
+            id="rnPreviewBox"
+            style="
+              display: none;
+              margin-top: 12px;
+              padding: 10px;
+              background: var(--bg);
+              border: 1px solid var(--accent);
+              border-radius: 6px;
+            "
+          >
+            <div
+              style="font-size: 0.72em; color: var(--muted); margin-bottom: 4px"
+            >
+              Generated filename:
+            </div>
+            <div
+              id="rnFilename"
+              style="
+                font-family: monospace;
+                font-size: 0.85em;
+                color: #88c0d0;
+                word-break: break-all;
+              "
+            ></div>
+            <div
+              style="
+                font-size: 0.72em;
+                color: var(--muted);
+                margin-top: 8px;
+                margin-bottom: 4px;
+              "
+            >
+              Cloudinary public_id (no extension):
+            </div>
+            <div
+              id="rnPublicId"
+              style="
+                font-family: monospace;
+                font-size: 0.75em;
+                color: #a3be8c;
+                word-break: break-all;
+              "
+            ></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn" onclick="hideRenameModal()">Cancel</button>
+          <button
+            class="btn"
+            id="rnCopyBtn"
+            onclick="copySmartName()"
+            style="display: none"
+          >
+            📋 Copy Name
+          </button>
+          <button
+            class="btn"
+            id="rnUseUploadBtn"
+            onclick="useSmartNameForUpload()"
+            style="display: none"
+          >
+            ⬆️ Use for Upload
+          </button>
+          <button
+            class="btn btn-primary"
+            id="rnApplyBtn"
+            onclick="applySmartRename()"
+            style="display: none"
+          >
+            ☁️ Apply Rename
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

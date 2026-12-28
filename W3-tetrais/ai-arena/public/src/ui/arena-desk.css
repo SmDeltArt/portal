@@ -4,55 +4,6 @@
   --desk-ink: #d6f5ff;
 }
 
-.arena-workspace > .arena-broadcast-heading {
-  position: relative;
-  padding-inline: 12px;
-  border-radius: 8px;
-  background: linear-gradient(90deg, #102637, #0b1522 65%);
-  box-shadow: inset 0 0 0 1px #25495b;
-}
-.arena-broadcast-heading::before {
-  content: "";
-  position: absolute;
-  inset: 7px auto 7px 0;
-  width: 3px;
-  border-radius: 3px;
-  background: linear-gradient(#b8ef62, #53e0e8 58%, #b490ed);
-}
-.arena-broadcast-heading h1 {
-  color: #e7fbff;
-  letter-spacing: .045em;
-}
-.arena-broadcast-heading #modeDescription {
-  min-width: 0;
-  padding-inline-start: 10px;
-  border-inline-start: 1px solid var(--desk-border);
-  color: #a7cedd;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-#matchArchiveLink {
-  flex: 0 0 auto;
-  margin-inline-start: auto;
-  padding: 3px 8px;
-  color: #b6f1ff;
-  border: 1px solid var(--desk-border);
-  border-radius: 6px;
-  background: #10283a;
-  font-size: .73rem;
-  font-weight: 650;
-  text-decoration: none;
-  white-space: nowrap;
-}
-#matchArchiveLink:hover, #matchArchiveLink:focus-visible { border-color: #64e1ec; }
-.arena-replay-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 6px;
-}
-
 .arena-workspace > .arena-control-panel {
   background: #0c2032;
   border-color: var(--desk-border);

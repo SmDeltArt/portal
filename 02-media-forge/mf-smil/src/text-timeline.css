@@ -1,0 +1,10 @@
+.text-caption-item { min-width:0; padding:6px 0; border-bottom:1px solid #ffffff10; }
+.text-caption-header { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+.text-caption-header .layer-text-path { flex:1; min-width:0; overflow-wrap:anywhere; margin:0; color:#90a4b7; font:9px/1.4 monospace; }
+.text-color-badge { flex:none; width:19px; height:19px; padding:0; border:1px solid #ffffff88; border-radius:50%; cursor:pointer; box-shadow:0 0 0 2px #132332; }
+.text-color-badge:focus-visible { outline:2px solid #f59e0b; outline-offset:3px; }
+.text-caption-item textarea { width:100%; box-sizing:border-box; }
+.text-own-timeline .timing-scale { display:none; }
+.text-own-timeline .timing-track { height:22px; margin:5px 0 0; }
+.text-own-timeline .timing-grip { line-height:22px; }
+.text-own-timeline .timing-edge::after { top:6px; bottom:6px; }

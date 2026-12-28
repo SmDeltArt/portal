@@ -4,12 +4,14 @@ import { importMatchExport, downloadMatchExport } from '../arena/MatchRecording.
 import { ARENA_FRAME_PROTOCOL, ArenaFrameChannel, frameError } from '../arena/arena-frame-channel.js';
 import { arenaOverrides, publicMatchSnapshot } from '../arena/arena-frame-configuration.js';
 import { ArenaDecisionBroker } from '../arena/arena-decision-broker.js';
-import { readSettings, snapshotMatch } from '../../arena/settings/match-configuration.js';
+import { readSettings, snapshotMatch, matchModeLabel, SETTINGS_KEY } from '../../arena/settings/match-configuration.js';
 import { practiceMatch } from '../arena/competition-configuration.js';
 import { replayRace } from '../arena/RaceReplay.js';
 import { validateArenaPreferences } from './ArenaPresentationManager.js';
 import { initializeCameraControls } from './CameraControls.js';
 import {ArenaRecordingView} from './ArenaRecordingManager.js';
+import {initializePlayedGames} from './PlayedGamesPanel.js';
+import {archivePlayedGame} from '../arena/PlayedGames.js';
 
 const generation=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
 export function initializeArenaPanel({apiSettings,panelLayout,getMusic=()=>null,onOpen=()=>{}}) {
@@ -133,12 +135,18 @@ export function initializeArenaPanel({apiSettings,panelLayout,getMusic=()=>null,
   for(const id of ['settingsTableButton','apiSettingsLink'])$(id).addEventListener('click',()=>{if(!footer.hidden)$('settingsButton').click();});
   let channel=null,loaded=false,active=false,busy=false,state={},operation=0,ledgerCalls=0;
   let scoreFrames=null,scoreHistoryRequest=null;
-  const loadRecord=async record=>{
+  const loadRecord=async (record,{paused=false}={})=>{
     const {frames}=replayRace(record,{collectFrames:true});
     scoreFrames=frames;
-    try {await command('loadReplay',{record});}
+    try {await command('loadReplay',paused?{record,paused:true}:{record});}
     catch(reason){scoreFrames=null;throw reason;}
   };
+  initializePlayedGames($('arenaHighScores'), {openReplay:async record=>{
+    if(busy||state.running)throw Error('Arena is busy');
+    await loadRecord(record,{paused:true});
+    $('arenaMode').value='replay';
+    controls();
+  }});
   let demoPending=demo,commentaryStarted=false,musicMode='paused',musicPlaying=false,autoMusicStarted=false,commentaryAudible=false;
   function restartAutoMusic(){
     if(musicMode!=='auto')return;
@@ -160,22 +168,31 @@ export function initializeArenaPanel({apiSettings,panelLayout,getMusic=()=>null,
   const preferenceKey='tetrais:arena:presentation:v1';
   try{const saved=validateArenaPreferences(JSON.parse(localStorage.getItem(preferenceKey)));$('arenaEffects').checked=saved.effects;$('arenaCommentary').value=saved.commentary;}catch{/* Default local presentation. */}
   const preferences=()=>({effects:$('arenaEffects').checked,commentary:$('arenaCommentary').value});
-  const error=reason=>{$('arenaStatus').textContent=frameError(reason).code+' · Check the Arena configuration or API Settings.';};
+  const error=reason=>{
+    const {code}=frameError(reason);
+    if(reason?.message==='CLOUD_START_CANCELLED')$('arenaStatus').textContent='Cloud start cancelled. No provider request sent.';
+    else if(code==='MODEL_UNTESTED')$('arenaStatus').textContent='Verify the exact model for each cloud player in API Settings, then start again.';
+    else $('arenaStatus').textContent=(['A','B'].includes(reason?.side)?'AI '+reason.side+' verification · ':'')+code+' · Check the Arena configuration or API Settings.';
+  };
   const controls=()=>{
     const running=busy||!!state.running, ready=!!channel, replay=$('arenaMode').value==='replay';
+    const waiting=!!state.suspended&&!state.canContinue;
     for(const id of ['arenaMode','arenaStrategy','arenaLiveKind','arenaFormat','arenaDepth','arenaTarget','arenaDifficulty','arenaPieces','arenaSeed','arenaImport'])$(id).disabled=running||(replay&&!['arenaMode','arenaImport'].includes(id));
     $('arenaStart').disabled=!ready||running||$('arenaMode').value==='replay';
     $('arenaMatchPause').disabled=!ready||!state.running||!!state.paused;
-    $('arenaMatchResume').disabled=!ready||!state.running||!state.paused;
+    $('arenaMatchResume').disabled=!ready||!state.running||!state.paused||waiting;
+    $('arenaMatchResume').setAttribute('aria-label',state.suspended?'Play / Continue':'Resume match');
+    $('arenaMatchResume').title=state.suspended?'Play / Continue':'Resume match';
+    $('arenaAuthorizeContinuation').hidden=!state.needsAuthorization;
     $('arenaMatchRestart').disabled=!ready||busy||$('arenaMode').value==='replay';
     $('arenaTarget').disabled=running||replay||$('arenaFormat').value==='fixed-placement';
     $('arenaStop').disabled=!ready||!running;
-    $('toolbarArenaPause').disabled=!ready||(replay&&!state.canReplay);
+    $('toolbarArenaPause').disabled=!ready||(replay&&!state.canReplay)||waiting;
     restart.disabled=!ready||busy||(replay&&!state.canReplay);
     $('toolbarArenaReplay').disabled=!replay||!state.canReplay||running||state.round<=0;
     $('toolbarArenaNext').disabled=!replay||!state.canReplay||running||state.round>=state.rounds;
     const playing=replay?state.replaying:state.running&&!state.paused;
-    const pauseLabel=playing?(replay?'Pause replay':'Pause Arena'):(replay?'Play replay':state.running?'Resume Arena':'Start Arena');
+    const pauseLabel=state.suspended?'Play / Continue':playing?(replay?'Pause replay':'Pause Arena'):(replay?'Play replay':state.running?'Resume Arena':'Start Arena');
     $('toolbarArenaPause').setAttribute('aria-label',pauseLabel);$('toolbarArenaPause').title=pauseLabel;$('toolbarArenaPause').dataset.playing=String(!!playing);$('toolbarArenaPause').querySelector('i').className='fa-solid '+(playing?'fa-pause':'fa-play');
 
     for(const id of ['arenaStart','arenaMatchPause','arenaMatchResume','arenaMatchRestart','arenaStop','arenaConfigure'])$(id).hidden=replay;
@@ -188,6 +205,7 @@ export function initializeArenaPanel({apiSettings,panelLayout,getMusic=()=>null,
     $('arenaSeek').disabled=!ready||running||!state.canReplay;
     $('arenaExport').disabled=!ready||running||!state.canExport;
     $('arenaExportMatchReport').disabled=$('arenaExport').disabled;
+    $('arenaOpenSavedCheckpoint').disabled=!ready||running||!state.savedCheckpoint;
     $('arenaStrategyField').hidden=$('arenaMode').value!=='practice';
     $('arenaLiveField').hidden=$('arenaMode').value!=='live';
     $('arenaMatchSummary').textContent=($('arenaFormat').value==='fixed-placement'?'Fixed placement':'Race to '+$('arenaTarget').value)+' · Depth '+$('arenaDepth').value+' · '+$('arenaDifficulty').value+' · '+$('arenaPieces').value+' cap';
@@ -204,19 +222,23 @@ export function initializeArenaPanel({apiSettings,panelLayout,getMusic=()=>null,
     if(playing&&musicMode==='auto'&&!autoMusicStarted)restartAutoMusic();
     if($('arenaMode').value==='replay'&&value.mode==='replay'&&value.recordedConfiguration)try{const recorded=arenaOverrides(value.recordedConfiguration);for(const [id,key] of [['arenaTarget','targetScore'],['arenaDifficulty','difficulty'],['arenaDepth','depth'],['arenaFormat','challenge'],['arenaPieces','pieces'],['arenaSeed','seed']])$(id).value=recorded[key];}catch{/* Reject malformed record metadata. */}
     if(value.camera)cameraControls.update(value.camera);
-    $('arenaStatus').textContent=value.paused?'PAUSED · Moves and new decisions held; in-flight requests and time caps continue.':value.status;
+    $('arenaStatus').textContent=value.paused&&!value.suspended?'PAUSED · Moves and new decisions held; in-flight requests and time caps continue.':value.status;
     $('arenaReplayStatus').textContent=String(value.replayStatus||'').slice(0,600);
     $('arenaSeek').max=value.rounds;$('arenaSeek').value=value.round;
     $('arenaPosition').textContent=value.round+' / '+value.rounds;
     if(broker.active)ledgerCalls=broker.active.ledger.snapshot().calls;
     else if(value.mode!=='replay' && broker.lastUsage?.id===value.matchId)ledgerCalls=broker.lastUsage.calls;
-    $('arenaStats').textContent='Provider requests dispatched: '+ledgerCalls+'\n\n'+(value.players||[]).map(p=>p.id+' · '+p.provider+' / '+p.model+'\nScore '+p.score+' · placements '+p.pieces+' · clear units '+p.lines+' · tokens '+(p.tokens??'not reported')).join('\n\n').slice(0,1400);
+    $('arenaStats').textContent='Provider requests dispatched: '+ledgerCalls+'\n\n'+(value.players||[]).map(p=>{
+      const history=Array.isArray(p.connections)?p.connections.slice(-6).map(event=>'Round '+event.round+' · '+event.event):[];
+      return [p.id+' · '+p.provider+' / '+p.model,'Score '+p.score+' · placements '+p.pieces+' · clear units '+p.lines+' · tokens '+(p.tokens??'not reported'),...history].join('\n');
+    }).join('\n\n').slice(0,2200);
     if(value.finished && broker.active?.id===value.matchId)broker.stop();
     const replay=$('arenaMode').value==='replay';
+    if(replay)$('arenaMatchModeLabel').textContent=matchModeLabel('replay');
     if(value.preferences){$('arenaCommentary').value=value.preferences.commentary;$('arenaEffects').checked=value.preferences.effects;}
     if(value.recordingMode!==undefined)$('arenaPlaybackMode').value=value.recordingMode?'recording':'normal';
     $('arenaRecordingStart').disabled=!value.canReplay||value.running;
-    $('arenaContextPlay').disabled=!channel||(replay&&!value.canReplay);$('arenaContextPlay').textContent=replay?(value.replaying?'Pause':'Play'):(value.running?(value.paused?'Resume':'Pause'):'Start');
+    $('arenaContextPlay').disabled=!channel||(replay&&!value.canReplay)||(value.suspended&&!value.canContinue);$('arenaContextPlay').textContent=value.suspended?'Play / Continue':replay?(value.replaying?'Pause':'Play'):(value.running?(value.paused?'Resume':'Pause'):'Start');
     controls();
   };
   const dispose=()=>{operation++;broker.stop();channel?.cleanup();channel=null;state={};scoreFrames=null;scoreHistoryRequest=null;busy=false;cameraControls.setEnabled(false);controls();};
@@ -227,6 +249,10 @@ export function initializeArenaPanel({apiSettings,panelLayout,getMusic=()=>null,
   const invoke=(method,payload={})=>{
     if(['play','restart','seek'].includes(method)){ledgerCalls=0;$('arenaMode').value='replay';controls();}
     return command(method,payload).catch(error);
+  };
+  const stopMatch=async()=>{
+    const owner=broker.active;
+    try{await command('stop');}finally{if(broker.active===owner)broker.stop();}
   };
   const seekRound=round=>void invoke('seek',{round});
   function loadScoreHistory(){
@@ -246,7 +272,7 @@ export function initializeArenaPanel({apiSettings,panelLayout,getMusic=()=>null,
     try{const actual=new URL(frame.contentWindow.location.href);if(actual.origin!==url.origin||actual.pathname!==url.pathname)return;}catch{return;}
     const session=generation();
     channel=new ArenaFrameChannel({local:window,peer:frame.contentWindow,origin:url.origin,session,prefix:'p',
-      handlers:{decision:async(payload,context)=>{
+      handlers:{recoverDecision:(payload,context)=>broker.recover(payload,context),decision:async(payload,context)=>{
         const owner=broker.active,side=owner?.snapshot.players[['A','B'].indexOf(payload?.side)]?.sourceSide;
         try {
           const result=await broker.decide(payload,context);
@@ -263,6 +289,7 @@ export function initializeArenaPanel({apiSettings,panelLayout,getMusic=()=>null,
     void command('preferences',preferences()).catch(error);
     controls();$('arenaStatus').textContent='OFFLINE · Ready for practice. No provider requests.';
     placeGraph();
+    if($('arenaMode').value==='live')previewMatch();
     if(demoPending){
       demoPending=false;
       const demoChannel=channel;
@@ -285,6 +312,18 @@ export function initializeArenaPanel({apiSettings,panelLayout,getMusic=()=>null,
   };
   window.addEventListener('message',handshake);
   const options=()=>arenaOverrides({challenge:$('arenaFormat').value,depth:Number($('arenaDepth').value),pieces:Number($('arenaPieces').value),seed:$('arenaSeed').value.trim(),targetScore:$('arenaFormat').value==='fixed-placement'?1000:Number($('arenaTarget').value),difficulty:$('arenaDifficulty').value});
+  const previewMatch=()=>{
+    if(busy||state.running)return;
+    const mode=$('arenaMode').value,liveKind=$('arenaLiveKind').value,strategy=$('arenaStrategy').value;
+    $('arenaMatchModeLabel').textContent=matchModeLabel(mode,mode==='live'?snapshotMatch(readSettings(),liveKind).players:[]);
+    controls();
+    if(!active||!channel||mode==='replay')return;
+    try {
+      const settings={...readSettings(),...options()};
+      const snapshot=mode==='live'?snapshotMatch(settings,liveKind):practiceMatch(settings,strategy);
+      void invoke('configure',{mode,strategy,liveKind,matchId:generation(),snapshot:publicMatchSnapshot(snapshot)});
+    } catch(reason){error(reason);}
+  };
   const startMatch=async()=>{
     if(busy||state.running||!channel)return;
     restartAutoMusic();
@@ -334,12 +373,22 @@ export function initializeArenaPanel({apiSettings,panelLayout,getMusic=()=>null,
   for(const [id,direction] of [['toolbarArenaReplay',-1],['toolbarArenaNext',1]])$(id).addEventListener('click',()=>void invoke('scoreSeek',{direction}));
   $('arenaMatchPause').addEventListener('click',()=>void invoke('pauseMatch'));
   $('arenaMatchResume').addEventListener('click',()=>void invoke('resumeMatch'));
-  $('arenaMatchRestart').addEventListener('click',async()=>{if(busy)return;operation++;busy=true;controls();broker.stop();try{await command('stop');state.running=false;}catch(reason){error(reason);busy=false;controls();return;}busy=false;await startMatch();});
+  $('arenaAuthorizeContinuation').addEventListener('click',()=>void invoke('authorizeContinuation'));
+  $('arenaOpenSavedCheckpoint').addEventListener('click',async()=>{
+    try {await command('openSavedCheckpoint');$('arenaMode').value='replay';controls();}
+    catch{$('arenaReplayStatus').textContent='Saved gameplay could not be opened.';}
+  });
+  $('arenaMatchRestart').addEventListener('click',async()=>{if(busy)return;operation++;busy=true;controls();try{await stopMatch();state.running=false;}catch(reason){error(reason);busy=false;controls();return;}busy=false;await startMatch();});
   for(const id of ['arenaEffects','arenaCommentary'])$(id).addEventListener('change',()=>{const value=preferences();try{localStorage.setItem(preferenceKey,JSON.stringify(value));}catch{/* Private browsing may block storage. */}if(channel)void invoke('preferences',value);});
-  $('arenaStop').addEventListener('click',()=>{operation++;busy=false;broker.stop();void invoke('stop');controls();});
+  $('arenaStop').addEventListener('click',()=>{operation++;busy=false;void stopMatch().catch(error);controls();});
   $('arenaConfigure').addEventListener('click',()=>panelLayout.setActiveView('api'));
   $('arenaControlsToggle').addEventListener('click',async()=>{if(document.fullscreenElement)await document.exitFullscreen();panelLayout.setActiveView('arena');$('settingsButton').click();});
-  for(const id of ['arenaMode','arenaStrategy','arenaLiveKind'])$(id).addEventListener('change',()=>{if(channel)void invoke('pause');controls();});
+  for(const id of ['arenaMode','arenaStrategy','arenaLiveKind'])$(id).addEventListener('change',()=>{
+    if(channel)void invoke('pause');
+    previewMatch();
+  });
+  const refreshSavedMatch=event=>{if(event.key===SETTINGS_KEY&&$('arenaMode').value==='live'&&!state.canExport)previewMatch();};
+  window.addEventListener('storage',refreshSavedMatch);
   for(const id of ['arenaTarget','arenaDepth','arenaDifficulty','arenaPieces','arenaSeed'])$(id).addEventListener('change',controls);
   $('arenaFormat').addEventListener('change',()=>{const max=$('arenaFormat').value==='fixed-placement'?12:500;$('arenaPieces').max=max;$('arenaPieces').value=Math.min(max,Number($('arenaPieces').value));controls();});
   $('arenaPlay').addEventListener('click',contextPlay);
@@ -352,9 +401,11 @@ export function initializeArenaPanel({apiSettings,panelLayout,getMusic=()=>null,
     busy=true;controls();const attempt=++operation;
     try {
       const file=event.target.files?.[0];if(!file||file.size>20000000)throw Error('BAD_PAYLOAD');
-      const record=importMatchExport(JSON.parse(await file.text())).recording;
+      const input=JSON.parse(await file.text());
+      const record=importMatchExport(input).recording;
       if(attempt!==operation)return;
       broker.stop();ledgerCalls=0;await loadRecord(record);if(attempt===operation)$('arenaMode').value='replay';
+      await archivePlayedGame(input).catch(()=>{$('arenaReplayStatus').textContent='Replay loaded. Played Games storage is unavailable.';});
     } catch{ $('arenaReplayStatus').textContent='Replay rejected: invalid or inconsistent local record.'; }
     finally{event.target.value='';if(attempt===operation){busy=false;controls();}}
   });
@@ -373,10 +424,10 @@ export function initializeArenaPanel({apiSettings,panelLayout,getMusic=()=>null,
       }
     }else{for(const [button,disabled]of gameButtons)button.disabled=disabled;gameButtons.clear();}
     if(active){if(!wasActive){onOpen();$('settingsButton').click();}if(!frame.hasAttribute('src'))frame.src=url.href;else if(channel)void invoke('presentation',{active:true});}
-    else {recordingView.set(false);operation++;busy=false;broker.stop();commentaryAudible=false;autoMusicStarted=false;void Promise.resolve(getMusic()).then(music=>{music?.setCommentaryActive(false);if(!active&&musicMode==='auto')music?.pause();});if(channel){void invoke('stop');void invoke('presentation',{active:false});}controls();}
+    else {recordingView.set(false);operation++;busy=false;if(!state.suspended)broker.stop();commentaryAudible=false;autoMusicStarted=false;void Promise.resolve(getMusic()).then(music=>{music?.setCommentaryActive(false);if(!active&&musicMode==='auto')music?.pause();});if(channel){if(!state.suspended)void invoke('stop');void invoke('presentation',{active:false});}controls();}
     placeGraph();
   });
-  window.addEventListener('pagehide',()=>{panelVisibility.disconnect();document.removeEventListener('fullscreenchange',placeGraph);recordingView.destroy();dispose();window.removeEventListener('message',handshake);});
+  window.addEventListener('pagehide',()=>{panelVisibility.disconnect();document.removeEventListener('fullscreenchange',placeGraph);recordingView.destroy();dispose();window.removeEventListener('storage',refreshSavedMatch);window.removeEventListener('message',handshake);});
   const saved=readSettings();$('arenaFormat').value=saved.challenge==='fixed-placement'?'fixed-placement':'race-1000';
   $('arenaTarget').value=saved.targetScore;$('arenaDifficulty').value=saved.difficulty;
   $('arenaDepth').value=saved.depth;$('arenaPieces').value=saved.pieces;$('arenaSeed').value=saved.seed;
@@ -384,7 +435,12 @@ export function initializeArenaPanel({apiSettings,panelLayout,getMusic=()=>null,
   controls();
   if(demo||query.get('panel')==='arena')queueMicrotask(()=>{graphOpen=panelLayout.desktop;panelLayout.setActiveView('arena');});
   return Object.freeze({
-    stop:()=>{broker.stop();return invoke('stop');},
+    selectLive:()=>{
+      if(!EDITION.liveArena||busy||state.running)return;
+      $('arenaMode').value='live';
+      previewMatch();
+    },
+    stop:()=>stopMatch().catch(error),
     scoreContext:()=>state.mode==='replay'&&scoreFrames?.[state.round]?{frames:scoreFrames,round:state.round,players:state.players.map(({id,name,model})=>({name:id+' · '+(name||model)})),seek:seekRound}:null,
     loadReplay:async record=>{panelLayout.setActiveView('arena');$('arenaMode').value='replay';if(!channel)await new Promise((resolve,reject)=>{const began=Date.now(),timer=setInterval(()=>{if(channel){clearInterval(timer);resolve();}else if(Date.now()-began>10000){clearInterval(timer);reject(Error('Arena preview is not ready'));}},50);});await loadRecord(record);controls();}
   });
