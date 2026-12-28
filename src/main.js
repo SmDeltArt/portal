@@ -1,3 +1,5 @@
+import { PortalPlayer } from '../W2-player-widget/portal-player.js';
+import { brighten, fittedPose, PanelSurface, travel, setBackdrop } from './presentation-surfaces.js';
 import { panelSeconds, readWheelAction, wheelForMesh, wheelButtonBindings, wheelButtonRole } from "./wheel-actions.js";
 import { isApiSettingsCloseMessage } from "./portal-settings-popup.js";
 import * as THREE from "three";
@@ -12,7 +14,6 @@ import { initDebugPanel } from "./debug-panel.js?v=panel-picker";
 import {
   initWheelThumbs,
   updateWheelThumbs,
-  releaseWheelThumbsOnClick,
 } from "./wheel-thumbs.js";
 
 const CURSOR_LIGHT_COLOR = 0xff3366;
@@ -26,7 +27,7 @@ const CURSOR_FOLLOWING_LERP_SPEED = 0.12;
 window.ACTION_DELAY = 0.5;
 window.FOCUS_HOLD_DURATION = 2.0;
 window.GLOW_DURATION = 0.3;
-window.CAMERA_RETURN_DURATION = 1.5;
+window.CAMERA_RETURN_DURATION = 0.55;
 window.FOCUS_DISTANCE = 2.0;
 const WIDGET_MODAL_SIZE = { width: 430, height: 600 };
 const FULL_APP_MODAL_PERCENTAGE = 80;
@@ -39,7 +40,7 @@ const TITLE_EFFECT_INTENSITY = 0.8;
 // 🎛️ Exposed for debug panel - Initial zoom (higher = further back)
 /* @tweakable Initial camera distance on page load */
 window.INITIAL_CAMERA_DISTANCE = 3.5;
-window.ZOOM_TRANSITION_DURATION = 3.0;
+window.ZOOM_TRANSITION_DURATION = 0.65;
 /* @tweakable Scene interaction lock (blocks orbit/pan/zoom when true) */
 window.sceneInteractionLocked = false;
 const CURSOR_GLOW_SPEED = 0.15;
@@ -53,32 +54,6 @@ const TITLE_CIRCLE_SIZE = 400;
 const TITLE_CIRCLE_DURATION = 8.0;
 const TITLE_CIRCLE_MAX_SCALE = 1.5;
 const TITLE_CIRCLE_PARTICLE_COUNT = 8;
-// === SmΔrt Galaxy Configuration ===
-const GALAXY_STAR_COUNT = 1200;
-const GALAXY_STAR_SIZE = { min: 0.015, max: 0.06 };
-const GALAXY_TWINKLE_SPEED = 1.5;
-const GALAXY_SPIRAL_ARMS = 3; // Match delta triangle - 3 arms
-const GALAXY_RADIUS = 15.0;
-// SmΔrt Brand Colors for Galaxy (cyan, green, yellow)
-const SMART_GALAXY_COLORS = {
-  cyan: new THREE.Color(0x00ffff),
-  green: new THREE.Color(0x1dff00),
-  yellow: new THREE.Color(0xfcf20a),
-  purple: new THREE.Color(0xff00ff), // Accent
-  white: new THREE.Color(0xffffff),
-};
-const ORBITAL_PARTICLE_COUNT = 60;
-const ORBITAL_RING_RADIUS = 4.0;
-const ORBITAL_SPEED = 0.3;
-const NEBULA_FOG_DENSITY = 0.02;
-const NEBULA_FOG_COLOR = 0x1a0033;
-const GALAXY_CRYSTAL_COUNT = 20;
-const CRYSTAL_FLOAT_AMPLITUDE = 0.5;
-const CRYSTAL_ROTATION_SPEED = 0.8;
-const GALAXY_DRIFT_SPEED = 0.1;
-const COSMIC_RAY_INTENSITY = 0.3;
-const COSMIC_RAY_COUNT = 15;
-const GALAXY_GLOW_INTENSITY = 0.4;
 const ENABLE_FOCUS_ON_CLICK = true;
 
 // === Active App Tracking ===
@@ -98,7 +73,7 @@ window.setActiveApp = (id) => {
 // === Active Button/Widget Glow Configuration ===
 const ACTIVE_BUTTON_GLOW_COLOR = 0x00ffff; // Cyan glow for active buttons
 const ACTIVE_BUTTON_GLOW_INTENSITY = 0.3; // Emissive intensity for active buttons
-const ACTIVE_WIDGET_GLOW_COLOR = 0x1dff00; // Green glow for widgets
+const ACTIVE_WIDGET_GLOW_COLOR = 0x61d9c4; // Mint on active widgets
 const ACTIVE_WIDGET_GLOW_INTENSITY = 0.15; // Softer glow for widgets
 const ACTIVE_GLOW_PULSE_SPEED = 2.0; // Pulse animation speed
 let activeGlowMeshes = []; // Track meshes with active glow for animation
@@ -192,7 +167,7 @@ const LOADING_GROUPS_SHOW_TIME = 0.0;
 
 // Global state
 let scene, camera, renderer, model, raycaster, mouse;
-let startupZoom;
+
 let rendererCSS3D = null; // CSS3D renderer for HTML-in-3D panels
 let css3DContainer = null; // Container for CSS3D renderer
 let activeCSS3DObject = null; // Current CSS3D object in scene
@@ -212,7 +187,6 @@ let isMobile =
 let cursorLight; // Add cursor light variable
 let cursorFollowTarget = { x: 0, y: 0, z: 1.5 }; // Target position for cursor following light
 let isAutoUnfocused = false; // Track auto-unfocus state
-let galaxyEffects = {}; // Container for galaxy effects
 
 // === SmΔrt Spatial Audio System ===
 const SPATIAL_AUDIO_ENABLED = true;
@@ -1058,15 +1032,6 @@ window.resumeSpatialAudio = () => {
   if (spatialAudioSystem) spatialAudioSystem.resume();
 };
 
-window.addEventListener("message", (event) => {
-  if (
-    event.data?.type === "smart-player" &&
-    event.data?.action === "playback-started"
-  ) {
-    window.pauseSpatialAudio();
-  }
-});
-
 window.isSpatialAudioMuted = false;
 window.isWindMuted = true;
 window.toggleAllSounds = () => {
@@ -1074,65 +1039,19 @@ window.toggleAllSounds = () => {
   window.isSpatialAudioMuted = muted;
   const gain = spatialAudioSystem?.masterGain?.gain;
   if (gain) gain.setValueAtTime(muted ? 0 : SPATIAL_AUDIO_VOLUME, spatialAudioSystem.ctx.currentTime);
-  document.getElementById("portal-sound-on").hidden = !muted;
-  document.getElementById("portal-sound-off").hidden = muted;
-  if (muted && sceneDebugIsOpen?.()) toggleSceneDebug();
+  player?.syncSound();
+  const off = document.getElementById("portal-sound-off");
+  if (off) off.hidden = muted;
+  if (muted && isScenePanelActive()) {
+    const frame = scenePanelView.pages.at(-1)?.frame;
+    if (isActiveSceneFrame(frame?.contentWindow,"/W2-player-widget/player_widget.html"))
+      frame.contentWindow.postMessage({type:"smart-player",action:"pause"},location.origin);
+  }
 };
 window.toggleSpatialAudio = window.toggleAllSounds;
 window.toggleWindSound = window.toggleAllSounds;
 
 // ============================================
-// BUTTON TEXTURE SWAPPING (runtime)
-// ============================================
-const buttonTextures = {
-  fullscreen: null,
-  smallscreen: null,
-};
-
-// Preload button textures
-function preloadButtonTextures() {
-  const header = model?.getObjectByName("Header_btn2");
-  buttonTextures.fullscreen = header?.material?.map || null;
-  // The source GLB already carries the fullscreen texture. Draw the complementary
-  // exit icon locally; the removed legacy PNG directory is not required.
-  const canvas = document.createElement("canvas");
-  canvas.width = canvas.height = 128;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return;
-  ctx.fillStyle = "#76d7dc";
-  ctx.beginPath(); ctx.arc(64, 64, 62, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = "#142537"; ctx.lineWidth = 7; ctx.lineJoin = "round";
-  for (const [x, y, dx, dy] of [[28,28,1,1],[100,28,-1,1],[28,100,1,-1],[100,100,-1,-1]]) {
-    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x+18*dx, y+18*dy); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x+18*dx,y+5*dy); ctx.lineTo(x+18*dx,y+18*dy);
-    ctx.lineTo(x+5*dx,y+18*dy); ctx.stroke();
-  }
-  ctx.fillStyle = "#142537"; ctx.fillRect(53,53,22,22);
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.flipY = false;
-  tex.colorSpace = THREE.SRGBColorSpace;
-  buttonTextures.smallscreen = tex;
-}
-
-// Swap texture on a mesh by name
-function swapButtonTexture(meshName, newTexture) {
-  if (!window.panelModel || !newTexture) return;
-
-  window.panelModel.traverse((child) => {
-    if (child.isMesh && child.name === meshName && child.material) {
-      if (child.material.map) {
-        child.material.map = newTexture;
-        child.material.needsUpdate = true;
-      }
-    }
-  });
-}
-
-// Reusable THREE.js objects (Swiss efficiency - avoid repeated allocations)
-const _box3 = new THREE.Box3();
-const _vector3 = new THREE.Vector3();
-const _vector3b = new THREE.Vector3(); // Second vector for operations needing two
-
 // Data loading and categorization
 // 🌐 Config URLs: relative first, then absolute fallback
 const CONFIG_URLS = [
@@ -1144,6 +1063,51 @@ const CONFIG_URLS = [
 function startWheelThumbs() {
   if (!model || !camera || !Array.isArray(window.linkData)) return;
   initWheelThumbs({ THREE, model, camera, linkData: window.linkData });
+  initPresentation();
+}
+
+let player, widgetSurface;
+const quiet = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function initPresentation() {
+  if (!isModelLoaded || !window.wheelThumbs || player) return;
+  player = new PortalPlayer({scene,model,camera,registry:window.linkData,reset:goHome,
+    prepare:prepareScene,sound:window.toggleAllSounds});
+  window.portalPlayer = player;
+}
+
+function boardPose() {
+  const scale = 2 * Math.tan(camera.fov * Math.PI / 360);
+  const height = Math.min(.89,Math.max(.5,1-96/innerHeight));
+  const distance = Math.max(1.38 / height, 1.42 / (camera.aspect * .91)) / scale;
+  return {position:new THREE.Vector3(0,.06,distance),q:new THREE.Quaternion()};
+}
+
+function resetBoard(instant = false) {
+  clearTimeout(scheduledWheelFocus);
+  if (!model || !isModelLoaded) return;
+  gsap.killTweensOf([camera.rotation, model.position, model.rotation]);
+  model.rotation.set(0,initialModelRotationY,0);
+  model.position.x = initialModelPositionX;
+  model.position.y = initialModelPositionY;
+  model.updateMatrixWorld(true);
+  window.originalCameraState = null;
+  window.isZoomed = window.isZoomedIn = false;
+  travel(camera,boardPose(),instant || quiet ? 0 : window.CAMERA_RETURN_DURATION);
+  document.body.classList.remove("presenting");
+}
+function prepareScene() {
+  if (window.activeWidgetMesh) closeWidgetPanel(window.activeWidgetMesh, false);
+  resetBoard(true);
+  document.body.classList.add("presenting");
+}
+function goHome() {
+  if (player?.active) return player.stop();
+  if (window.activeWidgetMesh) return closeWidgetPanel(window.activeWidgetMesh);
+  resetBoard();
+}
+function openChat() {
+  const chat = window.linkData?.find(row=>row.id === "header-chat");
+  if(chat?.info) openScenePanel(chat["info-panel"],chat.info,chat.title || "SmΔrt Chat",chat.icon);
 }
 
 export async function loadCollectionData() {
@@ -1200,9 +1164,9 @@ export function initThreeJS() {
   const isPortrait = aspectRatio < 1;
   const responsiveFOV = isPortrait ? baseFOV * 1.3 : baseFOV; // Wider FOV on portrait
 
-  // Start camera far away (20) for dramatic zoom transition
+  // The home pose is fitted once the board has loaded.
   camera = new THREE.PerspectiveCamera(responsiveFOV, aspectRatio, 0.1, 1000);
-  camera.position.set(0, 0, 20);
+  camera.position.copy(boardPose().position);
 
   // 📱 Adjust initial zoom distance for mobile
   if (isMobile || isPortrait) {
@@ -1249,15 +1213,9 @@ export function initThreeJS() {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
-  // Firefox/Safari: Use solid dark background instead of transparent
-  if (isFirefoxOrSafari) {
-    renderer.setClearColor(0x0f1423, 1); // Dark blue matching the body gradient
-    console.log(
-      `🦊 ${browserType}: Using solid background for WebGL compatibility`,
-    );
-  } else {
-    renderer.setClearColor(0x000000, 0); // Transparent for Chrome/Edge
-  }
+  renderer.setClearColor(0x081726, 1);
+  setBackdrop(scene);
+  scene.add(new THREE.HemisphereLight(0xe4f8ff,0x5977a8,1.25));
 
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -1265,15 +1223,12 @@ export function initThreeJS() {
   // 📐 Initialize CSS3D Renderer for HTML-in-3D panels
   initCSS3DRenderer();
 
-  // Add nebula fog effect
-  scene.fog = new THREE.Fog(NEBULA_FOG_COLOR, 10, 30);
-
   // Initialize raycaster and mouse
   raycaster = new THREE.Raycaster();
   mouse = new THREE.Vector2();
 
   // Enhanced lighting setup
-  const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+  const ambientLight = new THREE.AmbientLight(0xffffff, 1.12);
   scene.add(ambientLight);
 
   const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
@@ -1297,14 +1252,8 @@ export function initThreeJS() {
   // Add dynamic colored lights
   setupDynamicLights();
 
-  // Add galaxy effects
-  setupGalaxyEffects();
-
   // Load GLB model
   loadPanelsModel();
-
-  // Add cursor glow initialization
-  initializeCursorGlow();
 
   // Add mouse button listeners for orbit/pan/dolly controls
   canvas.addEventListener("pointerdown", onMouseDown);
@@ -1325,6 +1274,12 @@ export function initThreeJS() {
 
   // 🎛️ Debug panel
   const debugPanel = initDebugPanel();
+  document.querySelector("#portal-home").onclick = goHome;
+  document.querySelector("#portal-chat").onclick = openChat;
+  document.querySelector("#portal-replay").onclick = () => player?.startIntro();
+  document.addEventListener("keydown", event => {
+    if (event.code === "Escape" && window.activeWidgetMesh) goHome();
+  });
   document.getElementById("portal-sound-on").addEventListener("click", window.toggleAllSounds);
   document.getElementById("portal-debug-toggle")?.addEventListener("click", () => debugPanel.toggle());
   toggleSceneDebug = () => debugPanel.toggle();
@@ -1356,7 +1311,7 @@ function setupAPISettingsShortcut() {
 const LEFT_PANEL = "Left_info_panel1";
 const RIGHT_PANEL = "Right_info_panel1";
 const CLIPBOARD_PATH = "/W1-widgets/clipboard/";
-const CLOUDINARY_PATH = "/W1-widgets/cloudinary-manager/";
+const CLOUDINARY_PATH = "/W1-widgets/clipboard/cloudinary-manager.html";
 let scenePanelView = null;
 
 function isScenePanelActive() {
@@ -1454,6 +1409,11 @@ window.addEventListener("message", (event) => {
   if (event.source !== page.frame.contentWindow) return;
   const path = new URL(page.frame.src).pathname;
   const data = event.data;
+  if (path === "/W2-player-widget/player_widget.html" && data?.type === "smart-player") {
+    if (data.action === "portal-intro") player?.startIntro();
+    if (data.action === "playback-started") window.pauseSpatialAudio();
+    return;
+  }
   if (
     isApiSettingsCloseMessage(page.frame, event, location) ||
     (path === "/W1-widgets/clipboard/smart-svg-editor.html" && data?.type === "CLOSE_EDITOR") ||
@@ -1498,473 +1458,8 @@ function openScenePanel(panelName, url, title, icon, { keep = false, seconds } =
       }, seconds * 1000);
     }, { once: true });
   }
-  if (panelName === LEFT_PANEL) focusLeftVideoPanel(mesh);
-  else if (panelName.includes("_Perpendicular_")) focusPerpendicularPanel(mesh, center);
-  else focusWidgetPanel(center);
+  focusWidgetPanel();
   return true;
-}
-
-// Helper: Create circular texture for smooth star points
-function createCircleTexture() {
-  const canvas = document.createElement("canvas");
-  canvas.width = 32;
-  canvas.height = 32;
-  const ctx = canvas.getContext("2d");
-
-  const gradient = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
-  gradient.addColorStop(0, "rgba(255, 255, 255, 1)");
-  gradient.addColorStop(0.4, "rgba(255, 255, 255, 0.8)");
-  gradient.addColorStop(1, "rgba(255, 255, 255, 0)");
-
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, 32, 32);
-
-  const texture = new THREE.Texture(canvas);
-  texture.needsUpdate = true;
-  return texture;
-}
-
-// Setup galaxy effects
-function setupGalaxyEffects() {
-  // Create twinkling star field
-  createStarField();
-
-  // Create orbital particles
-  createOrbitalParticles();
-
-  // Create floating crystals
-  createFloatingCrystals();
-
-  // Create cosmic rays
-  createCosmicRays();
-
-  // Create galaxy spiral background
-  createGalaxySpiral();
-}
-
-// Create twinkling star field with SmΔrt brand colors
-function createStarField() {
-  const starGeometry = new THREE.BufferGeometry();
-  const starPositions = new Float32Array(GALAXY_STAR_COUNT * 3);
-  const starColors = new Float32Array(GALAXY_STAR_COUNT * 3);
-  const starSizes = new Float32Array(GALAXY_STAR_COUNT);
-
-  // SmΔrt brand color palette
-  const smartColors = [
-    { r: 0, g: 1, b: 1 }, // Cyan #00ffff
-    { r: 0.114, g: 1, b: 0 }, // Green #1dff00
-    { r: 0.988, g: 0.949, b: 0.039 }, // Yellow #fcf20a
-    { r: 1, g: 0, b: 1 }, // Purple accent #ff00ff
-    { r: 1, g: 1, b: 1 }, // White
-  ];
-
-  for (let i = 0; i < GALAXY_STAR_COUNT; i++) {
-    const i3 = i * 3;
-
-    // Create spiral galaxy distribution (3 arms like delta triangle)
-    const arm = i % GALAXY_SPIRAL_ARMS;
-    const armAngle = (arm / GALAXY_SPIRAL_ARMS) * Math.PI * 2;
-    const progress = i / GALAXY_STAR_COUNT;
-
-    // Spiral formula with randomness
-    const spiralRadius = 5 + progress * GALAXY_RADIUS;
-    const spiralAngle =
-      armAngle + progress * Math.PI * 3 + (Math.random() - 0.5) * 0.8;
-    const spreadY = (Math.random() - 0.5) * 4;
-    const spreadXZ = (Math.random() - 0.5) * 3;
-
-    // Some stars in outer sphere for depth
-    if (Math.random() < 0.3) {
-      // Random spherical distribution for background
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      const radius = 18 + Math.random() * 15;
-
-      starPositions[i3] = radius * Math.sin(phi) * Math.cos(theta);
-      starPositions[i3 + 1] = radius * Math.sin(phi) * Math.sin(theta);
-      starPositions[i3 + 2] = radius * Math.cos(phi);
-    } else {
-      // Spiral arm stars
-      starPositions[i3] = Math.cos(spiralAngle) * spiralRadius + spreadXZ;
-      starPositions[i3 + 1] = spreadY;
-      starPositions[i3 + 2] = Math.sin(spiralAngle) * spiralRadius + spreadXZ;
-    }
-
-    // Color assignment - SmΔrt brand colors with weighting
-    const colorChoice = Math.random();
-    let color;
-    if (colorChoice < 0.35) {
-      // Cyan (primary) - most common
-      color = smartColors[0];
-    } else if (colorChoice < 0.55) {
-      // Green
-      color = smartColors[1];
-    } else if (colorChoice < 0.7) {
-      // Yellow
-      color = smartColors[2];
-    } else if (colorChoice < 0.8) {
-      // Purple accent
-      color = smartColors[3];
-    } else {
-      // White/neutral stars
-      color = smartColors[4];
-    }
-
-    // Add subtle variation
-    const variation = 0.1;
-    starColors[i3] = Math.min(1, color.r + (Math.random() - 0.5) * variation);
-    starColors[i3 + 1] = Math.min(
-      1,
-      color.g + (Math.random() - 0.5) * variation,
-    );
-    starColors[i3 + 2] = Math.min(
-      1,
-      color.b + (Math.random() - 0.5) * variation,
-    );
-
-    // Variable star sizes - smaller in center, larger at edges
-    const distFromCenter = Math.sqrt(
-      starPositions[i3] ** 2 + starPositions[i3 + 2] ** 2,
-    );
-    const sizeFactor = Math.min(1, distFromCenter / 20);
-    starSizes[i] =
-      GALAXY_STAR_SIZE.min +
-      sizeFactor *
-        (GALAXY_STAR_SIZE.max - GALAXY_STAR_SIZE.min) *
-        Math.random();
-  }
-
-  starGeometry.setAttribute(
-    "position",
-    new THREE.BufferAttribute(starPositions, 3),
-  );
-  starGeometry.setAttribute("color", new THREE.BufferAttribute(starColors, 3));
-  starGeometry.setAttribute("size", new THREE.BufferAttribute(starSizes, 1));
-
-  // Use reliable PointsMaterial for star field (SmArt precision over complexity)
-  const starMaterial = new THREE.PointsMaterial({
-    size: 0.04,
-    vertexColors: true,
-    transparent: true,
-    opacity: 0.85,
-    sizeAttenuation: true,
-    map: createCircleTexture(),
-    blending: THREE.AdditiveBlending,
-    depthWrite: false,
-  });
-
-  galaxyEffects.starField = new THREE.Points(starGeometry, starMaterial);
-  scene.add(galaxyEffects.starField);
-}
-
-// Create orbital particles around the model with SmΔrt colors
-function createOrbitalParticles() {
-  const orbitalGroup = new THREE.Group();
-  galaxyEffects.orbitalParticles = [];
-
-  // SmΔrt brand colors for orbital particles
-  const orbitalColors = [0x00ffff, 0x1dff00, 0xfcf20a];
-
-  for (let i = 0; i < ORBITAL_PARTICLE_COUNT; i++) {
-    const geometry = new THREE.SphereGeometry(
-      0.015 + Math.random() * 0.025,
-      8,
-      6,
-    );
-
-    // Cycle through SmΔrt colors
-    const colorIndex = i % 3;
-    const material = new THREE.MeshBasicMaterial({
-      color: orbitalColors[colorIndex],
-      transparent: true,
-      opacity: 0.6 + Math.random() * 0.3,
-    });
-
-    const particle = new THREE.Mesh(geometry, material);
-
-    // Random orbital parameters
-    const angle = (i / ORBITAL_PARTICLE_COUNT) * Math.PI * 2;
-    const radius = ORBITAL_RING_RADIUS + Math.random() * 2 - 1;
-    const height = Math.random() * 2 - 1;
-
-    particle.userData.angle = angle;
-    particle.userData.radius = radius;
-    particle.userData.height = height;
-    particle.userData.speed = 0.5 + Math.random() * 1.0;
-    particle.userData.colorIndex = colorIndex;
-
-    orbitalGroup.add(particle);
-    galaxyEffects.orbitalParticles.push(particle);
-  }
-
-  scene.add(orbitalGroup);
-  galaxyEffects.orbitalGroup = orbitalGroup;
-}
-
-// Create floating crystals with delta-colored wireframes
-function createFloatingCrystals() {
-  galaxyEffects.crystals = [];
-
-  // Delta brand colors for wireframe strokes
-  const deltaColors = [0x00ffff, 0x1dff00, 0xfcf20a]; // Cyan, Green, Yellow
-
-  for (let i = 0; i < GALAXY_CRYSTAL_COUNT; i++) {
-    // Use icosahedron geometry for triangulated sphere look
-    const geometry = new THREE.IcosahedronGeometry(
-      0.12 + Math.random() * 0.1,
-      0,
-    );
-
-    // Assign a random delta color to this crystal
-    const colorIndex = Math.floor(Math.random() * 3);
-    const material = new THREE.MeshBasicMaterial({
-      color: deltaColors[colorIndex],
-      transparent: true,
-      opacity: 0.6,
-      wireframe: true,
-    });
-
-    const crystal = new THREE.Mesh(geometry, material);
-
-    // Random position in a larger sphere
-    const theta = Math.random() * Math.PI * 2;
-    const phi = Math.acos(2 * Math.random() - 1);
-    const radius = 8 + Math.random() * 6;
-
-    crystal.position.set(
-      radius * Math.sin(phi) * Math.cos(theta),
-      radius * Math.sin(phi) * Math.sin(theta),
-      radius * Math.cos(phi),
-    );
-
-    crystal.userData.floatOffset = Math.random() * Math.PI * 2;
-    crystal.userData.floatSpeed = 0.5 + Math.random() * 0.5;
-    crystal.userData.rotationSpeed = Math.random() * 0.02 + 0.01;
-    crystal.userData.colorIndex = colorIndex; // Track current color
-    crystal.userData.colorSwitchInterval = 3 + Math.random() * 2; // 3-5 seconds
-    crystal.userData.lastColorSwitch = 0; // Initialize for animation loop
-
-    scene.add(crystal);
-    galaxyEffects.crystals.push(crystal);
-  }
-}
-
-// Create cosmic ray streaks
-function createCosmicRays() {
-  galaxyEffects.cosmicRays = [];
-
-  for (let i = 0; i < COSMIC_RAY_COUNT; i++) {
-    const points = [];
-    const rayLength = 20 + Math.random() * 30;
-
-    // Random direction
-    const direction = new THREE.Vector3(
-      Math.random() - 0.5,
-      Math.random() - 0.5,
-      Math.random() - 0.5,
-    ).normalize();
-
-    const startPoint = direction.clone().multiplyScalar(-rayLength / 2);
-    const endPoint = direction.clone().multiplyScalar(rayLength / 2);
-
-    points.push(startPoint, endPoint);
-
-    const geometry = new THREE.BufferGeometry().setFromPoints(points);
-    const material = new THREE.LineBasicMaterial({
-      color: new THREE.Color().setHSL(Math.random() * 0.3 + 0.5, 0.8, 0.3),
-      transparent: true,
-      opacity: 0.2,
-    });
-
-    const ray = new THREE.Line(geometry, material);
-    ray.userData.fadeSpeed = 0.5 + Math.random() * 1.0;
-    ray.userData.maxOpacity = 0.2 + Math.random() * 0.3;
-
-    scene.add(ray);
-    galaxyEffects.cosmicRays.push(ray);
-  }
-}
-
-// Create galaxy spiral background
-function createGalaxySpiral() {
-  const spiralGroup = new THREE.Group();
-
-  for (let arm = 0; arm < GALAXY_SPIRAL_ARMS; arm++) {
-    const points = [];
-    const armOffset = (arm / GALAXY_SPIRAL_ARMS) * Math.PI * 2;
-
-    for (let i = 0; i < 100; i++) {
-      const t = i / 100;
-      const angle = armOffset + t * Math.PI * 4;
-      const radius = t * GALAXY_RADIUS;
-
-      points.push(
-        new THREE.Vector3(
-          Math.cos(angle) * radius,
-          Math.sin(angle) * radius * 0.1,
-          Math.sin(angle) * radius,
-        ),
-      );
-    }
-
-    const geometry = new THREE.BufferGeometry().setFromPoints(points);
-    const material = new THREE.LineBasicMaterial({
-      color: new THREE.Color().setHSL(0.6 + arm * 0.1, 0.7, 0.3),
-      transparent: true,
-      opacity: GALAXY_GLOW_INTENSITY,
-    });
-
-    const spiral = new THREE.Line(geometry, material);
-    spiralGroup.add(spiral);
-  }
-
-  spiralGroup.position.set(0, 0, -15);
-  scene.add(spiralGroup);
-  galaxyEffects.spiralGroup = spiralGroup;
-}
-
-// Animate galaxy effects
-function animateGalaxyEffects() {
-  const time = Date.now() * 0.001;
-
-  // Animate twinkling stars
-  if (galaxyEffects.starField) {
-    // Only update uniforms if using ShaderMaterial
-    if (galaxyEffects.starField.material.uniforms) {
-      galaxyEffects.starField.material.uniforms.time.value = time;
-    }
-    galaxyEffects.starField.rotation.y += 0.0002 * GALAXY_DRIFT_SPEED;
-  }
-
-  // Animate orbital particles
-  if (galaxyEffects.orbitalParticles) {
-    galaxyEffects.orbitalParticles.forEach((particle, index) => {
-      const userData = particle.userData;
-      userData.angle += 0.01 * ORBITAL_SPEED * userData.speed;
-
-      particle.position.set(
-        Math.cos(userData.angle) * userData.radius,
-        userData.height + Math.sin(time * 2 + index) * 0.3,
-        Math.sin(userData.angle) * userData.radius,
-      );
-
-      particle.rotation.x += userData.speed * 0.02;
-      particle.rotation.y += userData.speed * 0.01;
-    });
-  }
-
-  // Animate floating crystals with delta color switching
-  if (galaxyEffects.crystals) {
-    const deltaColors = [0x00ffff, 0x1dff00, 0xfcf20a]; // Cyan, Green, Yellow
-
-    galaxyEffects.crystals.forEach((crystal, index) => {
-      const userData = crystal.userData;
-
-      // Float and rotate animation
-      crystal.position.y +=
-        Math.sin(time * userData.floatSpeed + userData.floatOffset) *
-        CRYSTAL_FLOAT_AMPLITUDE *
-        0.01;
-      crystal.rotation.x += userData.rotationSpeed * CRYSTAL_ROTATION_SPEED;
-      crystal.rotation.y +=
-        userData.rotationSpeed * CRYSTAL_ROTATION_SPEED * 0.7;
-      crystal.rotation.z +=
-        userData.rotationSpeed * CRYSTAL_ROTATION_SPEED * 0.5;
-
-      // Random color switching for wireframe strokes
-      if (
-        userData.colorSwitchInterval &&
-        userData.lastColorSwitch !== undefined
-      ) {
-        if (time - userData.lastColorSwitch > userData.colorSwitchInterval) {
-          // Switch to a random delta color
-          const newColorIndex = Math.floor(Math.random() * 3);
-          const newColor = deltaColors[newColorIndex];
-
-          // Update the wireframe material color directly
-          if (crystal.material) {
-            crystal.material.color.setHex(newColor);
-          }
-
-          // Reset timer with new random interval (3-5 seconds)
-          userData.lastColorSwitch = time;
-          userData.colorSwitchInterval = 3 + Math.random() * 2;
-        }
-      }
-    });
-  }
-
-  // Animate cosmic rays
-  if (galaxyEffects.cosmicRays) {
-    galaxyEffects.cosmicRays.forEach((ray, index) => {
-      const userData = ray.userData;
-      const fadePhase = Math.sin(time * userData.fadeSpeed + index * 0.5);
-      ray.material.opacity =
-        (fadePhase * 0.5 + 0.5) * userData.maxOpacity * COSMIC_RAY_INTENSITY;
-    });
-  }
-
-  // Slowly rotate galaxy spiral
-  if (galaxyEffects.spiralGroup) {
-    galaxyEffects.spiralGroup.rotation.y += 0.0001 * GALAXY_DRIFT_SPEED;
-    galaxyEffects.spiralGroup.rotation.z += 0.00005 * GALAXY_DRIFT_SPEED;
-  }
-}
-
-// Initialize cursor glow effect
-function initializeCursorGlow() {
-  const cursorGlow = document.querySelector(".cursor-glow");
-  if (!cursorGlow) return;
-
-  // Desktop: follow mouse
-  document.addEventListener("mousemove", (e) => {
-    const targetX = e.clientX - 10;
-    const targetY = e.clientY - 10;
-
-    gsap.to(cursorGlow, {
-      duration: CURSOR_GLOW_SPEED,
-      x: targetX,
-      y: targetY,
-      ease: "power2.out",
-    });
-  });
-
-  // 📱 Mobile: show glow on tap for 500ms
-  if (isMobile || "ontouchstart" in window) {
-    document.addEventListener(
-      "touchstart",
-      (e) => {
-        if (e.touches.length === 1) {
-          const touch = e.touches[0];
-          const targetX = touch.clientX - 10;
-          const targetY = touch.clientY - 10;
-
-          // Move glow to tap position and show
-          gsap.to(cursorGlow, {
-            duration: 0.1,
-            x: targetX,
-            y: targetY,
-            opacity: 1,
-            scale: 1.5,
-            ease: "power2.out",
-          });
-
-          // Fade out after 500ms
-          gsap.to(cursorGlow, {
-            delay: 0.5,
-            duration: 0.3,
-            opacity: 0,
-            scale: 0.5,
-            ease: "power2.in",
-          });
-        }
-      },
-      { passive: true },
-    );
-
-    // Initially hide glow on mobile
-    cursorGlow.style.opacity = "0";
-  }
 }
 
 // 📱 Device Orientation Controls (tilt phone to control scene)
@@ -2046,6 +1541,7 @@ function startDeviceOrientationListening() {
 }
 
 function onDeviceOrientation(event) {
+  if (player?.active || widgetSurface) return;
   if (!deviceOrientationEnabled || !model || window.sceneInteractionLocked)
     return;
 
@@ -2115,6 +1611,7 @@ let initialModelRotationY = 0;
 
 // Mouse button handlers for scene interactions (orbit, pan, dolly)
 function onMouseDown(event) {
+  if (player?.active || widgetSurface) return;
   // Don't start drag if clicking on UI elements
   if (event.pointerType === "touch" || window.sceneInteractionLocked ||
       event.button < 0 || event.button > 2) return;
@@ -2179,7 +1676,7 @@ function onMouseDrag(event) {
   mouseControlState.lastY = event.clientY;
 
   // Left drag: Orbit rotation (rotate model around Y axis)
-  if (mouseControlState.isLeftDragging && model) {
+  if (mouseControlState.isLeftDragging && model && controlBarState.rotate) {
     const newRotation = model.rotation.y + deltaX * ORBIT_SPEED;
     // Limit rotation range
     const limitedRotation = Math.max(
@@ -2190,7 +1687,7 @@ function onMouseDrag(event) {
   }
 
   // Right drag: Pan (move camera target slightly)
-  if (mouseControlState.isRightDragging && camera) {
+  if (mouseControlState.isRightDragging && camera && controlBarState.pan) {
     const panX = -deltaX * PAN_SPEED;
     const panY = deltaY * PAN_SPEED;
     // Limit pan range
@@ -2205,8 +1702,8 @@ function onMouseDrag(event) {
   }
 
   // Middle drag: Dolly (zoom in/out based on vertical movement)
-  if (mouseControlState.isMiddleDragging && camera) {
-    startupZoom?.kill();
+  if (mouseControlState.isMiddleDragging && camera && controlBarState.zoom) {
+    camera.userData.flight?.kill();
     const dolly = deltaY * DOLLY_DRAG_SPEED;
     const newZ = camera.position.z + dolly;
     camera.position.z = Math.max(1.0, Math.min(9.0, newZ));
@@ -2256,296 +1753,33 @@ let initialModelPositionY = 0;
 const PAN_LIMIT_X = 1.0;
 const PAN_LIMIT_Y = 0.5;
 
-// 📱 Create mobile touch mode toggle button (square icon version)
-function createMobileTouchModeToggle() {
-  // Show on both mobile AND desktop for unified control
-  const toggleBtn = document.createElement("button");
-  toggleBtn.id = "mobile-touch-mode-toggle";
-  toggleBtn.innerHTML = "🟡"; // Rotate mode = yellow
-  toggleBtn.title = "Rotate Mode (swipe to rotate)";
-  toggleBtn.style.cssText = `
-        position: fixed;
-        bottom: 20px;
-        right: 20px;
-        width: 50px;
-        height: 50px;
-        background: linear-gradient(135deg, rgba(252, 242, 10, 0.9), rgba(200, 180, 0, 0.9));
-        border: 3px solid rgba(255, 255, 255, 0.6);
-        border-radius: 12px;
-        color: white;
-        font-size: 24px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 2000;
-        box-shadow: 
-            0 0 20px rgba(252, 242, 10, 0.6),
-            0 0 40px rgba(252, 242, 10, 0.3),
-            0 4px 15px rgba(0, 0, 0, 0.4),
-            inset 0 2px 4px rgba(255, 255, 255, 0.3);
-        transition: all 0.3s ease;
-        backdrop-filter: blur(10px);
-        text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
-    `;
-
-  toggleBtn.addEventListener("click", () => {
-    mobileTouchMode = mobileTouchMode === "rotate" ? "pan" : "rotate";
-    window.mobileTouchMode = mobileTouchMode;
-    updateControlBarActiveState();
-
-    if (mobileTouchMode === "pan") {
-      toggleBtn.innerHTML = "🟩"; // Pan/tap mode = green
-      toggleBtn.style.background =
-        "linear-gradient(135deg, rgba(29, 255, 0, 0.9), rgba(20, 180, 0, 0.9))";
-      toggleBtn.style.boxShadow = `
-                0 0 20px rgba(29, 255, 0, 0.6),
-                0 0 40px rgba(29, 255, 0, 0.3),
-                0 4px 15px rgba(0, 0, 0, 0.4),
-                inset 0 2px 4px rgba(255, 255, 255, 0.3)
-            `;
-      toggleBtn.title = "Pan Mode (drag to pan, tap to click)";
-    } else {
-      toggleBtn.innerHTML = "🟡"; // Rotate mode = yellow
-      toggleBtn.style.background =
-        "linear-gradient(135deg, rgba(252, 242, 10, 0.9), rgba(200, 180, 0, 0.9))";
-      toggleBtn.style.boxShadow = `
-                0 0 20px rgba(252, 242, 10, 0.6),
-                0 0 40px rgba(252, 242, 10, 0.3),
-                0 4px 15px rgba(0, 0, 0, 0.4),
-                inset 0 2px 4px rgba(255, 255, 255, 0.3)
-            `;
-      toggleBtn.title = "Rotate Mode (swipe to rotate)";
-    }
-
-    console.log("📱 Touch mode:", mobileTouchMode);
-  });
-
-  document.body.appendChild(toggleBtn);
-  console.log("📱 Mobile touch mode toggle created");
-}
-
 // 🎮 Control bar state - track which controls are active
 const controlBarState = {
   zoom: true,
   rotate: true,
   pan: true,
   tiltZoom: false, // Disabled by default on mobile (too complicated)
-  mobilePinchZoom: false, // Disabled by default on mobile - toggle via zoom icon
+
 };
 
 // 🎮 Create minimalist 3-cell control bar (icons + bars only, no container)
 function createControlBar() {
   const controlBar = document.createElement("div");
   controlBar.id = "smart-control-bar";
-  controlBar.innerHTML = `
-        <div class="control-cell" data-control="zoom">
-            <div class="control-icon" title="Click to toggle zoom">🔷</div>
-            <input type="range" class="control-slider" id="zoom-slider" min="1" max="9" step="0.1" value="7.5">
-        </div>
-        <div class="control-cell" data-control="rotate">
-            <div class="control-icon" title="Click to toggle rotation">🟡</div>
-            <input type="range" class="control-slider" id="rotate-slider" min="-45" max="45" step="1" value="0">
-        </div>
-        <div class="control-cell" data-control="pan">
-            <div class="control-icon" title="Click to toggle pan">🟩</div>
-            <input type="range" class="control-slider" id="pan-slider" min="-100" max="100" step="1" value="0">
-        </div>
-    `;
-
-  // Minimal inline styles - positioning handled in CSS for media query support
-  controlBar.style.cssText = `
-        position: fixed;
-        display: flex;
-        background: transparent;
-        border: none;
-        padding: 0;
-        z-index: 1999;
-    `;
-
-  // Add minimalist styles
-  const style = document.createElement("style");
-  style.textContent = `
-        /* Mobile default: horizontal bottom center */
-        #smart-control-bar {
-            bottom: 25px;
-            left: 50%;
-            right: auto;
-            top: auto;
-            transform: translateX(-50%);
-            flex-direction: row;
-            gap: 20px;
-            max-width: 380px;
-            width: 85%;
-        }
-        
-        #smart-control-bar .control-cell {
-            flex: 1;
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            gap: 8px;
-            padding: 0;
-            background: transparent;
-            transition: opacity 0.3s ease;
-        }
-        
-        /* Disabled state for control cells */
-        #smart-control-bar .control-cell.disabled {
-            opacity: 0.3;
-            pointer-events: none;
-        }
-        #smart-control-bar .control-cell.disabled .control-icon {
-            pointer-events: auto;
-            cursor: pointer;
-        }
-        
-        #smart-control-bar .control-icon {
-            font-size: 18px;
-            filter: drop-shadow(0 0 8px currentColor);
-            flex-shrink: 0;
-            cursor: pointer;
-            transition: transform 0.2s ease, filter 0.2s ease;
-            user-select: none;
-        }
-        
-        #smart-control-bar .control-icon:hover {
-            transform: scale(1.2);
-        }
-        
-        #smart-control-bar .control-icon:active {
-            transform: scale(0.9);
-        }
-        
-        /* Disabled icon style */
-        #smart-control-bar .control-cell.disabled .control-icon {
-            filter: grayscale(1) brightness(0.5);
-            opacity: 0.5;
-        }
-        
-        #smart-control-bar .control-slider {
-            width: 100%;
-            height: 6px;
-            -webkit-appearance: none;
-            appearance: none;
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 3px;
-            outline: none;
-            cursor: pointer;
-        }
-        
-        /* Zoom slider - cyan glow */
-        #smart-control-bar .control-cell[data-control="zoom"] .control-slider {
-            box-shadow: 0 0 10px rgba(0, 255, 255, 0.4), 0 0 20px rgba(0, 255, 255, 0.2);
-        }
-        #smart-control-bar .control-cell[data-control="zoom"] .control-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #00ffff, #0088aa);
-            border: 2px solid rgba(255, 255, 255, 0.8);
-            cursor: grab;
-            box-shadow: 0 0 12px rgba(0, 255, 255, 0.8), 0 0 25px rgba(0, 255, 255, 0.4);
-        }
-        #smart-control-bar .control-cell[data-control="zoom"] .control-slider::-moz-range-thumb {
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #00ffff, #0088aa);
-            border: 2px solid rgba(255, 255, 255, 0.8);
-            cursor: grab;
-            box-shadow: 0 0 12px rgba(0, 255, 255, 0.8), 0 0 25px rgba(0, 255, 255, 0.4);
-        }
-        
-        /* Rotate slider - yellow glow */
-        #smart-control-bar .control-cell[data-control="rotate"] .control-slider {
-            box-shadow: 0 0 10px rgba(252, 242, 10, 0.4), 0 0 20px rgba(252, 242, 10, 0.2);
-        }
-        #smart-control-bar .control-cell[data-control="rotate"] .control-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #fcf20a, #c8b800);
-            border: 2px solid rgba(255, 255, 255, 0.8);
-            cursor: grab;
-            box-shadow: 0 0 12px rgba(252, 242, 10, 0.8), 0 0 25px rgba(252, 242, 10, 0.4);
-        }
-        #smart-control-bar .control-cell[data-control="rotate"] .control-slider::-moz-range-thumb {
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #fcf20a, #c8b800);
-            border: 2px solid rgba(255, 255, 255, 0.8);
-            cursor: grab;
-            box-shadow: 0 0 12px rgba(252, 242, 10, 0.8), 0 0 25px rgba(252, 242, 10, 0.4);
-        }
-        
-        /* Pan slider - green glow */
-        #smart-control-bar .control-cell[data-control="pan"] .control-slider {
-            box-shadow: 0 0 10px rgba(29, 255, 0, 0.4), 0 0 20px rgba(29, 255, 0, 0.2);
-        }
-        #smart-control-bar .control-cell[data-control="pan"] .control-slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #1dff00, #14b400);
-            border: 2px solid rgba(255, 255, 255, 0.8);
-            cursor: grab;
-            box-shadow: 0 0 12px rgba(29, 255, 0, 0.8), 0 0 25px rgba(29, 255, 0, 0.4);
-        }
-        #smart-control-bar .control-cell[data-control="pan"] .control-slider::-moz-range-thumb {
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #1dff00, #14b400);
-            border: 2px solid rgba(255, 255, 255, 0.8);
-            cursor: grab;
-            box-shadow: 0 0 12px rgba(29, 255, 0, 0.8), 0 0 25px rgba(29, 255, 0, 0.4);
-        }
-        
-        /* Hide toggle button completely */
-        #mobile-touch-mode-toggle {
-            display: none !important;
-        }
-        
-        /* Desktop: vertical bar on center-right of screen, sliders rotated 90° */
-        @media (min-width: 768px) {
-            #smart-control-bar {
-                bottom: auto;
-                left: auto;
-                right: 50px;
-                top: 50%;
-                transform: translateY(-50%);
-                flex-direction: column;
-                gap: 30px;
-                width: auto;
-                max-width: none;
-            }
-            
-            #smart-control-bar .control-cell {
-                flex-direction: column;
-                gap: 8px;
-            }
-            
-            #smart-control-bar .control-slider {
-                width: 80px;
-                transform: rotate(-90deg);
-                transform-origin: center center;
-            }
-        }
-        
-        /* Tablet: slightly larger horizontal */
-        @media (min-width: 500px) and (max-width: 767px) {
-            #smart-control-bar {
-                max-width: 420px;
-                gap: 25px;
-            }
-        }
-    `;
-  document.head.appendChild(style);
+  controlBar.setAttribute("role","group");
+  controlBar.setAttribute("aria-label","Board view");
+  const controls = [
+    ["zoom","Zoom",1,9,.1,"M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6M7 10h6M10 7v6"],
+    ["rotate","Rotate",-45,45,1,"M4 13a8 8 0 1 0 2-6L3 10m0-6v6h6"],
+    ["pan","Pan",-100,100,1,"M3 12h18M8 7l-5 5 5 5m8-10 5 5-5 5"]
+  ];
+  controlBar.innerHTML=controls.map(([id,label,min,max,step,path])=>`
+    <div class="control-cell" data-control="${id}">
+      <button class="control-icon" type="button" aria-label="Toggle ${label}" aria-pressed="true" title="${label}">
+        <svg viewBox="0 0 24 24"><path d="${path}"/></svg>
+      </button>
+      <input id="${id}-slider" type="range" class="control-slider" min="${min}" max="${max}" step="${step}" aria-label="${label}">
+    </div>`).join("");
   document.body.appendChild(controlBar);
 
   // Setup slider handlers
@@ -2587,7 +1821,8 @@ function createControlBar() {
       // Toggle the control state
       controlBarState[control] = !controlBarState[control];
 
-      // Update visual state
+      cell.querySelector(".control-icon").setAttribute("aria-pressed",String(controlBarState[control]));
+      cell.querySelector("input").disabled = !controlBarState[control];
       if (controlBarState[control]) {
         cell.classList.remove("disabled");
       } else {
@@ -2595,8 +1830,8 @@ function createControlBar() {
         // Reset slider to default when disabled
         const slider = cell.querySelector(".control-slider");
         if (control === "zoom") {
-          slider.value = 3.5;
-          if (camera) camera.position.z = 3.5;
+          if (camera) camera.position.z = boardPose().position.z;
+          slider.value = 10 - camera.position.z;
         } else if (control === "rotate") {
           slider.value = 0;
           if (model) model.rotation.y = initialModelRotationY;
@@ -2606,148 +1841,9 @@ function createControlBar() {
         }
       }
 
-      // Visual feedback - flash the icon
-      const icon = cell.querySelector(".control-icon");
-      icon.style.transform = "scale(1.3)";
-      setTimeout(() => {
-        icon.style.transform = "";
-      }, 200);
     });
   });
-
-  console.log("🎮 Minimalist control bar created");
-
-  // Create mobile left-side vertical zoom slider (only on mobile)
-  if (isMobile || window.innerWidth <= 768) {
-    createMobileZoomSlider();
-  }
-}
-
-// 📱 Create mobile left-side vertical zoom slider
-function createMobileZoomSlider() {
-  const mobileZoom = document.createElement("div");
-  mobileZoom.id = "mobile-zoom-slider";
-  mobileZoom.innerHTML = `
-        <div class="mobile-zoom-icon">🔷</div>
-        <input type="range" class="mobile-zoom-range" id="mobile-zoom-range" min="1" max="9" step="0.1" value="7.5" orient="vertical">
-    `;
-
-  // Add styles - slider hidden by default, shown on icon click
-  const style = document.createElement("style");
-  style.textContent = `
-        #mobile-zoom-slider {
-            position: fixed;
-            left: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            z-index: 1999;
-            padding: 10px 5px;
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 20px;
-            backdrop-filter: blur(5px);
-        }
-        
-        #mobile-zoom-slider .mobile-zoom-icon {
-            font-size: 20px;
-            filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.8));
-            cursor: pointer;
-        }
-        
-        #mobile-zoom-slider .mobile-zoom-range {
-            width: 30px;
-            height: 120px;
-            writing-mode: vertical-lr;
-            direction: rtl;
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 15px;
-            outline: none;
-            cursor: pointer;
-            /* Hidden by default - click icon to show */
-            display: none;
-        }
-        
-        #mobile-zoom-slider.expanded .mobile-zoom-range {
-            display: block;
-        }
-        
-        #mobile-zoom-slider .mobile-zoom-range::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #00ffff, #0088aa);
-            border: 2px solid rgba(255, 255, 255, 0.8);
-            cursor: grab;
-            box-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
-        }
-        
-        /* Hide on desktop */
-        @media (min-width: 769px) {
-            #mobile-zoom-slider {
-                display: none;
-            }
-        }
-    `;
-  document.head.appendChild(style);
-  document.body.appendChild(mobileZoom);
-
-  // Zoom slider handler (inverted: high value = zoomed in)
-  const zoomRange = mobileZoom.querySelector("#mobile-zoom-range");
-  zoomRange.addEventListener("input", (e) => {
-    if (camera && controlBarState.zoom) {
-      // Invert: slider 1-9 maps to camera.z 9-1
-      camera.position.z = 10 - parseFloat(e.target.value);
-      window.INITIAL_CAMERA_DISTANCE = camera.position.z;
-      // Sync with main zoom slider
-      const mainZoomSlider = document.getElementById("zoom-slider");
-      if (mainZoomSlider) mainZoomSlider.value = e.target.value;
-    }
-  });
-
-  // Icon click to toggle slider visibility (expand/collapse) + enable pinch zoom
-  mobileZoom
-    .querySelector(".mobile-zoom-icon")
-    .addEventListener("click", () => {
-      mobileZoom.classList.toggle("expanded");
-      const isExpanded = mobileZoom.classList.contains("expanded");
-      const icon = mobileZoom.querySelector(".mobile-zoom-icon");
-
-      // Toggle pinch zoom when slider is visible
-      controlBarState.mobilePinchZoom = isExpanded;
-
-      if (isExpanded) {
-        icon.style.filter = "drop-shadow(0 0 15px rgba(0, 255, 255, 1))";
-        icon.title = "Pinch zoom ON - click to disable";
-      } else {
-        icon.style.filter = "drop-shadow(0 0 8px rgba(0, 255, 255, 0.5))";
-        icon.title = "Pinch zoom OFF - click to enable";
-      }
-    });
-
-  console.log(
-    "📱 Mobile zoom slider created (collapsed by default, pinch zoom off)",
-  );
-}
-
-// Update control bar active state (highlight active icon)
-function updateControlBarActiveState() {
-  const controlBar = document.getElementById("smart-control-bar");
-  if (!controlBar) return;
-
-  controlBar.querySelectorAll(".control-cell").forEach((cell) => {
-    const icon = cell.querySelector(".control-icon");
-    if (cell.dataset.control === mobileTouchMode) {
-      icon.style.transform = "scale(1.3)";
-      icon.style.filter = "drop-shadow(0 0 15px currentColor)";
-    } else {
-      icon.style.transform = "scale(1)";
-      icon.style.filter = "drop-shadow(0 0 8px currentColor)";
-    }
-  });
+  syncControlBarSliders();
 }
 
 // Sync sliders with current state (call in animate loop occasionally)
@@ -2781,6 +1877,7 @@ function getTouchDistance(touch1, touch2) {
 
 // Touch start handler
 function onTouchStart(event) {
+  if (player?.active || widgetSurface) return;
   // Don't prevent default for single touch - allow normal click events to fire
   // Only prevent for multi-touch (pinch zoom)
   if (event.touches.length > 1) {
@@ -2834,7 +1931,7 @@ function onTouchMove(event) {
 
     // Only apply movement if not a tap (moved enough)
     if (!touchControlState.isTap) {
-      if (mobileTouchMode === "rotate") {
+      if (mobileTouchMode === "rotate" && controlBarState.rotate) {
         // Rotate model
         const newRotation = model.rotation.y + deltaX * TOUCH_ORBIT_SPEED;
         const limitedRotation = Math.max(
@@ -2842,7 +1939,7 @@ function onTouchMove(event) {
           Math.min(initialModelRotationY + ORBIT_LIMIT_Y, newRotation),
         );
         model.rotation.y = limitedRotation;
-      } else if (mobileTouchMode === "pan") {
+      } else if (controlBarState.pan) {
         // Pan model (move X and Y)
         const newPosX = model.position.x + deltaX * TOUCH_PAN_SPEED;
         const newPosY = model.position.y - deltaY * TOUCH_PAN_SPEED; // Invert Y for natural feel
@@ -2861,16 +1958,16 @@ function onTouchMove(event) {
   } else if (
     event.touches.length === 2 &&
     camera &&
-    controlBarState.mobilePinchZoom
+    controlBarState.zoom
   ) {
     event.preventDefault();
-    // Two finger pinch zoom (only when enabled via icon)
+    // Pinch and the zoom slider share the same toggle.
     const currentDistance = getTouchDistance(
       event.touches[0],
       event.touches[1],
     );
     const pinchDelta = currentDistance - touchControlState.lastPinchDistance;
-    startupZoom?.kill();
+    camera.userData.flight?.kill();
     touchControlState.lastPinchDistance = currentDistance;
 
     // Zoom in/out based on pinch
@@ -2878,30 +1975,13 @@ function onTouchMove(event) {
     const newZ = camera.position.z - zoomDelta; // Pinch in = zoom in (decrease Z)
     camera.position.z = Math.max(1.0, Math.min(9.0, newZ));
     window.INITIAL_CAMERA_DISTANCE = camera.position.z;
-    // Sync mobile slider (inverted)
-    const mobileSlider = document.getElementById("mobile-zoom-range");
-    if (mobileSlider) mobileSlider.value = 10 - camera.position.z;
+    syncControlBarSliders();
   }
 }
 
 // Touch end handler
 function onTouchEnd(event) {
   if (!touchControlState.touchCount) return;
-  const touchDuration = Date.now() - touchControlState.touchStartTime;
-
-  // 👆 Check if this was a tap (quick touch with minimal movement)
-  if (
-    event.touches.length === 0 &&
-    touchControlState.touchCount === 1 &&
-    touchControlState.isTap &&
-    touchDuration < TOUCH_TAP_MAX_DURATION &&
-    touchControlState.totalMovement < TOUCH_TAP_MAX_MOVEMENT
-  ) {
-    // This is a tap! Perform raycast click
-    console.log("📱 Touch tap detected - performing raycast");
-    performTouchRaycast(touchControlState.startX, touchControlState.startY);
-  }
-
   if (event.touches.length === 0) {
     touchControlState.isTouching = false;
     touchControlState.touchCount = 0;
@@ -2916,43 +1996,7 @@ function onTouchEnd(event) {
   }
 }
 
-// 👆 Perform raycast from touch coordinates (same as click)
-function performTouchRaycast(clientX, clientY) {
-  if (!renderer || !camera || !model) return;
-
-  const rect = renderer.domElement.getBoundingClientRect();
-  const touchMouse = new THREE.Vector2(
-    ((clientX - rect.left) / rect.width) * 2 - 1,
-    -((clientY - rect.top) / rect.height) * 2 + 1,
-  );
-
-  raycaster.setFromCamera(touchMouse, camera);
-  const allHits = raycaster.intersectObject(model, true);
-
-  // Filter out hidden meshes
-  const hits = allHits.filter((hit) => {
-    let obj = hit.object;
-    while (obj) {
-      if (!obj.visible) return false;
-      obj = obj.parent;
-    }
-    return true;
-  });
-
-  if (hits.length === 0) {
-    console.log("📱 No mesh hit on tap");
-    return;
-  }
-
-  // Create a synthetic click event for the existing handler
-  const syntheticEvent = {
-    clientX: clientX,
-    clientY: clientY,
-  };
-
-  // Call the existing click handler
-  onCanvasClick(syntheticEvent);
-}
+// Taps use the canvas click handler once, including transport taps.
 
 // Setup dynamic lighting
 export function setupDynamicLights() {
@@ -3018,6 +2062,7 @@ export function loadPanelsModel() {
 
 function initializePanelsModel(gltf) {
   model = gltf.scene;
+  brighten(model);
   scene.add(model);
 
   deltaAnchor = model.getObjectByName("SmArt_Delta_Anchor");
@@ -3025,7 +2070,7 @@ function initializePanelsModel(gltf) {
   // V003 exports each Delta animation track as a separate clip.
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   for (const clip of gltf.animations) {
-    if (clip.name.startsWith("earth_lowpoly")) mixer.clipAction(clip).play();
+    if (!reduceMotion && clip.name.startsWith("earth_lowpoly")) mixer.clipAction(clip).play();
     if (!reduceMotion && clip.name.startsWith("SmArt_Delta_Loop")) {
       mixer.clipAction(clip).setLoop(THREE.LoopRepeat, Infinity).play();
     }
@@ -3050,8 +2095,8 @@ function initializePanelsModel(gltf) {
         mesh.visible = false;
       }
 
-      // 🙈 Close button hidden by default
-      if (mesh.name === "Left_info_panel1_btn_close") {
+      // The transport appears only for foreground media.
+      if (mesh.name === "Portal_transport") {
         mesh.visible = false;
       }
     }
@@ -3096,13 +2141,6 @@ function initializePanelsModel(gltf) {
     model.position.copy(center.multiplyScalar(-scale));
   }
 
-  // Zoom transition from far away (20 → 3.5)
-  startupZoom = gsap.to(camera.position, {
-    duration: window.ZOOM_TRANSITION_DURATION,
-    z: window.INITIAL_CAMERA_DISTANCE,
-    ease: "power2.out",
-  });
-
   isModelLoaded = true;
 
   // Store model reference globally for texture swapping
@@ -3114,18 +2152,8 @@ function initializePanelsModel(gltf) {
   // Capture initial model position for pan limits
   initialModelPositionX = model.position.x;
   initialModelPositionY = model.position.y;
-
-  // Preload button textures for runtime swapping
-  preloadButtonTextures();
-
-  // Listen for fullscreen changes to swap button texture
-  document.addEventListener("fullscreenchange", () => {
-    if (document.fullscreenElement) {
-      swapButtonTexture("Header_btn2", buttonTextures.smallscreen);
-    } else {
-      swapButtonTexture("Header_btn2", buttonTextures.fullscreen);
-    }
-  });
+  resetBoard(true);
+  initPresentation();
 
   // Add click listener after model loads
   renderer.domElement.addEventListener("click", onCanvasClick);
@@ -3157,10 +2185,9 @@ function initializePanelsModel(gltf) {
   createControlBar();
 
   // 📱 Also create toggle button as fallback (hidden when control bar visible)
-  createMobileTouchModeToggle();
 
   // 📱 Initialize device orientation controls (tilt to rotate)
-  initDeviceOrientationControls();
+  if (!quiet) initDeviceOrientationControls();
   signalModelReady();
 }
 
@@ -3193,10 +2220,15 @@ function onWindowResize() {
 
   renderer.setSize(window.innerWidth, window.innerHeight);
 
+  setBackdrop(scene);
   // 📐 Resize CSS3D renderer too
   if (rendererCSS3D) {
     rendererCSS3D.setSize(window.innerWidth, window.innerHeight);
   }
+
+  player?.resize();
+  if (widgetSurface) focusWidgetPanel(true);
+  else if (!player?.active || player.active.kind === "intro") travel(camera, boardPose(), 0);
 
   // Update mobile detection on resize (orientation change)
   isMobile =
@@ -3217,11 +2249,7 @@ function animate() {
     mixer.update(delta);
   }
 
-  // Animate dynamic lights
-  animateDynamicLights();
-
-  // Animate galaxy effects
-  animateGalaxyEffects();
+  player?.tick();
 
   // 📐 Sync CSS3D panel with mesh position (for scene rotation)
   syncCSS3DWithMesh();
@@ -3274,9 +2302,6 @@ export async function initializeApp() {
 
     // Initialize Spatial Audio System
     initSpatialAudio();
-
-    // Initialize Welcome System (TTS + Bottom Arrow)
-    initWelcomeSystem();
 
     // Load collection data
     await loadCollectionData();
@@ -3385,6 +2410,7 @@ export function focusMesh(mesh) {
 
 // 🖱️ Mouse wheel zoom handler (limited 2 to 6)
 function onMouseWheel(e) {
+  if (player?.active || widgetSurface || !controlBarState.zoom) return;
   e.preventDefault();
 
   if (!camera) return;
@@ -3392,11 +2418,8 @@ function onMouseWheel(e) {
   // 🔒 Check if scene interaction is locked
   if (window.sceneInteractionLocked) return;
 
-  // Allow zoom always (even when video is playing)
-  // if (window.isZoomedIn) return; // ✅ Removed - allow zoom during video
-
   const zoomSpeed = 0.1;
-  startupZoom?.kill();
+  camera.userData.flight?.kill();
   const minZoom = 1.0;
   const maxZoom = 9.0;
 
@@ -3422,25 +2445,32 @@ function onMouseWheel(e) {
 
   // Sync sliders (inverted: slider = 10 - camera.z)
   const zoomSlider = document.getElementById("zoom-slider");
-  const mobileSlider = document.getElementById("mobile-zoom-range");
   const sliderValue = 10 - camera.position.z;
   if (zoomSlider) zoomSlider.value = sliderValue;
-  if (mobileSlider) mobileSlider.value = sliderValue;
 }
 
 // Canvas click handler using mesh names only
 function onCanvasClick(e) {
   // Capture can retarget the click after an iframe-crossing drag to the canvas.
-  if (mouseControlState.dragged && e.pointerType && e.pointerType !== "touch") return;
-  releaseWheelThumbsOnClick();
+  if (mouseControlState.dragged && e.pointerType && e.pointerType !== "touch") {
+    mouseControlState.dragged=false;
+    return;
+  }
+
   clearTimeout(scheduledWheelFocus);
   const rect = renderer.domElement.getBoundingClientRect();
   const mouse = new THREE.Vector2(
     ((e.clientX - rect.left) / rect.width) * 2 - 1,
     -((e.clientY - rect.top) / rect.height) * 2 + 1,
   );
+  if (player?.active) {
+    const command = player.bar.hit(mouse);
+    if (command) return player.command(command);
+  }
+  if (isScenePanelActive()) return goHome();
   raycaster.setFromCamera(mouse, camera);
   const allHits = raycaster.intersectObject(model, true);
+  for(const hit of allHits) if(hit.object.userData.iconTarget)hit.object=hit.object.parent;
 
   // 🔍 Filter out hidden meshes - only allow clicks on visible objects
   const hits = allHits.filter((hit) => {
@@ -3453,21 +2483,21 @@ function onCanvasClick(e) {
     return true;
   });
 
-  // 🌐 Chat panel: tap outside the chat HTML closes it + returns camera to center wheel
-  // (clicks on the chat HTML itself don't reach the canvas, so any canvas click = outside)
-  if (window.activeWidgetIsChat && window.activeWidgetMesh) {
-    const closingMesh = window.activeWidgetMesh;
-    closeWidgetPanel(closingMesh);
-    return; // skip further raycast handling on this same click
+  const key = player?.active?.key;
+  const button = hits.find(h=>{
+    const name=h.object.name;
+    return name.includes("_btn_") && (!key || name.startsWith(key+"_btn_")) &&
+      !player?.active?.item?.["preview-targets"]?.includes(name);
+  });
+  if (player?.active) {
+    if (!key || !button) return player.stop();
+    player.stop();
   }
-
-  if (hits.length === 0) return;
-
-  const hit = hits[0];
-  const mesh = hit.object;
+  if (!hits.length) return goHome();
+  const mesh = (button || hits[0]).object;
 
   for (let node = mesh; node; node = node.parent) {
-    if (node === deltaAnchor) return;
+    if (node === deltaAnchor) return document.getElementById("portal-guide").showModal();
   }
 
   // 🔊 Play click sound with spatial positioning
@@ -3525,23 +2555,11 @@ function onCanvasClick(e) {
     return;
   }
 
-  // 🌡️ Title mesh (path7*) - open Earth's Fever on Right_Perpendicular_modal_panel1
-  if (
-    mesh.name.startsWith("path7") ||
-    mesh.name === "title" ||
-    mesh.name.startsWith("title_")
-  ) {
-    glowCyanHalo(mesh);
-
-    window.open("https://www.topic.earth/", "_blank", "noopener");
+  if (mesh.name.startsWith("path7") || mesh.name==="title" || mesh.parent?.name==="title") {
+    document.getElementById("portal-guide").showModal();
     return;
   }
-
-  if (mesh.name === "Header_btn1") {
-    glowCyanHalo(mesh);
-    toggleSceneDebug?.();
-    return;
-  }
+  if (mesh.name === "Header_btn1") return window.toggleAllSounds();
 
   // 🖥️ Header fullscreen button - toggle fullscreen mode
   if (mesh.name === "Header_btn2") {
@@ -3566,22 +2584,7 @@ function onCanvasClick(e) {
     return;
   }
 
-  // 💬 Header chat button - render SmΔrt Chat as CSS3D on Bottom_info_panel1 (true 3D)
-  if (mesh.name === "Header_btn3") {
-    glowCyanHalo(mesh);
-    const chatItem = window.linkData?.find(
-      (item) => item.id === "header-chat",
-    ) || {
-      id: "header-chat",
-      title: "SmΔrt Chat",
-      icon: "💬",
-      info: "https://chats.on.websim.com",
-    };
-    setTimeout(() => {
-      showChatOnBottomPanel(chatItem);
-    }, window.ACTION_DELAY * 1000);
-    return;
-  }
+  if (mesh.name === "Header_btn3") return openChat();
 
   // 🌍 Earth lowpoly globe - open topic.earth in new tab
   // Walk parent chain because animated/skinned meshes are renamed on GLB export
@@ -3616,58 +2619,14 @@ function onCanvasClick(e) {
     return;
   }
 
-  // W1 focuses the right-hand panel directly, without a separate wheel tween.
-  if (mesh.name === "Wheel_3-7") {
-    const rule = findMatchingRule(mesh.name);
-    if (rule) {
-      glowCyanHalo(mesh);
-      showWidgetOnRightPanel(rule.item, 0);
-    }
-    return;
-  }
-
-  // Always focus on the clicked mesh first (unless auto-unfocused)
-  if (!isAutoUnfocused && ENABLE_FOCUS_ON_CLICK) {
-    focusMesh(mesh);
-  }
-
   const meshName = mesh.name;
   const registeredItem = selectedWheel && findMatchingRule(selectedWheel)?.item;
   const buttonRole = wheelButtonRole(registeredItem, meshName);
-
-  // 🎨 Widget wheels (Wheel_3-*)
-  if (WIDGET_WHEEL_NAMES.includes(meshName)) {
-    const rule = findMatchingRule(meshName);
-    if (!rule) return;
-
-    glowCyanHalo(mesh);
-
-    // Determine widget index (W1, W2, W3) from wheel name
-    const widgetIndex = WIDGET_WHEEL_NAMES.indexOf(meshName); // 0=W1, 1=W2, 2=W3
-
-    setTimeout(() => {
-      if (rule.item["widget-path"]) {
-        showWidgetOnRightPanel(rule.item, widgetIndex);
-      } else {
-        showDraggableWidget(rule.item, rule.target);
-      }
-    }, window.WIDGET_FOCUS_DURATION * 1000);
-    return;
+  if (registeredItem && (selectedWheel === meshName || registeredItem["preview-targets"]?.includes(meshName))) {
+    if (registeredItem["thumb-1024"] && player) return player.wheel(registeredItem);
+    if (registeredItem["widget-path"]) return showWidgetOnRightPanel(registeredItem,WIDGET_WHEEL_NAMES.indexOf(meshName));
   }
-
-  // 🔵 Info button mesh (_btn_info)
-  if (buttonRole?.startsWith("btn-info")) {
-    const rule = findMatchingRule(selectedWheel);
-    if (!rule) return;
-
-    glowCyanHalo(mesh);
-
-    setTimeout(() => {
-      showBottomPanel(rule.item);
-    }, window.ACTION_DELAY * 1000);
-    return;
-  }
-
+  if (buttonRole?.startsWith("btn-info")) return showBottomPanel(registeredItem);
   // 🔵 Right info button (_btn_InfoRight) - legacy
   if (
     meshName.endsWith("_btn_InfoRight1") ||
@@ -3691,36 +2650,7 @@ function onCanvasClick(e) {
     const rule = findMatchingRule(selectedWheel);
     if (!rule) return;
 
-    // Flash cyan halo for video buttons
-    glowCyanHalo(mesh);
-
-    // Show video on left panel (Left_info_panel1) after delay
-    setTimeout(() => {
-      showVideoOnLeftPanel(rule.item);
-    }, window.ACTION_DELAY * 1000);
-    return;
-  }
-
-  // ❌ Check if this is the close button for video panel
-  if (meshName === "Left_info_panel1_btn_close") {
-    // Flash red halo for close button
-    glowRedHalo(mesh);
-
-    if (isScenePanelActive() && window.activeWidgetMesh?.name === LEFT_PANEL) {
-      closeScenePanelPage();
-      return;
-    }
-
-    // Find the Left_info_panel1 mesh and close it
-    if (model) {
-      model.traverse((panelMesh) => {
-        if (panelMesh.name === "Left_info_panel1") {
-          setTimeout(() => {
-            closeVideoPanel(panelMesh);
-          }, window.ACTION_DELAY * 1000);
-        }
-      });
-    }
+    showVideoOnLeftPanel(rule.item);
     return;
   }
 
@@ -4898,13 +3828,6 @@ function showWidgetOnRightPanel(item, widgetIndex = 2) {
     return;
   }
 
-  // 🗣️ TTS: Speak the widget name on open
-  const spokenName =
-    APP_DISPLAY_NAMES[item.id] || item["short-title"] || item.title;
-  if (spokenName) {
-    speakShort(spokenName);
-  }
-
   if (item.id === "Media-Player" && window.pauseSpatialAudio) {
     window.pauseSpatialAudio();
   }
@@ -4920,10 +3843,12 @@ function showWidgetOnRightPanel(item, widgetIndex = 2) {
     return;
   }
   const center = mountWidgetPanel(mesh, widgetPath, item.title, item.icon, widgetIndex, { onClose: closeScenePanelPage });
-  focusWidgetPanel(center);
+  focusWidgetPanel();
 }
 
 function mountWidgetPanel(mesh, url, title, icon, widgetIndex, options = {}) {
+  player?.stop(false);
+  prepareScene();
   if (window.activeWidgetMesh && window.activeWidgetMesh !== mesh) {
     window.activeWidgetMesh.visible = false;
   }
@@ -4946,34 +3871,12 @@ function mountWidgetPanel(mesh, url, title, icon, widgetIndex, options = {}) {
 }
 
 // 📷 Focus camera on widget panel
-function focusWidgetPanel(center) {
-  if (!camera) return;
-
-  // 🔊 Play zoom sound
-  if (window.playSpatialSound) window.playSpatialSound("zoom", 1);
-
-  /* @tweakable Distance from widget panel when focused */
-  const focusDistance = 3.0;
-
-  const targetPosition = new THREE.Vector3(
-    center.x * 0.3,
-    center.y + 0.1,
-    center.z + focusDistance,
-  );
-
-  gsap.to(camera.position, {
-    duration: window.RIGHT_HTML_PANEL_TRANSITION_DURATION || 1.0,
-    x: targetPosition.x,
-    y: targetPosition.y,
-    z: targetPosition.z,
-    ease: "power2.inOut",
-    onUpdate: () => {
-      camera.lookAt(center);
-    },
-  });
+function focusWidgetPanel(instant = false) {
+  if (!widgetSurface) return;
+  const margin = Math.min(.84,Math.max(.4,1-128/innerHeight));
+  travel(camera,fittedPose(camera,widgetSurface.face,margin,-.025),instant === true || quiet ? 0 : window.ZOOM_TRANSITION_DURATION);
 }
 
-// 🖼️ Create CSS3D widget panel (simpler, no drag/resize)
 function createCSS3DWidgetPanel(
   htmlUrl,
   title,
@@ -4992,9 +3895,9 @@ function createCSS3DWidgetPanel(
 
   /* @tweakable CSS3D widget color schemes: W1=blue, W2=green, W3=yellow */
   const widgetColors = [
-    { primary: "#3366ff", bg: "rgba(20, 40, 80, 0.95)" }, // W1 - Blue
-    { primary: "#00ff88", bg: "rgba(10, 50, 35, 0.95)" }, // W2 - Green
-    { primary: "#e6c832", bg: "rgba(8, 15, 22, 0.95)" }, // W3 - Yellow (default)
+    { primary: "#72b7fa", bg: "rgba(10, 26, 48, 0.95)" }, // W1 - Blue
+    { primary: "#61d9c4", bg: "rgba(10, 36, 45, 0.95)" }, // W2 - Green
+    { primary: "#c5abfc", bg: "rgba(21, 28, 48, 0.95)" }, // W3 - Yellow (default)
   ];
   const colorScheme = widgetColors[widgetIndex] || widgetColors[2];
 
@@ -5005,9 +3908,10 @@ function createCSS3DWidgetPanel(
   const btnBg = isFirefoxOrSafari ? "rgba(15, 20, 30, 0.9)" : "transparent";
 
   /* @tweakable CSS3D widget panel pixel dimensions (matches 5:7 Blender panel ratio) */
-  const landscape = panelMesh.name.includes("_Perpendicular_") || panelMesh.name === "Bottom_info_panel1";
-  const panelWidth = landscape ? 1200 : 500;
-  const panelHeight = landscape ? 900 : 700;
+  const wide = panelMesh.name.includes("_Perpendicular_");
+  const narrow = innerWidth<560 && panelMesh.name === "Bottom_info_panel1";
+  const [panelWidth,panelHeight] = wide ? [1280,720] : narrow ? [388,660] :
+    panelMesh.name === "Bottom_info_panel1" ? [640,840] : [500,700];
 
   // Create container div - clean design matching portal theme
   // Firefox/Safari: remove border-radius & backface-visibility (causes 3D transform artifacts)
@@ -5015,6 +3919,8 @@ function createCSS3DWidgetPanel(
   container.id = "css3d-widget-container";
   container.dataset.panel = panelMesh.name;
   container.style.cssText = `
+        box-sizing: border-box;
+        pointer-events: auto;
         width: ${panelWidth}px;
         height: ${panelHeight}px;
         background: ${isFirefoxOrSafari ? colorScheme.bg.replace("0.95", "1") : colorScheme.bg};
@@ -5039,7 +3945,7 @@ function createCSS3DWidgetPanel(
     `;
 
   const titleEl = document.createElement("span");
-  titleEl.innerHTML = `<span style="margin-right: 8px;">${icon || "📱"}</span>${title || "Widget"}`;
+  titleEl.textContent = [icon, title || "Widget"].filter(Boolean).join("  ");
   titleEl.style.cssText = `
         color: ${colorScheme.primary};
         font-size: 14px;
@@ -5056,42 +3962,8 @@ function createCSS3DWidgetPanel(
     `;
 
   // Firefox/Safari: use rectangular buttons (border-radius causes 3D transform artifacts)
-  const btnRadius = isFirefoxOrSafari ? "4px" : "50%";
-  const btnSize = isFirefoxOrSafari ? "28px" : "26px";
-
-  // 🔒 Scene Lock button
-  const lockBtn = document.createElement("button");
-  lockBtn.textContent = "🔓";
-  lockBtn.title = "Lock/Unlock Scene Controls";
-  lockBtn.style.cssText = `
-        background: ${btnBg};
-        border: 2px solid ${colorScheme.primary};
-        color: ${colorScheme.primary};
-        width: ${btnSize};
-        height: ${btnSize};
-        border-radius: ${btnRadius};
-        font-size: 12px;
-        cursor: pointer;
-        transition: all 0.2s;
-        pointer-events: auto;
-    `;
-  lockBtn.onmouseenter = () => {
-    lockBtn.style.background = colorScheme.primary;
-    lockBtn.style.filter = "brightness(1.2)";
-  };
-  lockBtn.onmouseleave = () => {
-    lockBtn.style.background = window.sceneInteractionLocked
-      ? colorScheme.primary
-      : btnBg;
-    lockBtn.style.filter = "none";
-  };
-  lockBtn.onclick = () => {
-    window.sceneInteractionLocked = !window.sceneInteractionLocked;
-    lockBtn.textContent = window.sceneInteractionLocked ? "🔒" : "🔓";
-    lockBtn.style.background = window.sceneInteractionLocked
-      ? colorScheme.primary
-      : btnBg;
-  };
+  const btnRadius = "7px";
+  const btnSize = "32px";
 
   const shortcutStyle = `
         background: ${btnBg};
@@ -5109,7 +3981,8 @@ function createCSS3DWidgetPanel(
   // ❌ Close button
   const closeBtn = document.createElement("button");
   closeBtn.textContent = "✕";
-  closeBtn.title = "Close Widget";
+  closeBtn.title = "Close panel";
+  closeBtn.setAttribute("aria-label",closeBtn.title);
   closeBtn.style.cssText = `
         background: ${btnBg};
         border: 2px solid ${colorScheme.primary};
@@ -5157,7 +4030,18 @@ function createCSS3DWidgetPanel(
       btnContainer.appendChild(shortcut);
     }
   }
-  btnContainer.appendChild(lockBtn);
+  const external = new URL(htmlUrl,location.href);
+  if (external.origin!==location.origin && ["http:","https:"].includes(external.protocol)) {
+    const link=document.createElement("a");
+    link.textContent="↗";
+    link.title="Open in a new tab";
+    link.setAttribute("aria-label",link.title);
+    link.href=external.href;
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    link.style.cssText=shortcutStyle+"display:grid;place-items:center;text-decoration:none";
+    btnContainer.appendChild(link);
+  }
   btnContainer.appendChild(closeBtn);
 
   header.appendChild(titleEl);
@@ -5181,29 +4065,11 @@ function createCSS3DWidgetPanel(
   // Create CSS3DObject
   const css3DObject = new CSS3DObject(container);
 
-  // Position at mesh center
-  css3DObject.position.copy(center);
-
-  // Slight Y rotation for 3D look
-  /* @tweakable CSS3D widget panel Y rotation */
-  const panelYRotation = panelMesh.name === LEFT_PANEL ? 0 : -0.2;
-  css3DObject.rotation.set(0, panelYRotation, 0);
-
-  // Scale to fit mesh (fill to edges)
-  /* @tweakable CSS3D widget scale factor - 1.0 fills mesh completely */
-  const scaleFillFactor = 1.0;
-  const scaleX = (size.x * scaleFillFactor) / panelWidth;
-  const scaleY = (size.y * scaleFillFactor) / panelHeight;
-  const uniformScale = Math.min(scaleX, scaleY);
-  css3DObject.scale.set(uniformScale, uniformScale, uniformScale);
-
-  // Add to scene
+  widgetSurface = new PanelSurface(scene,panelMesh,panelWidth/panelHeight);
+  widgetSurface.sync(css3DObject);
   scene.add(css3DObject);
   activeCSS3DObject = css3DObject;
-
-  // Store for sync
   window.activeWidgetCSS3D = css3DObject;
-  window.activeWidgetBaseRotation = panelYRotation;
   return { element: container, frameHost: iframeContainer, titleElement: titleEl, backButton, pages: [{ frame: iframe, title }] };
 }
 
@@ -5220,6 +4086,7 @@ function createWidgetFrame(url, title) {
     try {
       if (frame.contentWindow.location.origin !== location.origin) return;
       frame.contentDocument.addEventListener("keydown", (event) => {
+        if (event.code === "Escape" && !event.defaultPrevented) return goHome();
         if (event.ctrlKey && event.shiftKey && event.code === "KeyD" && !event.repeat) {
           event.preventDefault();
           toggleSceneDebug?.();
@@ -5231,7 +4098,9 @@ function createWidgetFrame(url, title) {
 }
 
 // ❌ Close widget panel
-function closeWidgetPanel(panelMesh) {
+function closeWidgetPanel(panelMesh, home = true) {
+  widgetSurface?.dispose();
+  widgetSurface = null;
   scenePanelView = null;
   // 🔊 Play close sound
   if (window.playSpatialSound) {
@@ -5259,199 +4128,14 @@ function closeWidgetPanel(panelMesh) {
     window.activeWidgetMesh = null;
   }
 
-  // 🔄 Reset model rotation to initial state
-  if (model && typeof initialModelRotationY !== "undefined") {
-    gsap.to(model.rotation, {
-      y: initialModelRotationY,
-      duration: 1.0,
-      ease: "power2.out",
-    });
-  }
-
-  // Restore camera to centered position at zoom 3.0
-  gsap.to(camera.position, {
-    x: 0,
-    y: 0,
-    z: 3.0,
-    duration: 1.0,
-    ease: "power2.out",
-    onUpdate: () => camera.lookAt(0, 0, 0),
-    onComplete: () => {
-      window.originalCameraState = null;
-    },
-  });
-
-  // Resume audio
-  if (window.resumeSpatialAudio) window.resumeSpatialAudio();
+  if (home) resetBoard();
+  window.resumeSpatialAudio?.();
 }
 
-// 🎬 Show video left panel
 function showVideoOnLeftPanel(item, action) {
-  if (item.tutorial?.src || action?.url) {
-    const params = new URLSearchParams({ wheel: item["glb-object"] });
-    if (action?.url) params.set("source", action.url);
-    if (action?.seconds > 0) params.set("seconds", action.seconds);
-    const url = `/W2-player-widget/tutorials.html?${params}`;
-    if (openScenePanel(action?.panel ?? LEFT_PANEL, url, item.title, "🎬")) {
-      window.pauseSpatialAudio?.();
-    }
-    return;
-  }
-
-  const videoUrl = item.video || "";
-
-  if (!videoUrl || videoUrl.trim() === "") {
-    console.warn("❌ No video URL:", item);
-    return;
-  }
-
-  // 👁️ Show panel + close btn
-  let leftPanelMesh = null;
-  if (model) {
-    model.traverse((mesh) => {
-      if (mesh.name === "Left_info_panel1") {
-        mesh.visible = true;
-        leftPanelMesh = mesh;
-      }
-      if (mesh.name === "Left_info_panel1_btn_close") {
-        mesh.visible = true;
-      }
-    });
-  }
-
-  if (!leftPanelMesh) {
-    console.warn("Left_info_panel1 mesh not found");
-    return;
-  }
-
-  // Create video element
-  const video = document.createElement("video");
-  const localVideoUrl = item["video-local"] || "";
-
-  video.crossOrigin = "anonymous";
-  video.loop = VIDEO_MESH_LOOP;
-  video.muted = false;
-  video.volume = VIDEO_MESH_VOLUME;
-  video.playsInline = true;
-
-  // Try online URL first, fallback to local on error
-  video.src = videoUrl;
-
-  video.addEventListener("error", () => {
-    if (localVideoUrl && video.src !== localVideoUrl) {
-      console.warn(
-        "⚠️ Online video failed, falling back to local:",
-        localVideoUrl,
-      );
-      video.src = localVideoUrl;
-      video.crossOrigin = ""; // Remove CORS for local files
-    } else {
-      console.error("❌ Both online and local video failed to load");
-    }
-  });
-
-  // Wait for video to be ready before creating texture
-  video.addEventListener("loadeddata", () => {
-    // Create video texture
-    const videoTexture = new THREE.VideoTexture(video);
-    videoTexture.minFilter = THREE.LinearFilter;
-    videoTexture.magFilter = THREE.LinearFilter;
-    videoTexture.format = THREE.RGBAFormat;
-    videoTexture.colorSpace = THREE.SRGBColorSpace;
-    videoTexture.needsUpdate = true;
-
-    // 🔄 Mirror video vertically only (don't touch Blender texture)
-    videoTexture.repeat.set(1, -1); // Flip Y-axis only
-    videoTexture.offset.set(0, 1); // Shift back to visible area
-
-    // Store original material
-    const originalMaterial = leftPanelMesh.material;
-    leftPanelMesh.userData.originalMaterial = originalMaterial;
-
-    // Create video material with emissive properties for better visibility
-    const videoMaterial = new THREE.MeshBasicMaterial({
-      map: videoTexture,
-      side: THREE.DoubleSide,
-      toneMapped: false,
-    });
-
-    // Apply video material to mesh
-    leftPanelMesh.material = videoMaterial;
-    leftPanelMesh.material.needsUpdate = true;
-
-    // Store video reference for cleanup
-    leftPanelMesh.userData.videoElement = video;
-    leftPanelMesh.userData.videoTexture = videoTexture;
-
-    // Start video playback
-    if (VIDEO_MESH_AUTOPLAY) {
-      video.play().catch((err) => {
-        console.warn(
-          "Video autoplay failed, user interaction may be required:",
-          err,
-        );
-      });
-    }
-  });
-
-  // Add event listener for when video ends
-  if (VIDEO_AUTO_CLOSE_ON_END) {
-    video.addEventListener("ended", () => {
-      setTimeout(() => {
-        closeVideoPanel(leftPanelMesh);
-      }, VIDEO_CLOSE_DELAY * 1000);
-    });
-  }
-
-  // Focus camera on the mesh
-  focusLeftVideoPanel(leftPanelMesh);
+  if (action?.url || item.tutorial?.src) player?.demo(item,action);
 }
 
-// Focus camera on left video panel with proper angle
-function focusLeftVideoPanel(mesh) {
-  if (!mesh || !camera) return;
-
-  isZoomedIn = true;
-  window.isZoomedIn = true;
-
-  // Calculate mesh center and size
-  const box = new THREE.Box3().setFromObject(mesh);
-  const center = box.getCenter(new THREE.Vector3());
-  const size = box.getSize(new THREE.Vector3());
-  const maxDim = Math.max(size.x, size.y, size.z);
-
-  // Calculate optimal camera position
-  const distance = Math.max(
-    maxDim * window.LEFT_VIDEO_PANEL_FOCUS_DISTANCE,
-    1.0,
-  );
-  const targetPosition = center.clone();
-
-  // Apply angle offsets for better viewing
-  targetPosition.x += window.LEFT_VIDEO_PANEL_CAMERA_ANGLE_X;
-  targetPosition.y += window.LEFT_VIDEO_PANEL_CAMERA_ANGLE_Y;
-  targetPosition.z += distance;
-
-  // Animate camera to focus position
-  gsap.to(camera.position, {
-    duration: window.LEFT_VIDEO_PANEL_TRANSITION_DURATION,
-    x: targetPosition.x,
-    y: targetPosition.y,
-    z: targetPosition.z,
-    ease: "power2.inOut",
-  });
-
-  // Look at the mesh center
-  gsap.to(camera.rotation, {
-    duration: window.LEFT_VIDEO_PANEL_TRANSITION_DURATION,
-    onUpdate: () => {
-      camera.lookAt(center);
-    },
-    ease: "power2.inOut",
-  });
-}
-
-// 🔘 Apply button visibility based on JSON display-btn* fields
 function applyButtonVisibility(model, linkData) {
   // Clear previous active glow meshes
   activeGlowMeshes = [];
@@ -5480,77 +4164,9 @@ function applyButtonVisibility(model, linkData) {
     }
   });
 
-  // Start the glow pulse animation
-  startActiveGlowAnimation();
 }
 
 // Helper function to close video panel and restore original state
-function closeVideoPanel(mesh) {
-  if (!mesh) return;
-
-  // 🔊 Resume spatial audio when video panel closes
-  if (window.resumeSpatialAudio) window.resumeSpatialAudio();
-
-  // Stop and cleanup video completely
-  if (mesh.userData.videoElement) {
-    const video = mesh.userData.videoElement;
-    video.pause();
-    video.currentTime = 0;
-    video.muted = true;
-    video.src = "";
-    video.load();
-    if (video.parentNode) video.remove();
-    mesh.userData.videoElement = null;
-  }
-
-  // Dispose video texture
-  if (mesh.userData.videoTexture) {
-    mesh.userData.videoTexture.dispose();
-    mesh.userData.videoTexture = null;
-  }
-
-  // Restore original material
-  if (mesh.userData.originalMaterial) {
-    mesh.material = mesh.userData.originalMaterial;
-    mesh.material.needsUpdate = true;
-    mesh.userData.originalMaterial = null;
-  }
-
-  // 🙈 Hide panel + close btn
-  mesh.visible = false;
-  if (model) {
-    model.traverse((m) => {
-      if (m.name === "Left_info_panel1_btn_close") {
-        m.visible = false;
-      }
-    });
-  }
-
-  // Return camera to original position
-  returnCameraToOriginal();
-
-  // Reset focus state
-  if (RESET_FOCUS_ON_MODAL_CLOSE) {
-    setTimeout(() => {
-      isAutoUnfocused = false;
-    }, FOCUS_RESET_DELAY * 1000);
-  }
-}
-
-// Remove old showVideoOnMesh function
-// New function to show video directly on 3D mesh
-function showVideoOnMesh(item) {
-  // This function is now replaced by showVideoOnLeftPanel
-  showVideoOnLeftPanel(item);
-}
-
-// Update focusVideoMesh to use focusLeftVideoPanel
-function focusVideoMesh(mesh) {
-  // This function is now replaced by focusLeftVideoPanel
-  focusLeftVideoPanel(mesh);
-}
-
-// 📐 Initialize CSS3D Renderer for HTML-in-3D panels
 function initCSS3DRenderer() {
   // Create CSS3D renderer
   rendererCSS3D = new CSS3DRenderer();
@@ -5571,6 +4187,7 @@ function initCSS3DRenderer() {
 
 // 📐 Sync CSS3D panels with their meshes (called every frame for scene rotation)
 function syncCSS3DWithMesh() {
+  if (widgetSurface) return widgetSurface.sync(activeCSS3DObject);
   // Sync perpendicular panel (Earth's Fever)
   if (activeCSS3DObject && window.activePerpendicularMesh) {
     const mesh = window.activePerpendicularMesh;
@@ -5974,150 +4591,10 @@ function closePerpendicularPanel(panelMesh) {
 
 // 📄 Show bottom panel overlay
 // 💬 Render an info URL as CSS3D iframe attached to Bottom_info_panel1 mesh (true 3D, like Right panel)
-function showChatOnBottomPanel(item) {
-  const infoUrl = item.info || item.websim || "";
-  if (!infoUrl) {
-    console.warn("❌ showChatOnBottomPanel: no info URL", item);
-    return;
-  }
-
-  let bottomPanelMesh = null;
-  if (model) {
-    model.traverse((m) => {
-      if (m.name === "Bottom_info_panel1") bottomPanelMesh = m;
-    });
-  }
-  if (!bottomPanelMesh) {
-    console.warn("❌ Bottom_info_panel1 not found, falling back to overlay");
-    showBottomPanel(item);
-    return;
-  }
-
-  bottomPanelMesh.visible = true;
-
-  // 🔊 Open sound
-  if (window.playSpatialSound) window.playSpatialSound("panelOpen");
-
-  const box = new THREE.Box3().setFromObject(bottomPanelMesh);
-  const size = box.getSize(new THREE.Vector3());
-  const center = box.getCenter(new THREE.Vector3());
-
-  if (!window.originalCameraState) {
-    window.originalCameraState = {
-      position: camera.position.clone(),
-      target: new THREE.Vector3(0, 0, 0),
-    };
-  }
-
-  window.activeWidgetMesh = bottomPanelMesh;
-
-  // Reuse the CSS3D widget renderer (color scheme W1=blue index 0 for chat)
-  createCSS3DWidgetPanel(
-    infoUrl,
-    item.title || "SmΔrt Chat",
-    item.icon || "💬",
-    bottomPanelMesh,
-    center,
-    size,
-    0,
-  );
-
-  // 🎯 Align CSS3D plane with Bottom_info_panel1 — live tunable via debug panel (Ctrl+Shift+D)
-  if (activeCSS3DObject) {
-    activeCSS3DObject.rotation.set(
-      THREE.MathUtils.degToRad(window.CHAT_3D_ROT_X_DEG),
-      THREE.MathUtils.degToRad(window.CHAT_3D_ROT_Y_DEG),
-      THREE.MathUtils.degToRad(window.CHAT_3D_ROT_Z_DEG),
-    );
-    // Apply position offset (added to mesh center)
-    activeCSS3DObject.position.set(
-      center.x + window.CHAT_3D_POS_X_OFFSET,
-      center.y + window.CHAT_3D_POS_Y_OFFSET,
-      center.z + window.CHAT_3D_POS_Z_OFFSET,
-    );
-    // Resize container div + apply user scale; mask = clip-path crop on all 4 edges
-    // Use direct element reference from CSS3DObject (more reliable than getElementById)
-    const container =
-      activeCSS3DObject.element ||
-      document.getElementById("css3d-widget-container");
-    if (container) {
-      container.style.width = window.CHAT_3D_WIDTH_PX + "px";
-      container.style.height = window.CHAT_3D_HEIGHT_PX + "px";
-      const applyMask = () => {
-        const inset = window.CHAT_3D_FRAME_INSET_PX || 0;
-        const clipVal = inset > 0 ? `inset(${inset}px)` : "none";
-        container.style.setProperty("clip-path", clipVal, "important");
-        container.style.setProperty("-webkit-clip-path", clipVal, "important");
-        container.style.setProperty("overflow", "hidden", "important");
-        console.log(`🎭 Chat mask applied: ${clipVal} on`, container);
-      };
-      applyMask();
-      // Re-apply on next two frames in case CSS3DRenderer / layout overrides
-      requestAnimationFrame(applyMask);
-      requestAnimationFrame(() => requestAnimationFrame(applyMask));
-    }
-    const baseScale = activeCSS3DObject.scale.x; // uniform after createCSS3DWidgetPanel
-    activeCSS3DObject.scale.setScalar(baseScale * window.CHAT_3D_SCALE);
-    // Cache for live updates from debug-panel
-    window.activeChatCSS3D = activeCSS3DObject;
-    window.activeChatCenter = center.clone();
-    window.activeChatBaseScale = baseScale;
-    // Cache initial mesh world quaternion (inverted) to track delta rotation
-    const initQ = new THREE.Quaternion();
-    bottomPanelMesh.getWorldQuaternion(initQ);
-    window.activeChatMeshInitQuatInv = initQ.invert();
-    window.activeWidgetBaseRotation = THREE.MathUtils.degToRad(
-      window.CHAT_3D_ROT_Y_DEG,
-    );
-    window.activeWidgetIsChat = true;
-  }
-
-  // Focus camera on the bottom panel
-  focusBottomPanel(bottomPanelMesh);
-}
-
 function showBottomPanel(item) {
-  const infoUrl = item.info || "";
-
-  if (!infoUrl || infoUrl.trim() === "") {
-    console.warn("❌ No info URL:", item);
-    return;
-  }
-
-  // 🔊 Play panel open sound AND pause audio immediately
-  if (window.playSpatialSound) {
-    window.playSpatialSound("panelOpen");
-  }
-  // Pause spatial audio + wind IMMEDIATELY
-  if (window.pauseSpatialAudio) window.pauseSpatialAudio();
-
-  // 👁️ Find bottom panel mesh and make it visible
-  let bottomPanelMesh = null;
-  if (model) {
-    model.traverse((mesh) => {
-      if (mesh.name === "Bottom_info_panel1") {
-        bottomPanelMesh = mesh;
-        mesh.visible = true; // 👁️ Show panel during zoom
-        console.log("👁️ Bottom panel visible for transition effect");
-      }
-    });
-  }
-
-  if (!bottomPanelMesh) {
-    console.warn("Bottom_info_Panel1 mesh not found");
-    return;
-  }
-
-  // Focus camera on the bottom panel (zoom in)
-  focusBottomPanel(bottomPanelMesh);
-
-  // Wait for camera zoom, then show iframe and hide mesh (creates "rising from bottom" effect)
-  setTimeout(() => {
-    createBottomPanelOverlay(item, infoUrl, bottomPanelMesh);
-  }, window.BOTTOM_PANEL_TRANSITION_DURATION * 1000);
+  if (item.info) openScenePanel(item["info-panel"] || "Bottom_info_panel1", item.info, item.title, item.icon);
 }
 
-// Focus camera on bottom panel mesh
 function focusBottomPanel(mesh) {
   if (!mesh || !camera) return;
 

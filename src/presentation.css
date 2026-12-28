@@ -1,0 +1,69 @@
+html, body, #canvas-container { background: #081726 !important; color-scheme: dark; }
+.cursor-glow {display:none!important}
+#portal-tools, #portal-presentation, #portal-guide {font:500 14px/1.45 system-ui,sans-serif;color:#ecf8ff}
+#portal-tools {position:fixed;top:max(12px,env(safe-area-inset-top));right:14px;display:flex;gap:6px;z-index:10001}
+#portal-tools button,#portal-presentation button,#portal-guide button {
+ display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:#10273c;color:#e3f6ff;
+ border:1px solid #335269;border-radius:10px;min-height:40px;padding:0 12px;font:inherit;pointer-events:auto;
+}
+#portal-tools svg {width:18px;height:18px;fill:none;stroke:#77e6db;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#portal-tools button:is(:hover,:focus-visible),.presenting #portal-tools #portal-home {border-color:#7aeee1;background:#104553;box-shadow:0 0 18px #42ddda29}
+#portal-tools [aria-pressed=false] svg {stroke:#ffb194}
+#portal-tools [aria-pressed=true] .mute,#portal-tools [aria-pressed=false] .wave {display:none}
+#portal-presentation {position:fixed;inset:0;pointer-events:none;z-index:9999}
+#portal-presentation [hidden],#portal-presentation[hidden] {display:none!important}
+#portal-presentation canvas {position:absolute;inset:auto 2vw 0 auto;width:min(34vw,59vh);height:auto;max-height:85vh;pointer-events:none;background:transparent;object-fit:contain}
+#portal-presentation canvas.left {left:2vw;right:auto}
+#portal-presentation .cue-ring {position:absolute;box-sizing:border-box;border:2px solid #6affed;border-radius:9px;box-shadow:0 0 25px #49e8c585,inset 0 0 17px #49e8c54d}
+#portal-presentation [data-do=resume] {position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#99fae1;color:#041e2d;font-weight:700;min-height:48px;padding:0 23px;box-shadow:0 10px 40px #021220ab}
+.player-status {position:absolute;bottom:72px;left:50%;transform:translateX(-50%);width:min(360px,92vw);box-sizing:border-box;padding:5px 14px 0;border-radius:9px;background:#081726e6;text-align:center}
+.player-status output {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-status input {pointer-events:auto;accent-color:#70e1d3;cursor:pointer;width:100%;margin:1px 0;height:19px}
+.key-controls{position:absolute;bottom:20px;left:50%;display:flex;transform:translateX(-50%);opacity:0}
+#portal-presentation .key-controls button{pointer-events:none}
+.key-controls:focus-within{opacity:1}
+#portal-guide {color:#ebf9ff;background:#0d263b;border:1px solid #488996;border-radius:14px;width:min(380px,80vw);margin:auto;padding:26px}
+#portal-guide p{margin:14px 0}
+#portal-guide::backdrop{background:#010a16bf}
+@media(max-width:720px),(max-height:520px) {
+ #portal-tools span{display:none}
+ #portal-tools button{width:40px;padding:0}
+ #portal-tools{right:8px;gap:4px}
+ #portal-presentation canvas{width:min(46vw,52vh)}
+}
+.presenting #smart-control-bar{display:none!important}
+
+html:not([data-portal-state=ready]) #portal-tools{display:none}
+body::before {display:none!important}
+.presenting #mobile-touch-mode-toggle{display:none!important}
+@media (orientation:portrait) {
+ #portal-presentation canvas,#portal-presentation canvas.left {
+  top:55px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);
+  width:min(38vw,19vh);height:23vh;object-position:top center;
+  mask-image:linear-gradient(black 80%,transparent);
+ }
+}
+@media (prefers-reduced-motion:no-preference) {
+ .presenting #portal-home,.cue-ring{animation:portal-highlight .72s ease-out 1}
+ @keyframes portal-highlight{from{box-shadow:0 0 25px #62ffe4cc}to{box-shadow:0 0 16px #62ffe423}}
+}
+/* CSS3DRenderer resets inline display every frame. Preserve the frame layout. */
+#css3d-widget-container {display:flex!important;flex-direction:column}
+#css3d-widget-container>div:last-child {min-height:0}
+.presenting #mobile-zoom-slider,.presenting #device-orientation-btn{display:none!important}
+#device-orientation-btn{top:68px!important}
+.portal-settings-header button,#smart-control-bar button {
+ display:grid;place-items:center;cursor:pointer;background:#0f263b;color:#cae2fc;
+ border:1px solid #335269;border-radius:10px;padding:0;width:40px;height:40px
+}
+.portal-settings-header svg,#smart-control-bar svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.portal-settings-header button:hover,#smart-control-bar button:hover{color:#7df6e3;background:#18384b}
+#smart-control-bar {display:flex;gap:14px;align-items:center;position:fixed;left:50%;bottom:max(15px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1999;
+ padding:6px 16px 6px 8px;border:1px solid #274257;border-radius:16px;background:#0b1c2ee6;box-shadow:0 6px 22px #02091355;width:min(410px,94vw)}
+#smart-control-bar .control-cell {display:flex;align-items:center;gap:6px;min-width:0;flex:1}
+#smart-control-bar button{background:transparent;border:0;width:32px;height:32px;flex-shrink:0;color:#78decf}
+#smart-control-bar input {width:100%;min-width:0;height:4px;cursor:pointer;accent-color:#7ad6e6}
+#smart-control-bar .disabled{opacity:.52}
+#smart-control-bar button:focus-visible,#portal-tools button:focus-visible{outline:2px solid #8ce2f8}
+@media (max-width:450px){#smart-control-bar{gap:8px}#smart-control-bar .control-cell{gap:3px}}
+@media (max-height:450px){#smart-control-bar{bottom:4px;padding-block:2px}}

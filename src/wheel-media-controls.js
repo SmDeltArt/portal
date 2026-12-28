@@ -19,9 +19,9 @@ export function appendWheelMediaControls(container, panel, onRun) {
     <label data-panel-field>Panel <select data-action-panel></select></label>
     <label>Action URL <input type="text" data-action-url placeholder="/assets/… or https://…"></label>
     <label>Panel time (seconds) <input type="number" data-action-seconds min="0" max="3600" step=".1" placeholder="Video length / manual"></label>
-    <label>Wheel focus time (seconds) <input type="number" data-focus-seconds min="0" max="3600" step=".1" placeholder="Portal default"></label>
+    <label>Still wheel hold (seconds) <input type="number" data-focus-seconds min="0" max="3600" step=".1" placeholder="Portal default"></label>
     <label>512 <input type="text" data-size="512" placeholder="WebM, MP4 or WebP"></label>
-    <label>1024 <input type="text" data-size="1024" placeholder="WebM, MP4 or WebP"></label>
+    <label>1024 <input type="text" data-size="1024" placeholder="Narrated WebM or MP4"></label>
     <label><input type="checkbox" data-key> Remove green screen in tutorial</label>
     <label>Tolerance <input type="number" data-chroma="tolerance" min="0" max="1" step=".01"></label>
     <label>Softness <input type="number" data-chroma="softness" min=".01" max="1" step=".01"></label>
@@ -101,12 +101,13 @@ export function appendWheelMediaControls(container, panel, onRun) {
     if (!wheel) { feedback.textContent = "Select a wheel first."; return false; }
     const sources = sizes.map(field => field.value.trim());
     try {
+      if (sources[1] && !/\.(webm|mp4)$/i.test(new URL(sources[1],location.origin).pathname)) throw Error();
       for (const src of sources.filter(Boolean)) {
         const url = new URL(src, location.origin);
         if (url.origin !== location.origin || !/\.(webm|mp4|webp)$/i.test(url.pathname)) throw new Error();
       }
     } catch {
-      feedback.textContent = "Enter a local WebM, MP4 or WebP preview path.";
+      feedback.textContent = "Use local WebM or MP4 for 1024. The 512 slot also accepts WebP.";
       return false;
     }
     const meshName = meshInput.value.trim();
@@ -169,7 +170,7 @@ export function appendWheelMediaControls(container, panel, onRun) {
     const policy = data.find(row => row._wheel_thumbs)?._wheel_thumbs;
     if (settings && policy) {
       policy.enabled = settings.enabled;
-      Object.assign(policy.swap, { "zoom-z-threshold": settings.hiresZoomZ, release: settings.release, "max-concurrent": settings.maxHires });
+      Object.assign(policy.swap, { trigger: "focus-complete", release: "auto", "max-concurrent": 1 });
       Object.assign(policy.animation, { pattern: settings.pattern, "offset-step": settings.offsetStep, "playback-rate": settings.rate });
     }
     const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" }));

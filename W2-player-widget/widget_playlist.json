@@ -7,14 +7,14 @@
       "title": "SmΔrt Streaming Studio presentation",
       "url": "/assets/wheel/01-studio/Wheel_1-1-studio-video-63s-high-en-1080.mp4",
       "type": "video",
-      "thumbnail_url": null
+      "thumbnail_url": "/assets/wheel/01-studio/Wheel_1-1-thumb-fixed-512.jpg"
     },
     {
       "id": "02-media-forge",
       "title": "SmΔrt Media Forge presentation",
       "url": "/assets/wheel/02-media/ElevenLabs_media-cyborg_project_Composition_1.mp4",
       "type": "video",
-      "thumbnail_url": null
+      "thumbnail_url": "/assets/wheel/02-media/Wheel_1-2-thumb-fixed-512.jpg"
     }
   ],
   "version": "1.0"

@@ -111,11 +111,12 @@
         ]
       }
     </script>
-    <link rel="icon" type="image/svg+xml" href="./assets/smrt-delta-favicon-static.svg" />
-    <link rel="icon" type="image/svg+xml" href="./assets/smrt-delta-favicon-animated.svg" media="(prefers-reduced-motion: no-preference)" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon/smrt-delta-favicon-static.svg" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon/smrt-delta-favicon-animated.svg" media="(prefers-reduced-motion: no-preference)" />
     <link rel="stylesheet" href="./src/theme/smart.animations.css" />
     <link rel="stylesheet" href="./style.css?v=panel-sound" />
     <link rel="stylesheet" href="/W2-player-widget/tutorials.css">
+    <link rel="stylesheet" href="./src/presentation.css">
 </head>
   <body>
     <!-- Add cursor glow element -->
@@ -126,8 +127,8 @@
         <div class="loading-title-row" aria-label="SmΔrt">
           <span class="loading-title-text" aria-hidden="true">Sm</span>
           <picture class="loading-delta" aria-hidden="true">
-            <source media="(prefers-reduced-motion: reduce)" srcset="./assets/smrt-delta-favicon-static.svg" />
-            <img src="./assets/smrt-delta-favicon-animated.svg" alt="" width="64" height="64" />
+            <source media="(prefers-reduced-motion: reduce)" srcset="./assets/favicon/smrt-delta-favicon-static.svg" />
+            <img src="./assets/favicon/smrt-delta-favicon-animated.svg" alt="" width="64" height="64" />
           </picture>
           <span class="loading-title-text" aria-hidden="true">rt</span>
         </div>
@@ -153,10 +154,31 @@
     </div>
 
     <header class="portal-settings-header">
-      <button id="portal-debug-toggle" type="button" aria-controls="debug-panel" aria-expanded="false" aria-label="Toggle Debug Control Panel" title="Debug Control Panel (Ctrl+Shift+D)">🎛️</button>
-      <button id="portal-sound-on" type="button" hidden aria-label="Turn Portal sound on" title="Turn Portal sound on">🔇</button>
-      <button id="portal-settings-key" type="button" aria-label="Open API Settings" title="Open API Settings">🗝️</button>
+      <button id="portal-debug-toggle" type="button" aria-controls="debug-panel" aria-expanded="false" aria-label="Toggle Debug Control Panel" title="Debug Control Panel (Ctrl+Shift+D)"><svg viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg></button>
+      <button id="portal-settings-key" type="button" aria-label="Open API Settings" title="Open API Settings"><svg viewBox="0 0 24 24"><path d="M13 14a6 6 0 1 0-3-3L3 18v3h4v-3h3z"/><circle cx="16" cy="8" r="1"/></svg></button>
     </header>
+    <nav id="portal-tools" aria-label="Portal controls">
+      <button id="portal-home" title="Return to the board (Esc)" aria-label="Return to board"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>Board</span></button>
+      <button id="portal-replay" title="Replay introduction" aria-label="Replay introduction"><svg viewBox="0 0 24 24"><path d="M5 4v16l15-8z"/></svg><span>Intro</span></button>
+      <button id="portal-sound-on" title="Mute sound" aria-pressed="true" aria-label="Mute sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="wave" d="M16 8q4 4 0 8m3-11q6 7 0 14"/><path class="mute" d="M16 9l6 6m-6 0 6-6"/></svg><span>Sound on</span></button>
+      <button id="portal-chat" title="Open SmΔrt Chat" aria-label="Open SmΔrt Chat"><svg viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v10q0 2-2 2h-9l-5 4v-4q-2 0-2-2V6q0-2 2-2zM8 9h8m-8 4h5"/></svg><span>SmΔrt Chat</span></button>
+    </nav>
+    <section id="portal-presentation" hidden aria-label="Portal player">
+      <div class="cue-ring" hidden></div>
+      <canvas hidden aria-label="BenDes avatar"></canvas>
+      <button data-do="resume" hidden>Play with sound</button>
+      <div class="player-status"><output></output><input type="range" min="0" max="1" value="0" step=".05" aria-label="Playback position"></div>
+      <div class="key-controls">
+        <button data-do="previous">Previous</button><button data-do="play">Play or pause</button>
+        <button data-do="next">Next</button><button data-do="stop">Stop</button><button data-do="close">Close</button>
+      </div>
+    </section>
+    <dialog id="portal-guide">
+      <h2>SmΔrt Collection</h2>
+      <p>Choose an app to hear a short introduction. Select its camera for a full demo or the question mark for help where available.</p>
+      <p>The right column opens Clipboard, Player and TetrAIs. Choose Intro to replay the tour.</p>
+      <form method="dialog"><button>Back to board</button></form>
+    </dialog>
 
     <section id="portal-startup-status" aria-labelledby="portal-fallback-title" hidden>
       <div class="portal-fallback-content">

@@ -89,14 +89,14 @@ class DebugPanel {
       },
       {
         name: "ZOOM_TRANSITION_DURATION",
-        value: getInitialValue("ZOOM_TRANSITION_DURATION", 3.0),
+        value: getInitialValue("ZOOM_TRANSITION_DURATION", 0.65),
         min: 0.5,
         max: 10,
         step: 0.1,
       },
       {
         name: "CAMERA_RETURN_DURATION",
-        value: getInitialValue("CAMERA_RETURN_DURATION", 1.5),
+        value: getInitialValue("CAMERA_RETURN_DURATION", 0.55),
         min: 0.5,
         max: 5,
         step: 0.1,
@@ -115,9 +115,6 @@ class DebugPanel {
       "🎞️ Wheel Media",
       [
         { name: "WHEEL_THUMB_ENABLED", value: getInitialValue("WHEEL_THUMB_ENABLED", 1), min: 0, max: 1, step: 1 },
-        { name: "WHEEL_THUMB_HIRES_ZOOM_Z", value: getInitialValue("WHEEL_THUMB_HIRES_ZOOM_Z", 2.2), min: 1, max: 9, step: 0.1 },
-        { label: "Zoom release (0 click, 1 auto)", name: "WHEEL_THUMB_RELEASE_MODE", value: getInitialValue("WHEEL_THUMB_RELEASE_MODE", 0), min: 0, max: 1, step: 1 },
-        { name: "WHEEL_THUMB_MAX_HIRES", value: getInitialValue("WHEEL_THUMB_MAX_HIRES", 2), min: 1, max: 9, step: 1 },
         { label: "Phase pattern (0–6)", name: "WHEEL_THUMB_ANIM_PATTERN", value: getInitialValue("WHEEL_THUMB_ANIM_PATTERN", 3), min: 0, max: 6, step: 1 },
         { name: "WHEEL_THUMB_OFFSET_STEP", value: getInitialValue("WHEEL_THUMB_OFFSET_STEP", 0.25), min: 0, max: 2, step: 0.05 },
         { name: "WHEEL_THUMB_PLAYBACK_RATE", value: getInitialValue("WHEEL_THUMB_PLAYBACK_RATE", 1), min: 0.25, max: 2, step: 0.05 },

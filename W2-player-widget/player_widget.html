@@ -14,9 +14,9 @@
     <script src="/W1-widgets/clipboard/shared/smart-favicon.js"></script>
 
     <!-- React and Babel -->
-    <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.development.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.development.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
+    <script src="/lib/vendor/react-18.3.1/react.production.min.js"></script>
+    <script src="/lib/vendor/react-dom-18.3.1/react-dom.production.min.js"></script>
+    <script src="/lib/vendor/babel-7.26.10/babel.min.js"></script>
 
     <style>
       :root {
@@ -894,6 +894,16 @@
         const canvasRef = useRef(null);
         const animationRef = useRef(null);
         const currentMediaRef = useRef(null);
+        const firstLoad = useRef(window.parent !== window);
+        useEffect(() => {
+          function receive(event) {
+            if (event.origin === location.origin && event.source === window.parent &&
+                event.data?.type === "smart-player" && event.data.action === "pause")
+              currentMediaRef.current?.pause();
+          }
+          window.addEventListener("message",receive);
+          return () => window.removeEventListener("message",receive);
+        }, []);
         const audioContextRef = useRef(null);
         const analyserRef = useRef(null);
         const dataArrayRef = useRef(null);
@@ -903,7 +913,7 @@
         const notifyPortalPlaybackStarted = () => {
           window.parent.postMessage(
             { type: "smart-player", action: "playback-started" },
-            "*",
+            location.origin,
           );
         };
 
@@ -1097,7 +1107,11 @@
                     src: file.url.substring(0, 50) + "...",
                   });
 
-                  // Enhanced auto-play with video-specific handling
+                  if (firstLoad.current) {
+                    firstLoad.current = false;
+                    return;
+                  }
+                  // Continue a playlist after a user starts it.
                   setTimeout(
                     () => {
                       if (mediaElement === currentMediaRef.current) {
@@ -1773,6 +1787,7 @@
 
             {/* Video element - always present but hidden when not in use */}
             <video
+              poster={file.thumbnail_url || undefined}
               ref={videoRef}
               style={{
                 width: "100%",
@@ -2412,6 +2427,12 @@
                 />
                 Smart Player
               </div>
+              {window.parent !== window && (
+                <button className="load-btn" title="Replay the guided Portal introduction"
+                  onClick={() => window.parent.postMessage({type:"smart-player",action:"portal-intro"},location.origin)}>
+                  ▶ Portal intro
+                </button>
+              )}
               <button
                 className="load-btn"
                 onClick={() => fileInputRef.current?.click()}

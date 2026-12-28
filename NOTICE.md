@@ -10,9 +10,10 @@ The original snapshot and the public repository did not contain a project-wide L
 
 | Component | Notice / source |
 |---|---|
-| Three.js r160 | MIT notice retained at `lib/vendor/three-0.160.0/LICENSE`; exact missing build restored from https://github.com/mrdoob/three.js/tree/r160 |
-| GSAP 3.12.2 | Original license headers and vendor README retained in `lib/vendor/gsap-3.12.2/`; consult the terms applicable to the bundled version |
+| Three.js r160 | The npm build and supporting modules are bundled with the MIT notice at `lib/vendor/three-0.160.0/LICENSE` |
+| GSAP 3.12.2 | Original license headers and README retained in `lib/vendor/gsap-3.12.2/` |
 | LobeHub provider artwork | Original `LOBEHUB-LICENSE.txt` and `SOURCES.txt` retained under `W3-tetrais/ai-arena/public/assets/branding/providers/` |
-| External browser dependencies | W2 and W3 refer to external React/Babel, Three.js and other CDN assets; their respective terms apply. No additional bundled third-party code was relicensed. |
+| React and React DOM 18.3.1, Babel Standalone 7.26.10 | W2 uses the local copies and their included licenses under `lib/vendor/` |
+| External browser dependencies | W1 and W3 also use CDN assets under their respective terms |
 
 Product marks and provider logos identify their respective services. Inclusion does not imply endorsement. Review rights to supplied soundtracks, visuals, video and other media before public distribution. The cleanup preserves existing required notices and uses only the supplied tutorial files for the sample player playlist.

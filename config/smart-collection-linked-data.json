@@ -10,7 +10,7 @@
     },
     "_wheel_thumbs": {
       "schema": "smart-wheel-thumbs/2",
-      "note": "Use thumb-512 and thumb-1024 with MP4, WebM or WebP sources. Tune sources and zoom in Ctrl+Shift+D under Wheel Media.",
+      "note": "Idle artwork uses the 512 loop. Only the focused wheel plays its narrated 1024 clip, once, from time zero.",
       "enabled": true,
       "thumb": {
         "size": 512,
@@ -19,16 +19,13 @@
       },
       "hires": {
         "size": 1024,
-        "note": "1080-class source"
+        "loop": false,
+        "muted": false
       },
       "swap": {
-        "zoom-z-threshold": 2.2,
+        "trigger": "focus-complete",
         "release": "auto",
-        "release-options": [
-          "click",
-          "auto"
-        ],
-        "max-concurrent": 2
+        "max-concurrent": 1
       },
       "animation": {
         "pattern": "diagonal",
@@ -43,6 +40,113 @@
         ],
         "offset-step": 0.25,
         "playback-rate": 1
+      }
+    },
+    "_presentation": {
+      "transport": {
+        "group": "Portal_transport",
+        "controls": {
+          "previous": "Left_info_panel1_btn_previous",
+          "play": "Left_info_panel1_btn_play",
+          "pause": "Left_info_panel1_btn_pause",
+          "next": "Left_info_panel1_btn_next",
+          "stop": "Left_info_panel1_btn_stop",
+          "close": "Left_info_panel1_btn_close"
+        }
+      },
+      "intro": {
+        "version": "v1",
+        "autoplay": true,
+        "clips": [
+          {
+            "title": "Welcome to SmΔrt Coding",
+            "src": "assets/intro/smrt-portal-intro-1.mp4",
+            "chroma": {
+              "tolerance": 0.14,
+              "softness": 0.25,
+              "spill": 0.8
+            },
+            "cues": [
+              [
+                0,
+                1.55,
+                "title",
+                "Welcome to SmΔrt Coding"
+              ],
+              [
+                1.65,
+                4.0,
+                "Wheel_3-7",
+                "JavaScript tools"
+              ],
+              [
+                4.1,
+                6.42,
+                "Wheel_2-4",
+                "SVG and SMIL animation"
+              ],
+              [
+                6.45,
+                8.0,
+                "Wheel_2-6",
+                "Blender and GLB Studio"
+              ],
+              [
+                8,
+                9.96,
+                "Wheel_2-5",
+                "Interactive 3D"
+              ],
+              [
+                10,
+                11.44,
+                "Wheel_1-2",
+                "Voice and media tools"
+              ],
+              [
+                11.45,
+                14.18,
+                "Wheel_3-8",
+                "Player and responsive layouts"
+              ],
+              [
+                14.5,
+                18.3,
+                "title",
+                "Explore the project guide"
+              ]
+            ]
+          },
+          {
+            "title": "Streaming Studio",
+            "src": "assets/intro/smrt-portal-intro-sution-1.mp4",
+            "chroma": {
+              "tolerance": 0.12,
+              "softness": 0.21,
+              "spill": 0.85
+            },
+            "cues": [
+              [
+                1.25,
+                4.7,
+                "Wheel_1-1",
+                "Screen recording and avatars"
+              ],
+              [
+                4.72,
+                6.15,
+                "Wheel_1-1",
+                "SmΔrt Streaming Studio"
+              ],
+              [
+                6.28,
+                9.15,
+                "Wheel_1-1_btn_video1",
+                "Camera opens the full demonstration"
+              ]
+            ]
+          }
+        ]
       }
     }
   },
@@ -112,7 +216,7 @@
     "video-panel": "Left_info_panel1",
     "glb-object-1-1-btn-info1": "Wheel_1-1_btn_info1",
     "display-btn-info1": "true",
-    "info": "https://studio.caddeltai.com/app/index.html",
+    "info": "/doc/streaming-studio.html",
     "info-panel": "Bottom_info_panel1",
     "thumb-512": "assets/wheel/01-studio/Wheel_1-1-thumb-512.webm",
     "thumb-1024": "assets/wheel/01-studio/Wheel_1-1-thumb-1024.webm",
@@ -127,17 +231,16 @@
         "mode": "presentation",
         "url": "/assets/wheel/01-studio/Wheel_1-1-studio-video-63s-high-en-1080.mp4"
       },
-      "Wheel_1-1_btn_studio": {
-        "mode": "presentation",
-        "url": "/assets/wheel/01-studio/Wheel_1-1-studio-video-63s-high-en-1080.mp4"
-      },
       "Wheel_1-1_btn_vercel": {
         "mode": "new-tab",
         "url": "https://studio.caddeltai.com/app/index.html"
       }
     },
     "glb-object-1-1-btn-studio": "Wheel_1-1_btn_studio",
-    "display-btn-studio": "true"
+    "display-btn-studio": "true",
+    "preview-targets": [
+      "Wheel_1-1_btn_studio"
+    ]
   },
   {
     "id": "02-media-forge",
@@ -164,9 +267,9 @@
       "src": "assets/wheel/02-media/ElevenLabs_media-cyborg_project_Composition_1.mp4",
       "chroma": {
         "enabled": true,
-        "tolerance": 0.14,
-        "softness": 0.12,
-        "spill": 0.6
+        "tolerance": 0.075,
+        "softness": 0.1,
+        "spill": 0.92
       }
     },
     "thumb-512": "assets/wheel/02-media/Wheel_1-2-thumb-512.webm",
@@ -176,7 +279,11 @@
         "mode": "presentation",
         "url": "/assets/wheel/02-media/ElevenLabs_media-cyborg_project_Composition_1.mp4"
       }
-    }
+    },
+    "thumb-loop-range": [
+      4.32,
+      7.85
+    ]
   },
   {
     "id": "03-documentation-generator",
@@ -199,7 +306,11 @@
       "status": "coming-soon"
     },
     "thumb-512": "assets/wheel/03-doc/Wheel_1-3-thumb-512.webm",
-    "thumb-1024": "assets/wheel/03-doc/Wheel_1-3-thumb-1024.webm"
+    "thumb-1024": "assets/wheel/03-doc/Wheel_1-3-thumb-1024.webm",
+    "thumb-loop-range": [
+      4.9,
+      8.35
+    ]
   },
   {
     "id": "04-svg-managment-tools",
@@ -222,7 +333,11 @@
       "status": "coming-soon"
     },
     "thumb-512": "assets/wheel/04-svg/Wheel_2-4-thumb-512.webm",
-    "thumb-1024": "assets/wheel/04-svg/Wheel_2-4-thumb-1024.webm"
+    "thumb-1024": "assets/wheel/04-svg/Wheel_2-4-thumb-1024.webm",
+    "thumb-loop-range": [
+      4.9,
+      8.35
+    ]
   },
   {
     "id": "05-glb-demo-recorder",
@@ -245,7 +360,11 @@
       "status": "coming-soon"
     },
     "thumb-512": "assets/wheel/05-glb/Wheel_2-5-thumb-512.webm",
-    "thumb-1024": "assets/wheel/05-glb/Wheel_2-5-thumb-1024.webm"
+    "thumb-1024": "assets/wheel/05-glb/Wheel_2-5-thumb-1024.webm",
+    "thumb-loop-range": [
+      5.12,
+      9.24
+    ]
   },
   {
     "id": "06-glb-managment-tools",
@@ -268,7 +387,11 @@
       "status": "coming-soon"
     },
     "thumb-512": "assets/wheel/06-glb/Wheel_2-6-thumb-512.webm",
-    "thumb-1024": "assets/wheel/06-glb/Wheel_2-6-thumb-1024.webm"
+    "thumb-1024": "assets/wheel/06-glb/Wheel_2-6-thumb-1024.webm",
+    "thumb-loop-range": [
+      4.9,
+      8.35
+    ]
   },
   {
     "id": "w1-clipboard-manager",
@@ -285,7 +408,9 @@
     "video": "",
     "glb-object-3-7-btn-info7": "Wheel_3-7_btn_info7",
     "display-btn-info7": "false",
-    "info": ""
+    "info": "",
+    "thumb-512": "assets/wheel/07-widgets/Wheel_3-7-thumb-512.webm",
+    "thumb-fixed": "assets/wheel/07-widgets/Wheel_3-7-thumb-fixed-512.webp"
   },
   {
     "id": "w1-smart-svg-editor",
@@ -314,7 +439,9 @@
     "video": "",
     "glb-object-3-8-btn-info8": "Wheel_3-8_btn_info8",
     "display-btn-info8": "false",
-    "info": ""
+    "info": "",
+    "thumb-512": "assets/wheel/08-player/Wheel_3-8-thumb-512.webm",
+    "thumb-fixed": "assets/wheel/08-player/Wheel_3-8-thumb-fixed-512.webp"
   },
   {
     "id": "tetrAIs-3d",
@@ -341,7 +468,8 @@
         "url": "/W3-tetrais/ai-arena/public/arena/battle/index.html",
         "panel": "Right_Perpendicular_modal_panel1"
       }
-    }
+    },
+    "thumb-512": "assets/wheel/09-tetrais/Wheel_3-9-thumb-512.webm"
   },
   {
     "id": "video-demo-panel",

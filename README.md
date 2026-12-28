@@ -4,32 +4,19 @@
 
 Interactive 3D application launcher and tutorial hub for the SmΔrt Collection. The Portal uses browser-native JavaScript, Three.js, a Blender-authored GLB and modular web applications.
 
-**Snapshot:** v2g, V003 scene, 27 December 2026. This is a cleaned local tutorial candidate, not a published production release.
-
-- Website: [smdeltart.com](https://smdeltart.com/)
-- Repository: [SmDeltArt/portal](https://github.com/SmDeltArt/portal)
+Tutorial snapshot updated 28 December 2026 · V003 scene · [SmDeltArt/portal](https://github.com/SmDeltArt/portal)
 
 ## Run locally
 
-From the extracted Portal folder (the folder containing `index.html`):
+In the extracted folder containing `index.html`, start a local web server.
 
 ```powershell
 python -m http.server 5510 --bind 127.0.0.1
 ```
 
-Open [http://127.0.0.1:5510/](http://127.0.0.1:5510/). Serve the Portal at the web root; do not open it with `file://` or nest it beneath an extra URL path when testing.
+Open [the Portal](http://127.0.0.1:5510/). Use the server root so absolute paths resolve correctly. The base Portal and the W2 player include their browser libraries. Internet access is needed for remote apps and some embedded tools.
 
-Use the numbered paths locally. Only Vercel applies the legacy redirects in `vercel.json`. This light package omits the full 01 and 02 apps. Keep your local copies and Git history.
-
-
-The 3D core vendors Three.js r160 and GSAP 3.12.2. No npm dependency installation is required for the base Portal. Some embedded widgets use external CDN scripts; internet access may be needed for those widgets. External services and AI APIs remain optional and require the user's own credentials.
-
-For development checks with Node.js 24:
-
-```powershell
-npm test
-npm run lint
-```
+Run `npm test` and `npm run lint` with Node 24 for development checks.
 
 ## What is included
 
@@ -45,16 +32,15 @@ npm run lint
 | `/W2-player-widget/tutorials.html` | Video tutorial library |
 | `/W3-tetrais/ai-arena/public/arena/battle/index.html` | Public TetrAIs practice/replay Arena |
 
-**Streaming Studio and Media Forge application directories are deliberately absent in this lightweight snapshot.** Studio's existing professional link is external; its local tutorial is included. Media Forge has a local presentation, not a bundled application. No professional or non-profit project is merged into this collection.
+The snapshot retains the existing 01 and 02 source folders. The Studio triangle opens the configured external site. The demonstrations play locally.
 
 ## Start the tutorial
 
-- Use the primary thumbnail to focus the camera; available thumbnail videos run at 512 and swap to 1024 on zoom with the existing Wheel Media policy.
-- Camera icons open configured extended presentations; question-mark icons open the configured information target.
-- Platform icons are shown only when their destinations are configured and activated.
-- The single TetrAIs rectangle opens its configured Arena panel.
-- **Ctrl+Shift+D** opens the Portal debug/control panel; **Ctrl+Shift+A** opens API Settings.
-- If 3D cannot start, the Portal offers a direct app-list fallback.
+- Play **Intro** or select **Portal intro** in Player Widget.
+- Choose one of the six narrated tiles to watch its short preview once. The camera returns when playback finishes.
+- The Studio camera opens the complete demonstration. The question mark opens the local guide.
+- Use **Board**, Escape, Stop, X or click outside to return early.
+- Open the scene controls with **Ctrl+Shift+D** and API Settings with **Ctrl+Shift+A**.
 
 See [the user guide](doc/README.md) for controls and content conventions.
 
@@ -70,6 +56,7 @@ portal/
 │   └── smart-collection-linked-data.json  # Single application/media registry
 ├── assets/
 │   ├── smrt-panels-support-v003.glb       # Single active 3D scene
+│   ├── intro/                 # Two narrated avatar chapters
 │   ├── wheel/                 # Static 512, looping 512 and zoom 1024 assets
 │   └── style/                 # Shared brand tokens
 ├── 00-api-settings/           # Restricted local API Settings app
@@ -90,4 +77,4 @@ The canonical registry controls exact GLB object names, button visibility, media
 
 See [NOTICE.md](NOTICE.md) for ownership, third-party notices and distribution considerations. No new license for BenDes's own source code or media has been selected by this cleanup. Review rights to all media before public distribution.
 
-Local validation results and the cleanup inventory are in [.doc/RELEASE-AUDIT.md](.doc/RELEASE-AUDIT.md). Keep production unchanged until tested and approved.
+See the [presentation review](.doc/PRESENTATION-REVIEW.md) for the current snapshot and the [historical cleanup notes](.doc/RELEASE-AUDIT.md) for the earlier archive.

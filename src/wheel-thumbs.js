@@ -5,15 +5,15 @@
 
 export const PATTERNS = ["none", "row", "column", "diagonal", "ring", "snake", "index"];
 export const RELEASE_MODES = ["click", "auto"];
-const HYSTERESIS_Z = 0.3;
+
 const DRIFT_TOLERANCE_S = 0.25;
 const SYNC_INTERVAL_MS = 1000;
 
 export const DEFAULTS = Object.freeze({
   enabled: 1,
   hiresZoomZ: 2.2,
-  releaseMode: 0,
-  maxHires: 2,
+  releaseMode: 1,
+  maxHires: 1,
   animPattern: 3,
   offsetStep: 0.25,
   playbackRate: 1,
@@ -64,7 +64,7 @@ export function circularDiff(a, b, duration) {
 }
 
 /**
- * Which wheels should show the 1024 webm.
+ * Legacy planner retained for older imports. Foreground playback now uses present/restore.
  * wheels: [{ key, qualifies, dist, hold, blocked }]
  * auto  : the closest qualifying wheels, re-evaluated every frame.
  * click : wheels already on 1024 stay (hold) until released by a click; new ones only fill free slots.
@@ -95,18 +95,29 @@ function makeVideo(url, THREE_) {
   video.loop = true;
   video.playsInline = true;
   video.preload = "auto";
-  video.src = url;
+  // These small local loops must be seekable even on a simple static server.
+  const loading = new AbortController();
+  const handle = { video, loading, ready:false, failed:false };
+  fetch(url,{signal:loading.signal}).then(response=>{
+    if(!response.ok)throw Error(response.statusText);
+    return response.blob();
+  }).then(blob=>{
+    if(!loading.signal.aborted)video.src=handle.objectUrl=URL.createObjectURL(blob);
+  }).catch(()=>{if(!loading.signal.aborted)video.src=url;});
   const texture = new THREE_.VideoTexture(video);
   texture.flipY = false; // glTF UV convention, same as the static GLB thumbnail
   texture.colorSpace = THREE_.SRGBColorSpace;
   texture.minFilter = THREE_.LinearFilter;
   texture.magFilter = THREE_.LinearFilter;
   texture.generateMipmaps = false;
-  return { video, texture, ready: false, failed: false };
+  handle.texture=texture;
+  return handle;
 }
 
 function disposeVideo(handle) {
   if (!handle) return;
+  handle.loading?.abort();
+  if(handle.objectUrl)URL.revokeObjectURL(handle.objectUrl);
   handle.video?.pause();
   handle.video?.removeAttribute("src");
   handle.video?.load();
@@ -168,7 +179,6 @@ export class WheelThumbs {
     for (const item of linkData) {
       const name = item?.["glb-object"];
       const mesh = byName.get(name);
-      
       if (!mesh || !mesh.material?.map) continue;
       mesh.material = mesh.material.clone();
       this.wheels.push({
@@ -190,9 +200,10 @@ export class WheelThumbs {
   }
 
   setSource(wheel, size, source) {
-    this.setWanted(wheel, false);
+    if(wheel.wantHi)window.portalPlayer?.stop();
     const level = size === 512 ? "lo" : "hi";
     const field = `thumb-${size}`;
+    if(size===512 && wheel.item[field]!==source)delete wheel.item["thumb-loop-range"];
     wheel.item[field] = source;
     wheel[`${level}Url`] = source;
     const previous = wheel[level];
@@ -204,14 +215,25 @@ export class WheelThumbs {
 
   ensureLo(wheel) {
     if (wheel.lo || !wheel.loUrl) return;
+    if (this.reducedMotion) return;
     if (this.loadWebp(wheel, "lo")) return;
     const handle = wheel.lo = makeVideo(wheel.loUrl, this.THREE);
+    const range = wheel.item["thumb-loop-range"];
+    if (range) handle.video.addEventListener("timeupdate",()=>{
+      if (wheel.lo===handle && !wheel.wantHi && !handle.video.seeking && handle.video.currentTime>=range[1])
+        this.seek(wheel,handle);
+    });
     wheel.lo.video.addEventListener("loadeddata", () => {
       if (wheel.lo !== handle) return;
-      wheel.lo.ready = true;
-      this.seek(wheel, wheel.lo);
-      this.play(wheel.lo);
-      this.show(wheel);
+      const reveal=()=>{
+        if(wheel.lo!==handle)return;
+        handle.ready=true;
+        if(!wheel.wantHi)this.play(handle);
+        this.show(wheel);
+      };
+      this.seek(wheel,handle);
+      if(handle.video.seeking)handle.video.addEventListener("seeked",reveal,{once:true});
+      else reveal();
     });
     wheel.lo.video.addEventListener("error", () => {
       if (wheel.lo !== handle) return;
@@ -221,31 +243,30 @@ export class WheelThumbs {
     });
   }
 
-  ensureHi(wheel) {
-    if (wheel.hi || !wheel.hiUrl) return;
-    if (this.loadWebp(wheel, "hi")) return;
-    const handle = wheel.hi = makeVideo(wheel.hiUrl, this.THREE);
-    wheel.hi.video.addEventListener("loadeddata", () => {
-      if (wheel.hi !== handle) return;
-      let done = false;
-      const ready = () => {
-        if (done || wheel.hi !== handle) return;
-        done = true;
-        handle.ready = true;
-        this.play(handle);
-        this.show(wheel);
-      };
-      this.seek(wheel, handle);
-      handle.video.addEventListener("seeked", ready, { once: true });
-      // no "seeked" fires when the target equals the current position
-      setTimeout(() => handle.video.readyState >= 2 && ready(), 400);
-    });
-    wheel.hi.video.addEventListener("error", () => {
-      if (wheel.hi !== handle) return;
-      wheel.hi.failed = true;
-      console.warn("⚠️ Wheel thumb 1024 failed, staying on 512:", wheel.hiUrl);
+  // The presentation player owns the 1024 texture and its independent clock.
+  present(key,handle) {
+    const wheel=this.wheels.find(w=>w.key===key);
+    if(!wheel)return;
+    wheel.hi=handle;
+    wheel.wantHi=true;
+    wheel.shown="hi";
+    wheel.lo?.video?.pause();
+    wheel.mesh.material.map=handle.texture;
+    wheel.mesh.material.needsUpdate=true;
+  }
+
+  restore(key) {
+    const wheel=this.wheels.find(w=>w.key===key);
+    if(!wheel)return;
+    wheel.hi=null;
+    wheel.wantHi=false;
+    wheel.shown="static";
+    wheel.mesh.material.map=wheel.originalMap;
+    wheel.mesh.material.needsUpdate=true;
+    if(!this.disabled){
       this.show(wheel);
-    });
+      if(wheel.lo?.ready){this.seek(wheel,wheel.lo);this.play(wheel.lo);}
+    }
   }
 
   loadWebp(wheel, level) {
@@ -273,53 +294,38 @@ export class WheelThumbs {
     return patternUnits(settings.pattern, wheel.cell) * settings.offsetStep + (Number.isFinite(own) ? own : 0);
   }
 
+  // Some authored loops fade completely to black. Keep their readable segment
+  // on the board, preserving the original files and the common phase clock.
+  idleTime(wheel, video, elapsed, settings) {
+    const [start,end] = wheel.item["thumb-loop-range"] || [];
+    const offset = this.offsetFor(wheel,settings);
+    if(start>=0 && end>start && end<=video.duration)
+      return start + targetTime(elapsed,settings.rate,offset,end-start);
+    return targetTime(elapsed,settings.rate,offset,video.duration);
+  }
+
   seek(wheel, handle) {
     const settings = this.settings();
     const video = handle.video;
     if (!video || !(Number.isFinite(video.duration) && video.duration > 0)) return;
     video.playbackRate = settings.rate;
-    video.currentTime = targetTime((performance.now() - this.epoch) / 1000, settings.rate, this.offsetFor(wheel, settings), video.duration);
+    video.currentTime = this.idleTime(wheel,video,(performance.now()-this.epoch)/1000,settings);
   }
 
   play(handle) {
-    if (this.disabled || this.reducedMotion || document.hidden) return;
+    if (this.suspended || this.disabled || this.reducedMotion || document.hidden) return;
     handle.video?.play().catch(() => {});
   }
 
   /** Put the right texture on the wheel according to what is wanted and ready. */
   show(wheel) {
-    if (this.disabled) return;
+    if (this.disabled || wheel.wantHi) return;
     const material = wheel.mesh.material;
-    let next = "static";
-    if (wheel.wantHi && wheel.hi?.ready && !wheel.hi.failed) next = "hi";
-    else if (wheel.lo?.ready && !wheel.lo.failed) next = "lo";
+    const next=wheel.lo?.ready && !wheel.lo.failed ? "lo" : "static";
     if (next === wheel.shown) return;
-    const prev = wheel.shown;
-    wheel.shown = next;
-    material.map = next === "hi" ? wheel.hi.texture : next === "lo" ? wheel.lo.texture : wheel.originalMap;
-    material.needsUpdate = true;
-    if (next === "hi" && wheel.lo?.ready) wheel.lo.video?.pause();
-    if (prev === "hi" && next !== "hi") {
-      if (wheel.lo?.ready) {
-        this.seek(wheel, wheel.lo);
-        this.play(wheel.lo);
-      }
-      if (!wheel.wantHi) {
-        disposeVideo(wheel.hi);
-        wheel.hi = null;
-      }
-    }
-  }
-
-  setWanted(wheel, wanted) {
-    if (wheel.wantHi === wanted) return;
-    wheel.wantHi = wanted;
-    if (wanted) this.ensureHi(wheel);
-    else if (wheel.shown !== "hi") {
-      disposeVideo(wheel.hi);
-      wheel.hi = null;
-    }
-    this.show(wheel);
+    wheel.shown=next;
+    material.map=next==="lo"?wheel.lo.texture:wheel.originalMap;
+    material.needsUpdate=true;
   }
 
   /** Call once per frame. */
@@ -337,40 +343,9 @@ export class WheelThumbs {
       this.resync();
     }
 
-    const z = this.camera.position.z;
-    const ndc = new this.THREE.Vector3();
-    const entries = this.wheels.map((wheel) => {
-      wheel.mesh.getWorldPosition(ndc).project(this.camera);
-      const visible = ndc.z < 1 && Math.abs(ndc.x) <= 1.1 && Math.abs(ndc.y) <= 1.1;
-      const threshold = Number(wheel.item["thumb-hires-zoom"]);
-      const limit = (Number.isFinite(threshold) ? threshold : settings.hiresZoomZ) + (settings.release === "auto" && wheel.wantHi ? HYSTERESIS_Z : 0);
-      const qualifies = Boolean(wheel.hiUrl) && visible && z <= limit;
-      if (!qualifies) wheel.blocked = false;
-      return { wheel, key: wheel.key, qualifies, dist: Math.hypot(ndc.x, ndc.y), hold: settings.release === "click" && wheel.wantHi, blocked: wheel.blocked };
-    });
-    const wanted = planHires(entries, settings.release, settings.maxHires);
-    for (const entry of entries) this.setWanted(entry.wheel, wanted.has(entry.key));
-
     if (now - this.lastSync > SYNC_INTERVAL_MS) {
       this.lastSync = now;
       this.correctDrift(settings);
-    }
-  }
-
-  /** A canvas click releases the 1024 webm in "click" mode until the next zoom-in. */
-  onCanvasClick() {
-    if (this.settings().release !== "click") return;
-    for (const wheel of this.wheels) {
-      if (wheel.wantHi) {
-        wheel.blocked = true;
-        this.setWanted(wheel, false);
-      }
-    }
-    // Wheels that already qualify but were not upgraded yet must not jump to 1024 right after the click.
-    const z = this.camera.position.z;
-    for (const wheel of this.wheels) {
-      const threshold = Number(wheel.item["thumb-hires-zoom"]);
-      if (z <= (Number.isFinite(threshold) ? threshold : this.settings().hiresZoomZ)) wheel.blocked = true;
     }
   }
 
@@ -378,7 +353,7 @@ export class WheelThumbs {
     this.epoch = performance.now();
     const settings = this.settings();
     for (const wheel of this.wheels) {
-      for (const handle of [wheel.lo, wheel.hi]) {
+      for (const handle of [wheel.lo]) {
         if (handle?.ready && handle.video) {
           this.seek(wheel, handle);
           handle.video.playbackRate = settings.rate;
@@ -388,42 +363,50 @@ export class WheelThumbs {
   }
 
   correctDrift(settings) {
-    if (this.disabled || this.reducedMotion || document.hidden) return;
+    if (this.suspended || this.disabled || this.reducedMotion || document.hidden) return;
     const elapsed = (performance.now() - this.epoch) / 1000;
     for (const wheel of this.wheels) {
-      const handle = wheel.shown === "hi" ? wheel.hi : wheel.shown === "lo" ? wheel.lo : null;
+      const handle = wheel.shown === "lo" ? wheel.lo : null;
       const video = handle?.video;
       if (!video || !(Number.isFinite(video.duration) && video.duration > 0) || video.paused) continue;
-      const want = targetTime(elapsed, settings.rate, this.offsetFor(wheel, settings), video.duration);
+      const want = this.idleTime(wheel,video,elapsed,settings);
       if (circularDiff(video.currentTime, want, video.duration) > DRIFT_TOLERANCE_S) video.currentTime = want;
     }
   }
 
   onVisibility() {
     for (const wheel of this.wheels) {
-      const handle = wheel.shown === "hi" ? wheel.hi : wheel.shown === "lo" ? wheel.lo : null;
+      const handle = wheel.shown === "lo" ? wheel.lo : null;
       if (!handle?.ready) continue;
       if (document.hidden) handle.video?.pause();
       else this.play(handle);
     }
   }
 
-  /** Back to the static GLB thumbnails (setting disabled). */
+  suspend() {
+    this.suspended=true;
+    for(const w of this.wheels)w.lo?.video?.pause();
+  }
+
+  resume() {
+    this.suspended=false;
+    for(const w of this.wheels)if(w.lo?.ready && !w.wantHi)this.play(w.lo);
+  }
+
   enable() {
     this.disabled = false;
     this.signature = "";
     for (const wheel of this.wheels) {
-      if (wheel.lo?.ready) this.play(wheel.lo);
+      if (wheel.lo?.ready && !wheel.wantHi) this.play(wheel.lo);
       this.show(wheel);
     }
   }
 
   disable() {
+    window.portalPlayer?.stopWheel();
     this.disabled = true;
     for (const wheel of this.wheels) {
       wheel.wantHi = false;
-      disposeVideo(wheel.hi);
-      wheel.hi = null;
       if (wheel.lo?.ready) wheel.lo.video?.pause();
       if (wheel.shown !== "static") {
         wheel.mesh.material.map = wheel.originalMap;
@@ -445,4 +428,3 @@ export function initWheelThumbs({ THREE, model, camera, linkData }) {
 }
 
 export const updateWheelThumbs = (now) => controller?.update(now);
-export const releaseWheelThumbsOnClick = () => controller?.onCanvasClick();

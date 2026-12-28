@@ -78,7 +78,7 @@
       ? "3D is unavailable in this browser window. You can still open the Portal apps below."
       : "The 3D view could not start. You can still open the Portal apps below.");
   });
-  import("./main.js?v=panel-picker").catch(error => {
+  import("./main.js?v=portal-player-101").catch(error => {
     console.error("Portal modules failed to load:", error);
     showFallback("The Portal could not load its 3D files. You can still open the apps below.");
   });
